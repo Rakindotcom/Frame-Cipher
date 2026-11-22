@@ -238,16 +238,6 @@ export default function Pricing() {
               )
             })}
           </div>
-
-          {/* PRICING NOTES */}
-          <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-2 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-            <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-              These are starting references rather than fixed quotes. Final pricing is based on the actual product scope and technical requirements.
-            </p>
-            <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-              A consultation is provided before a paid commitment so the recommended approach, scope, timeline, and estimated cost are clear.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -289,12 +279,6 @@ export default function Pricing() {
                 </div>
               )
             })}
-          </div>
-
-          <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-            <p className="text-xs sm:text-sm font-mono uppercase tracking-wider text-purple-400 font-semibold">
-              No development partner can control the final approval decision made by Apple or Google.
-            </p>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Check, ChevronRight, ShieldCheck } from 'lucide-react'
+import { Check, ChevronRight, ShieldCheck, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
 import { BlueprintBg } from '../../../ui/blueprint-bg'
@@ -73,7 +73,7 @@ export default function Hero() {
                 Website Design &amp; Development
               </Link>
               <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" />
-              <span className="text-frame-accent shrink-0">Website Redesign</span>
+              <span className="text-purple-400 shrink-0">Website Redesign</span>
             </nav>
 
             <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-400 bg-[#121214] border border-emerald-500/20 rounded-full px-3.5 py-1">
@@ -89,8 +89,8 @@ export default function Hero() {
               {/* Eyebrow & Meta */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-                  <span className="font-mono text-[11px] uppercase tracking-[1.1px] text-frame-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
+                  <span className="font-mono text-[11px] uppercase tracking-[1.1px] text-purple-400">
                     [ 11 / WEBSITE REDESIGN ]
                   </span>
                 </span>
@@ -99,10 +99,10 @@ export default function Hero() {
                 </span>
               </div>
 
-              {/* H1 Heading */}
+              {/* H1 Heading: Two-color display, strictly NO italics */}
               <h1 className="font-heading text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-medium leading-[0.94] tracking-tight text-white break-normal hyphens-none">
                 Best Website Redesign{' '}
-                <span className="italic text-frame-accent">Service in Bangladesh.</span>
+                <span className="text-zinc-500">Service in Bangladesh.</span>
               </h1>
 
               {/* Description */}
@@ -112,7 +112,7 @@ export default function Hero() {
 
               {/* Symmetrical 52px Button Pair */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <PosterButton href="/contact" variant="accent">
+                <PosterButton href="/contact">
                   Get Free Consultation
                 </PosterButton>
                 <PosterButton href="#pricing" variant="outline">
@@ -134,61 +134,36 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* 2. PRODUCTION STATUS & KPI LEDGER */}
-      <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-8 sm:px-6 md:px-8">
-        <div className="mx-auto max-w-7xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8 font-mono text-xs">
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-              <p className="text-[10px] uppercase tracking-widest text-zinc-400">Strategy</p>
-              <p className="mt-1 font-heading text-lg font-medium text-white">Audit First</p>
-              <p className="mt-1 text-[11px] text-emerald-400">Diagnose Before Rebuild</p>
-            </div>
-            <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-              <p className="text-[10px] uppercase tracking-widest text-zinc-400">SEO Protection</p>
-              <p className="mt-1 font-heading text-lg font-medium text-white">Zero Loss</p>
-              <p className="mt-1 text-[11px] text-frame-accent">301 Redirect Mapping</p>
-            </div>
-            <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-              <p className="text-[10px] uppercase tracking-widest text-zinc-400">Performance</p>
-              <p className="mt-1 font-heading text-lg font-medium text-white">&lt; 1.0s Speed</p>
-              <p className="mt-1 text-[11px] text-emerald-400">Core Web Vitals Pass</p>
-            </div>
-            <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-              <p className="text-[10px] uppercase tracking-widest text-zinc-400">Cutover</p>
-              <p className="mt-1 font-heading text-lg font-medium text-white">100% Uptime</p>
-              <p className="mt-1 text-[11px] text-frame-accent">Zero-Downtime Launch</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. STRATEGIC ASSESSMENT: DOES YOUR WEBSITE ACTUALLY NEED A REDESIGN? */}
+      {/* 2. STRATEGIC ASSESSMENT: DOES YOUR WEBSITE ACTUALLY NEED A REDESIGN? */}
       <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
         <div className="mx-auto max-w-7xl">
-          {/* Left-Aligned Header Block */}
+          {/* Left-Aligned Header Block: Solid White H2 */}
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Does Your Website Actually{' '}
-              <span className="italic text-frame-accent">Need a Redesign?</span>
+              Does Your Website Actually Need a Redesign?
             </h2>
 
             {/* 4-Step Process Pipeline */}
             <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono uppercase tracking-wider text-white">
-              <span className="rounded-full border border-white/[0.08] bg-[#121214] px-4 py-2">Website Audit</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-full border border-white/[0.08] bg-[#121214] px-4 py-2">SEO Equity Check</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-full border border-white/[0.08] bg-[#121214] px-4 py-2">Performance Baseline</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-full border border-frame-accent/40 bg-frame-accent/15 px-3.5 py-2 text-frame-accent">Focused Rebuild</span>
+              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-4 py-2 text-zinc-200">Website Audit</span>
+              <span className="text-purple-400 font-bold">&rarr;</span>
+              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-4 py-2 text-zinc-200">SEO Equity Check</span>
+              <span className="text-purple-400 font-bold">&rarr;</span>
+              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-4 py-2 text-zinc-200">Performance Baseline</span>
+              <span className="text-purple-400 font-bold">&rarr;</span>
+              <span className="rounded-full border border-purple-500/40 bg-purple-950/20 px-3.5 py-2 text-purple-400">Focused Rebuild</span>
             </div>
           </div>
 
-          {/* 3 Strategic Approach Cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors hover:border-white/[0.14]">
+          {/* 3 Strategic Approach Cards: Modality B */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                <div className="flex items-center justify-between mb-4">
+                  <Users className="h-7 w-7 text-purple-600" strokeWidth={1.75} />
+                  <span className="font-mono text-xs text-zinc-600 tabular-nums">01</span>
+                </div>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-purple-400">
                   Who We Redesign For
                 </span>
                 <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
@@ -196,9 +171,13 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors hover:border-white/[0.14]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                <div className="flex items-center justify-between mb-4">
+                  <Layers className="h-7 w-7 text-purple-600" strokeWidth={1.75} />
+                  <span className="font-mono text-xs text-zinc-600 tabular-nums">02</span>
+                </div>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-purple-400">
                   What We Fix
                 </span>
                 <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
@@ -206,9 +185,13 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors hover:border-white/[0.14]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                <div className="flex items-center justify-between mb-4">
+                  <Workflow className="h-7 w-7 text-purple-600" strokeWidth={1.75} />
+                  <span className="font-mono text-xs text-zinc-600 tabular-nums">03</span>
+                </div>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-purple-400">
                   How We Protect You
                 </span>
                 <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
@@ -219,7 +202,7 @@ export default function Hero() {
           </div>
 
           {/* Honest Assessment Callout */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:flex-row md:items-center">
+          <div className="relative overflow-hidden mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:flex-row md:items-center before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300 max-w-2xl">
               Not sure whether your website needs a redesign or just an update? We audit it and tell you honestly what fits.
             </p>
@@ -229,16 +212,14 @@ export default function Hero() {
           </div>
 
           {/* Readiness Checklist */}
-          <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10">
+          <div className="relative overflow-hidden mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <h3 className="font-heading text-xl sm:text-2xl font-medium text-white mb-6">
               Your Website May Be Ready for a Redesign If:
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {readinessFactors.map((factor, idx) => (
-                <div key={idx} className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent mt-0.5">
-                    <Check className="h-3 w-3 stroke-[2.5]" />
-                  </span>
+                <div key={idx} className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#18181B] p-4">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="text-sm font-normal text-zinc-300 leading-snug">
                     {factor}
                   </span>
@@ -248,7 +229,7 @@ export default function Hero() {
           </div>
 
           {/* Not Every Website Needs a Full Rebuild */}
-          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10">
+          <div className="relative overflow-hidden mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <h3 className="mt-3 font-heading text-xl sm:text-2xl font-medium text-white">
               Not Every Website Needs a Full Rebuild
             </h3>
@@ -267,14 +248,13 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* 4. ASSET AUDIT: WHAT IS WORTH KEEPING BEFORE WE REDESIGN? */}
+      {/* 3. ASSET AUDIT: WHAT IS WORTH KEEPING BEFORE WE REDESIGN? */}
       <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
         <div className="mx-auto max-w-7xl">
-          {/* Left-Aligned Header Block */}
+          {/* Left-Aligned Header Block: Solid White H2 */}
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              What Is Worth Keeping{' '}
-              <span className="italic text-frame-accent">Before We Redesign?</span>
+              What Is Worth Keeping Before We Redesign?
             </h2>
 
             <div className="space-y-3 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -287,21 +267,21 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* 6 Keeping Asset Cards */}
+          {/* 6 Keeping Asset Cards: Modality B */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {keepingAssets.map((asset, idx) => (
               <div
                 key={idx}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors hover:border-white/[0.14]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
-                    Asset 0{idx + 1}
+                  <span className="font-mono text-xs font-semibold text-purple-400 tabular-nums">
+                    0{idx + 1}
                   </span>
                   <h3 className="mt-3 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                     {asset.title}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
                     {asset.description}
                   </p>
                 </div>
@@ -310,11 +290,11 @@ export default function Hero() {
           </div>
 
           {/* Keep What Works Callout */}
-          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
+          <div className="relative overflow-hidden mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
               Keep What Works. Fix What Doesn&apos;t.
             </h3>
-            <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
               A redesign should improve the existing website, not automatically replace everything. We use the current website as evidence, identify what should stay, and focus the redesign effort where it can create meaningful improvement.
             </p>
           </div>

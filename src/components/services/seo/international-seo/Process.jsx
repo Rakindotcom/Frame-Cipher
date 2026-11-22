@@ -1,11 +1,21 @@
 'use client'
 
 import React from 'react'
-import { Check } from 'lucide-react'
+import {
+  Search,
+  Compass,
+  Network,
+  Code2,
+  Languages,
+  Link2,
+  BarChart3,
+  Check,
+} from 'lucide-react'
 
 const steps = [
   {
     title: 'Market & Demand Assessment',
+    icon: Search,
     body: 'We start by defining where you want to grow and which markets deserve priority. We review:',
     points: [
       'Target countries',
@@ -21,6 +31,7 @@ const steps = [
   },
   {
     title: 'Competitor & Opportunity Analysis',
+    icon: Compass,
     body: 'Next, we compare search results and competitors across priority markets. We identify:',
     points: [
       'Market-specific competitors',
@@ -36,6 +47,7 @@ const steps = [
   },
   {
     title: 'Architecture & Technical Planning',
+    icon: Network,
     body: 'Before scaling localized content, we define how the website should be structured. We determine:',
     points: [
       'URL conventions',
@@ -51,6 +63,7 @@ const steps = [
   },
   {
     title: 'Hreflang & Site Implementation',
+    icon: Code2,
     body: 'Once the structure is defined, we implement the relevant international signals. This may include:',
     points: [
       'Hreflang mapping',
@@ -66,6 +79,7 @@ const steps = [
   },
   {
     title: 'Localization & Content Execution',
+    icon: Languages,
     body: 'We then adapt the website to the search behavior and expectations of each target market. This can involve:',
     points: [
       'Market-specific keyword research',
@@ -81,6 +95,7 @@ const steps = [
   },
   {
     title: 'Authority Building & Market Expansion',
+    icon: Link2,
     body: 'Once the technical and content foundation is established, we identify opportunities to build authority in priority markets. This can include:',
     points: [
       'Local link opportunities',
@@ -95,6 +110,7 @@ const steps = [
   },
   {
     title: 'Measurement & Continuous Optimization',
+    icon: BarChart3,
     body: 'We monitor each market and use performance data to guide the next stage of work. We look for:',
     points: [
       'Strong-performing markets',
@@ -112,59 +128,56 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-            <span className="font-mono uppercase tracking-widest text-[11px] text-[#A855F7]">Execution Methodology</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            How We Approach{' '}
-            <span className="italic text-frame-accent">International SEO</span>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            How We Approach International SEO.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             Our process moves from market research to technical planning, implementation, localization, authority development, and continuous measurement.
           </p>
         </div>
 
-        {/* 7-Step Blueprint Matrix Grid */}
-        <div className="grid grid-cols-1 border-t border-l border-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step, index) => (
-            <div
-              key={step.title}
-              className="group relative flex flex-col justify-between border-r border-b border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:bg-[#18181B] md:p-8"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-3">
-                  <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                    Sprint // 0{index + 1}
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-white/10 transition-colors duration-200 group-hover:bg-[#A855F7]" />
-                </div>
-                <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
-                  {step.body}
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
-                  {step.points.map((point, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                      <span className="leading-snug">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-                {step.note && (
-                  <div className="mt-5 rounded-lg border border-white/[0.06] bg-[#0E0E10] p-3 text-xs text-zinc-400">
-                    <p className="leading-relaxed">{step.note}</p>
+        {/* 7-Step Blueprint Matrix Grid - Modality B */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step, index) => {
+            const Icon = step.icon
+            return (
+              <div
+                key={step.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Sprint 0{index + 1}
+                    </span>
                   </div>
-                )}
+
+                  <h3 className="mt-6 font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.body}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                    {step.points.map((point, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <span className="leading-snug">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

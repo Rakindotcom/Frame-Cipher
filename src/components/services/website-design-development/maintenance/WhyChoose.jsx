@@ -43,19 +43,22 @@ export default function WhyChoose() {
           {/* Sticky Left Column (5 cols) */}
           <div className="lg:col-span-5">
             <div className="sticky top-28 space-y-6">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+                Architectural Rigor
+              </span>
+
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-                Why Choose Framecipher for{' '}
-                <span className="italic text-frame-accent">Website Maintenance.</span>
+                Why Choose Framecipher for Website Maintenance.
               </h2>
 
               <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
                 Website maintenance works best when the team understands the website before problems appear.
               </p>
 
-              {/* Stat Card */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
-                <p className="font-mono text-3xl font-medium text-white">99.9%</p>
-                <p className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              {/* Stat Card - Modality B */}
+              <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-2 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+                <p className="font-mono text-3xl font-medium tabular-nums text-white">99.9%</p>
+                <p className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                   Targeted Availability &amp; Rapid SLA
                 </p>
                 <p className="text-xs text-zinc-400 leading-relaxed">
@@ -64,37 +67,35 @@ export default function WhyChoose() {
               </div>
 
               <div>
-                <PosterButton href="/contact" variant="accent" className="w-full sm:w-auto">
+                <PosterButton href="/contact" variant="primary" className="w-full sm:w-auto">
                   Start Your Maintenance Plan
                 </PosterButton>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Divided Numbered Rows (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#121214]">
-              {whyFramecipherPillars.map((pillar, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-8 transition-colors hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs tabular-nums tracking-wider text-frame-accent">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300 pl-8">
-                    <AutoLinks currentPath="/services/website-design-development/maintenance" allowed={["/services/website-design-development/custom-development"]}>
-                      {pillar.description}
-                    </AutoLinks>
-                  </p>
+          {/* Right Column: Modality E Divided Continuum (7 cols) */}
+          <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            {whyFramecipherPillars.map((pillar, idx) => (
+              <div
+                key={idx}
+                className="group py-7 sm:py-8 transition-colors duration-200 hover:bg-white/[0.01]"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs font-semibold tabular-nums tracking-wider text-purple-600">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
+                    {pillar.title}
+                  </h3>
                 </div>
-              ))}
-            </div>
+                <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300 pl-8">
+                  <AutoLinks currentPath="/services/website-design-development/maintenance" allowed={["/services/website-design-development/custom-development"]}>
+                    {pillar.description}
+                  </AutoLinks>
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -97,10 +97,6 @@ export default function WhenToBuild() {
                 </div>
               </div>
             </div>
-
-            <div className="mt-8 border-t border-white/10 pt-4 font-mono text-xs text-zinc-400">
-              Choosing the right starting point prevents spending development budget before you know what needs to be tested.
-            </div>
           </div>
         </div>
       </div>

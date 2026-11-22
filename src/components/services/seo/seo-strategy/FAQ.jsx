@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ChevronDown, HelpCircle } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { resolveFaqs } from '../../../../lib/seo/faq'
 
@@ -93,17 +93,10 @@ export default function FAQ({ service }) {
       />
 
       <div className="mx-auto max-w-4xl">
-        {/* Canonical Center-Aligned Header Block (§5.3) */}
+        {/* Canonical Center-Aligned Header Block */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <HelpCircle className="h-3.5 w-3.5 text-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Frequently Asked <span className="italic text-frame-accent">Questions</span>
+            Frequently Asked Questions.
           </h2>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -111,16 +104,16 @@ export default function FAQ({ service }) {
           </p>
         </div>
 
-        {/* Center-Aligned Accordion List (§5.3) */}
+        {/* Center-Aligned Accordion List */}
         <div className="mt-12 sm:mt-16 space-y-4">
           {faqs.map((faq, index) => (
             <details
               key={index}
-              className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] open:border-frame-accent/40 open:bg-[#151518]"
+              className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] open:border-purple-500/40 open:bg-[#151518]"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between p-6 sm:p-7 font-heading text-lg sm:text-xl font-medium uppercase tracking-tight text-white marker:content-none">
+              <summary className="flex cursor-pointer list-none items-center justify-between p-6 sm:p-7 font-heading text-lg sm:text-xl font-medium tracking-tight text-white marker:content-none">
                 <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-300 group-open:rotate-180 group-open:text-frame-accent group-open:border-frame-accent/30">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-200 group-open:rotate-180 group-open:text-purple-600 group-open:border-purple-500/30">
                   <ChevronDown className="h-4 w-4" />
                 </span>
               </summary>
@@ -132,9 +125,9 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Bottom Contact Helper Banner */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <div>
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Still deciding what your team needs?
             </h3>
             <p className="mt-1.5 text-sm font-normal text-zinc-400">

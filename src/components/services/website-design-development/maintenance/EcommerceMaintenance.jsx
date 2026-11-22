@@ -24,9 +24,12 @@ export default function EcommerceMaintenance() {
       <div className="mx-auto max-w-7xl">
         {/* Left-Aligned Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Revenue Protection
+          </span>
+
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Ecommerce Website{' '}
-            <span className="italic text-frame-accent">Maintenance.</span>
+            Ecommerce Website Maintenance.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -34,31 +37,25 @@ export default function EcommerceMaintenance() {
           </p>
         </div>
 
-        {/* Surface Card with Checklist */}
-        <div className="group relative flex flex-col justify-between bg-[#0f1011] p-7 sm:p-8 transition-colors duration-200 hover:bg-[#141516]">
+        {/* Modality B Card with Checklist */}
+        <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white mb-6">
             Our ecommerce maintenance can include:
           </h3>
 
-          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ecommerceChecklist.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition-colors hover:border-white/[0.14]"
+                className="flex items-start gap-3"
               >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                 <span className="text-xs sm:text-sm font-normal text-zinc-200 leading-snug">
                   {item}
                 </span>
               </div>
             ))}
           </div>
-
-          <p className="mt-8 border-t border-white/[0.08] pt-4 text-xs sm:text-sm italic text-zinc-400">
-            For WooCommerce, Shopify, Magento, or another ecommerce platform, the exact maintenance scope depends on the store architecture and connected systems.
-          </p>
         </div>
       </div>
     </section>

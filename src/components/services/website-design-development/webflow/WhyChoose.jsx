@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import PosterButton from '../../../home/PosterButton'
 
@@ -60,8 +62,7 @@ export default function WhyChoose() {
           {/* Sticky Left Column (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-6">
             <h2 className="font-heading text-3xl sm:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Why Businesses Choose Framecipher for{' '}
-              <span className="italic text-frame-accent">Webflow Development.</span>
+              Why Businesses Choose Frame Cipher for Webflow Development.
             </h2>
 
             <p className="text-base font-normal leading-relaxed text-zinc-300">
@@ -69,20 +70,20 @@ export default function WhyChoose() {
             </p>
 
             {/* Ownership Stat Card */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-                100% · No Vendor Lock-In
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <span className="font-mono text-3xl font-medium text-white sm:text-4xl tabular-nums">
+                100%
               </span>
-              <h3 className="font-heading text-lg font-medium text-white">
+              <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-purple-600">
                 Full Workspace Transfer &amp; Clean Handoff
-              </h3>
-              <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+              </span>
+              <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
                 You maintain full administrative ownership of your Webflow workspace, custom code, exported assets, domains, and CMS content collections from day one.
               </p>
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/contact" variant="accent">
+              <PosterButton href="/contact">
                 Start Your Webflow Project
               </PosterButton>
             </div>
@@ -91,13 +92,20 @@ export default function WhyChoose() {
           {/* Right Column: Divided Numbered Rows (7 cols) */}
           <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {whyChooseUsPillars.map((pillar) => (
-              <div key={pillar.num} className="py-8 first:pt-0 last:pb-0 group">
-                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
-                  {pillar.desc}
-                </p>
+              <div key={pillar.num} className="py-8 group">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums shrink-0">
+                    {pillar.tag}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

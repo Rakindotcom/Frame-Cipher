@@ -157,12 +157,6 @@ export default function Platforms() {
                     </ul>
                   </div>
                 </div>
-
-                <div className="mt-5 border-t border-white/[0.06] pt-4">
-                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed italic border-l-2 border-frame-accent/40 pl-3">
-                    {p.closing}
-                  </p>
-                </div>
               </div>
             )
           })}

@@ -30,7 +30,7 @@ export default function StudioHero() {
     <section className="relative isolate border-b border-white/10 bg-[#09090B] pt-28 pb-16 px-4 sm:px-6 md:px-8 text-white">
       <div className="mx-auto max-w-7xl">
         {/* Breadcrumb Navigation Header Row */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-6">
           <nav aria-label="Breadcrumb navigation" className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400 flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">
               Home
@@ -38,11 +38,6 @@ export default function StudioHero() {
             <ChevronRight className="h-3 w-3 text-zinc-600" />
             <span className="text-purple-400">Studio</span>
           </nav>
-
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400 bg-[#0D0D0F] border border-emerald-500/20 rounded-full px-3.5 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Physical Soundstage · ECB Chattar, Dhaka</span>
-          </div>
         </div>
 
         {/* Symmetrical Two-Column Hero Grid */}

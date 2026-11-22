@@ -23,21 +23,14 @@ export default function Guarantee() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header - Pure Unobstructed Heading */}
         <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Honest Commitments
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             What We Can and{' '}
-            <span className="italic text-frame-accent">Can&apos;t Guarantee</span>
+            <span className="text-purple-600">Can&apos;t Guarantee.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
             You deserve clear expectations before an engagement begins. Publisher decisions remain outside our control, so we focus our guarantee on process excellence, rigorous vetting, and total transparency.
           </p>
         </div>
@@ -45,7 +38,7 @@ export default function Guarantee() {
         {/* 2-Column Comparison Grid */}
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           {/* We Guarantee Column */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.04] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.04] p-6 sm:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-emerald-500/40 before:to-transparent">
             <div>
               <div className="flex items-center gap-3 pb-4 border-b border-white/[0.06]">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
@@ -75,7 +68,7 @@ export default function Guarantee() {
           </div>
 
           {/* We Can't Guarantee Column */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-rose-500/40 before:to-transparent">
             <div>
               <div className="flex items-center gap-3 pb-4 border-b border-white/[0.06]">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">

@@ -122,12 +122,6 @@ export default function Offerings() {
                   ))}
                 </ul>
               </div>
-
-              <div className="mt-6 border-t border-white/[0.08] pt-4">
-                <p className="text-xs sm:text-sm italic text-zinc-400">
-                  {service.outro}
-                </p>
-              </div>
             </div>
           ))}
         </div>

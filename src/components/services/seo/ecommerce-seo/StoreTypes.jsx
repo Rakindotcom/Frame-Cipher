@@ -73,40 +73,41 @@ const storeTypes = [
 
 export default function StoreTypes() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
             Store Scale &amp; Scope // Tailored Strategy
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Ecommerce SEO for{' '}
-            <span className="italic text-frame-accent">Different Store Types</span>
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Ecommerce SEO for Different Store Types.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             Your catalog size, business model, and target market affect how your ecommerce SEO strategy should be structured.
           </p>
         </div>
 
-        {/* 4 Store Types Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        {/* 4 Store Types Grid - Modality B */}
+        <div className="grid gap-6 sm:grid-cols-2">
           {storeTypes.map((item, idx) => {
             const Icon = item.icon
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-frame-accent border border-white/[0.06] group-hover:bg-frame-accent/10 transition-colors">
-                      <Icon className="h-5 w-5" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      0{idx + 1}
                     </span>
-                    <span className="font-mono text-xs text-zinc-400">Model 0{idx + 1}</span>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
 
@@ -114,20 +115,14 @@ export default function StoreTypes() {
                     {item.body}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
                     {item.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{pt}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed italic">
-                    &rarr; {item.note}
-                  </p>
                 </div>
               </div>
             )

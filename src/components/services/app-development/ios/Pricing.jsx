@@ -277,35 +277,6 @@ export default function Pricing() {
               </div>
             ))}
           </div>
-
-          {/* Inclusions and Custom Requirements */}
-          <div className="mt-12 relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-            <div>
-              <h4 className="font-heading text-base font-medium tracking-tight text-white">
-                Standard iOS Project Inclusions
-              </h4>
-              <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
-                {[
-                  'Product planning & strategy',
-                  'UI/UX design with Apple HIG',
-                  'Native Swift 6 & SwiftUI build',
-                  'API & backend integration',
-                  'Testing & TestFlight validation',
-                  'Release preparation & launch support',
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-xs text-zinc-300">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="border-t border-white/[0.08] pt-4">
-              <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-                <strong className="text-white font-medium">Custom Scope:</strong> Complex integrations, advanced backend systems, multiple user roles, Apple-platform expansion, or third-party services can be planned as tailored project milestones. We confirm the final scope, deliverables, timeline, and price before development begins.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

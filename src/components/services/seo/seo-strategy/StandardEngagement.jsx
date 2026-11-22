@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check, Layers } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const phases = [
   {
@@ -51,15 +51,8 @@ export default function StandardEngagement() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-              Built Into Every Engagement
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Standard for <span className="italic text-frame-accent">Every Engagement</span>
+            Standard for Every SEO Strategy Engagement.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -72,21 +65,21 @@ export default function StandardEngagement() {
           {phases.map((group) => (
             <div
               key={group.phase}
-              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
             >
               <div>
-                <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent uppercase">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                   Phase {group.phase}
                 </span>
 
-                <h3 className="mt-3 font-heading text-xl font-medium tracking-tight text-white border-b border-white/[0.08] pb-4">
+                <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight text-white border-b border-white/[0.08] pb-4">
                   {group.label}
                 </h3>
 
-                <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-zinc-300">
+                <ul className="mt-5 space-y-2.5 text-xs sm:text-sm text-zinc-300">
                   {group.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                    <li key={iIdx} className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                       <span className="leading-snug">{item}</span>
                     </li>
                   ))}

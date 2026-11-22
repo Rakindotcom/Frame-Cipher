@@ -87,7 +87,6 @@ const packages = [
       'Custom integrations',
       'Ongoing development support',
     ],
-    note: 'The final price depends on application complexity, traffic, integrations, support requirements, response targets, and the amount of development work involved.',
     featured: false,
   },
 ]
@@ -139,9 +138,12 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl">
           {/* Left-Aligned Header */}
           <div className="mb-14 max-w-3xl space-y-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+              Predictable Investment
+            </span>
+
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Website Maintenance{' '}
-              <span className="italic text-frame-accent">Pricing.</span>
+              Website Maintenance Pricing.
             </h2>
 
             <div className="space-y-3 text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -159,70 +161,72 @@ export default function Pricing() {
             </div>
           </div>
 
-          {/* HIGH-LEVEL COMPARISON TABLE */}
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-            <table className="w-full text-left min-w-[640px]">
-              <thead className="border-b border-white/[0.08] bg-white/[0.02]">
-                <tr>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Maintenance Plan</th>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Price</th>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Best For</th>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Typical Coverage</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.08] text-sm md:text-base font-normal text-zinc-300">
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-5 md:p-6 font-heading text-base font-medium uppercase text-white">Essential Care</td>
-                  <td className="p-5 md:p-6 font-mono font-medium text-frame-accent whitespace-nowrap">৳3,500/month</td>
-                  <td className="p-5 md:p-6 text-zinc-300">Small business websites, blogs &amp; portfolios</td>
-                  <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Updates, backups, security checks, uptime monitoring, minor fixes</td>
-                </tr>
-                <tr className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors">
-                  <td className="p-5 md:p-6 font-heading text-base font-medium uppercase text-white flex items-center gap-2">
-                    <span>Business Care</span>
-                    <span className="rounded-full border border-frame-accent/40 bg-frame-accent/10 px-2 py-0.5 text-[10px] font-mono uppercase text-frame-accent">Popular</span>
-                  </td>
-                  <td className="p-5 md:p-6 font-mono font-medium text-frame-accent whitespace-nowrap">৳7,500/month</td>
-                  <td className="p-5 md:p-6 text-zinc-300">Active business and service websites</td>
-                  <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Everything in Essential + performance checks, content updates, integrations and technical support</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-5 md:p-6 font-heading text-base font-medium uppercase text-white">Ecommerce Care</td>
-                  <td className="p-5 md:p-6 font-mono font-medium text-frame-accent whitespace-nowrap">৳15,000/month</td>
-                  <td className="p-5 md:p-6 text-zinc-300">WooCommerce, Shopify &amp; Magento stores</td>
-                  <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Store updates, checkout checks, payment monitoring, product support and performance monitoring</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-5 md:p-6 font-heading text-base font-medium uppercase text-white">Custom / Priority Care</td>
-                  <td className="p-5 md:p-6 font-mono font-medium text-frame-accent whitespace-nowrap">From ৳25,000/month</td>
-                  <td className="p-5 md:p-6 text-zinc-300">Custom applications, high-traffic or business-critical websites</td>
-                  <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Custom monitoring, priority support, technical maintenance and incident response</td>
-                </tr>
-              </tbody>
-            </table>
+          {/* HIGH-LEVEL COMPARISON TABLE - Modality G */}
+          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <div className="overflow-x-auto scrollbar-none">
+              <table className="w-full text-left min-w-[640px]">
+                <thead className="border-b border-white/[0.08] bg-[#18181B]/50">
+                  <tr>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Maintenance Plan</th>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Price</th>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Best For</th>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Typical Coverage</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-sm md:text-base font-normal text-zinc-300">
+                  <tr className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                    <td className="p-5 md:p-6 font-heading text-base font-medium text-white">Essential Care</td>
+                    <td className="p-5 md:p-6 font-mono font-medium tabular-nums text-white whitespace-nowrap">৳3,500/month</td>
+                    <td className="p-5 md:p-6 text-zinc-300">Small business websites, blogs &amp; portfolios</td>
+                    <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Updates, backups, security checks, uptime monitoring, minor fixes</td>
+                  </tr>
+                  <tr className="bg-white/[0.01] hover:bg-[#18181B]/60 transition-colors duration-200">
+                    <td className="p-5 md:p-6 font-heading text-base font-medium text-white flex items-center gap-2">
+                      <span>Business Care</span>
+                      <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-purple-600 font-semibold">Popular</span>
+                    </td>
+                    <td className="p-5 md:p-6 font-mono font-medium tabular-nums text-white whitespace-nowrap">৳7,500/month</td>
+                    <td className="p-5 md:p-6 text-zinc-300">Active business and service websites</td>
+                    <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Everything in Essential + performance checks, content updates, integrations and technical support</td>
+                  </tr>
+                  <tr className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                    <td className="p-5 md:p-6 font-heading text-base font-medium text-white">Ecommerce Care</td>
+                    <td className="p-5 md:p-6 font-mono font-medium tabular-nums text-white whitespace-nowrap">৳15,000/month</td>
+                    <td className="p-5 md:p-6 text-zinc-300">WooCommerce, Shopify &amp; Magento stores</td>
+                    <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Store updates, checkout checks, payment monitoring, product support and performance monitoring</td>
+                  </tr>
+                  <tr className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                    <td className="p-5 md:p-6 font-heading text-base font-medium text-white">Custom / Priority Care</td>
+                    <td className="p-5 md:p-6 font-mono font-medium tabular-nums text-white whitespace-nowrap">From ৳25,000/month</td>
+                    <td className="p-5 md:p-6 text-zinc-300">Custom applications, high-traffic or business-critical websites</td>
+                    <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">Custom monitoring, priority support, technical maintenance and incident response</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          {/* DETAILED PLAN CARDS */}
+          {/* DETAILED PLAN CARDS - Modality B */}
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {packages.map((pkg, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col justify-between rounded-xl p-6 sm:p-7 md:p-8 transition-colors ${
+                className={`relative flex flex-col justify-between rounded-2xl border p-8 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:to-transparent ${
                   pkg.featured
-                    ? 'border-2 border-frame-accent/40 bg-[#15121c] shadow-[0_0_50px_rgba(168,85,247,0.12)]'
-                    : 'border border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                    ? 'border-purple-600/50 bg-[#121214] hover:border-purple-500/50 hover:bg-[#18181B] before:via-purple-500/40'
+                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:via-purple-500/20'
                 }`}
               >
                 <div>
                   {pkg.featured && (
-                    <span className="mb-4 inline-block rounded-full border border-frame-accent/40 bg-frame-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                    <span className="mb-4 inline-block rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
                       Most Popular
                     </span>
                   )}
                   <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
                     {pkg.name}
                   </h3>
-                  <p className="mt-4 font-mono text-2xl md:text-3xl font-medium text-frame-accent">
+                  <p className="mt-4 font-mono text-2xl md:text-3xl font-medium tabular-nums text-white">
                     {pkg.price}
                   </p>
                   <p className="mt-2 text-xs font-normal text-zinc-400 leading-relaxed">
@@ -236,29 +240,21 @@ export default function Pricing() {
                     <p className="font-mono text-xs uppercase tracking-wider text-white mb-3">
                       {pkg.scopePrefix || 'Includes:'}
                     </p>
-                    <ul className="space-y-2 text-xs font-normal text-zinc-200">
+                    <ul className="space-y-2.5 text-xs font-normal text-zinc-200">
                       {pkg.scope.map((item, sIdx) => (
-                        <li key={sIdx} className="flex items-start gap-2">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                            <Check className="h-3 w-3 stroke-[2.5]" />
-                          </span>
+                        <li key={sIdx} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                           <span className="leading-snug">{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-
-                  {pkg.note && (
-                    <p className="mt-6 border-t border-white/[0.08] pt-4 text-xs italic text-zinc-400 leading-relaxed">
-                      {pkg.note}
-                    </p>
-                  )}
                 </div>
 
                 <div className="mt-8 pt-4 border-t border-white/[0.08]">
                   <PosterButton
                     href="/contact"
-                    variant={pkg.featured ? 'accent' : 'outline'}
+                    variant={pkg.featured ? 'primary' : 'outline'}
                     className="w-full text-xs"
                   >
                     Select Plan
@@ -268,15 +264,15 @@ export default function Pricing() {
             ))}
           </div>
 
-          {/* ONE-TIME WEBSITE HEALTH AUDIT */}
-          <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 md:p-10">
+          {/* ONE-TIME WEBSITE HEALTH AUDIT - Modality B */}
+          <div className="relative mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div>
-                <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
+                <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
                   One-Time Website Health Audit
                 </h3>
               </div>
-              <p className="font-mono text-2xl sm:text-3xl font-medium text-frame-accent">
+              <p className="font-mono text-2xl sm:text-3xl font-medium tabular-nums text-white">
                 From ৳7,500
               </p>
             </div>
@@ -289,32 +285,26 @@ export default function Pricing() {
               <p className="font-mono text-xs uppercase tracking-wider text-white mb-3">
                 The audit can review:
               </p>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm font-normal text-zinc-200">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm font-normal text-zinc-200">
                 {auditReviewItems.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                      <Check className="h-3 w-3 stroke-[2.5]" />
-                    </span>
+                  <div key={idx} className="flex items-start gap-3">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <p className="mt-6 text-xs sm:text-sm font-normal text-zinc-400 italic">
-              The audit gives you a clearer picture of what needs attention before committing to ongoing maintenance.
-            </p>
-
             <div className="mt-6">
-              <PosterButton href="/contact">
+              <PosterButton href="/contact" variant="primary">
                 Request a Website Health Assessment
               </PosterButton>
             </div>
           </div>
 
-          {/* SCOPE BOUNDARY SUMMARY */}
-          <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 md:p-10">
-            <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
+          {/* SCOPE BOUNDARY SUMMARY - Modality B */}
+          <div className="relative mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
               What&apos;s Included, and What&apos;s Not
             </h3>
             <p className="mt-4 text-sm sm:text-base font-normal text-zinc-300 leading-relaxed max-w-4xl">
@@ -323,7 +313,7 @@ export default function Pricing() {
             <p className="mt-4 font-mono text-xs uppercase tracking-wider text-zinc-400">
               Major work is normally quoted separately, including:
             </p>
-            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 text-xs sm:text-sm font-normal text-zinc-400">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs sm:text-sm font-normal text-zinc-400">
               {[
                 'Full website redesigns',
                 'New website development',
@@ -333,23 +323,20 @@ export default function Pricing() {
                 'Large ecommerce changes',
                 'Extensive content creation',
                 'Full SEO campaigns',
-                'Large content migrations'
+                'Large content migrations',
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
-                  <span className="text-frame-accent font-bold">•</span>
+                <div key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-zinc-500 shrink-0" aria-hidden="true" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-xs sm:text-sm font-normal text-zinc-400 leading-relaxed">
-              Before maintenance begins, we clearly define the included services, support level, response expectations, update frequency, and additional-work terms.
-            </p>
             <div className="mt-6 border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-white">Need ongoing support for your website?</p>
                 <p className="text-xs text-zinc-400">We help you choose the right tier for your tech stack.</p>
               </div>
-              <PosterButton href="/contact">
+              <PosterButton href="/contact" variant="primary">
                 Start Your Website Maintenance Plan
               </PosterButton>
             </div>
@@ -362,9 +349,12 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl">
           {/* Left-Aligned Header */}
           <div className="mb-14 max-w-3xl space-y-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+              Transparent Delivery
+            </span>
+
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Website Maintenance{' '}
-              <span className="italic text-frame-accent">Timeline.</span>
+              Website Maintenance Timeline.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -372,41 +362,27 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-            <table className="w-full text-left min-w-[640px]">
-              <thead className="border-b border-white/[0.08] bg-white/[0.02]">
-                <tr>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Stage</th>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Timeline</th>
-                  <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">What We Do</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.08] text-sm md:text-base font-normal text-zinc-300">
-                {timelineTableRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="p-5 md:p-6 font-heading text-base font-medium uppercase text-white">{row.stage}</td>
-                    <td className="p-5 md:p-6 font-mono font-medium text-frame-accent whitespace-nowrap">{row.timeline}</td>
-                    <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">{row.whatWeDo}</td>
+          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <div className="overflow-x-auto scrollbar-none">
+              <table className="w-full text-left min-w-[640px]">
+                <thead className="border-b border-white/[0.08] bg-[#18181B]/50">
+                  <tr>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Stage</th>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Timeline</th>
+                    <th className="p-5 md:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">What We Do</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p className="mt-4 text-xs font-normal text-zinc-400 italic">
-            *The timeline for initial fixes can vary depending on the website&apos;s condition, technical complexity, and the number of issues identified.
-          </p>
-
-          <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 max-w-4xl space-y-3">
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-              How Ongoing Maintenance Works
-            </h3>
-            <p className="text-sm sm:text-base font-normal text-zinc-300 leading-relaxed">
-              Once your maintenance plan is active, we continuously manage the technical tasks included in your selected package. Routine work may happen weekly or monthly depending on your website and its maintenance requirements.
-            </p>
-            <p className="text-sm sm:text-base font-medium text-white leading-relaxed">
-              For ecommerce stores and business-critical websites, we can provide more frequent monitoring and priority support where required.
-            </p>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-sm md:text-base font-normal text-zinc-300">
+                  {timelineTableRows.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                      <td className="p-5 md:p-6 font-heading text-base font-medium text-white">{row.stage}</td>
+                      <td className="p-5 md:p-6 font-mono font-medium tabular-nums text-white whitespace-nowrap">{row.timeline}</td>
+                      <td className="p-5 md:p-6 text-sm text-zinc-400 leading-relaxed">{row.whatWeDo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

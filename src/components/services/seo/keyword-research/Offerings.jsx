@@ -2,7 +2,6 @@
 
 import React from 'react'
 import {
-  Sparkles,
   Search,
   MessageSquare,
   BarChart3,
@@ -14,12 +13,18 @@ import {
   LineChart,
   FileSpreadsheet,
   Check,
+  Download,
+  Star,
+  Activity,
 } from 'lucide-react'
 
 const services = [
   {
     number: '01',
     icon: Search,
+    speed: 'Days 1–2',
+    tag: 'Seed Discovery',
+    score: 'Core Taxonomy',
     title: 'Seed Keyword & Topic Discovery',
     description:
       'We start with your core business model, products, service lines, audience profile, and addressable market rather than immediately opening a generic tool and exporting an unvetted bulk list.',
@@ -34,6 +39,9 @@ const services = [
   {
     number: '02',
     icon: MessageSquare,
+    speed: 'Days 2–3',
+    tag: 'Pain Points',
+    score: 'Colloquial Fit',
     title: 'Customer Language & Query Research',
     description:
       'Real searchers do not always use internal industry jargon. We investigate the exact vernacular, phrasing, and pain points prospective buyers use when searching.',
@@ -48,6 +56,9 @@ const services = [
   {
     number: '03',
     icon: BarChart3,
+    speed: 'Days 3–5',
+    tag: 'Difficulty',
+    score: 'SERP Reality',
     title: 'Search Volume, Competition & Opportunity Analysis',
     description:
       'Search volume is useful context, but never the sole decision metric. We score keyword opportunities across a multi-dimensional matrix of demand, difficulty, and revenue potential.',
@@ -62,6 +73,9 @@ const services = [
   {
     number: '04',
     icon: Target,
+    speed: 'Days 4–6',
+    tag: 'Intent Class',
+    score: 'Format Fit',
     title: 'Search Intent & SERP Analysis',
     description:
       'A keyword cannot be properly evaluated without understanding the search engine results page (SERP) layout and exact searcher expectations.',
@@ -76,6 +90,9 @@ const services = [
   {
     number: '05',
     icon: Crosshair,
+    speed: 'Days 5–7',
+    tag: 'Gap Matrix',
+    score: 'High Opportunity',
     title: 'Competitor Keyword Gap Analysis',
     description:
       'Direct and indirect competitors reveal high-value search demand your domain currently misses. We identify exactly where rivals earn their primary organic visibility.',
@@ -90,6 +107,9 @@ const services = [
   {
     number: '06',
     icon: HelpCircle,
+    speed: 'Days 6–8',
+    tag: 'PAA Queries',
+    score: 'Quick-Win Rank',
     title: 'Long-Tail & Question Keyword Research',
     description:
       'Specific long-tail queries and question modifiers often reveal pre-purchase questions, specialized use cases, and lower-competition ranking targets.',
@@ -104,6 +124,9 @@ const services = [
   {
     number: '07',
     icon: Network,
+    speed: 'Days 7–9',
+    tag: 'Entities',
+    score: 'Graph Authority',
     title: 'Semantic Keyword & Entity Research',
     description:
       'Modern search engines evaluate topical completeness through semantic entities, concept relationships, and contextual vocabulary rather than keyword density.',
@@ -118,6 +141,9 @@ const services = [
   {
     number: '08',
     icon: Split,
+    speed: 'Days 8–10',
+    tag: '1-to-1 URL',
+    score: 'Zero Cannibalization',
     title: 'Keyword Mapping & Cannibalization Analysis',
     description:
       'Every priority search term must have one designated, authoritative home URL on your website to prevent conflicting ranking signals.',
@@ -132,6 +158,9 @@ const services = [
   {
     number: '09',
     icon: LineChart,
+    speed: 'Days 9–11',
+    tag: 'Striking Distance',
+    score: 'CTR Lift',
     title: 'Existing Ranking & Search Console Opportunity Research',
     description:
       'Historical search performance data often provides the fastest organic wins. We analyze Search Console impressions to identify quick-win keyword trajectories.',
@@ -146,6 +175,9 @@ const services = [
   {
     number: '10',
     icon: FileSpreadsheet,
+    speed: 'Days 10–12',
+    tag: 'Brief Pack',
+    score: 'Writer Ready',
     title: 'Content Brief & Page Planning',
     description:
       'Keyword research directly translates into actionable execution blueprints for internal writers, SEO specialists, and developer teams.',
@@ -165,15 +197,8 @@ export default function Offerings() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-              Capabilities &amp; Scope
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Our Keyword <span className="italic text-frame-accent">Research Services</span>
+            Our Keyword Research Services.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -188,34 +213,32 @@ export default function Offerings() {
             return (
               <div
                 key={item.number}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent">
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Service {item.number}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-zinc-300 transition-colors group-hover:border-frame-accent/30 group-hover:text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
                   <div className="mt-5 border-t border-white/[0.06] pt-4">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5">
                       What We Deliver:
                     </p>
-                    <ul className="mt-2.5 space-y-2 text-xs text-zinc-300">
+                    <ul className="space-y-2.5 text-xs text-zinc-300">
                       {item.points.map((point, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2">
-                          <Check className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                        <li key={pIdx} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                           <span className="leading-snug">{point}</span>
                         </li>
                       ))}
@@ -223,8 +246,25 @@ export default function Offerings() {
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs text-zinc-400 font-normal leading-relaxed">
-                  {item.note}
+                {/* Modality B Nuxt Module Telemetry Footer */}
+                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                      <span>{item.score}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
+                    <span>&gt;_</span>
+                  </div>
                 </div>
               </div>
             )

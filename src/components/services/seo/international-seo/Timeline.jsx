@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { Clock } from 'lucide-react'
 
 const timelineRows = [
   { project: 'International SEO Audit', duration: '1–2 weeks' },
@@ -13,19 +12,19 @@ const timelineRows = [
 
 export default function Timeline() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-            <span className="font-mono uppercase tracking-widest text-[11px] text-[#A855F7]">Realistic Expectations</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            How Long Does{' '}
-            <span className="italic text-frame-accent">International SEO Take?</span>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Realistic Expectations // Time Horizons
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            How Long Does International SEO Take?
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             The timeline depends on the number of markets, site size, languages, technical condition, migration requirements, content volume, and amount of localization involved.
           </p>
         </div>
@@ -46,12 +45,12 @@ export default function Timeline() {
           </div>
 
           {/* Right Column: Architectural Table Card */}
-          <div className="lg:col-span-6 rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8">
+          <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-              <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
                 Project Scope
               </span>
-              <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                 Typical Timeline
               </span>
             </div>
@@ -62,7 +61,7 @@ export default function Timeline() {
                   <span className="text-sm sm:text-base font-medium text-white">
                     {row.project}
                   </span>
-                  <span className="font-mono text-xs sm:text-sm text-frame-accent shrink-0">
+                  <span className="font-mono text-xs sm:text-sm text-purple-400 shrink-0 font-medium">
                     {row.duration}
                   </span>
                 </div>

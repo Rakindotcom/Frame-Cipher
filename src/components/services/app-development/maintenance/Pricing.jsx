@@ -228,11 +228,6 @@ export default function Pricing() {
             </div>
           ))}
         </div>
-
-        {/* Footer Note */}
-        <p className="mt-8 text-center font-mono text-xs text-zinc-400">
-          * Final scope, SLA response times, and monthly pricing are confirmed after an initial application codebase assessment.
-        </p>
       </div>
     </section>
   )

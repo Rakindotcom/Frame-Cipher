@@ -44,12 +44,8 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-            Geographic Scope // Domestic &amp; Global
-          </p>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">International Markets</span>
+            SEO Audits for Bangladesh &amp; International Markets.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
             SEO problems do not look the same in every market. Search behavior, competitors, keyword usage, website expectations, and conversion patterns can vary between Bangladesh and international markets.
@@ -63,17 +59,16 @@ export default function Markets() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {marketSections.map((mkt, idx) => {
             const Icon = mkt.icon
+            const coverageNodes = idx === 0 ? 'Dhaka / Chittagong / Sylhet / Nationwide' : 'USA / UK / UAE / Australia / Canada'
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-frame-accent border border-white/[0.06] group-hover:bg-frame-accent/10 transition-colors">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-xs text-zinc-400">Market 0{idx + 1}</span>
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-400">Market 0{idx + 1}</span>
                   </div>
 
                   <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
@@ -84,20 +79,24 @@ export default function Markets() {
                     {mkt.lead}
                   </p>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5">
                     {mkt.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed italic">
-                    &rarr; {mkt.summary}
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">&rarr;</span>{mkt.summary}
                   </p>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.04] font-mono text-[11px] text-zinc-500">
+                    <span>Coverage Nodes:</span>
+                    <span className="text-zinc-300">{coverageNodes}</span>
+                  </div>
                 </div>
               </div>
             )

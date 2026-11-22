@@ -483,9 +483,7 @@ export default function ProjectsPage({ initialView = null }) {
     return (
       p.title.toLowerCase().includes(q) ||
       p.location.toLowerCase().includes(q) ||
-      p.badge.toLowerCase().includes(q) ||
       p.description.toLowerCase().includes(q) ||
-      p.tag.toLowerCase().includes(q) ||
       'event'.includes(q) ||
       'coverage'.includes(q) ||
       'barishal'.includes(q) ||

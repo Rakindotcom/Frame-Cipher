@@ -76,19 +76,10 @@ const comparisonMatrix = [
   { feature: 'Custom Functionality', launch: false, growth: 'Included (as scoped)', enterprise: 'Included (full custom)' },
 ]
 
-const ownershipDeliverables = [
-  'Website administrator access',
-  'CMS access for content updates',
-  'Domain and hosting access where applicable',
-  'Agreed design and development deliverables',
-  'Handover documentation or guidance',
-  'Basic training for managing supported website content',
-]
-
 function MatrixCell({ val, isHighlighted }) {
   if (val === true || val === 'Included' || val === 'Yes') {
     return (
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/15 text-frame-accent">
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-400">
         <Check className="h-3 w-3 stroke-[2.5]" />
       </span>
     )
@@ -106,17 +97,17 @@ function MatrixCell({ val, isHighlighted }) {
     const detail = val.replace(/^Included\s*/, '')
     return (
       <div className="inline-flex items-center gap-2">
-        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/15 text-frame-accent">
+        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-400">
           <Check className="h-3 w-3 stroke-[2.5]" />
         </span>
-        <span className={isHighlighted ? "text-xs font-medium text-white" : "text-xs text-zinc-400"}>
+        <span className={isHighlighted ? "text-xs font-medium text-white" : "text-xs text-zinc-300"}>
           {detail}
         </span>
       </div>
     )
   }
 
-  return <span>{val}</span>
+  return <span className={isHighlighted ? "text-white font-medium tabular-nums" : "text-zinc-300 tabular-nums"}>{val}</span>
 }
 
 export default function Pricing() {
@@ -125,40 +116,40 @@ export default function Pricing() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          {/* H2 Complete Solid White Rule (Directive 3) */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Business Website{' '}
-            <span className="italic text-frame-accent">Development Pricing.</span>
+            Business Website Development Pricing.
           </h2>
-          <p className="text-base text-zinc-400 sm:text-lg">
+          <p className="text-base text-zinc-300 sm:text-lg font-normal leading-relaxed">
             Business website development is custom-quoted based on engagement level, from a foundational Launch Kit for new businesses to a comprehensive Enterprise Tech Build for established SMEs and corporate brands. Pricing typically depends on site complexity, CRM/tool integrations, custom functionality, and timeline.
           </p>
         </div>
 
-        {/* 3 Package Cards */}
+        {/* 3 Nuxt-Grade Module Cards Grid */}
         <div className="grid gap-6 lg:grid-cols-3">
-          {packages.map((pkg, idx) => (
-            <div
-              key={idx}
-              className={`group relative flex flex-col justify-between rounded-xl border p-6 sm:p-8 transition-colors duration-200 ${
+          {packages.map((pkg) => (
+            <article
+              key={pkg.name}
+              className={`group relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-all duration-300 overflow-hidden ${
                 pkg.featured
-                  ? 'border-frame-accent/50 bg-[#121214]'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                  ? 'border-purple-600/60 bg-[#121214] shadow-[0_10px_35px_rgba(147,51,234,0.15)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
               }`}
             >
               <div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white transition-colors duration-200 group-hover:text-frame-accent">
+                <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                   {pkg.name}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400 font-normal">
                   {pkg.for}
                 </p>
 
-                <div className="mt-6 border-y border-white/[0.08] py-5">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-500">Starting Price</span>
-                  <div className="mt-1 font-mono text-2xl font-medium text-white sm:text-3xl">
+                <div className="mt-6 border-y border-white/[0.06] py-5">
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">Starting Price</span>
+                  <div className="mt-1 font-mono text-2xl font-medium text-white sm:text-3xl tabular-nums">
                     {pkg.price}
                   </div>
-                  <div className="mt-3 flex justify-between border-t border-white/[0.06] pt-2 font-mono text-xs text-zinc-400">
+                  <div className="mt-3 flex justify-between border-t border-white/[0.06] pt-2 font-mono text-xs text-zinc-400 tabular-nums">
                     <span>Scope: {pkg.pages}</span>
                     <span>Timeline: {pkg.timeline}</span>
                   </div>
@@ -167,150 +158,62 @@ export default function Pricing() {
                 <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-zinc-300">
                   {pkg.features.map((feat, fIdx) => (
                     <li key={fIdx} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent" />
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                       <span className="leading-snug">{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8 pt-4">
+              <div className="mt-8 border-t border-white/[0.06] pt-6">
                 <PosterButton
                   href="/contact"
                   variant={pkg.featured ? 'accent' : 'outline'}
-                  className="w-full"
+                  className="w-full text-center"
                 >
                   Choose {pkg.name}
                 </PosterButton>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* COMPARISON MATRIX */}
+        {/* COMPARISON MATRIX (Modality G) */}
         <div className="mt-20">
           <div className="mb-8 max-w-3xl space-y-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+            <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
               Side-by-Side Breakdown
             </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
-              Technical Architecture &amp;{' '}
-              <span className="italic text-frame-accent">Platform Comparison.</span>
+            <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Technical Architecture &amp; Platform Comparison.
             </h3>
-            <p className="text-sm sm:text-base text-zinc-400">
-              Compare package deliverables, capabilities, and system integrations to find the right scope for your sales workflow.
+            <p className="text-sm sm:text-base text-zinc-300 font-normal">
+              Compare features, revision allowances, and technical capabilities across all three engagement tiers.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-            <table className="w-full min-w-[700px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-white/[0.08] bg-[#09090B]">
-                  <th className="w-1/4 p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    Deliverable / Feature
-                  </th>
-                  <th className="w-1/4 p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-white">
-                    Launch Kit
-                  </th>
-                  <th className="w-1/4 p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-frame-accent bg-white/[0.02]">
-                    Growth Build
-                  </th>
-                  <th className="w-1/4 p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-white">
-                    Enterprise Tech Build
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.08] text-xs sm:text-sm font-normal">
-                {comparisonMatrix.map((row, rIdx) => (
-                  <tr key={rIdx} className="transition-colors hover:bg-white/[0.02]">
-                    <td className="border-r border-white/[0.08] p-4 font-medium text-white md:p-5">
-                      {row.feature}
-                    </td>
-                    <td className="border-r border-white/[0.08] p-4 text-zinc-400 md:p-5">
-                      <MatrixCell val={row.launch} isHighlighted={false} />
-                    </td>
-                    <td className="border-r border-white/[0.08] bg-white/[0.02] p-4 text-white md:p-5">
-                      <MatrixCell val={row.growth} isHighlighted={true} />
-                    </td>
-                    <td className="p-4 text-zinc-400 md:p-5">
-                      <MatrixCell val={row.enterprise} isHighlighted={false} />
-                    </td>
+          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+            <div className="overflow-x-auto scrollbar-none">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] bg-[#151518]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    <th className="py-4 px-6 font-semibold">Capability / Tier</th>
+                    <th className="py-4 px-6 font-semibold">Launch Kit</th>
+                    <th className="py-4 px-6 font-semibold text-purple-400">Growth Build</th>
+                    <th className="py-4 px-6 font-semibold">Enterprise</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* TIMELINE / DURATION */}
-        <div className="mt-16 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-            Delivery Windows
-          </span>
-          <h3 className="mt-3 font-heading text-2xl font-medium tracking-tight text-white">
-            Timeline &amp; <span className="italic text-frame-accent">Duration.</span>
-          </h3>
-          <div className="mt-4 max-w-4xl space-y-4 text-sm sm:text-base leading-relaxed text-zinc-300">
-            <p>
-              Business website development typically takes 4 to 8 weeks, depending on the complexity of the tech stack, custom animations, and CRM integrations required. A simpler, single-integration build moves toward the shorter end; a build involving multiple CRM connections or extensive custom functionality will run longer.
-            </p>
-            <p>
-              Projects move faster when content, brand assets, and CRM access are ready before development begins; most delays come from waiting on these inputs mid-build, not from the build process itself.
-            </p>
-          </div>
-        </div>
-
-        {/* WEBSITE OWNERSHIP & POST-LAUNCH MAINTENANCE */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {/* Ownership */}
-          <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                Governance &amp; IP
-              </span>
-              <h3 className="mt-3 font-heading text-xl font-medium tracking-tight text-white">
-                Website Ownership, Handover &amp; Content Management
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                Your website should remain a practical business asset after development is complete. The project agreement defines the ownership, access, deliverables, and handover terms for your website. Based on the platform and project scope, this may include:
-              </p>
-              <ul className="mt-5 space-y-2.5 text-xs sm:text-sm text-zinc-300">
-                {ownershipDeliverables.map((item, oIdx) => (
-                  <li key={oIdx} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent" />
-                    <span className="leading-snug">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-6 border-t border-white/[0.08] pt-4 font-mono text-xs text-zinc-400">
-              We also explain what is included in ongoing maintenance and what falls outside the original development scope, so there are no surprises after launch.
-            </p>
-          </div>
-
-          {/* Post-Launch Support & Maintenance */}
-          <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                Quality Guarantee
-              </span>
-              <h3 className="mt-3 font-heading text-xl font-medium tracking-tight text-white">
-                Post-Launch Support &amp; Maintenance
-              </h3>
-              <div className="mt-3 space-y-4 text-sm leading-relaxed text-zinc-300">
-                <p>
-                  Every stage of the build architecture, design, development, and integration &mdash; goes through your review and approval before we proceed, so nothing reaches launch without your sign-off.
-                </p>
-                <p>
-                  We don&apos;t guarantee a specific number of leads or conversion rate from the website alone, since that depends on traffic volume, offer, and market factors outside of the build itself. What we guarantee is a site structurally built to convert the traffic you send to it.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 border-t border-white/[0.08] pt-6">
-              <PosterButton href="/contact" variant="accent" className="w-full">
-                Discuss Your Build Requirements
-              </PosterButton>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm text-zinc-300">
+                  {comparisonMatrix.map((row, rIdx) => (
+                    <tr key={rIdx} className="transition-colors hover:bg-white/[0.02]">
+                      <td className="py-4 px-6 font-medium text-white">{row.feature}</td>
+                      <td className="py-4 px-6"><MatrixCell val={row.launch} /></td>
+                      <td className="py-4 px-6 bg-purple-950/10"><MatrixCell val={row.growth} isHighlighted /></td>
+                      <td className="py-4 px-6"><MatrixCell val={row.enterprise} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

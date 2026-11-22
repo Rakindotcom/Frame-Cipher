@@ -370,10 +370,6 @@ export default function Pricing() {
               </div>
             ))}
           </div>
-
-          <p className="mt-8 font-sans text-xs text-zinc-400 border-t border-white/[0.06] pt-6 leading-relaxed">
-            Routine maintenance and larger development work can be handled under separate scopes depending on the application and support requirements.
-          </p>
         </div>
       </div>
     </section>

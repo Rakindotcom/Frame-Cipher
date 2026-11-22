@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { TriangleAlert } from 'lucide-react'
 
 const commonMistakes = [
   {
@@ -31,6 +32,10 @@ const commonMistakes = [
     title: 'Treating Launch as the Finish Line',
     description: 'A redesign still needs monitoring after launch. Search engines need time to process changes, and real users can reveal issues that staging tests may not catch.',
   },
+  {
+    title: 'Ignoring Third-Party APIs & Integration Breaks',
+    description: 'Failing to verify legacy API keys, webhooks, tracking pixels, CRM forms, and payment gateways before cutover causes silent operational failures on day one.',
+  },
 ]
 
 export default function Mistakes() {
@@ -40,8 +45,7 @@ export default function Mistakes() {
         {/* Left-Aligned Header Block */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Common Website Redesign{' '}
-            <span className="italic text-frame-accent">Mistakes We Help Prevent.</span>
+            Common Website Redesign Mistakes We Help Prevent.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -49,18 +53,21 @@ export default function Mistakes() {
           </p>
         </div>
 
-        {/* 7 Mistakes Grid */}
-        <div className="mt-12 divide-y divide-white/[0.08] overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214]">
+        {/* 8 Mistakes Grid - Modality B Cards */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {commonMistakes.map((mistake, idx) => (
             <div
               key={idx}
-              className="group relative flex flex-col justify-between gap-6 p-7 sm:p-8 transition-colors duration-200 hover:bg-white/[0.02] lg:flex-row lg:items-start lg:gap-12"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
             >
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
-                  Mistake 0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
+                <div className="flex items-center justify-between">
+                  <TriangleAlert className="h-7 w-7 text-purple-600" strokeWidth={1.75} />
+                  <span className="font-mono text-xs tabular-nums text-zinc-600">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                   {mistake.title}
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">

@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, MapPin, Globe } from 'lucide-react'
 
 const bangladeshMarketPoints = [
   'Bangla-English content requirements',
@@ -23,70 +23,82 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          {/* H2 Complete Solid White Rule (Directive 3) */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Business Websites for the{' '}
-            <span className="italic text-frame-accent">Bangladesh Market.</span>
+            Business Websites for the Bangladesh Market.
           </h2>
-          <p className="text-base text-zinc-400 sm:text-lg">
+          <p className="text-base text-zinc-300 sm:text-lg font-normal leading-relaxed">
             A website for a Bangladeshi business may need different communication, contact, and conversion considerations than a website built for another market.
           </p>
         </div>
 
-        {/* Modality 2: Architectural Divided Column Band (Domestic vs International) */}
-        <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214]">
-          <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-2 lg:divide-y-0 lg:divide-x">
-            {/* Domestic Focus */}
-            <div className="flex flex-col justify-between p-7 sm:p-10 transition-colors duration-200 hover:bg-white/[0.02]">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  01 · Domestic Focus
+        {/* Nuxt-Grade Module Cards Grid (Independent 2-Column Grid with gap-6) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Domestic Focus */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div>
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-4 mb-6">
+                <MapPin className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  01 &middot; Domestic Focus
                 </span>
-                <h3 className="mt-4 font-heading text-2xl font-medium tracking-tight text-white">
-                  Where relevant, we can account for:
-                </h3>
-                <ul className="mt-6 space-y-3 text-sm sm:text-base text-zinc-300">
-                  {bangladeshMarketPoints.map((pt, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-3">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-frame-accent" />
-                      <span className="leading-snug">{pt}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-              <div className="mt-8 border-t border-white/[0.08] pt-4 font-mono text-xs text-zinc-400">
-                Optimized for domestic conversion, speed, and mobile responsiveness
-              </div>
+
+              <h3 className="font-heading text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                Where relevant, we can account for:
+              </h3>
+
+              <ul className="mt-6 space-y-3 text-sm sm:text-base text-zinc-300">
+                {bangladeshMarketPoints.map((pt, pIdx) => (
+                  <li key={pIdx} className="flex items-start gap-3">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
+                    <span className="leading-snug">{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* International Standards */}
-            <div className="flex flex-col justify-between p-7 sm:p-10 transition-colors duration-200 hover:bg-white/[0.02]">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  02 · International Standards
-                </span>
-                <h3 className="mt-4 font-heading text-2xl font-medium tracking-tight text-white">
-                  Serving Global Clients
-                </h3>
-                <p className="mt-3 text-sm sm:text-base text-zinc-400">
-                  In those projects, we consider:
-                </p>
-                <ul className="mt-4 space-y-3 text-sm sm:text-base text-zinc-300">
-                  {internationalBusinessPoints.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-frame-accent" />
-                      <span className="leading-snug">{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 border-t border-white/[0.08] pt-4 text-sm leading-relaxed text-zinc-400">
-                  The goal is not to build a &ldquo;Bangladesh version&rdquo; or an &ldquo;international version&rdquo; by default. The website structure should match the market your business actually serves.
-                </p>
-              </div>
-              <div className="mt-8 border-t border-white/[0.08] pt-4 font-mono text-xs text-zinc-400">
-                Served clients across: US, UK, Australia, Canada, UAE &amp; Bangladesh
-              </div>
+            <div className="mt-8 border-t border-white/[0.06] pt-4 font-mono text-xs text-zinc-400">
+              Optimized for domestic conversion, speed, and mobile responsiveness
             </div>
-          </div>
+          </article>
+
+          {/* International Standards */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div>
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-4 mb-6">
+                <Globe className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  02 &middot; International Standards
+                </span>
+              </div>
+
+              <h3 className="font-heading text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                Serving Global Clients
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base text-zinc-400 font-normal">
+                In those projects, we consider:
+              </p>
+
+              <ul className="mt-4 space-y-3 text-sm sm:text-base text-zinc-300">
+                {internationalBusinessPoints.map((pt) => (
+                  <li key={pt} className="flex items-start gap-3">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
+                    <span className="leading-snug">{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 border-t border-white/[0.06] pt-4 text-sm leading-relaxed text-zinc-400 font-normal">
+                The goal is not to build a &ldquo;Bangladesh version&rdquo; or an &ldquo;international version&rdquo; by default. The website structure should match the market your business actually serves.
+              </p>
+            </div>
+
+            <div className="mt-8 border-t border-white/[0.06] pt-4 font-mono text-xs text-zinc-400">
+              Served clients across: US, UK, Australia, Canada, UAE &amp; Bangladesh
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -36,62 +36,58 @@ const whyChooseUsPillars = [
 
 export default function WhyChoose() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column (Sticky 5-col) */}
           <div className="lg:col-span-5">
             <div className="sticky top-28 space-y-6">
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-                Why Choose Framecipher for{' '}
-                <span className="italic text-frame-accent">Shopify Development.</span>
+                Why Choose Framecipher for Shopify Development.
               </h2>
 
-              <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+              <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 Shopify development is not only about launching a storefront. Theme architecture, ecommerce strategy, app selection, integrations, SEO, performance, and merchant management all affect how useful the store remains after launch.
               </p>
 
               {/* Stat / Guarantee Card */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
-                <p className="font-mono text-3xl font-medium text-white">100%</p>
-                <p className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+                <span className="font-mono text-3xl font-medium text-white sm:text-4xl tabular-nums">100%</span>
+                <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-purple-600">
                   Store &amp; Theme Ownership
-                </p>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                </span>
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                   Your theme codebase, configurations, app setups, and store assets are transferred directly to your Shopify organization with zero lock-in.
                 </p>
               </div>
 
-              <div>
-                <PosterButton href="/contact" variant="accent" className="w-full sm:w-auto">
+              <div className="pt-2">
+                <PosterButton href="/contact" className="w-full sm:w-auto">
                   Start Your Shopify Build
                 </PosterButton>
               </div>
             </div>
           </div>
 
-          {/* Right Column (7-col): Divided Numbered Editorial Rows */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#121214]">
-              {whyChooseUsPillars.map((pillar, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-8 transition-colors hover:bg-white/[0.02]"
-                >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs tabular-nums tracking-wider text-frame-accent">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
+          {/* Right Column (7-col): Modality E Divided Numbered Rows */}
+          <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            {whyChooseUsPillars.map((pillar, idx) => (
+              <div key={idx} className="py-8 group">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                       {pillar.title}
                     </h3>
+                    <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                      {pillar.desc}
+                    </p>
                   </div>
-                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300 pl-8">
-                    {pillar.desc}
-                  </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

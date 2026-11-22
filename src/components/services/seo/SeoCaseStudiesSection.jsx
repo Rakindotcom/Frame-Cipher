@@ -7,14 +7,8 @@ import PosterButton from '../../home/PosterButton'
 import { CheckCircle2 } from 'lucide-react'
 
 export default function SeoCaseStudiesSection({
-  title = (
-    <>
-      Verified SEO{' '}
-      <span className="italic text-frame-accent">Case Studies.</span>
-    </>
-  ),
+  title = 'Verified SEO Case Studies.',
   subtitle = 'Real client campaigns with documented starting points, strategic execution, and verified search visibility tracked through Google Search Console and analytics.',
-  eyebrow = 'Verified SEO Portfolio // Empirical Evidence',
   slugs = ['border-locksmiths-local-seo', 'pixc-retouch-global-seo'],
 }) {
   // Find matching studies by slug in requested order, or fallback to any SEO case studies
@@ -32,13 +26,6 @@ export default function SeoCaseStudiesSection({
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              {eyebrow}
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
             {title}
           </h2>
@@ -56,10 +43,10 @@ export default function SeoCaseStudiesSection({
         </div>
 
         {/* Bottom Trust & Navigation Bar */}
-        <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent">
-              <CheckCircle2 className="h-4 w-4" />
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>Documented First-Party Evidence</span>
             </div>
             <p className="text-sm text-zinc-300 max-w-xl">
@@ -70,7 +57,7 @@ export default function SeoCaseStudiesSection({
             <PosterButton href="/case-studies" variant="outline">
               Explore All Case Studies
             </PosterButton>
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact" variant="primary">
               Discuss Your SEO Goals
             </PosterButton>
           </div>

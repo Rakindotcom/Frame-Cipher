@@ -20,18 +20,10 @@ export default function Included() {
   return (
     <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header: Pure Left-Aligned H2 */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Scope &amp; Deliverables // Full Architectural Coverage
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What&apos;s Included in Our{' '}
-            <span className="italic text-frame-accent">SEO Services.</span>
+            What&apos;s Included in Our SEO Services.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -39,21 +31,21 @@ export default function Included() {
           </p>
         </div>
 
-        {/* Architectural Ledger Table */}
-        <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
-          <div className="overflow-x-auto">
+        {/* Modality G Architectural Ledger Table */}
+        <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          <div className="overflow-x-auto scrollbar-none">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-white/[0.08] bg-white/[0.02] font-mono text-xs uppercase tracking-wider text-zinc-400">
+              <thead className="border-b border-white/[0.08] bg-[#18181B]/50 font-mono text-xs uppercase tracking-wider text-zinc-400">
                 <tr>
-                  <th className="p-5 border-r border-white/[0.08] w-1/3">SEO Discipline</th>
+                  <th className="p-5 w-1/3">SEO Discipline</th>
                   <th className="p-5">Typical Deliverables &amp; Focus</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.08] text-zinc-300">
+              <tbody className="divide-y divide-white/[0.06] text-zinc-300">
                 {scopeRows.map((row, rIdx) => (
-                  <tr key={rIdx} className="align-top transition-colors hover:bg-white/[0.02]">
-                    <td className="p-5 border-r border-white/[0.08] font-medium text-white flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
+                  <tr key={rIdx} className="align-top transition-colors duration-200 hover:bg-[#18181B]/60">
+                    <td className="p-5 font-medium text-white flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-purple-600 shrink-0" aria-hidden="true" />
                       <span>{row[0]}</span>
                     </td>
                     <td className="p-5 font-normal leading-relaxed text-zinc-300">{row[1]}</td>
@@ -62,13 +54,6 @@ export default function Included() {
               </tbody>
             </table>
           </div>
-        </div>
-
-        {/* Note Callout */}
-        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
-          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-            We define the final scope after reviewing the website so you pay for work that aligns with your actual SEO needs.
-          </p>
         </div>
       </div>
     </section>

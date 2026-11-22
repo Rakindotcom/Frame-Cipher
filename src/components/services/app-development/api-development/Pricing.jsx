@@ -66,21 +66,6 @@ const pricingTiers = [
   },
 ]
 
-const includedFeatures = [
-  'Strategy and architecture',
-  'API development',
-  'Third-party integration',
-  'Authentication and authorization',
-  'API documentation',
-  'Integration testing',
-  'Load or performance testing',
-  'Error handling',
-  'Webhook implementation',
-  'Retry handling',
-  'Monitoring and alerting',
-  'Launch support',
-]
-
 const scopeCheckpoints = [
   {
     title: 'Project Scope',
@@ -189,27 +174,6 @@ export default function Pricing() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* What Is Included Card */}
-        <div className="mt-12 relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-            <h4 className="font-heading text-base font-medium text-white">
-              Standard Delivery Scope
-            </h4>
-          </div>
-          <p className="text-xs sm:text-sm text-zinc-400">
-            Depending on the selected scope, projects can include the following engineering components:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-2.5 gap-x-6 pt-2">
-            {includedFeatures.map((feat, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                <span>{feat}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Project Scope, Review & Support Checkpoints */}

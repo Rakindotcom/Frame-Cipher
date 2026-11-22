@@ -14,7 +14,7 @@ export default function Timeline({ service }) {
   return (
     <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Realistic expectations" title="How Long Does This Take?">
+        <SectionIntro title="How Long Does This Take?">
           Timelines depend on scope, readiness, and review speed, so we set expectations rather than
           promising a fixed schedule.
         </SectionIntro>

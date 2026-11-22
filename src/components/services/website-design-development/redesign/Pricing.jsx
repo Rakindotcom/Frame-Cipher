@@ -82,8 +82,7 @@ export default function Pricing() {
         {/* Left-Aligned Header Block */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Website Redesign{' '}
-            <span className="italic text-frame-accent">Pricing in Bangladesh.</span>
+            Website Redesign Pricing in Bangladesh.
           </h2>
 
           <div className="space-y-3 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -96,46 +95,44 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* 4 Pricing Tier Cards */}
+        {/* 4 Pricing Tier Cards - Modality B */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {pricingTiers.map((tier, idx) => (
             <div
               key={idx}
-              className={`flex flex-col justify-between rounded-xl border p-6 sm:p-8 transition-colors ${
+              className={`relative flex flex-col justify-between rounded-2xl border p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:to-transparent ${
                 tier.featured
-                  ? 'border-frame-accent/40 bg-[#14121a] ring-1 ring-frame-accent/30'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                  ? 'border-purple-600/40 bg-[#121214] ring-1 ring-purple-600/30 before:via-purple-500/60'
+                  : 'border-white/[0.08] bg-[#121214] before:via-purple-600/40'
               }`}
             >
               <div>
                 {tier.featured && (
-                  <span className="mb-3 inline-block font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                  <span className="mb-4 inline-block font-mono text-[10px] uppercase tracking-wider text-purple-400">
                     Most Popular
                   </span>
                 )}
                 <h3 className="font-heading text-xl font-medium text-white">
                   {tier.name}
                 </h3>
-                <div className="mt-3 font-heading text-3xl font-medium text-white">
+                <div className="mt-4 font-heading text-3xl font-medium tabular-nums text-white">
                   {tier.price}
                 </div>
-                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <p className="mt-1 font-mono text-xs tabular-nums uppercase tracking-wider text-purple-400">
                   Timeline: {tier.timeline}
                 </p>
                 <p className="mt-4 text-xs sm:text-sm text-zinc-400 border-t border-white/[0.08] pt-4 leading-relaxed">
                   {tier.bestFor}
                 </p>
 
-                <div className="mt-5 border-t border-white/[0.08] pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 mb-3">
+                <div className="mt-6 border-t border-white/[0.08] pt-4">
+                  <p className="font-mono text-xs uppercase tracking-wider text-white mb-3">
                     {tier.scopeTitle || 'Included Scope:'}
                   </p>
-                  <ul className="space-y-2 text-xs text-zinc-300">
+                  <ul className="space-y-2.5 text-xs text-zinc-300">
                     {tier.scope.map((item, sIdx) => (
-                      <li key={sIdx} className="flex items-start gap-2">
-                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent mt-0.5">
-                          <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                        </span>
+                      <li key={sIdx} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{item}</span>
                       </li>
                     ))}
@@ -147,7 +144,7 @@ export default function Pricing() {
                 <PosterButton
                   href="/contact"
                   variant={tier.featured || tier.price === 'Custom Quote' ? 'accent' : 'outline'}
-                  className="w-full"
+                  className="w-full text-xs"
                 >
                   {tier.price === 'Custom Quote' ? 'Get a Custom Quote' : 'Request Quote'}
                 </PosterButton>

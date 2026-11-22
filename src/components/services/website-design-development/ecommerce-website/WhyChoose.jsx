@@ -37,20 +37,19 @@ export default function WhyChoose() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32 space-y-6">
               <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-white max-w-full break-words">
-                Why Merchants Choose{' '}
-                <span className="italic text-frame-accent">Frame Cipher.</span>
+                Why Merchants Choose Frame Cipher.
               </h2>
 
-              <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
+              <p className="text-base leading-relaxed text-zinc-300 sm:text-lg font-normal">
                 Stores built to generate sustainable revenue, handle peak checkout volumes, and adapt to your operational growth.
               </p>
 
               {/* Performance / Accountability Metric Card */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
-                <span className="font-mono text-3xl font-medium text-white sm:text-4xl">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
+                <span className="font-mono text-3xl font-medium text-white sm:text-4xl tabular-nums">
                   100%
                 </span>
-                <span className="block font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <span className="block font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
                   Store &amp; Inventory Ownership
                 </span>
                 <p className="text-xs text-zinc-400 leading-relaxed pt-1">
@@ -74,14 +73,14 @@ export default function WhyChoose() {
                 className="group py-8 transition-colors duration-200 hover:bg-white/[0.02]"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs font-semibold text-frame-accent">
+                  <span className="font-mono text-xs font-semibold text-purple-400 tabular-nums">
                     0{idx + 1}
                   </span>
                   <div className="space-y-3">
-                    <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white transition-colors duration-200 group-hover:text-frame-accent">
+                    <h3 className="font-heading text-lg sm:text-xl font-semibold tracking-tight text-white">
                       {adv.title}
                     </h3>
-                    <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                    <p className="text-sm sm:text-base leading-relaxed text-zinc-300 font-normal">
                       <AutoLinks currentPath="/services/website-design-development/ecommerce-website" allowed={["/services/website-design-development/custom-development"]}>
                         {adv.desc}
                       </AutoLinks>

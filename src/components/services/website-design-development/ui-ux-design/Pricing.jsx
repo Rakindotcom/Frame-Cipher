@@ -70,17 +70,6 @@ const packages = [
   },
 ]
 
-const projectCoverageList = [
-  'User research and flow mapping',
-  'Wireframing',
-  'UI design',
-  'Interactive prototyping',
-  'Responsive and accessibility-aware design',
-  'Design system development',
-  'Design file handoff',
-  'Development support where scoped',
-]
-
 export default function Pricing() {
   return (
     <section id="pricing" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 scroll-mt-20">
@@ -194,29 +183,6 @@ export default function Pricing() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* TYPICAL PROJECT COVERAGE */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 md:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white mb-4">
-            Typical project coverage can include:
-          </h3>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm font-normal text-zinc-200">
-            {projectCoverageList.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
-            <p className="text-xs sm:text-sm font-normal text-zinc-400 italic">
-              Pricing is finalized after reviewing your actual project requirements.
-            </p>
-            <PosterButton href="/contact">Get a Custom Quote</PosterButton>
-          </div>
         </div>
       </div>
     </section>

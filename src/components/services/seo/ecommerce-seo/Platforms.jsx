@@ -69,56 +69,52 @@ const platforms = [
 
 export default function Platforms() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
             Technology Agnostic // Architecture Specialization
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Platform-Specific{' '}
-            <span className="italic text-frame-accent">Ecommerce SEO</span>
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Platform-Specific Ecommerce SEO.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
-            Different ecommerce platforms create different technical structures and SEO challenges.
-          </p>
-          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
-            We adapt the strategy to your platform instead of applying the same checklist to every store.
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+            Different ecommerce platforms create different technical structures and SEO challenges. We adapt the strategy to your platform instead of applying the same checklist to every store.
           </p>
         </div>
 
-        {/* 3 Platforms Grid */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* 3 Platforms Grid - Modality B */}
+        <div className="grid gap-6 md:grid-cols-3">
           {platforms.map((platform, idx) => {
             const Icon = platform.icon
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-frame-accent border border-white/[0.06] group-hover:bg-frame-accent/10 transition-colors">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
                     <span className="rounded-full bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-400 border border-white/[0.06]">
                       {platform.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                     {platform.name}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {platform.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
                     {platform.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{pt}</span>
                       </li>
                     ))}
@@ -126,8 +122,8 @@ export default function Platforms() {
                 </div>
 
                 <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed italic">
-                    &rarr; {platform.summary}
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-400 mr-1.5 font-bold">→</span>{platform.summary}
                   </p>
                 </div>
               </div>
@@ -138,4 +134,3 @@ export default function Platforms() {
     </section>
   )
 }
-

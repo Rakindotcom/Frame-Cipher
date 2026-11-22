@@ -203,33 +203,6 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Included at Every Tier Note */}
-        <div className="relative mt-8 rounded-2xl border border-white/[0.08] bg-[#0D0D0F] p-8 md:p-10 space-y-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-          <h4 className="font-heading text-lg font-medium text-white">
-            Included at Every Tier
-          </h4>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {[
-              'Strategy & consultation',
-              'Platform-aware UI/UX',
-              'Flutter or React Native development',
-              'Testing & quality assurance',
-              'Release preparation',
-              'Launch support',
-            ].map((item, idx) => (
-              <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-zinc-300">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="border-t border-white/[0.06] pt-4">
-            <p className="text-xs sm:text-sm text-zinc-400">
-              <span className="text-white font-medium">Custom Requirements:</span> Advanced backend systems, multiple user roles, complex third-party integrations, extensive native functionality, and larger device scopes can change the final project cost. We confirm deliverables, timeline, and pricing before development begins.
-            </p>
-          </div>
-        </div>
-
         {/* Governance Checkpoints */}
         <div className="mt-20 border-t border-white/[0.08] pt-16">
           <div className="mb-10 max-w-2xl space-y-3">

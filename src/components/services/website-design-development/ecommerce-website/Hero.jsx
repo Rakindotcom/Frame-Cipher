@@ -1,7 +1,7 @@
 import Link from 'next/link'
+import { Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { AnimatedProgress } from '../../../ui/animated-progress'
 
 export default function Hero() {
   return (
@@ -15,7 +15,7 @@ export default function Hero() {
       {/* HERO SECTION */}
       <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-24 border-b border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-          {/* Editorial Breadcrumb Navigation (Single-line, non-breaking with smooth horizontal scroll on narrow mobile) */}
+          {/* Editorial Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
             className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1 font-mono text-[11px] sm:text-xs text-zinc-400"
@@ -33,17 +33,16 @@ export default function Hero() {
               <span className="hidden sm:inline">Website Design &amp; Development</span>
             </Link>
             <span className="shrink-0 text-zinc-600">/</span>
-            <span className="shrink-0 text-zinc-200">Ecommerce Website</span>
+            <span className="shrink-0 text-purple-400 font-medium">Ecommerce Website</span>
           </nav>
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column: Heading & Content (7 cols on desktop) */}
+            {/* Left Column: Heading & Content */}
             <div className="lg:col-span-6 xl:col-span-6 space-y-6">
-              {/* Eyebrow Badge */}
-              {/* Display Heading H1 */}
-              <h1 className="font-heading text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-medium leading-[0.94] tracking-tight text-white break-normal hyphens-none">
-                Best E-commerce Website Development Service in{' '}
-                <span className="italic text-frame-accent">Bangladesh</span>
+              {/* Display Heading H1: Two-Color Split Rule */}
+              <h1 className="font-heading text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-medium leading-[0.94] tracking-tight break-normal hyphens-none">
+                <span className="text-white block">E-commerce Website Development</span>
+                <span className="text-purple-600 block mt-1 sm:mt-2">Services in Bangladesh.</span>
               </h1>
 
               {/* Lead Paragraph */}
@@ -51,7 +50,7 @@ export default function Hero() {
                 Build an online store designed to turn product browsing into completed purchases. Frame Cipher combines ecommerce strategy, conversion-focused UX, development, payment integration, and performance through one in-house team. Whether you&apos;re launching a new store or scaling an existing one, we build around your products, customers, checkout flow, and business goals.
               </p>
 
-              {/* Symmetrical 52px Button Pair */}
+              {/* Symmetrical Button Pair */}
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <PosterButton href="/contact" variant="accent">
                   Request a Free Consultation
@@ -63,7 +62,7 @@ export default function Hero() {
 
               {/* Meta Proof Note */}
               <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                <span className="h-1 w-1 rounded-full bg-frame-accent" />
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                 <span>Shopify / WooCommerce / Magento</span>
                 <span className="text-zinc-700">|</span>
                 <span>bKash &amp; Nagad Checkout</span>
@@ -72,7 +71,7 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Right Column: 3D Ambient Visual (Strict 5 cols: Always on the Side on Desktop) */}
+            {/* Right Column: 3D Ambient Visual */}
             <div className="flex justify-center lg:col-span-6 xl:col-span-6 w-full mt-6 lg:mt-0">
               <div className="w-full max-w-full sm:max-w-[540px]">
                 <Ambient3DCanvas mode="commerce-loop" className="w-full" />
@@ -82,77 +81,15 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* HERO VISUAL MOCKUP: E-COMMERCE STORE & CHECKOUT LEDGER */}
-      <section className="border-b border-white/[0.08] bg-[#09090B] py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-            {/* Top Mockup Header Bar */}
-            {/* Dashboard Mockup Grid - Modality 2 Divided Columns */}
-            <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4 border border-white/[0.08] rounded-lg bg-[#09090B] overflow-hidden">
-              <div className="p-5 md:p-6 space-y-3">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                  01
-                </span>
-                <div className="font-mono text-3xl font-medium text-white sm:text-4xl">+310%</div>
-                <p className="text-xs font-medium text-zinc-300">Cart-to-Payment Completion</p>
-                <div className="pt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <AnimatedProgress width="91.7%" delay={0} className="h-full rounded-full bg-frame-accent" />
-                </div>
-              </div>
-
-              <div className="p-5 md:p-6 space-y-3">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                  02
-                </span>
-                <div className="font-mono text-3xl font-medium text-white sm:text-4xl">&lt; 1.1s</div>
-                <p className="text-xs font-medium text-zinc-300">Catalog Query &amp; Filter Speed</p>
-                <div className="pt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <AnimatedProgress width="80%" delay={150} className="h-full rounded-full bg-emerald-500" />
-                </div>
-              </div>
-
-              <div className="p-5 md:p-6 space-y-3">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                  03
-                </span>
-                <div className="font-mono text-3xl font-medium text-white sm:text-4xl">Instant</div>
-                <p className="text-xs font-medium text-zinc-300">Courier &amp; Delivery Status Sync</p>
-                <div className="pt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <AnimatedProgress width="100%" delay={300} className="h-full rounded-full bg-frame-accent" />
-                </div>
-              </div>
-
-              <div className="p-5 md:p-6 space-y-3">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                  04
-                </span>
-                <div className="font-mono text-3xl font-medium text-white sm:text-4xl">Rich Schema</div>
-                <p className="text-xs font-medium text-zinc-300">Google Merchant Center Ready</p>
-                <div className="pt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <AnimatedProgress width="100%" delay={450} className="h-full rounded-full bg-white" />
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom visual indicator */}
-            <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-white/[0.08] pt-4 font-mono text-xs text-zinc-400 md:flex-row md:items-center">
-              <span>Platforms: Shopify / WooCommerce / Magento / Custom Next.js Commerce</span>
-              <span className="text-frame-accent">Tested on 3G/4G/5G Networks, iOS, Android &amp; Desktop</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* E-COMMERCE WEBSITE DEVELOPMENT BUILT AROUND HOW YOUR CUSTOMERS BUY */}
       <section className="relative border-b border-white/[0.08] bg-[#09090B] py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-          {/* Centered Section Header */}
+          {/* Section Header - Solid White H2 */}
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              E-commerce Website Development Built Around{' '}
-              <span className="italic text-frame-accent">How Your Customers Buy.</span>
+              E-commerce Website Development Built Around How Your Customers Buy.
             </h2>
-            <div className="space-y-4 text-base md:text-lg leading-relaxed text-zinc-300 pt-2">
+            <div className="space-y-4 text-base md:text-lg leading-relaxed text-zinc-300 pt-2 font-normal">
               <p>
                 An ecommerce website should do more than display products. It should make it easy for shoppers to discover products, compare options, trust your business, and complete a purchase.
               </p>
@@ -165,32 +102,48 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Modality 2: Architectural Divided Column Band (Who / What / How) */}
-          <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214]">
-            <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-3 md:divide-y-0 md:divide-x">
-              <div className="p-6 md:p-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  01 · Who We Build For
-                </span>
-                <p className="text-sm md:text-base leading-relaxed text-zinc-300">
+          {/* Nuxt Modality B: Who / What / How Module Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Users className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-white tracking-tight">
+                  Who We Build For
+                </h3>
+                <p className="text-sm md:text-base leading-relaxed text-zinc-300 font-normal">
                   Merchants launching a new store or scaling an existing one&mdash;from Bangladeshi brands to global ecommerce across the US, UK, Australia, Canada &amp; UAE.
                 </p>
               </div>
+            </div>
 
-              <div className="p-6 md:p-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  02 · What We Build
-                </span>
-                <p className="text-sm md:text-base leading-relaxed text-zinc-300">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Layers className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-white tracking-tight">
+                  What We Build
+                </h3>
+                <p className="text-sm md:text-base leading-relaxed text-zinc-300 font-normal">
                   Online stores on Shopify, WooCommerce, Magento, or custom Next.js with payment integration and a conversion-focused checkout flow.
                 </p>
               </div>
+            </div>
 
-              <div className="p-6 md:p-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  03 · How We Deliver
-                </span>
-                <p className="text-sm md:text-base leading-relaxed text-zinc-300">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Workflow className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">03</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-white tracking-tight">
+                  How We Deliver
+                </h3>
+                <p className="text-sm md:text-base leading-relaxed text-zinc-300 font-normal">
                   Ecommerce strategy, conversion-focused UX, development, and performance through one in-house team built around how your customers buy.
                 </p>
               </div>
@@ -198,7 +151,7 @@ export default function Hero() {
           </div>
 
           {/* Assessment Callout Banner */}
-          <div className="mt-10 flex flex-col items-center justify-between gap-6 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:flex-row hover:border-white/[0.16] hover:bg-[#18181B] transition-all duration-300">
             <p className="text-sm font-medium leading-relaxed text-zinc-200 sm:text-base max-w-2xl">
               Not sure which platform fits your store or how much your project costs? We&apos;ll tell you honestly what makes sense.
             </p>
@@ -208,44 +161,44 @@ export default function Hero() {
           </div>
 
           {/* APPROACH FLOW PIPELINE */}
-          <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
+          <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
             <div className="mb-6 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-frame-accent" />
+              <span className="h-2 w-2 rounded-full bg-purple-600" />
               <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                 Our Approach Connects
               </span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium uppercase tracking-wider text-white md:gap-3 md:text-sm">
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Product Discovery
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Product Page
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Cart
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Checkout
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Payment
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Order
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-2.5">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-white/[0.08] bg-[#18181B] px-4 py-2.5">
                 Delivery
               </span>
-              <span className="text-base text-frame-accent">&rarr;</span>
-              <span className="rounded-lg border border-frame-accent/40 bg-frame-accent/10 px-4 py-2.5 text-frame-accent">
+              <span className="text-base text-purple-600 font-bold">&rarr;</span>
+              <span className="rounded-xl border border-purple-600/40 bg-purple-600/10 px-4 py-2.5 text-purple-400 font-semibold">
                 Customer
               </span>
             </div>

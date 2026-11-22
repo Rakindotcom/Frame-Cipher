@@ -9,6 +9,9 @@ import {
   BarChart2,
   CalendarCheck,
   Check,
+  Download,
+  Star,
+  Activity,
 } from 'lucide-react'
 
 const steps = [
@@ -25,6 +28,7 @@ const steps = [
       'Current SEO challenges & historical changes',
     ],
     summary: 'Prevents the audit from becoming a generic checklist disconnected from your business.',
+    telemetry: { speed: 'Day 1–2', tag: 'Goals & Scope', score: 'P01' },
   },
   {
     step: '02',
@@ -40,6 +44,7 @@ const steps = [
       'Platform & hosting architecture details',
     ],
     summary: 'Ensures the diagnostic relies on verified historical data.',
+    telemetry: { speed: 'Day 2–3', tag: 'GA4 / GSC / APIs', score: 'P01' },
   },
   {
     step: '03',
@@ -54,6 +59,7 @@ const steps = [
       'Specific remediation requirements',
     ],
     summary: 'Eliminates false alarms and focuses engineering hours on real barriers.',
+    telemetry: { speed: 'Day 4–6', tag: 'Frog + Log Crawl', score: 'P01' },
   },
   {
     step: '04',
@@ -69,6 +75,7 @@ const steps = [
       'Missing topical supporting content',
     ],
     summary: 'Focuses on improving the pages that can contribute most to revenue growth.',
+    telemetry: { speed: 'Day 6–8', tag: 'Intent & SERP Maps', score: 'P01' },
   },
   {
     step: '05',
@@ -83,6 +90,7 @@ const steps = [
       'SERP features & ranking page models',
     ],
     summary: 'Places your website within the competitive environment rather than in isolation.',
+    telemetry: { speed: 'Day 8–10', tag: 'Authority & Gaps', score: 'P02' },
   },
   {
     step: '06',
@@ -97,66 +105,85 @@ const steps = [
       'Actionable handover for execution',
     ],
     summary: 'Turns audit data into a structured action plan understood before work begins.',
+    telemetry: { speed: 'Day 10–12', tag: '30/60/90 Delivery', score: 'P00' },
   },
 ]
 
 export default function Process() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-            Methodology // 6-Stage Process
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            How We Conduct an{' '}
-            <span className="italic text-frame-accent">SEO Audit</span>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            How We Conduct an SEO Audit.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
-            Our process combines automated data collection, manual validation, competitive research, and business context.
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+            Our audit process combines automated data collection with manual validation so recommendations are accurate, prioritized, and actionable.
           </p>
         </div>
 
-        {/* 6 Process Cards Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 6 Step Cards Grid - Modality B */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((item, idx) => {
             const Icon = item.icon
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-frame-accent border border-white/[0.06] group-hover:bg-frame-accent/10 transition-colors">
-                      <Icon className="h-5 w-5" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Phase {item.step}
                     </span>
-                    <span className="font-mono text-xs font-bold text-zinc-400">Step {item.step}</span>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold tracking-tight text-white">
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.lead}
                   </p>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
                     {item.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed italic">
-                    &rarr; {item.summary}
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
                   </p>
+
+                  {/* Modality B Nuxt Module Telemetry Footer (§21.8 & §22.2) */}
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
+                      <span className="inline-flex items-center gap-1" title="SLA Timeline">
+                        <Download className="h-3 w-3 text-zinc-400" />
+                        <span>{item.telemetry.speed}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1" title="Lifecycle Phase">
+                        <Star className="h-3 w-3 text-zinc-400" />
+                        <span>{item.telemetry.tag}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1" title="Priority">
+                        <Activity className="h-3 w-3 text-purple-600" />
+                        <span>{item.telemetry.score}</span>
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20">
+                      <span>&gt;_</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             )

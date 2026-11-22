@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
 import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
@@ -72,7 +73,7 @@ export default function Hero() {
       {/* HERO SECTION */}
       <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-24 border-b border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-          {/* Editorial Breadcrumb Navigation (Single-line, non-breaking with smooth horizontal scroll on narrow mobile) */}
+          {/* Editorial Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
             className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1 font-mono text-[11px] sm:text-xs text-zinc-400"
@@ -80,27 +81,26 @@ export default function Hero() {
             <Link href="/" className="shrink-0 hover:text-white transition-colors duration-200">
               Home
             </Link>
-            <span className="shrink-0 text-zinc-600">/</span>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" aria-hidden="true" />
             <Link href="/services" className="shrink-0 hover:text-white transition-colors duration-200">
               Services
             </Link>
-            <span className="shrink-0 text-zinc-600">/</span>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" aria-hidden="true" />
             <Link href="/services/website-design-development" className="shrink-0 hover:text-white transition-colors duration-200">
               <span className="sm:hidden">Web Design &amp; Dev</span>
               <span className="hidden sm:inline">Website Design &amp; Development</span>
             </Link>
-            <span className="shrink-0 text-zinc-600">/</span>
-            <span className="shrink-0 text-zinc-200">WordPress</span>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" aria-hidden="true" />
+            <span className="shrink-0 text-purple-400">WordPress</span>
           </nav>
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column: Heading & Content (7 cols on desktop) */}
+            {/* Left Column: Heading & Content (6 cols on desktop) */}
             <div className="lg:col-span-6 xl:col-span-6 space-y-6">
-              {/* Eyebrow Badge */}
-              {/* Display Heading H1 */}
+              {/* Display Heading H1: Two-Color Line Split */}
               <h1 className="font-heading text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-medium leading-[0.94] tracking-tight text-white break-normal hyphens-none">
-                Professional WordPress Development Service in{' '}
-                <span className="italic text-frame-accent">Bangladesh</span>
+                <span className="block text-white">Professional WordPress Development</span>
+                <span className="block text-purple-600">Service in Bangladesh.</span>
               </h1>
 
               {/* Lead Paragraph */}
@@ -114,8 +114,8 @@ export default function Hero() {
               </div>
 
               {/* Symmetrical 52px Button Pair */}
-              <div className="pt-4 flex flex-wrap items-center gap-4">
-                <PosterButton href="/contact" variant="accent">
+              <div className="pt-3 flex flex-col sm:flex-row sm:items-center gap-4">
+                <PosterButton href="/contact">
                   Start Your WordPress Project
                 </PosterButton>
                 <PosterButton href="#pricing" variant="outline">
@@ -125,7 +125,7 @@ export default function Hero() {
 
               {/* Meta Proof Note */}
               <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                <span className="h-1 w-1 rounded-full bg-frame-accent" />
+                <span className="h-1 w-1 rounded-full bg-purple-600" />
                 <span>Custom Gutenberg &amp; ACF Pro</span>
                 <span className="text-zinc-700">|</span>
                 <span>WooCommerce Integration</span>
@@ -134,42 +134,10 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Right Column: 3D Ambient Visual (Strict 5 cols: Always on the Side on Desktop) */}
+            {/* Right Column: 3D Ambient Visual (Strict 6 cols) */}
             <div className="flex justify-center lg:col-span-6 xl:col-span-6 w-full mt-6 lg:mt-0">
               <div className="w-full max-w-full sm:max-w-[540px]">
                 <Ambient3DCanvas mode="modular-grid" className="w-full" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* VISUAL DASHBOARD PANEL */}
-      <section className="border-b border-white/[0.08] bg-[#09090B] py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8 font-mono text-xs">
-            {/* Header Status Bar */}
-            {/* 4 Metric Cards */}
-            <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4 overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090B]">
-              <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-                <p className="text-[10px] uppercase tracking-widest text-zinc-500">Theme Architecture</p>
-                <p className="mt-1 font-heading text-lg font-medium text-white">Clean Gutenberg</p>
-                <p className="mt-1 text-[11px] text-emerald-400 font-medium">Zero Theme Bloat</p>
-              </div>
-              <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-                <p className="text-[10px] uppercase tracking-widest text-zinc-500">Time to First Byte</p>
-                <p className="mt-1 font-heading text-lg font-medium text-white">&lt; 180ms TTFB</p>
-                <p className="mt-1 text-[11px] text-emerald-400 font-medium">Server-Level Page Cache</p>
-              </div>
-              <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-                <p className="text-[10px] uppercase tracking-widest text-zinc-500">Data Model</p>
-                <p className="mt-1 font-heading text-lg font-medium text-white">ACF Pro &amp; CPT</p>
-                <p className="mt-1 text-[11px] text-emerald-400 font-medium">Structured Schemas</p>
-              </div>
-              <div className="p-5 md:p-6 transition-colors duration-200 hover:bg-white/[0.02]">
-                <p className="text-[10px] uppercase tracking-widest text-zinc-500">Security Baseline</p>
-                <p className="mt-1 font-heading text-lg font-medium text-white">Hardened &amp; Isolated</p>
-                <p className="mt-1 text-[11px] text-emerald-400 font-medium">WAF + 2FA + SSL</p>
               </div>
             </div>
           </div>
@@ -182,8 +150,7 @@ export default function Hero() {
           {/* Left-Aligned Header Block */}
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              WordPress Development Built Around{' '}
-              <span className="italic text-frame-accent">Your Business Needs.</span>
+              WordPress Development Built Around Your Business Needs.
             </h2>
 
             <div className="space-y-4 text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -197,58 +164,70 @@ export default function Hero() {
           </div>
 
           {/* APPROACH FLOW PIPELINE */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-frame-accent mb-6">
+          <div className="border-y border-white/[0.08] py-8 text-center">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-purple-600 font-semibold mb-4">
               Our Approach Connects
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-mono text-white">
-              <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-3.5 py-2">Business Goals</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-3.5 py-2">Content Structure</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-3.5 py-2">WordPress Architecture</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-3.5 py-2">Functionality</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-3.5 py-2">SEO &amp; Performance</span>
-              <span className="text-frame-accent font-bold">&rarr;</span>
-              <span className="rounded-md border border-frame-accent/30 bg-frame-accent/10 px-3.5 py-2 text-frame-accent font-medium">Editorial Control</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs md:text-sm font-mono text-zinc-200">
+              <span>Business Goals</span>
+              <span className="text-purple-600 font-semibold" aria-hidden="true">&rarr;</span>
+              <span>Content Structure</span>
+              <span className="text-purple-600 font-semibold" aria-hidden="true">&rarr;</span>
+              <span>WordPress Architecture</span>
+              <span className="text-purple-600 font-semibold" aria-hidden="true">&rarr;</span>
+              <span>Functionality</span>
+              <span className="text-purple-600 font-semibold" aria-hidden="true">&rarr;</span>
+              <span>SEO &amp; Performance</span>
+              <span className="text-purple-600 font-semibold" aria-hidden="true">&rarr;</span>
+              <span className="text-white font-semibold">Editorial Control</span>
             </div>
-            <p className="mt-6 text-sm md:text-base text-zinc-300 max-w-3xl mx-auto">
+            <p className="mt-4 text-sm md:text-base text-zinc-300 max-w-3xl mx-auto leading-relaxed">
               The result is a WordPress website that your team can manage today and continue developing as your business grows.
             </p>
           </div>
 
-          {/* 3-Column Architectural Band */}
+          {/* 3-Column Architectural Band - Modality B Cards */}
           <div className="mt-12 grid gap-6 sm:grid-cols-3 text-left">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14]">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
+            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="flex items-center justify-between">
+                <Users className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+              </div>
+              <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                 Who We Build For
-              </span>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 font-normal">
                 Business websites, content publishers, WooCommerce sellers, and companies that want a site their team can manage in-house.
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14]">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
+            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="flex items-center justify-between">
+                <Layers className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+              </div>
+              <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                 What We Build
-              </span>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 font-normal">
                 Custom WordPress themes, content platforms, WooCommerce stores, and custom functionality built around your workflows and goals.
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14]">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
+            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="flex items-center justify-between">
+                <Workflow className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">03</span>
+              </div>
+              <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                 How We Deliver
-              </span>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 font-normal">
                 Theme architecture, plugin selection, performance, security, and SEO through one in-house team with full editorial handover.
               </p>
             </div>
           </div>
 
-          {/* Honest Assessment Callout */}
-          <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center justify-between gap-6 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:flex-row sm:p-8">
+          {/* Honest Assessment Banner */}
+          <div className="mx-auto mt-12 flex max-w-4xl flex-col items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:flex-row sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
             <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
               Not sure whether WordPress or a different platform fits your project? We&apos;ll tell you honestly which one makes sense.
             </p>

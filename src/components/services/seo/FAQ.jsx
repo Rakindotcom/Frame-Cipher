@@ -129,16 +129,8 @@ export default function FAQ({ service }) {
       <div className="mx-auto max-w-7xl">
         {/* Strictly Center-Aligned Header (§5.3 Standard) */}
         <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers // SEO Knowledge Base
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-5xl font-medium tracking-tight text-white leading-tight">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -153,23 +145,24 @@ export default function FAQ({ service }) {
             return (
               <div
                 key={idx}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/[0.14]"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors focus:outline-none"
+                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors duration-200 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-lg sm:text-xl font-medium uppercase tracking-tight text-white pr-4">
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
                     {faq.question}
                   </h3>
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.02] text-zinc-400 transition-transform duration-200 ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 transition-transform duration-200 ${
                       isOpen
-                        ? 'rotate-180 text-frame-accent border-purple-500/40 bg-purple-500/10'
+                        ? 'rotate-180 border-purple-500/40 bg-purple-500/10 text-purple-400'
                         : ''
                     }`}
+                    aria-hidden="true"
                   >
                     <ChevronDown className="h-4 w-4" />
                   </div>
@@ -186,13 +179,13 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Support Callout */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.06] bg-[#121214] p-6 text-center">
-          <div className="flex items-center justify-center gap-2 text-zinc-400 font-mono text-xs">
-            <HelpCircle className="h-4 w-4 text-frame-accent" />
+        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-zinc-400 font-mono text-xs">
+            <HelpCircle className="h-4 w-4 text-purple-600" aria-hidden="true" />
             <span>Have an SEO question not covered here?</span>
             <a
               href="/contact"
-              className="text-frame-accent underline underline-offset-4 hover:text-white transition-colors ml-1"
+              className="text-purple-400 underline underline-offset-4 hover:text-white transition-colors duration-200 ml-1"
             >
               Talk directly with our SEO strategists
             </a>

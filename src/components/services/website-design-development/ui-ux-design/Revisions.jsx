@@ -58,13 +58,6 @@ export default function Revisions() {
             </div>
           ))}
         </div>
-
-        {/* Disclaimer Callout */}
-        <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400 italic">
-            We do not guarantee a specific conversion rate or business outcome from design alone. Results can also depend on content, implementation, traffic, pricing, marketing, product quality, and other factors outside the design process.
-          </p>
-        </div>
       </div>
     </section>
   )

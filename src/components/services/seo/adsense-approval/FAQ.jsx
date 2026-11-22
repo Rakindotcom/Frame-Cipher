@@ -74,18 +74,16 @@ export default function FAQ({ service }) {
       {/* Schema.org FAQPage Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replaceAll('<', '\\u003c'),
+        }}
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Canonical Centered FAQ Header (§5.3) */}
         <div className="mx-auto mb-16 max-w-3xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent justify-center">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Direct Answers // Knowledge Base</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            Frequently Asked <span className="italic text-frame-accent">Questions</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            Frequently Asked Questions.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Common questions about AdSense approval, requirements, reapplication, and what we can and
@@ -100,22 +98,22 @@ export default function FAQ({ service }) {
             return (
               <div
                 key={index}
-                className={`rounded-xl border transition-all duration-200 overflow-hidden ${
+                className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
-                    ? 'border-white/[0.14] bg-[#18181B]'
+                    ? 'border-white/[0.16] bg-[#18181B]'
                     : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.12]'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(index)}
-                  className="flex w-full cursor-pointer items-center justify-between p-6 sm:p-7 text-left font-heading text-base sm:text-lg md:text-xl font-medium uppercase tracking-tight text-white transition-colors"
+                  className="flex w-full cursor-pointer items-center justify-between p-6 sm:p-7 text-left font-heading text-base sm:text-lg md:text-xl font-medium tracking-tight text-white transition-colors"
                   aria-expanded={isOpen}
                 >
                   <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
                   <span
-                    className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#18181B] text-frame-accent transition-transform duration-200 ${
-                      isOpen ? 'rotate-45 bg-frame-accent text-[#09090B]' : ''
+                    className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#18181B] text-purple-600 transition-transform duration-200 ${
+                      isOpen ? 'rotate-45 bg-purple-600 text-white' : ''
                     }`}
                   >
                     <Plus className="h-4 w-4" />

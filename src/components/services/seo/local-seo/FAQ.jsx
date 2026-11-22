@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 
 const allLocalSeoFaqs = [
   {
@@ -74,53 +74,51 @@ export default function FAQ() {
   }
 
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-4xl">
-        {/* Section Header - Strictly Centered per Design System */}
-        <div className="space-y-4 text-center mx-auto max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <HelpCircle className="h-3.5 w-3.5 text-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers // {allLocalSeoFaqs.length} Essential Questions
-            </span>
-          </div>
+        {/* Strictly Centered Header Block */}
+        <div className="mb-14 text-center mx-auto max-w-2xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Direct Answers
+          </span>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Frequently Asked Questions.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-400">
             Direct, transparent answers about Google Business Profile optimization, Map Pack rankings, reviews, and local search strategies.
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="mt-12 space-y-3">
+        {/* Accordion List - Modality H */}
+        <div className="space-y-3">
           {allLocalSeoFaqs.map((faq, index) => {
             const isOpen = openIndex === index
             return (
               <div
                 key={index}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden transition-colors hover:border-white/20"
+                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
                   className="flex w-full items-center justify-between p-6 text-left transition-colors"
                 >
-                  <h3 className="font-heading text-base sm:text-lg font-medium uppercase tracking-tight text-white pr-4">
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
                     {faq.question}
                   </h3>
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-300 transition-colors ${
-                      isOpen ? 'border-frame-accent/40 bg-frame-accent/15 text-frame-accent' : ''
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isOpen
+                        ? 'border-purple-500/40 bg-purple-600/20 text-purple-400'
+                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-300'
                     }`}
                   >
                     {isOpen ? (
-                      <Minus className="h-4 w-4" />
+                      <Minus className="h-4 w-4 text-purple-400" />
                     ) : (
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-4 w-4 text-zinc-400" />
                     )}
                   </div>
                 </button>

@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { Download, Star, Activity } from 'lucide-react'
 
 const marketBlocks = [
   {
@@ -8,12 +9,30 @@ const marketBlocks = [
     body: 'We help Bangladesh-based bloggers, publishers, niche website owners, and businesses prepare their websites for AdSense review.',
     closing:
       'For Bangladeshi websites, we assess the actual site rather than applying a generic “Bangladesh approval” formula.',
+    speed: 'Dhaka HQ',
+    tag: 'Local Ecosystem',
+    score: 'Bangla & English',
+    marketTokens: [
+      { name: 'Dhaka', status: 'Primary Hub' },
+      { name: 'Chittagong', status: 'Active' },
+      { name: 'Sylhet', status: 'Active' },
+      { name: 'Regional Portals', status: 'Active' },
+    ],
   },
   {
     title: 'International Publishers & Website Owners',
     body: 'Our AdSense approval support is also available to website owners serving audiences in markets such as the US, UK, Australia, Canada, and UAE.',
     closing:
       'We review the website, content, language, traffic sources, and applicable policy considerations based on the actual project rather than assuming every market follows the same publishing model.',
+    speed: 'Global Coverage',
+    tag: 'Tier 1 & GCC',
+    score: 'Cross-Border',
+    marketTokens: [
+      { name: 'United States', status: 'High CPC' },
+      { name: 'United Kingdom', status: 'Active' },
+      { name: 'Canada & Australia', status: 'Active' },
+      { name: 'UAE & Gulf', status: 'Active' },
+    ],
   },
 ]
 
@@ -23,13 +42,8 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Geographic Reach // Publisher Audiences</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">International Markets</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            Bangladesh &amp; International Markets.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             AdSense preparation should reflect the market the website actually serves. We review sites
@@ -43,10 +57,10 @@ export default function Markets() {
           {marketBlocks.map((item, index) => (
             <div
               key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 hover:border-white/[0.14] hover:bg-[#18181B] transition-all"
+              className="relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
             >
               <div>
-                <span className="font-mono text-xs font-semibold text-frame-accent tracking-widest uppercase">
+                <span className="font-mono text-xs font-semibold text-purple-600 tracking-wider uppercase">
                   Market 0{index + 1}
                 </span>
                 <h3 className="mt-3 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -55,10 +69,42 @@ export default function Markets() {
                 <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
                   {item.body}
                 </p>
+
+                {/* Section 13 Geographic Footprint Coverage Nodes */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {item.marketTokens.map((token) => (
+                    <span
+                      key={token.name}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      <span>{token.name}</span>
+                      <span className="text-zinc-500">•</span>
+                      <span className="text-zinc-400">{token.status}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-6 border-l-2 border-frame-accent bg-[#09090B] p-4 text-xs sm:text-sm leading-relaxed text-zinc-400 rounded-r-md">
-                {item.closing}
+              {/* Modality B Telemetry Footer (§21.8 & §22.2) */}
+              <div className="mt-6 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
+                  <span className="inline-flex items-center gap-1">
+                    <Download className="h-3 w-3 text-zinc-400" />
+                    <span>{item.speed}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="h-3 w-3 text-zinc-400" />
+                    <span>{item.tag}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Activity className="h-3 w-3 text-purple-600" />
+                    <span>{item.score}</span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20">
+                  <span>&gt;_</span>
+                </div>
               </div>
             </div>
           ))}

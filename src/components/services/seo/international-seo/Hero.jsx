@@ -33,26 +33,17 @@ export default function Hero({ service }) {
               SEO
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" />
-            <span className="shrink-0 whitespace-nowrap text-frame-accent">International SEO</span>
+            <span className="shrink-0 whitespace-nowrap text-purple-400 font-medium">International SEO</span>
           </nav>
 
           {/* Grid Layout: Left Content, Right 3D Rotating Globe Visual */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-                  Global Architecture // Hreflang &amp; Geo-Targeting
-                </span>
-              </div>
-
-              {/* Display H1 */}
+              {/* Display H1 - Two-Color Display Style Exclusive to H1 */}
               <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-                Best International{' '}
-                <span className="italic text-frame-accent">SEO Service</span>{' '}
-                in Bangladesh
+                Best International SEO Service{' '}
+                <span className="block text-purple-600">in Bangladesh.</span>
               </h1>
 
               {/* Seamless Combined Lead Paragraph */}
@@ -63,15 +54,15 @@ export default function Hero({ service }) {
               {/* Trust Indicators */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent" />
+                  <CheckCircle2 className="h-4 w-4 text-purple-600" />
                   <span>Hreflang &amp; Canonical Auditing</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-frame-accent" />
+                  <Zap className="h-4 w-4 text-purple-600" />
                   <span>Subfolder vs ccTLD Strategy</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-frame-accent" />
+                  <ShieldCheck className="h-4 w-4 text-purple-600" />
                   <span>Zero Cross-Border Penalty Risk</span>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 
 const officialFaqs = [
   {
@@ -63,72 +63,76 @@ export default function FAQ({ service }) {
     setOpenIndex(openIndex === idx ? null : idx)
   }
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: officialFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  }
+
   return (
-    <section className="relative isolate bg-[#09090B] px-4 pt-20 pb-12 sm:px-6 md:px-8 md:pt-28 md:pb-16 text-white border-b border-white/[0.08]">
+    <section
+      id="faq"
+      className="border-b border-white/[0.08] bg-[#09090B] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-8 md:pt-28 md:pb-16 text-white scroll-mt-20"
+    >
       {/* Schema.org FAQPage JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: officialFaqs.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.answer,
-              },
-            })),
-          }).replaceAll('<', '\\u003c'),
+          __html: JSON.stringify(faqSchema).replaceAll('<', '\\u003c'),
         }}
       />
-      <div className="mx-auto max-w-4xl">
-        {/* Centered Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers // Technical Clarity
-            </span>
-          </div>
-
+      <div className="mx-auto max-w-7xl">
+        {/* Strictly Center-Aligned Header (§5.3 Standard) */}
+        <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
+            Frequently Asked Questions.
           </h2>
 
-          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Common questions about technical SEO, delivery, validation, and engagement models.
           </p>
         </div>
 
-        {/* Accordion list */}
-        <div className="space-y-3.5">
+        {/* Accordion Container (max-w-4xl centered) */}
+        <div className="mx-auto max-w-4xl space-y-3">
           {officialFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden transition-colors hover:border-white/[0.14]"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left transition-colors"
+                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors duration-200 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-base sm:text-lg font-medium uppercase tracking-tight text-white pr-4">
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
                     {faq.question}
                   </h3>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-300">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
+                  <div
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 transition-transform duration-200 ${
+                      isOpen
+                        ? 'rotate-180 border-purple-500/40 bg-purple-500/10 text-purple-400'
+                        : ''
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </div>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] p-5 sm:p-6 pt-4 text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-                    {faq.answer}
+                  <div className="border-t border-white/[0.06] px-6 sm:px-7 pt-4 pb-6 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    <p>{faq.answer}</p>
                   </div>
                 )}
               </div>

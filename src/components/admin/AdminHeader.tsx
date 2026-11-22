@@ -161,8 +161,12 @@ export function AdminHeader({ title, subtitle }: AdminHeaderProps) {
               {/* Drawer Brand Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-xl bg-frame-accent border border-purple-400 flex items-center justify-center text-white font-heading font-bold text-xs">
-                    FC
+                  <div className="h-8 w-8 rounded-xl bg-black border border-neutral-800 flex items-center justify-center p-1 shadow-xs">
+                    <img
+                      src="/logo.webp"
+                      alt="FrameCipher"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   <div>
                     <span className="text-[#0F172A] text-sm font-heading font-bold uppercase tracking-tight">FrameCipher</span>

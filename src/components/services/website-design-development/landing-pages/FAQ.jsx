@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 
 const faqs = [
   {
@@ -87,10 +87,9 @@ export default function FAQ({ service }) {
         {/* Centered Header Block */}
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300 font-normal">
             Common questions about landing page architecture, turnaround times, ad tracking, and CRM integrations.
           </p>
         </div>
@@ -105,18 +104,20 @@ export default function FAQ({ service }) {
             return (
               <div
                 key={index}
-                className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.14]"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-left font-heading text-lg font-medium uppercase tracking-tight text-white transition-colors duration-200 hover:text-frame-accent focus:outline-none"
+                  className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors duration-200 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{q}</h3>
+                  <h3 className="font-heading text-base sm:text-lg font-semibold tracking-tight text-white pr-4">
+                    {q}
+                  </h3>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#09090B] text-zinc-400">
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-frame-accent" />
+                      <ChevronUp className="h-4 w-4 text-purple-600" />
                     ) : (
                       <ChevronDown className="h-4 w-4 text-zinc-400" />
                     )}
@@ -124,7 +125,7 @@ export default function FAQ({ service }) {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-white/[0.08] px-6 py-5 text-sm sm:text-base leading-relaxed text-zinc-300 whitespace-pre-line">
+                  <div className="border-t border-white/[0.08] px-6 py-5 text-sm sm:text-base leading-relaxed text-zinc-300 font-normal whitespace-pre-line">
                     {a}
                   </div>
                 )}
@@ -134,12 +135,12 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Bottom Consultation Assistance */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-xl border border-white/[0.08] bg-[#121214] p-6 text-center">
-          <p className="text-sm font-normal text-zinc-300">
+        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center">
+          <p className="text-sm font-medium text-zinc-400 sm:text-base">
             Have a question about your campaign timeline or traffic tracking?{' '}
             <Link
               href="/contact"
-              className="font-mono text-xs uppercase tracking-wider text-frame-accent underline transition-colors duration-200 hover:text-white ml-1"
+              className="font-semibold text-purple-400 underline transition-colors duration-200 hover:text-white ml-1"
             >
               Talk directly with our campaign engineering team &rarr;
             </Link>

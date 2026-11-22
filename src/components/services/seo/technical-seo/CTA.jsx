@@ -9,17 +9,12 @@ export default function CTA({ service }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#09090B] px-4 pt-2 pb-16 sm:px-6 sm:pt-4 sm:pb-20 md:px-8 md:pt-4 md:pb-24 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] sm:p-10 md:p-16">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[1.1px] text-frame-accent">
-            Next move // Strategy &amp; Execution
-          </p>
-
+        <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] sm:p-10 md:p-16 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
           {/* Heading beside oversized directional arrow */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Start Your Technical{' '}
-              <br className="hidden sm:inline" />
-              <span className="italic text-frame-accent">SEO Audit.</span>
+              Start Your Technical <br className="hidden sm:inline" />
+              SEO Audit.
             </h2>
             <span
               aria-hidden="true"
@@ -39,10 +34,10 @@ export default function CTA({ service }) {
               </p>
             </div>
             <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-              <PosterButton href="/contact">
+              <PosterButton href="/contact" variant="primary" className="w-full sm:w-auto justify-center">
                 {primaryCta} &rarr;
               </PosterButton>
-              <PosterButton href="/services/seo" variant="outline">
+              <PosterButton href="/services/seo" variant="outline" className="w-full sm:w-auto justify-center">
                 Talk to the Framecipher SEO Team &rarr;
               </PosterButton>
             </div>

@@ -124,12 +124,6 @@ export default function TakingOverExistingApp() {
                     ))}
                   </ul>
                 </div>
-
-                {stage.footer && (
-                  <div className="mt-6 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400 font-sans">
-                    {stage.footer}
-                  </div>
-                )}
               </div>
             )
           })}

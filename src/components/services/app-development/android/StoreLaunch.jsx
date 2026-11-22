@@ -108,14 +108,6 @@ export default function StoreLaunch() {
             </div>
           ))}
         </div>
-
-        {/* Google Publishing Policy Disclaimer */}
-        <div className="mt-12 rounded-xl border border-amber-500/20 bg-amber-500/[0.03] p-6 md:p-8 flex items-start gap-4">
-          <AlertCircle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
-          <p className="font-mono text-xs sm:text-sm leading-relaxed text-zinc-300">
-            <strong className="text-amber-300">Google Play Policy Notice:</strong> Google makes the final publishing and policy decisions, so no development partner can guarantee approval on a first submission.
-          </p>
-        </div>
       </div>
     </section>
   )

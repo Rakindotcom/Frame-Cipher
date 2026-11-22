@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { Check } from 'lucide-react'
 import { AutoLinks } from '../../../seo/AutoLinks'
@@ -125,8 +127,7 @@ export default function Pricing() {
         {/* SECTION 1: PRICING & TIMELINE */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Webflow Development Pricing &amp;{' '}
-            <span className="italic text-frame-accent">Timeline.</span>
+            Webflow Development Pricing &amp; Timeline.
           </h2>
           <div className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             <AutoLinks currentPath="/services/website-design-development/webflow" allowed={["/services/website-design-development/custom-development"]}>
@@ -136,53 +137,50 @@ export default function Pricing() {
         </div>
 
         {/* COST DRIVERS */}
-        <div className="mb-12 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <span className="font-mono text-xs uppercase tracking-wider text-frame-accent mb-4 block">
+        <div className="relative overflow-hidden mb-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-purple-600 mb-4 block">
             Common Cost Drivers Include:
           </span>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {costDrivers.map((driver, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200">
-                <span className="text-frame-accent font-bold mt-0.5">•</span>
+              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                 <span>{driver}</span>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-xs sm:text-sm italic text-zinc-400 border-t border-white/[0.08] pt-4 font-normal">
-            A straightforward marketing website can move faster than a build involving complex CMS relationships, extensive interactions, migration work, or custom integrations.
-          </p>
         </div>
 
-        {/* PACKAGES CARDS */}
+        {/* PACKAGES CARDS - Modality B */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {packages.map((pkg, i) => (
             <div
               key={i}
-              className={`flex flex-col justify-between rounded-xl p-6 md:p-8 transition-colors duration-200 ${
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
                 pkg.featured
-                  ? 'border border-frame-accent/40 bg-purple-500/[0.04]'
-                  : 'border border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                  ? 'border-purple-600/50 bg-[#121214]'
+                  : 'border-white/[0.08] bg-[#121214]'
               }`}
             >
               <div>
                 {pkg.featured && (
-                  <span className="mb-4 inline-block rounded-full border border-frame-accent/40 bg-frame-accent/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                  <span className="mb-4 inline-block font-mono text-[10px] font-semibold uppercase tracking-wider text-purple-600">
                     Most Requested
                   </span>
                 )}
                 <h3 className="font-heading text-xl font-medium tracking-tight text-white">
                   {pkg.name}
                 </h3>
-                <p className="mt-4 font-mono text-2xl md:text-3xl font-semibold text-frame-accent">
+                <p className="mt-4 font-heading text-2xl md:text-3xl font-medium text-white tabular-nums">
                   {pkg.price}
                 </p>
                 {pkg.timeline && (
-                  <p className="mt-1 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  <p className="mt-1 font-mono text-xs uppercase tracking-wider text-zinc-400 tabular-nums">
                     Typical Delivery: {pkg.timeline}
                   </p>
                 )}
                 {pkg.description && (
-                  <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400 border-t border-white/[0.08] pt-4">
+                  <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300 border-t border-white/[0.08] pt-4">
                     {pkg.description}
                   </p>
                 )}
@@ -190,9 +188,7 @@ export default function Pricing() {
                   <ul className="mt-4 space-y-2.5 text-xs font-normal text-zinc-300">
                     {pkg.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2">
-                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent mt-0.5">
-                          <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                        </span>
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                         <span className="leading-snug">{feat}</span>
                       </li>
                     ))}
@@ -210,21 +206,19 @@ export default function Pricing() {
         </div>
 
         {/* INCLUSIONS AT EVERY APPLICABLE TIER */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <span className="font-mono text-xs uppercase tracking-wider text-frame-accent mb-4 block">
+        <div className="relative overflow-hidden mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-purple-600 mb-4 block">
             Included at Every Applicable Tier:
           </span>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
             {inclusions.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#09090B] p-3 text-xs sm:text-sm font-normal text-zinc-200">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
-                <span>{item}</span>
+              <div key={idx} className="flex items-start gap-3">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                <span className="text-sm font-normal text-zinc-200 leading-snug">{item}</span>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-xs sm:text-sm italic text-zinc-400 font-normal">
+          <p className="mt-6 border-t border-white/[0.08] pt-4 text-xs sm:text-sm text-zinc-400 font-normal">
             Final pricing and timeline should be confirmed after reviewing the design, content structure, integrations, and technical requirements.
           </p>
         </div>
@@ -233,8 +227,7 @@ export default function Pricing() {
         <div className="mt-20 pt-16 border-t border-white/[0.08]">
           <div className="mb-10 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Webflow Store Handover &amp;{' '}
-              <span className="italic text-frame-accent">CMS Training.</span>
+              Webflow Store Handover &amp; CMS Training.
             </h2>
             <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
               Your Webflow website should remain manageable after development is complete. We provide the agreed access, CMS guidance, and documentation needed for your team to manage routine content without relying on a developer for every update.
@@ -242,21 +235,21 @@ export default function Pricing() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent">
+            <div className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
                   01
                 </span>
-                <h3 className="mt-2 font-heading text-xl font-medium text-white">
+                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                   CMS Training
                 </h3>
-                <p className="mt-3 text-xs text-zinc-400">
+                <p className="mt-3 text-sm text-zinc-300 font-normal leading-relaxed">
                   Depending on the project, we can train your team on:
                 </p>
-                <ul className="mt-4 space-y-2 text-xs font-normal text-zinc-300">
+                <ul className="mt-4 space-y-2 text-xs sm:text-sm font-normal text-zinc-300">
                   {cmsTrainingTopics.map((topic, tIdx) => (
                     <li key={tIdx} className="flex items-start gap-2">
-                      <span className="text-frame-accent font-bold">•</span>
+                      <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
                       <span>{topic}</span>
                     </li>
                   ))}
@@ -264,43 +257,43 @@ export default function Pricing() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent">
+            <div className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
                   02
                 </span>
-                <h3 className="mt-2 font-heading text-xl font-medium text-white">
+                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                   Component &amp; Design-System Handover
                 </h3>
-                <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                   We explain the reusable components, naming conventions, CMS relationships, and approved editing areas included in the project.
                 </p>
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent">
+            <div className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
                   03
                 </span>
-                <h3 className="mt-2 font-heading text-xl font-medium text-white">
+                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                   Custom Code Documentation
                 </h3>
-                <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                   Where custom JavaScript, embeds, or integrations are included, documentation can explain what the code does, what it depends on, and how future developers should work with it.
                 </p>
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent">
+            <div className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
                   04
                 </span>
-                <h3 className="mt-2 font-heading text-xl font-medium text-white">
+                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                   Website Ownership
                 </h3>
-                <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                   At project close, we provide the agreed access and ownership arrangements defined in the project contract.
                 </p>
               </div>
@@ -309,30 +302,24 @@ export default function Pricing() {
         </div>
 
         {/* SECTION 3: POST-LAUNCH SUPPORT & MAINTENANCE */}
-        <div className="mt-20 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-10">
+        <div className="relative overflow-hidden mt-20 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-10 transition-colors duration-200 hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
           <div className="max-w-3xl space-y-2">
             <h2 className="font-heading text-2xl md:text-3xl font-medium tracking-tight text-white">
-              Post-Launch Webflow Support &amp; <span className="italic text-frame-accent">Maintenance.</span>
+              Post-Launch Webflow Support &amp; Maintenance.
             </h2>
-            <p className="text-sm md:text-base font-normal leading-relaxed text-zinc-400">
+            <p className="text-sm md:text-base font-normal leading-relaxed text-zinc-300">
               Launching the site is only one part of the project. Ongoing support can include:
             </p>
           </div>
 
-          <div className="mt-6 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
             {supportItems.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09090B] p-3 text-xs sm:text-sm font-normal text-zinc-200">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
-                <span>{item}</span>
+              <div key={idx} className="flex items-start gap-3">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                <span className="text-sm font-normal text-zinc-200 leading-snug">{item}</span>
               </div>
             ))}
           </div>
-
-          <p className="mt-6 text-xs sm:text-sm italic text-zinc-400 border-t border-white/[0.08] pt-4 font-normal">
-            We scope ongoing support separately based on the level of assistance the website requires.
-          </p>
         </div>
       </div>
     </section>

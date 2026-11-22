@@ -9,12 +9,18 @@ import {
   Globe2,
   PackagePlus,
   Check,
+  Download,
+  Star,
+  Activity,
 } from 'lucide-react'
 
 const scenarios = [
   {
     number: '01',
     icon: Rocket,
+    speed: 'Days 1–7',
+    tag: 'Launch',
+    score: 'Taxonomy',
     title: 'Launching a New Website',
     description:
       'A new website has no established keyword strategy or ranking history to guide content planning. We research the market, competitors, search intent, and topic opportunities before pages are created.',
@@ -30,6 +36,9 @@ const scenarios = [
   {
     number: '02',
     icon: Compass,
+    speed: 'Days 5–10',
+    tag: 'Content',
+    score: 'Pillars',
     title: 'Planning a New Content Strategy',
     description:
       'Publishing more content does not guarantee organic visibility. Keyword research identifies the topics worth covering, the questions users actually ask, and the relationship between core pages and supporting articles.',
@@ -45,6 +54,9 @@ const scenarios = [
   {
     number: '03',
     icon: AlertTriangle,
+    speed: 'Days 3–7',
+    tag: 'Diagnostic',
+    score: 'Cannibalize',
     title: "Existing Pages Aren't Ranking",
     description:
       'When important commercial pages fail to rank, the problem may not be the writing alone. The target keyword may be overly competitive, targeting the wrong intent, or suffering from internal cannibalization.',
@@ -60,6 +72,9 @@ const scenarios = [
   {
     number: '04',
     icon: Target,
+    speed: 'Days 4–8',
+    tag: 'Intent',
+    score: 'Revenue',
     title: "Traffic Isn't Reaching the Right Customers",
     description:
       'Traffic volume only matters when it originates from qualified, commercial searches. We evaluate whether your keywords align with what your business actually monetizes.',
@@ -75,6 +90,9 @@ const scenarios = [
   {
     number: '05',
     icon: Globe2,
+    speed: 'Days 7–14',
+    tag: 'Global',
+    score: 'Localized',
     title: 'Expanding Into New Markets',
     description:
       'Search behavior changes significantly across countries, even when the language is similar. We uncover localized terminology, regional competitors, and distinct commercial intent before entering new markets.',
@@ -90,6 +108,9 @@ const scenarios = [
   {
     number: '06',
     icon: PackagePlus,
+    speed: 'Days 5–10',
+    tag: 'Expansion',
+    score: 'SILO Mapped',
     title: 'Entering a New Product or Service Category',
     description:
       'Launching a new offering creates an immediate search opportunity, but existing site architecture may lack the semantic structure to support it.',
@@ -110,15 +131,8 @@ export default function WhenNeed() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              When This Applies
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            When Does Your Business Need <span className="italic text-frame-accent">Keyword Research?</span>
+            When Does Your Business Need Keyword Research?
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -133,44 +147,59 @@ export default function WhenNeed() {
             return (
               <div
                 key={item.number}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent">
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Scenario {item.number}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-zinc-300 transition-colors group-hover:border-frame-accent/30 group-hover:text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
                   {item.pointsHead && (
-                    <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-zinc-300 border-t border-white/[0.06] pt-4">
+                    <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-zinc-400 border-t border-white/[0.06] pt-4">
                       {item.pointsHead}
                     </p>
                   )}
 
-                  <ul className="mt-2.5 space-y-2 text-xs text-zinc-300">
+                  <ul className="mt-2.5 space-y-2.5 text-xs text-zinc-300">
                     {item.points.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs text-zinc-400 font-normal leading-relaxed">
-                  {item.note}
+                {/* Modality B Nuxt Module Telemetry Footer */}
+                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                      <span>{item.score}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
+                    <span>&gt;_</span>
+                  </div>
                 </div>
               </div>
             )

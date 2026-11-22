@@ -84,4 +84,4 @@ export default function WebsiteDesignDevelopmentService({ service }) {
   )
 }
 
-export { Hero, Offerings, Process, Pricing, Markets, FAQ, CTA }
+export { Hero, Offerings, WhoFor, WhyChoose, Process, Pricing, Markets, FAQ, CTA }

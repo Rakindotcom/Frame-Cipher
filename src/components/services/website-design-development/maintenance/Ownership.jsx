@@ -21,9 +21,12 @@ export default function Ownership() {
       <div className="mx-auto max-w-7xl">
         {/* Left-Aligned Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Accountability
+          </span>
+
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Website Ownership,{' '}
-            <span className="italic text-frame-accent">Access &amp; Documentation.</span>
+            Website Ownership, Access &amp; Documentation.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -31,33 +34,22 @@ export default function Ownership() {
           </p>
         </div>
 
-        {/* Documentation Items Card */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 md:p-10">
+        {/* Documentation Items Card - Modality B */}
+        <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white mb-6">
             Where applicable, documentation can cover:
           </h3>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {documentationItems.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-colors hover:border-white/[0.14]"
+                className="flex items-start gap-3"
               >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/40 bg-frame-accent/10 text-frame-accent">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                 <span className="text-xs sm:text-sm font-normal text-zinc-200">{item}</span>
               </div>
             ))}
-          </div>
-
-          <div className="mt-8 border-t border-white/[0.08] pt-6 space-y-3 text-sm sm:text-base font-normal text-zinc-300">
-            <p>
-              Domain and hosting ownership should remain clearly documented and aligned with the project agreement.
-            </p>
-            <p className="font-medium text-white">
-              Our goal is to make the maintenance relationship accountable without making the business dependent on one individual to understand how its website works.
-            </p>
           </div>
         </div>
       </div>

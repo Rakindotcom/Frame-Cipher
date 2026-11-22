@@ -42,13 +42,8 @@ export default function HowTheyWork() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Methodology // Disciplines, One Strategy</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            AEO, GEO &amp; AI Search:{' '}
-            <span className="italic text-frame-accent">How They Work Together</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            AEO, GEO &amp; AI Search: How They Work Together.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             AEO and GEO are often used interchangeably, but they can describe different layers of
@@ -61,13 +56,13 @@ export default function HowTheyWork() {
           {layers.map((item, index) => (
             <div
               key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 hover:border-white/[0.14] transition-all"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
             >
               <div>
-                <span className="font-mono text-xs font-semibold text-frame-accent tracking-widest uppercase">
+                <span className="font-mono text-xs font-semibold text-purple-600 tracking-wider uppercase">
                   Discipline 0{index + 1}
                 </span>
-                <h3 className="mt-3 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                <h3 className="mt-3 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
@@ -81,15 +76,11 @@ export default function HowTheyWork() {
                 <ul className="mt-3 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs sm:text-sm text-zinc-300">
                   {item.points.map((point, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-2.5">
-                      <Check className="h-3.5 w-3.5 mt-0.5 text-frame-accent shrink-0" />
+                      <Check className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                       <span className="leading-snug">{point}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="mt-6 border-l-2 border-frame-accent bg-[#09090B] p-4 text-xs sm:text-sm leading-relaxed text-zinc-400 rounded-r-md">
-                {item.closing}
               </div>
             </div>
           ))}
@@ -98,11 +89,11 @@ export default function HowTheyWork() {
         {/* Supporting Pillars */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {/* Card 1 */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 space-y-3">
-            <span className="font-mono text-xs font-semibold text-frame-accent tracking-widest uppercase">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 space-y-3 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <span className="font-mono text-xs font-semibold text-purple-600 tracking-wider uppercase">
               Entity &amp; Source Authority
             </span>
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Neither exists in isolation
             </h3>
             <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -116,24 +107,24 @@ export default function HowTheyWork() {
           </div>
 
           {/* Card 2 */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 space-y-4">
-            <span className="font-mono text-xs font-semibold text-frame-accent tracking-widest uppercase">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 space-y-4 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <span className="font-mono text-xs font-semibold text-purple-600 tracking-wider uppercase">
               Why the disciplines work together
             </span>
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
               One broader strategy
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-300">
               <li className="flex items-start gap-2.5">
-                <Check className="h-3.5 w-3.5 mt-0.5 text-frame-accent shrink-0" />
+                <Check className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 <span>AEO can improve the clarity of specific answers.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="h-3.5 w-3.5 mt-0.5 text-frame-accent shrink-0" />
+                <Check className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 <span>GEO can strengthen broader generative visibility.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="h-3.5 w-3.5 mt-0.5 text-frame-accent shrink-0" />
+                <Check className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 <span>Entity and source authority can help connect the information together.</span>
               </li>
             </ul>

@@ -1,3 +1,7 @@
+'use client'
+
+import React from 'react'
+
 const comparisonData = [
   { factor: 'Initial Cost', builder: 'Lower', custom: 'Higher' },
   { factor: 'Launch Speed', builder: 'Faster', custom: 'Longer' },
@@ -16,8 +20,7 @@ export default function BuilderVsCustom() {
         {/* Left-Aligned Header Block */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Page Builder vs{' '}
-            <span className="italic text-frame-accent">Custom WordPress Theme.</span>
+            Page Builder vs Custom WordPress Theme.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -25,45 +28,40 @@ export default function BuilderVsCustom() {
           </p>
         </div>
 
-        {/* Architecture Comparison Table */}
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-          <table className="w-full min-w-[680px] text-left border-collapse">
-            <thead>
-              <tr className="border-b border-white/[0.08] bg-white/[0.02]">
-                <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-frame-accent w-1/3">
-                  Factor
-                </th>
-                <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-zinc-300 w-1/3">
-                  Page Builder
-                </th>
-                <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-frame-accent w-1/3 bg-frame-accent/5">
-                  Custom WordPress Theme
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/[0.08] text-xs md:text-sm">
-              {comparisonData.map((row, i) => (
-                <tr key={i} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-4 md:p-5 font-medium text-white border-r border-white/[0.08]">
-                    {row.factor}
-                  </td>
-                  <td className="p-4 md:p-5 text-zinc-300 border-r border-white/[0.08]">
-                    {row.builder}
-                  </td>
-                  <td className="p-4 md:p-5 text-white font-medium bg-frame-accent/5">
-                    {row.custom}
-                  </td>
+        {/* Architecture Comparison Table Container - §6 Modality G */}
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="overflow-x-auto scrollbar-none">
+            <table className="w-full min-w-[680px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/[0.08] bg-[#18181B]/50">
+                  <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold w-1/3">
+                    Factor
+                  </th>
+                  <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-zinc-300 font-semibold w-1/3">
+                    Page Builder
+                  </th>
+                  <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold w-1/3 bg-purple-600/[0.04]">
+                    Custom WordPress Theme
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Bottom Context Callout */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 border-l-2 border-l-frame-accent">
-          <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-            We recommend the approach based on your website&apos;s purpose, content workflow, functionality, budget, and long-term maintenance needs, not simply on which option is faster to sell.
-          </p>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-xs md:text-sm">
+                {comparisonData.map((row, i) => (
+                  <tr key={i} className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                    <td className="p-4 md:p-5 font-medium text-white">
+                      {row.factor}
+                    </td>
+                    <td className="p-4 md:p-5 text-zinc-300">
+                      {row.builder}
+                    </td>
+                    <td className="p-4 md:p-5 text-white font-medium bg-purple-600/[0.04]">
+                      {row.custom}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

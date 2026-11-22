@@ -6,24 +6,14 @@ import PosterButton from '../../../home/PosterButton'
 export default function CTA() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
-      <div className="mx-auto max-w-5xl">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[#121214] p-8 sm:p-12 md:p-16 text-center shadow-2xl">
+      <div className="mx-auto max-w-7xl">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12 md:p-16 text-center before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-64 rounded-full bg-rose-600/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#18181B] px-3.5 py-1 text-xs text-zinc-300 mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Next Step // Evidence-First Diagnosis
-            </span>
-          </div>
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-64 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
           {/* Title */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[0.98]">
-            Start With the{' '}
-            <span className="italic text-frame-accent">Right Diagnosis</span>
+            Start With the Right Diagnosis.
           </h2>
 
           {/* Subtitle / Lead Paragraphs */}

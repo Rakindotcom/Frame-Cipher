@@ -109,10 +109,6 @@ export default function CaseStudies() {
               </div>
             ))}
           </div>
-
-          <p className="mt-6 font-mono text-xs text-zinc-400">
-            Only publish ratings, download numbers, revenue figures, performance results, project counts, or other measurable claims when supported by actual evidence.
-          </p>
         </div>
       </div>
     </section>

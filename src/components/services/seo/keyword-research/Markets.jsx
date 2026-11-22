@@ -73,15 +73,8 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-              Markets We Research
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Bangladesh &amp; <span className="italic text-frame-accent">International Markets</span>
+            Bangladesh &amp; International Markets.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -96,54 +89,48 @@ export default function Markets() {
             return (
               <div
                 key={item.number}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent">
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Market 0{item.number}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-zinc-300 transition-colors group-hover:border-frame-accent/30 group-hover:text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5 text-xs text-zinc-300">
                     {item.points.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{point}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs text-zinc-400 font-normal leading-relaxed">
-                  {item.note}
                 </div>
               </div>
             )
           })}
         </div>
 
-        {/* Geo Market Pills */}
-        <div className="mt-10 flex flex-wrap items-center gap-2">
-          {marketTokens.map((token) => (
-            <span
-              key={token}
-              className="rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 font-mono text-xs text-zinc-300"
-            >
-              {token}
-            </span>
-          ))}
+        {/* Geo Market Coverage Bar */}
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 font-mono text-xs text-zinc-300">
+            {marketTokens.map((token) => (
+              <div key={token} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600 shrink-0" />
+                <span>{token}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

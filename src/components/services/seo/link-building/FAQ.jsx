@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 
 const allLinkBuildingFaqs = [
   {
@@ -83,16 +83,8 @@ export default function FAQ() {
       <div className="mx-auto max-w-4xl">
         {/* Section Header - Strictly Centered per Design System */}
         <div className="space-y-4 text-center mx-auto max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <HelpCircle className="h-3.5 w-3.5 text-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers // {allLinkBuildingFaqs.length} Essential Questions
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
+            Frequently Asked Questions.
           </h2>
 
           <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
@@ -107,19 +99,21 @@ export default function FAQ() {
             return (
               <div
                 key={index}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden transition-colors hover:border-white/20"
+                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/30 before:to-transparent"
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
                   className="flex w-full items-center justify-between p-6 text-left transition-colors"
                 >
-                  <h3 className="font-heading text-base sm:text-lg font-medium uppercase tracking-tight text-white pr-4">
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
                     {faq.question}
                   </h3>
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-300 transition-colors ${
-                      isOpen ? 'border-frame-accent/40 bg-frame-accent/15 text-frame-accent' : ''
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isOpen
+                        ? 'border-purple-500/40 bg-purple-600/20 text-purple-400'
+                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-300'
                     }`}
                   >
                     {isOpen ? (

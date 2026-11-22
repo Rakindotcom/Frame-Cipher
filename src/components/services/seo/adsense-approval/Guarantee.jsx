@@ -21,12 +21,8 @@ export default function Guarantee() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Honest Integrity // Clear Expectations</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            What We <span className="italic text-frame-accent">Guarantee</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            What We Can and Can&apos;t Guarantee.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             We are explicit about what is promised and what isn&apos;t, so deliverables match
@@ -37,9 +33,9 @@ export default function Guarantee() {
         {/* 2 Comparison Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {/* What We Deliver */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 space-y-6">
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 space-y-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div>
-              <span className="font-mono text-xs font-semibold text-emerald-400 tracking-widest uppercase">
+              <span className="font-mono text-xs font-semibold text-emerald-400 tracking-wider uppercase">
                 What We Deliver
               </span>
               <h3 className="mt-2 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -50,7 +46,7 @@ export default function Guarantee() {
               {commitments.map((item, index) => (
                 <li key={index} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-200">
                   <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
-                    <Check className="h-2.5 w-2.5" />
+                    <Check className="h-2.5 w-2.5 text-emerald-400" strokeWidth={2.5} />
                   </div>
                   <span className="leading-relaxed">{item}</span>
                 </li>
@@ -59,9 +55,9 @@ export default function Guarantee() {
           </div>
 
           {/* What We Cannot Guarantee */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 space-y-6">
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 space-y-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div>
-              <span className="font-mono text-xs font-semibold text-zinc-400 tracking-widest uppercase">
+              <span className="font-mono text-xs font-semibold text-zinc-400 tracking-wider uppercase">
                 What We Cannot Guarantee
               </span>
               <h3 className="mt-2 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -72,7 +68,7 @@ export default function Guarantee() {
               {nonGuarantees.map((item, index) => (
                 <li key={index} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-400">
                   <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-400">
-                    <X className="h-2.5 w-2.5" />
+                    <X className="h-2.5 w-2.5" strokeWidth={2.5} />
                   </div>
                   <span className="leading-relaxed">{item}</span>
                 </li>
@@ -82,7 +78,7 @@ export default function Guarantee() {
         </div>
 
         {/* Bottom Disclaimer */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 text-xs sm:text-sm leading-relaxed text-zinc-400 border-l-4 border-l-frame-accent">
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 text-xs sm:text-sm leading-relaxed text-zinc-400 border-l-4 border-l-purple-600">
           <p>
             Google&apos;s review process sits outside any provider&apos;s control. Our responsibility
             is to prepare your site as thoroughly as possible, document the work, and check it again

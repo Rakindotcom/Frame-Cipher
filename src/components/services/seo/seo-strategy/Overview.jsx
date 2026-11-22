@@ -23,11 +23,11 @@ export default function Overview({ service }) {
           {intro || service?.metaDescription}
         </SectionIntro>
 
-        <div className="grid gap-px rounded-2xl border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
           {pairs.map((point, index) => (
             <div key={index} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8">
               <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
+                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-zinc-600">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
@@ -37,14 +37,14 @@ export default function Overview({ service }) {
                   {point.text}
                 </p>
               </div>
-              <span aria-hidden="true" className="mt-6 block h-1 w-8 bg-frame-accent" />
+              <span aria-hidden="true" className="mt-6 block h-1 w-8 bg-purple-600" />
             </div>
           ))}
         </div>
 
         {quote && (
           <div className="mt-10 border-l-2 border-[#A855F7]/40 bg-[#121214] p-7 md:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-            <blockquote className="max-w-3xl font-heading text-lg md:text-xl font-bold uppercase tracking-tight text-[#FAFAFA]">
+            <blockquote className="max-w-3xl font-heading text-lg md:text-xl font-medium tracking-tight text-white leading-relaxed">
               &ldquo;{quote}&rdquo;
             </blockquote>
             <div className="mt-6 lg:mt-0 lg:shrink-0">

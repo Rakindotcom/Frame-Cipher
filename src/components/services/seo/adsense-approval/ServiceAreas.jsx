@@ -13,7 +13,7 @@ export default function ServiceAreas({ service }) {
   return (
     <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Where we work" title="Bangladesh & International Coverage">
+        <SectionIntro title="Bangladesh & International Coverage">
           Framecipher is based in Dhaka and works with businesses targeting both Bangladeshi and
           international markets.
         </SectionIntro>

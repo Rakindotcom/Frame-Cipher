@@ -1,23 +1,16 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react'
+import { ShieldCheck, Check, AlertCircle } from 'lucide-react'
 
 export default function Guarantee() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 md:p-12">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 md:p-12 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1 text-xs text-zinc-300">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-                Integrity &amp; Guarantee
-              </span>
-            </div>
-
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-              Transparent <span className="italic text-frame-accent">Strategy Guarantee</span>
+              Transparent Strategy Guarantee.
             </h2>
 
             <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -27,9 +20,9 @@ export default function Guarantee() {
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 pt-6 border-t border-white/[0.06]">
             {/* What We Guarantee */}
-            <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-6 space-y-3">
+            <div className="rounded-2xl border border-emerald-500/30 bg-[#121614] p-6 sm:p-7 space-y-3 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-emerald-500/30 before:to-transparent">
               <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider">
-                <CheckCircle2 className="h-4 w-4" />
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 <span>What We Unconditionally Guarantee</span>
               </div>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -38,9 +31,9 @@ export default function Guarantee() {
             </div>
 
             {/* Honest Ranking Reality */}
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 space-y-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-6 sm:p-7 space-y-3 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
               <div className="flex items-center gap-2 text-zinc-400 font-mono text-xs uppercase tracking-wider">
-                <AlertCircle className="h-4 w-4 text-frame-accent" />
+                <AlertCircle className="h-4 w-4 text-purple-600 shrink-0" />
                 <span>Honest Ranking Outcome Policy</span>
               </div>
               <p className="text-sm font-normal leading-relaxed text-zinc-400">

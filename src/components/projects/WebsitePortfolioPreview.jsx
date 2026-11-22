@@ -6,24 +6,12 @@ import { getWebsitesByCategory } from '../../data/websiteProjects'
 
 function getPlatformBadge(platform) {
   if (platform === 'Shopify') {
-    return {
-      label: 'Shopify Store',
-      className:
-        'border border-emerald-500/30 bg-emerald-950/40 text-emerald-300',
-    }
+    return { label: 'Shopify Store' }
   }
   if (platform === 'WordPress') {
-    return {
-      label: 'WordPress CMS',
-      className:
-        'border border-blue-500/30 bg-blue-950/40 text-blue-300',
-    }
+    return { label: 'WordPress CMS' }
   }
-  return {
-    label: 'React / Next.js',
-    className:
-      'border border-purple-500/30 bg-purple-950/40 text-purple-300',
-  }
+  return { label: 'React / Next.js' }
 }
 
 export default function WebsitePortfolioPreview({
@@ -85,7 +73,7 @@ export default function WebsitePortfolioPreview({
             return (
               <article
                 key={site.domain || site.name}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-purple-500/30 hover:shadow-xl"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <a
                   href={site.url}
@@ -94,11 +82,11 @@ export default function WebsitePortfolioPreview({
                   aria-label={`Visit ${site.name}`}
                   className="block"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-zinc-950">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#09090B]">
                     <img
                       src={site.screenshot}
                       alt={`${site.name} website screenshot`}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
                   </div>
@@ -106,13 +94,11 @@ export default function WebsitePortfolioPreview({
 
                 <div className="flex flex-1 flex-col p-6 justify-between space-y-4">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 mb-3">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${badge.className}`}
-                      >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3 mb-3">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-purple-600 font-semibold">
                         {badge.label}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-purple-400">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                         {site.category}
                       </span>
                     </div>

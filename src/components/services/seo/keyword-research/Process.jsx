@@ -10,12 +10,18 @@ import {
   Layers,
   FileCheck2,
   Check,
+  Download,
+  Star,
+  Activity,
 } from 'lucide-react'
 
 const steps = [
   {
     step: '01',
     icon: Compass,
+    speed: 'Days 1–2',
+    tag: 'Discovery',
+    score: 'Goal Alignment',
     title: 'Business & Goal Discovery',
     description:
       'Before opening tools, we deeply align with your product lines, target buyers, commercial margins, primary markets, and existing technical site structure.',
@@ -30,6 +36,9 @@ const steps = [
   {
     step: '02',
     icon: Database,
+    speed: 'Days 3–4',
+    tag: 'Harvest',
+    score: 'Multi-Source',
     title: 'Seed Expansion & Multi-Source Data Collection',
     description:
       'We construct a comprehensive seed repository and expand it using multiple enterprise search platforms, search logs, and live SERP data.',
@@ -44,6 +53,9 @@ const steps = [
   {
     step: '03',
     icon: BarChart2,
+    speed: 'Days 5–6',
+    tag: 'SERP Analysis',
+    score: 'Live Reality',
     title: 'SERP, Volume & Competition Analysis',
     description:
       'Each promising keyword is evaluated within its live search environment to distinguish theoretical search demand from realistic ranking opportunity.',
@@ -58,6 +70,9 @@ const steps = [
   {
     step: '04',
     icon: CheckCircle,
+    speed: 'Days 7–8',
+    tag: 'Scoring',
+    score: 'RICE Prioritized',
     title: 'Intent & Opportunity Scoring',
     description:
       'We classify terms by explicit search intent and score opportunities by their revenue potential and realistic ranking feasibility.',
@@ -72,6 +87,9 @@ const steps = [
   {
     step: '05',
     icon: Crosshair,
+    speed: 'Days 9–10',
+    tag: 'Gap Analysis',
+    score: 'Competitor Voids',
     title: 'Competitor & Gap Analysis',
     description:
       'We cross-reference your candidate pool against active industry rivals to identify high-value search demand your site currently ignores.',
@@ -86,6 +104,9 @@ const steps = [
   {
     step: '06',
     icon: Layers,
+    speed: 'Days 11–12',
+    tag: 'Silo Map',
+    score: '1-to-1 Map',
     title: 'Clustering & Architectural Page Mapping',
     description:
       'Related queries are grouped into topical silos and mapped to designated home URLs to create an unambiguous site hierarchy.',
@@ -100,6 +121,9 @@ const steps = [
   {
     step: '07',
     icon: FileCheck2,
+    speed: 'Days 13–14',
+    tag: 'Delivery',
+    score: 'Walkthrough',
     title: 'Final Quality Review & Delivery Walkthrough',
     description:
       'Before handoff, our senior SEO strategists manually verify the entire dataset for intent accuracy, deduplication, and immediate actionable clarity.',
@@ -119,15 +143,8 @@ export default function Process() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Execution Methodology
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            How We Conduct <span className="italic text-frame-accent">Keyword Research</span>
+            How We Conduct Keyword Research.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -143,40 +160,55 @@ export default function Process() {
             return (
               <div
                 key={item.step}
-                className={`group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8 ${
+                className={`group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent ${
                   isLast ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent">
-                      Step {item.step}
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      Phase {item.step}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-zinc-300 transition-colors group-hover:border-frame-accent/30 group-hover:text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5 text-xs text-zinc-300">
                     {item.points.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span className="leading-snug">{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs text-zinc-400 font-normal leading-relaxed">
-                  {item.note}
+                {/* Modality B Roadmap SLA Telemetry Footer */}
+                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{item.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                      <span>{item.score}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
+                    <span>&gt;_</span>
+                  </div>
                 </div>
               </div>
             )

@@ -2,9 +2,45 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap } from 'lucide-react'
+import {
+  ChevronRight,
+  ShieldCheck,
+  CheckCircle2,
+  Zap,
+  Globe2,
+  Newspaper,
+  Compass,
+  Link2,
+} from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import LinkBuildingVisual from './LinkBuildingVisual'
+
+const pillars = [
+  {
+    num: '01',
+    icon: Globe2,
+    title: 'High-Relevance Placements',
+    detail: 'Curated publisher niches with contextual topical alignment and real traffic.',
+  },
+  {
+    num: '02',
+    icon: Newspaper,
+    title: 'Digital PR & Press Mentions',
+    detail: 'Editorial press citations, thought leadership, and brand authority signals.',
+  },
+  {
+    num: '03',
+    icon: Compass,
+    title: 'Competitor Link Reclamation',
+    detail: 'Unlinked mentions, broken backlink retrieval, and equity gap recovery.',
+  },
+  {
+    num: '04',
+    icon: Link2,
+    title: 'Zero PBN & Scheme Risk',
+    detail: 'Strict manual outreach with zero automated networks or footprint hazards.',
+  },
+]
 
 export default function Hero({ service }) {
   const subtitle =
@@ -20,7 +56,7 @@ export default function Hero({ service }) {
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden border-b border-white/[0.08] px-4 pt-28 pb-16 sm:px-6 md:px-8 md:pt-32 md:pb-24">
         <div className="mx-auto max-w-7xl">
-          {/* Breadcrumbs */}
+          {/* Breadcrumbs - Direct clearance to H1 per Directive 9 & Guardrail 7 */}
           <nav
             aria-label="Breadcrumbs"
             className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1 font-mono text-[11px] sm:text-xs text-zinc-400"
@@ -37,26 +73,17 @@ export default function Hero({ service }) {
               SEO
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" />
-            <span className="shrink-0 whitespace-nowrap text-frame-accent">Off-Page SEO &amp; Link Building</span>
+            <span className="shrink-0 whitespace-nowrap text-purple-400 font-medium">Off-Page SEO &amp; Link Building</span>
           </nav>
 
           {/* Grid Layout: Left Content, Right Animated Visual */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column (7 cols) */}
+            {/* Left Column (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  Core SEO Discipline // Authority &amp; Editorial Outreach
-                </span>
-              </div>
-
-              {/* Display H1 */}
-              <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Best Off-Page SEO &amp;{' '}
-                <span className="italic text-frame-accent">Link Building Service</span>{' '}
-                in Bangladesh
+              {/* Display H1 - Two-Color Rule: Pure White Line 1, Deep Purple Line 2, Zero Italics */}
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
+                Best Off-Page SEO &amp; <br />
+                <span className="text-purple-600">Link Building in Bangladesh.</span>
               </h1>
 
               {/* Subtitle / Lead Paragraph */}
@@ -67,34 +94,70 @@ export default function Hero({ service }) {
               {/* Trust Indicators */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
                   <span>100% In-House Team</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-frame-accent" />
+                  <Zap className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                   <span>Manual Outreach Only</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-frame-accent" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
                   <span>Zero Link Network Risk</span>
                 </div>
               </div>
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-                <PosterButton href="/contact">
+                <PosterButton href="/contact" variant="primary" className="w-full sm:w-auto justify-center">
                   Get Free Consultation &rarr;
                 </PosterButton>
-                <PosterButton href="/services/seo" variant="outline">
+                <PosterButton href="/services/seo" variant="outline" className="w-full sm:w-auto justify-center">
                   Explore All SEO Services &rarr;
                 </PosterButton>
               </div>
             </div>
 
-            {/* Right Column (5 cols) */}
+            {/* Right Column (6 cols) */}
             <div className="lg:col-span-6 flex justify-center w-full">
               <LinkBuildingVisual />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modality C: Architectural Divided Column Band */}
+      <section className="border-b border-white/[0.08] bg-[#09090B]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon
+              return (
+                <div
+                  key={pillar.num}
+                  className="group relative flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-[#121214] sm:p-8"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Icon
+                        className="h-6 w-6 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                        {pillar.num}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -106,7 +169,7 @@ export default function Hero({ service }) {
             <blockquote className="font-heading text-lg sm:text-xl md:text-2xl font-medium uppercase tracking-tight text-white leading-relaxed">
               &ldquo;{quote}&rdquo;
             </blockquote>
-            <p className="mt-3 font-mono text-xs text-frame-accent uppercase tracking-widest">
+            <p className="mt-3 font-mono text-xs text-purple-400 uppercase tracking-widest">
               Framecipher Editorial &amp; Authority Standards
             </p>
           </div>

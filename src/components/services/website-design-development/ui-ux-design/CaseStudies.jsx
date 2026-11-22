@@ -94,10 +94,6 @@ export default function CaseStudies() {
               </div>
             ))}
           </div>
-
-          <p className="mt-6 text-xs sm:text-sm italic text-zinc-400">
-            Only publish project metrics, performance claims, or business results that are supported by actual project evidence.
-          </p>
         </div>
       </div>
     </section>

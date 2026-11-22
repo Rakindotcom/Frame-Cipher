@@ -33,47 +33,45 @@ const reasons = [
 
 export default function WhyChoose() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
             The Framecipher Advantage // Integrated Engineering
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Why Choose Framecipher{' '}
-            <span className="italic text-frame-accent">for Ecommerce SEO</span>
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Why Choose Framecipher for Ecommerce SEO.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
-            Ecommerce SEO often requires more than keyword optimization. Technical implementation, content, site architecture, analytics, and development can all affect the result.
-          </p>
-          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
-            Framecipher brings these capabilities together through one in-house team.
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+            Ecommerce SEO often requires more than keyword optimization. Technical implementation, content, site architecture, analytics, and development can all affect the result. Framecipher brings these capabilities together through one in-house team.
           </p>
         </div>
 
-        {/* 5 Reasons Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 5 Reasons Grid - Modality B */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((item, idx) => {
             const Icon = item.icon
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-frame-accent border border-white/[0.06] group-hover:bg-frame-accent/10 transition-colors">
-                      <Icon className="h-5 w-5" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      0{idx + 1}
                     </span>
-                    <span className="font-mono text-xs text-zinc-400">Advantage 0{idx + 1}</span>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.body}
                   </p>
                 </div>

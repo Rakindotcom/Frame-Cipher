@@ -1,12 +1,15 @@
 'use client'
 
 import React from 'react'
-import { Check } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
+import { Check, Compass, Users, FileSpreadsheet, GraduationCap, TrendingUp, Download, Star, Activity } from 'lucide-react'
 
 const services = [
   {
     title: 'SEO Strategy Development',
+    icon: Compass,
+    speed: '14-Day',
+    tag: 'Roadmap',
+    score: '100%',
     body: 'Building the overall roadmap that everything else gets prioritized against.',
     points: [
       {
@@ -26,10 +29,13 @@ const services = [
         text: 'Deciding what to tackle first based on impact and feasibility together, not impact alone.',
       },
     ],
-    note: 'A strategy that ignores your actual resources is a strategy that gets abandoned three months in.',
   },
   {
     title: 'Fractional SEO Leadership',
+    icon: Users,
+    speed: 'Bi-Weekly',
+    tag: 'Leadership',
+    score: 'SLA',
     body: 'Ongoing strategic direction for businesses that need senior-level guidance without a full-time hire.',
     points: [
       {
@@ -49,10 +55,13 @@ const services = [
         text: "Reviewing work from other SEO vendors or freelancers on your behalf, if you're already working with one.",
       },
     ],
-    note: 'Not every business is ready for a full-time SEO hire, and not every business needs one, fractional leadership fills that gap deliberately.',
   },
   {
     title: 'Audit-to-Roadmap Translation',
+    icon: FileSpreadsheet,
+    speed: '7-Day',
+    tag: 'Diagnostic',
+    score: 'RICE',
     body: "Turning a completed audit, ours or anyone else's into an actual execution plan.",
     points: [
       {
@@ -72,10 +81,13 @@ const services = [
         text: 'Periodic reviews to confirm the plan is actually being executed as intended.',
       },
     ],
-    note: 'An audit tells you what’s wrong. This is where "what’s wrong" becomes "here’s what we’re doing about it, starting Monday."',
   },
   {
     title: 'Team Training & Enablement',
+    icon: GraduationCap,
+    speed: 'Workshop',
+    tag: 'SOP Built',
+    score: 'Ready',
     body: 'Building internal SEO capability, not just handing over answers.',
     points: [
       {
@@ -95,10 +107,13 @@ const services = [
         text: 'Written guides your team can reference after the engagement ends, not knowledge that leaves when we do.',
       },
     ],
-    note: 'Some clients want us to do the work forever. Others want to eventually not need us for this specific thing, both are legitimate goals we plan around honestly.',
   },
   {
     title: 'Ongoing Strategic Advisory',
+    icon: TrendingUp,
+    speed: 'Quarterly',
+    tag: 'Advisory',
+    score: 'ROI',
     body: "Strategy isn't a one-time document: markets, algorithms, and business priorities all keep shifting.",
     points: [
       {
@@ -118,7 +133,6 @@ const services = [
         text: 'Recalibrating priorities based on what’s actually working, not sticking rigidly to the original plan regardless of results.',
       },
     ],
-    note: 'A strategy engagement can lead into full execution — see our other SEO service pages for the specific work a roadmap might call for.',
   },
 ]
 
@@ -128,13 +142,8 @@ export default function Offerings() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-            <span className="font-mono uppercase tracking-widest text-[11px] text-[#A855F7]">Capabilities &amp; Scope</span>
-          </div>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Our SEO Strategy &amp;{' '}
-            <span className="italic text-frame-accent">Consulting Services</span>
+            Our SEO Strategy &amp; Consulting Services.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Strategic work covers several distinct needs, depending on where a business actually stands.
@@ -143,46 +152,68 @@ export default function Offerings() {
 
         {/* 5 Core Strategy Offerings Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((item, index) => (
-            <div
-              key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] md:p-8"
-            >
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                  Offering // 0{index + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
-                  {item.body}
-                </p>
+          {services.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      Offering 0{index + 1}
+                    </span>
+                  </div>
 
-                <div className="mt-5 border-t border-white/[0.06] pt-4">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block mb-2.5">
-                    What We Do:
-                  </span>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-300">
-                    {item.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                        <span className="leading-snug">
-                          <strong className="text-white font-medium">{pt.heading}:</strong> {pt.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.body}
+                  </p>
+
+                  <div className="mt-5 border-t border-white/[0.06] pt-4">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block mb-2.5">
+                      What We Do:
+                    </span>
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-300">
+                      {item.points.map((pt, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">
+                            <strong className="text-white font-medium">{pt.heading}:</strong> {pt.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Modality B Nuxt Module Telemetry Footer */}
+                <div className="mt-6 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] text-zinc-400 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 shrink-0 text-zinc-400" />
+                      <span>{item.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 shrink-0 text-zinc-400" />
+                      <span>{item.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 shrink-0 text-purple-600" />
+                      <span>{item.score}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
+                    <span>&gt;_</span>
+                  </div>
                 </div>
               </div>
-
-              <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-3.5 text-xs text-zinc-400">
-                  <p className="leading-relaxed">{item.note}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

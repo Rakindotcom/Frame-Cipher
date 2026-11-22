@@ -99,8 +99,8 @@ const ownershipPoints = [
 function MatrixCell({ val, isHighlighted = false }) {
   if (val === true || val === 'Included' || val === 'Yes' || val === '✓') {
     return (
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/15 text-frame-accent">
-        <Check className="h-3 w-3 stroke-[2.5]" />
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
       </span>
     )
   }
@@ -119,11 +119,11 @@ function MatrixCell({ val, isHighlighted = false }) {
       const detail = trimmed.replace(/^[✓Included\s]+/, '').trim()
       return (
         <div className="inline-flex items-center gap-2">
-          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/15 text-frame-accent">
-            <Check className="h-3 w-3 stroke-[2.5]" />
+          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <Check className="h-3.5 w-3.5 stroke-[2.5]" />
           </span>
           {detail && (
-            <span className={isHighlighted ? "text-xs font-medium text-frame-accent" : "text-xs text-zinc-300"}>
+            <span className={isHighlighted ? "text-xs font-medium text-purple-400" : "text-xs text-zinc-300"}>
               {detail}
             </span>
           )}
@@ -139,40 +139,46 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Centered Section Header Block */}
+        {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            E-commerce Website{' '}
-            <span className="italic text-frame-accent">Development Pricing.</span>
+            E-commerce Website Development Pricing.
           </h2>
 
-          <p className="text-base text-zinc-300 sm:text-lg">
+          <p className="text-base text-zinc-300 sm:text-lg font-normal leading-relaxed">
             Ecommerce website development is custom-quoted based on the size and complexity of your store. Choose from a focused Starter Store for new merchants, a Growth Store for expanding businesses, or an Enterprise Store Build for established retailers with more complex catalogs and integrations. Pricing depends on factors such as product count, platform, payment methods, logistics integrations, custom functionality, and business requirements.
           </p>
         </div>
 
-        {/* 3 Package Cards Grid */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 mb-16">
+        {/* Nuxt Modality B: 3 Package Cards Grid */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-16">
           {packages.map((pkg, idx) => (
             <div
               key={idx}
-              className={`flex flex-col justify-between rounded-xl p-7 transition-colors duration-200 sm:p-8 ${
+              className={`relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all duration-300 sm:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
                 pkg.featured
-                  ? 'border border-frame-accent/40 bg-[#15121e] shadow-[0_0_40px_rgba(168,85,247,0.12)]'
-                  : 'border border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                  ? 'border border-purple-600/60 bg-[#121214] shadow-[0_0_50px_rgba(147,51,234,0.15)] hover:border-purple-500'
+                  : 'border border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B]'
               }`}
             >
               <div>
-                <h3 className="font-heading text-2xl font-medium tracking-tight text-white sm:text-3xl">
-                  {pkg.name}
-                </h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    {pkg.name}
+                  </h3>
+                  {pkg.featured && (
+                    <span className="rounded-full border border-purple-600/40 bg-purple-600/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-400">
+                      Popular
+                    </span>
+                  )}
+                </div>
 
-                <p className="mt-2 text-xs text-zinc-400 leading-relaxed sm:text-sm">
+                <p className="mt-2 text-xs text-zinc-400 leading-relaxed sm:text-sm font-normal">
                   {pkg.for}
                 </p>
 
                 <div className="mt-6 border-y border-white/[0.08] py-5">
-                  <div className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-white">
+                  <div className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-white tabular-nums">
                     {pkg.price}
                   </div>
                   <div className="mt-3 space-y-1.5 font-mono text-xs text-zinc-400">
@@ -183,16 +189,14 @@ export default function Pricing() {
                 </div>
 
                 <div className="mt-6 space-y-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold">
                     What&apos;s Included:
                   </span>
                   <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-300">
                     {pkg.features.map((feature, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2.5">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/10 text-frame-accent mt-0.5">
-                          <Check className="h-3 w-3 stroke-[2.5]" />
-                        </span>
-                        <span>{feature}</span>
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <span className="leading-snug">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -215,7 +219,7 @@ export default function Pricing() {
         {/* Comparison Matrix Table */}
         <div className="mb-16">
           <div className="mb-6">
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Package Feature Comparison
             </h3>
             <p className="text-sm text-zinc-400 mt-1">
@@ -223,13 +227,13 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214] scrollbar-none">
+          <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#121214] scrollbar-none">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-white/[0.08] bg-white/[0.02] text-zinc-400 font-mono text-xs uppercase tracking-wider">
                   <th className="p-4 sm:p-5">Feature</th>
                   <th className="p-4 sm:p-5">Starter</th>
-                  <th className="p-4 sm:p-5 text-frame-accent">Growth (Featured)</th>
+                  <th className="p-4 sm:p-5 text-purple-400 font-semibold">Growth (Featured)</th>
                   <th className="p-4 sm:p-5">Enterprise</th>
                 </tr>
               </thead>
@@ -242,7 +246,7 @@ export default function Pricing() {
                     <td className="p-4 sm:p-5">
                       <MatrixCell val={row.starter} />
                     </td>
-                    <td className="p-4 sm:p-5 bg-purple-500/[0.03]">
+                    <td className="p-4 sm:p-5 bg-purple-950/20">
                       <MatrixCell val={row.growth} isHighlighted />
                     </td>
                     <td className="p-4 sm:p-5">
@@ -258,7 +262,7 @@ export default function Pricing() {
         {/* Timeline & Scope Breakdown */}
         <div className="mb-16">
           <div className="mb-6">
-            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Estimated Delivery Timelines
             </h3>
             <p className="text-sm text-zinc-400 mt-1">
@@ -266,7 +270,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
+          <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#121214]">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-white/[0.08] bg-white/[0.02] text-zinc-400 font-mono text-xs uppercase tracking-wider">
@@ -279,7 +283,7 @@ export default function Pricing() {
                 {timelineTable.map((t, tIdx) => (
                   <tr key={tIdx} className="hover:bg-white/[0.02] transition-colors">
                     <td className="p-4 sm:p-5 font-medium text-white">{t.package}</td>
-                    <td className="p-4 sm:p-5 font-mono text-frame-accent">{t.timeline}</td>
+                    <td className="p-4 sm:p-5 font-mono text-purple-400 font-semibold tabular-nums">{t.timeline}</td>
                     <td className="p-4 sm:p-5 text-zinc-300">{t.scope}</td>
                   </tr>
                 ))}
@@ -289,21 +293,19 @@ export default function Pricing() {
         </div>
 
         {/* Ownership & Handover Standard Card */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white mb-2">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10">
+          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white mb-2">
             What You Own After Delivery
           </h3>
-          <p className="text-sm text-zinc-400 mb-6 max-w-3xl">
+          <p className="text-sm text-zinc-400 mb-6 max-w-3xl leading-relaxed">
             Upon project completion and final payment, you retain full ownership and control of your ecommerce store assets.
           </p>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ownershipPoints.map((point, oIdx) => (
               <div key={oIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/10 text-frame-accent mt-0.5">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                </span>
-                <span>{point}</span>
+                <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                <span className="leading-snug">{point}</span>
               </div>
             ))}
           </div>

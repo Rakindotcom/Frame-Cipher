@@ -13,6 +13,10 @@ export default function Hero({ service }) {
 
   return (
     <div className="relative isolate bg-[#09090B] text-white">
+      {/* Background Cyber-Luxury Ambient Glow & Grid Overlay */}
+      <div className="absolute inset-0 fc-grid-pattern opacity-40 pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-purple-600/15 via-blue-500/10 to-transparent blur-3xl pointer-events-none" />
+
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden border-b border-white/[0.08] px-4 pt-28 pb-16 sm:px-6 md:px-8 md:pt-32 md:pb-24">
         <div className="mx-auto max-w-7xl">
@@ -33,26 +37,27 @@ export default function Hero({ service }) {
               SEO
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" />
-            <span className="shrink-0 whitespace-nowrap text-frame-accent">AI Search Optimization</span>
+            <span className="shrink-0 whitespace-nowrap text-purple-600">AI Search Optimization</span>
           </nav>
 
           {/* Grid Layout: Left Content, Right Visual */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column (5 cols) */}
+            {/* Left Column (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  AEO &amp; GEO Strategy // Citations &amp; Entities
-                </span>
+              {/* Modality A CLI Command Pill */}
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-xs font-mono text-zinc-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600 animate-pulse" />
+                  <span className="text-purple-600 font-semibold">fc</span>
+                  <span className="text-zinc-500">//</span>
+                  <span>aeo --target=llm-citations --engine=claude-gemini-gpt</span>
+                </div>
               </div>
 
               {/* Display H1 */}
               <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Best AI Search{' '}
-                <span className="italic text-frame-accent">Optimization Service</span>{' '}
-                in Bangladesh
+                Best AI Search Optimization Service{' '}
+                <span className="block text-purple-600">in Bangladesh.</span>
               </h1>
 
               {/* Subtitle / Lead Paragraph */}
@@ -63,15 +68,15 @@ export default function Hero({ service }) {
               {/* Trust Indicators */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent" />
+                  <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0" />
                   <span>ChatGPT, Gemini &amp; Perplexity Citations</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-frame-accent" />
+                  <Zap className="h-4 w-4 text-purple-600 shrink-0" />
                   <span>Knowledge Graph &amp; Entity Clarity</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-frame-accent" />
+                  <ShieldCheck className="h-4 w-4 text-purple-600 shrink-0" />
                   <span>Google AI Overview Positioning</span>
                 </div>
               </div>
@@ -87,7 +92,7 @@ export default function Hero({ service }) {
               </div>
             </div>
 
-            {/* Right Column (7 cols) with Interactive AI Search Visual */}
+            {/* Right Column (6 cols) with Interactive AI Search Visual */}
             <div className="lg:col-span-6 flex justify-center w-full">
               <AiSearchVisual />
             </div>

@@ -23,29 +23,25 @@ const coreAreas = [
 
 export default function Overview() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Core Strategy // Discovery to Conversion
-            </span>
-          </div>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Core Strategy
+          </span>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Local SEO Built for Maps,{' '}
-            <span className="italic text-frame-accent">Search Visibility,</span> and Local Customers
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Local SEO Built for Maps, Search Visibility, and Local Customers.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             Local customers often search with a specific place, area, or service in mind—whether it is a restaurant nearby, a clinic in their city, a repair service in their area, or a company serving their neighborhood.
           </p>
         </div>
 
         {/* Narrative & Cards Grid */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7 space-y-5 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             <p>
               Your business needs to appear right where those high-intent local searches happen. We do not treat your Google Business Profile and website as separate marketing channels. We connect the relevant local signals so your business presents consistent, verified information across every layer of Google Search and Maps.
@@ -56,25 +52,19 @@ export default function Overview() {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-              Three Connected Pillars
-            </span>
-
             {coreAreas.map((area, idx) => {
               const Icon = area.icon
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-white/[0.08] bg-[#121214] p-5 flex items-start gap-4 hover:border-white/20 transition-colors"
+                  className="group relative flex items-start gap-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-frame-accent/15 text-frame-accent border border-frame-accent/30">
-                    <Icon className="h-5 w-5" />
-                  </div>
+                  <Icon className="h-7 w-7 text-purple-600 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
                   <div>
-                    <h3 className="font-heading text-base sm:text-lg font-medium text-white">
+                    <h3 className="font-heading text-lg font-medium text-white">
                       {area.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed">
                       {area.desc}
                     </p>
                   </div>

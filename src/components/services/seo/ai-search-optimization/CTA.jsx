@@ -8,23 +8,15 @@ export default function CTA() {
   return (
     <section className="relative isolate border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24 md:py-28 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12 md:p-16 relative overflow-hidden">
-          {/* Subtle Accent Glow */}
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-frame-accent/10 blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12 md:p-16 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          {/* Subtle Ambient Accent Glow */}
+          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#18181B] px-3.5 py-1 text-xs text-zinc-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent animate-pulse" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  Next Move // Discovery Call
-                </span>
-              </div>
-
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.98] tracking-tight text-white">
-                Become a More Visible{' '}
-                <span className="italic text-frame-accent">Source</span> in AI Search
+                Become a More Visible Source in AI Search.
               </h2>
 
               <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -42,15 +34,15 @@ export default function CTA() {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-mono text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                   <span>Audit-Backed Roadmap</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-frame-accent" />
+                  <Zap className="h-4 w-4 text-purple-600" />
                   <span>Zero Black-Hat Risk</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-frame-accent" />
+                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
                   <span>Evidence-Based Reporting</span>
                 </div>
               </div>

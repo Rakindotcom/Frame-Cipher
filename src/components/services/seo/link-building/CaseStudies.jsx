@@ -6,14 +6,9 @@ import SeoCaseStudiesSection from '../SeoCaseStudiesSection'
 export default function CaseStudies() {
   return (
     <SeoCaseStudiesSection
-      title={
-        <>
-          Off-Page SEO &amp; Authority{' '}
-          <span className="italic text-frame-accent">Case Studies.</span>
-        </>
-      }
-      subtitle="Editorial outreach, digital PR, and authoritative backlink acquisition that built over 3.1K natural backlinks without link schemes or private networks."
-      eyebrow="Link Building Portfolio // Editorial Authority"
+      title="Off-Page SEO & Authority Case Studies."
+      subtitle="Editorial outreach, digital PR, and authoritative backlink acquisition that built natural backlinks without link schemes or private networks."
+      eyebrow="Link Building Portfolio"
       slugs={['border-locksmiths-local-seo', 'pixc-retouch-global-seo']}
     />
   )

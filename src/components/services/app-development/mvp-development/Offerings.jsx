@@ -238,11 +238,6 @@ export default function Offerings() {
                     </ul>
                   </div>
                 </div>
-
-                {/* Sub-footer Note */}
-                <div className="mt-6 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400 font-sans">
-                  {service.footer}
-                </div>
               </div>
             )
           })}

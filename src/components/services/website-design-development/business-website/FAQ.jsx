@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 
 const allBusinessFaqs = [
   {
@@ -105,44 +105,44 @@ export default function FAQ({ service }) {
 
         {/* Centered Header Block */}
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
+          {/* H2 Complete Solid White Rule (Directive 3) */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
-          <p className="text-base text-zinc-400 sm:text-lg">
+          <p className="text-base text-zinc-300 sm:text-lg font-normal leading-relaxed">
             Common questions about our delivery process, technical standards, and engagement models.
           </p>
         </div>
 
         {/* Centered Accordion Column */}
-        <div className="mx-auto max-w-4xl space-y-3">
+        <div className="mx-auto max-w-4xl space-y-4">
           {faqList.map((faq, index) => {
             const isOpen = openIndex === index
             return (
               <div
                 key={index}
-                className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.14]"
+                className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-200 hover:border-white/[0.16] hover:bg-[#18181B] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
+                  className="flex w-full items-center justify-between gap-4 p-6 sm:p-7 text-left"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-base sm:text-lg font-medium uppercase tracking-tight text-white">
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
                     {faq.question}
                   </h3>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-200">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 group-hover:text-white transition-colors">
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-frame-accent" />
+                      <ChevronUp className="h-4 w-4 text-purple-600" />
                     ) : (
                       <ChevronDown className="h-4 w-4" />
                     )}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] px-5 pb-6 pt-4 sm:px-6 sm:pb-8">
-                    <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
+                  <div className="border-t border-white/[0.06] px-6 pb-6 pt-4 sm:px-7 sm:pb-7">
+                    <p className="text-sm leading-relaxed text-zinc-300 sm:text-base font-normal whitespace-pre-line">
                       {faq.answer}
                     </p>
                   </div>

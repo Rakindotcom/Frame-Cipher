@@ -4,19 +4,14 @@ export default function CTA() {
   return (
     <section className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] sm:p-10 md:p-16">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[1.1px] text-frame-accent">
-            Next move · Strategy &amp; Execution
-          </p>
-
+        <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] sm:p-12 md:p-16 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
           {/* Heading beside oversized directional arrow (HomeCTA layout) */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            {/* H2 Complete Solid White Rule (Directive 3) */}
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
               Start Your Business{' '}
               <br />
-              <span className="italic text-frame-accent">
-                Website Project.
-              </span>
+              Website Project.
             </h2>
             <span
               aria-hidden="true"
@@ -32,7 +27,7 @@ export default function CTA() {
               Tell us about your business, current website, goals, preferred platform, integrations, budget, and timeline. We&apos;ll review your requirements and recommend a practical approach for your business before development begins.
             </p>
             <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-              <PosterButton href="/contact">
+              <PosterButton href="/contact" variant="accent">
                 Request a Free Consultation
               </PosterButton>
               <PosterButton href="/contact" variant="outline">

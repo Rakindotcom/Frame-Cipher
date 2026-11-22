@@ -85,14 +85,30 @@ const packages = [
       'Handover documentation',
     ],
   },
+  {
+    name: 'Tailored Project Scope',
+    price: 'Indicative & Scoped',
+    timeline: 'Scoped prior to build',
+    ctaLabel: 'Get a Custom Quote',
+    description: 'Pricing is indicative rather than fixed. Final pricing is based on the project scope and requirements confirmed before development begins.',
+    featured: false,
+    features: [
+      'Confirmed website type & page count',
+      'Theme & editorial workflow planning',
+      'Custom plugin & integration scoping',
+      'Content & migration volume assessment',
+      'Clear fixed-scope proposal before build',
+      'Full handover & training terms defined',
+    ],
+  },
 ]
 
 const timelines = [
-  { type: 'Blog / Portfolio', time: '1 to 2 weeks' },
-  { type: 'Business Website', time: '2 to 3 weeks' },
-  { type: 'E-commerce Store', time: '4 to 6 weeks' },
-  { type: 'Membership / Directory Site', time: '5 to 8 weeks' },
-  { type: 'Migration / Complex Custom Build', time: '5 to 10+ weeks' },
+  { type: 'Blog / Portfolio', scope: 'Content volume, category structure, and custom design', time: '1 to 2 weeks' },
+  { type: 'Business Website', scope: 'Page count, custom functionality, and integrations', time: '2 to 3 weeks' },
+  { type: 'E-commerce Store', scope: 'Product count, payment gateways, and inventory requirements', time: '4 to 6 weeks' },
+  { type: 'Membership / Directory Site', scope: 'User accounts, subscriptions, access rules, and custom functionality', time: '5 to 8 weeks' },
+  { type: 'Migration / Complex Custom Build', scope: 'Content volume, migration complexity, integrations, and custom development', time: '5 to 10+ weeks' },
 ]
 
 const ownershipDeliverables = [
@@ -124,8 +140,7 @@ export default function Pricing() {
           {/* Left-Aligned Header Block */}
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              WordPress Development{' '}
-              <span className="italic text-frame-accent">Pricing.</span>
+              WordPress Development Pricing.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -133,31 +148,30 @@ export default function Pricing() {
             </p>
           </div>
 
-          {/* PACKAGE CARDS */}
+          {/* PACKAGE CARDS - Modality B (6 symmetrical cards: 3x2 lg / 2x3 md) */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {packages.map((pkg, i) => (
               <div
                 key={i}
-                className={`flex flex-col justify-between rounded-xl border p-7 md:p-8 transition-colors duration-200 ${
-                  pkg.featured
-                    ? 'border-frame-accent/40 bg-[#14121a] ring-1 ring-frame-accent/30'
-                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
-                }`}
+                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 md:p-8 transition-colors duration-200 hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${pkg.featured
+                  ? 'border-purple-600/50 bg-[#121214] ring-1 ring-purple-600/30 hover:border-purple-600/70'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  }`}
               >
                 <div>
                   {pkg.featured && (
-                    <span className="mb-3 inline-block font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                    <span className="mb-3 inline-block font-mono text-[10px] uppercase tracking-wider text-purple-600 font-semibold">
                       Most Popular
                     </span>
                   )}
                   <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
                     {pkg.name}
                   </h3>
-                  <div className="mt-4 font-heading text-2xl md:text-3xl font-medium text-white">
+                  <div className="mt-4 font-heading text-2xl md:text-3xl font-medium text-white tabular-nums">
                     {pkg.price}
                   </div>
                   {pkg.timeline && (
-                    <p className="mt-1 font-mono text-xs uppercase tracking-wider text-frame-accent">
+                    <p className="mt-1 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold tabular-nums">
                       Typical Delivery: {pkg.timeline}
                     </p>
                   )}
@@ -170,9 +184,7 @@ export default function Pricing() {
                     <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-zinc-300">
                       {pkg.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2.5">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/10 text-frame-accent mt-0.5">
-                            <Check className="h-3 w-3 stroke-[2.5]" />
-                          </span>
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                           <span className="leading-relaxed">{feat}</span>
                         </li>
                       ))}
@@ -183,25 +195,14 @@ export default function Pricing() {
                 <div className="mt-8 pt-4 border-t border-white/[0.08]">
                   <PosterButton
                     href="/contact"
-                    variant={pkg.featured || pkg.price === 'Custom Quote' ? 'accent' : 'outline'}
+                    variant={pkg.featured ? 'accent' : 'outline'}
                     className="w-full"
                   >
-                    {pkg.price === 'Custom Quote' ? 'Get a Custom Quote' : 'Request Quote'}
+                    {pkg.ctaLabel || (pkg.price === 'Custom Quote' ? 'Get a Custom Quote' : 'Request Quote')}
                   </PosterButton>
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-            <p className="text-sm sm:text-base leading-relaxed text-zinc-300 max-w-2xl">
-              Pricing is indicative rather than fixed. Final pricing is based on the project scope and requirements confirmed before development begins.
-            </p>
-            <div className="shrink-0">
-              <PosterButton href="/contact" variant="outline">
-                Get a Custom Quote
-              </PosterButton>
-            </div>
           </div>
         </div>
       </section>
@@ -211,8 +212,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              WordPress Development{' '}
-              <span className="italic text-frame-accent">Timeline.</span>
+              WordPress Development Timeline.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -220,34 +220,43 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {timelines.map((row, idx) => (
-              <div
-                key={idx}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
-              >
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                    Timeline 0{idx + 1}
-                  </span>
-                  <h3 className="mt-2 font-heading text-base font-medium tracking-tight text-white">
-                    {row.type}
-                  </h3>
-                </div>
-                <p className="mt-6 pt-4 border-t border-white/[0.08] font-mono text-sm uppercase tracking-wider text-frame-accent font-medium">
-                  {row.time}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 border-l-2 border-l-frame-accent">
-            <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-              Projects can move faster when content, brand assets, technical access, and required integrations are ready before development begins. Additional revisions, delayed approvals, custom functionality, or migration issues may extend the timeline.
-            </p>
-            <p className="mt-3 text-sm text-white font-medium">
-              The final delivery schedule is confirmed after reviewing the complete project scope.
-            </p>
+          {/* Architectural Data Ledger Table (§6 Modality G) */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="overflow-x-auto scrollbar-none">
+              <table className="w-full min-w-[600px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] bg-[#18181B]/50">
+                    <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold w-1/3">
+                      Project Type
+                    </th>
+                    <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-zinc-300 font-semibold w-5/12">
+                      Primary Scope Drivers
+                    </th>
+                    <th className="p-4 md:p-5 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold w-1/4 bg-purple-600/[0.04]">
+                      Estimated Timeline
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-xs md:text-sm">
+                  {timelines.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-[#18181B]/60 transition-colors duration-200">
+                      <td className="p-4 md:p-5 font-medium text-white">
+                        <span className="font-mono text-xs text-zinc-500 mr-3 tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        {row.type}
+                      </td>
+                      <td className="p-4 md:p-5 text-zinc-300">
+                        {row.scope}
+                      </td>
+                      <td className="p-4 md:p-5 font-mono text-purple-600 font-semibold tabular-nums bg-purple-600/[0.04]">
+                        {row.time}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -257,8 +266,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Website Ownership,{' '}
-              <span className="italic text-frame-accent">Editorial Handover &amp; Training.</span>
+              Website Ownership, Editorial Handover &amp; Training.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -266,20 +274,18 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <p className="text-sm sm:text-base text-zinc-300 mb-6">
               The project agreement defines ownership, access, deliverables, and handover terms. Depending on the platform and project scope, this may include:
             </p>
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ownershipDeliverables.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-[#09090B] p-4">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/10 text-frame-accent mt-0.5">
-                    <Check className="h-3 w-3 stroke-[2.5]" />
-                  </span>
-                  <span className="text-xs sm:text-sm text-zinc-200 leading-relaxed">{item}</span>
-                </div>
+                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <div className="mt-8 space-y-4 border-t border-white/[0.08] pt-6 text-sm leading-relaxed text-zinc-300">
               <p>
@@ -298,8 +304,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 max-w-3xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Post-Launch WordPress{' '}
-              <span className="italic text-frame-accent">Support &amp; Maintenance.</span>
+              Post-Launch WordPress Support &amp; Maintenance.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -307,27 +312,22 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:-top-px before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <p className="text-sm sm:text-base text-zinc-300 mb-6">
               Development projects include the launch support and handover defined in the project agreement. Ongoing maintenance can be provided separately and may include:
             </p>
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {maintenanceItems.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-[#09090B] p-4">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-frame-accent/30 bg-frame-accent/10 text-frame-accent mt-0.5">
-                    <Check className="h-3 w-3 stroke-[2.5]" />
-                  </span>
-                  <span className="text-xs sm:text-sm text-zinc-200 leading-relaxed">{item}</span>
-                </div>
+                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <div className="mt-8 space-y-4 border-t border-white/[0.08] pt-6 text-sm leading-relaxed text-zinc-300">
               <p>
                 Ongoing maintenance, new features, and larger changes are handled according to a separate maintenance scope.
-              </p>
-              <p className="text-xs italic text-zinc-400">
-                WordPress security and performance also depend on hosting, third-party plugins, future updates, and ongoing management. No website can be guaranteed immune to every future security or compatibility issue.
               </p>
             </div>
           </div>

@@ -19,22 +19,15 @@ export default function Timeline() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header - Pure Unobstructed Heading */}
         <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Realistic Delivery Cadence
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             How Long Does{' '}
-            <span className="italic text-frame-accent">Link Building Take?</span>
+            <span className="text-purple-600">Link Building Take?</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-            Off-page SEO is usually an ongoing process because the main work depends on research, publisher response, content development, editorial review, and live publication.
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+            Off-page SEO is an ongoing engineering process because the core work depends on research, publisher response, content development, editorial review, and live publication.
           </p>
         </div>
 
@@ -42,9 +35,9 @@ export default function Timeline() {
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Narrative & Cadence Cards (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div className="flex items-center gap-3 pb-3 border-b border-white/[0.06]">
-                <Clock className="h-5 w-5 text-frame-accent" />
+                <Clock className="h-5 w-5 text-purple-400" />
                 <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
                   Initial Audit: 1 Week Delivery
                 </h3>
@@ -54,7 +47,7 @@ export default function Timeline() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div className="flex items-center gap-3 pb-3 border-b border-white/[0.06]">
                 <Calendar className="h-5 w-5 text-emerald-400" />
                 <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
@@ -65,15 +58,15 @@ export default function Timeline() {
                 A campaign may produce placements at varying cadences rather than all at once. Some editors respond within days, while high-tier trade publications require weeks of revision and editorial scheduling.
               </p>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Search performance also takes time to evaluate as Google discovers, recrawls, and recalculates PageRank across referencing domains. For that reason, we do not promise fixed ranking improvements after arbitrary date thresholds.
+                Search performance develops as Google discovers, recrawls, and recalculates PageRank across referencing domains. Instead of artificial rank promises, our workflow prioritizes verified indexation velocity, steady domain acquisition, and transparent rank tracking throughout every sprint.
               </p>
             </div>
           </div>
 
           {/* Timeline Factors List (5 cols) */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-            <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-              Velocity Variables
+          <div className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <span className="font-mono text-xs uppercase tracking-widest text-purple-400">
+              VELOCITY_VARIABLES
             </span>
             <h3 className="mt-2 font-heading text-xl font-medium text-white">
               Campaign timelines vary based on:
@@ -82,7 +75,7 @@ export default function Timeline() {
             <ul className="mt-6 space-y-3">
               {timelineFactors.map((factor, index) => (
                 <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-600 mt-0.5" />
                   <span>{factor}</span>
                 </li>
               ))}

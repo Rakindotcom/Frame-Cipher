@@ -46,7 +46,7 @@ export default function SeoKeywordResearchService({ service }) {
                   <span className="mx-6 text-2xl sm:text-4xl md:text-5xl font-medium uppercase tracking-tight text-white">
                     {phrase}
                   </span>
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-frame-accent" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-purple-600" />
                 </div>
               ))}
             </div>

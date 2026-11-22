@@ -50,32 +50,24 @@ export default function WhyChoose() {
           {/* Sticky Left Column (5 cols) */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  The Framecipher Standard // In-House Synergy
-                </span>
-              </div>
-
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-                Why Choose Framecipher{' '}
-                <span className="italic text-frame-accent">for Technical</span> SEO
+                Why Choose Framecipher for Technical SEO
               </h2>
 
               <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
                 Technical SEO works best when strategy, content, design, and development operate as one in-house team instead of separate handoffs.
               </p>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-frame-accent">
-                  <ShieldCheck className="h-4 w-4" />
+              <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-400">
+                  <ShieldCheck className="h-4 w-4 text-purple-600" aria-hidden="true" />
                   <span>Integrated Engineering SLA</span>
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Direct code implementation by developers who understand SEO architecture. Zero external agency ping-pong.
                 </p>
                 <div className="pt-2">
-                  <PosterButton href="/contact">
+                  <PosterButton href="/contact" variant="primary">
                     Get Free Consultation &rarr;
                   </PosterButton>
                 </div>
@@ -90,23 +82,25 @@ export default function WhyChoose() {
               return (
                 <div
                   key={reason.num}
-                  className="group py-8 transition-colors duration-200 hover:bg-white/[0.02] px-2 sm:px-4"
+                  className="group py-8 transition-colors duration-200 hover:bg-[#121214] px-2 sm:px-4"
                 >
                   <div className="flex items-center justify-between pb-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-frame-accent/10 border border-frame-accent/20 text-frame-accent">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <span className="font-mono text-xs text-frame-accent uppercase tracking-wider">
+                      <Icon
+                        className="h-6 w-6 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-xs text-purple-400 uppercase tracking-wider">
                         Standard {reason.num}
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-zinc-500">
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
                       SYS_0{reason.num}
                     </span>
                   </div>
 
-                  <h3 className="mt-2 text-xl font-medium text-white transition-colors duration-200 group-hover:text-frame-accent">
+                  <h3 className="mt-2 text-xl font-medium text-white tracking-tight">
                     {reason.title}
                   </h3>
 

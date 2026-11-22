@@ -21,6 +21,7 @@ import FAQ from './FAQ'
 import GettingStarted from './GettingStarted'
 import CTA from './CTA'
 import ServiceSubServices from '../ServiceSubServices'
+import { TypeMarquee } from '../../Kinetic'
 
 const marqueeItems = [
   'Technical SEO',
@@ -38,27 +39,8 @@ export default function SeoService({ service }) {
       {/* 01: Canonical Hero with Search Animation */}
       <Hero service={service} />
 
-      {/* 02: Canonical Marquee Ticker (§5.2 Standard) */}
-      <div className="relative w-full overflow-hidden border-y border-white/[0.08] bg-[#09090B] py-5 sm:py-6">
-        <p className="sr-only">Core SEO capabilities and performance benchmarks</p>
-        <div
-          aria-hidden="true"
-          className="flex w-max items-center kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]"
-        >
-          {[0, 1].map((copyIndex) => (
-            <div key={copyIndex} className="flex shrink-0 items-center">
-              {marqueeItems.map((phrase, pIdx) => (
-                <div key={pIdx} className="flex items-center">
-                  <span className="mx-6 text-2xl sm:text-4xl md:text-5xl font-medium uppercase tracking-tight text-white">
-                    {phrase}
-                  </span>
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-frame-accent" />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* 02: Canonical Kinetic Marquee Ticker */}
+      <TypeMarquee items={marqueeItems} slow />
 
       {/* 03: Overview & Strategic Approach */}
       <Overview />

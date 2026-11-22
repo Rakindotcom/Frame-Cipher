@@ -8,13 +8,8 @@ export default function Overview() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Readiness Strategy // Before You Apply</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            Prepare Your Website for a{' '}
-            <span className="italic text-frame-accent">Successful AdSense Review</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            Prepare Your Website for a Successful AdSense Review.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             AdSense approval is not about finding a secret article count or using a shortcut. Google expects sites to provide useful, original content, offer a good user experience, comply with its policies, and meet its eligibility requirements.
@@ -25,7 +20,7 @@ export default function Overview() {
         </div>
 
         {/* Editorial Callout */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 border-l-4 border-l-frame-accent">
+        <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 border-l-4 border-l-purple-600 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
           <p className="text-base sm:text-lg font-medium leading-relaxed text-white">
             You get a site-specific preparation process instead of a generic checklist copied from outdated AdSense advice.
           </p>

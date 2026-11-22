@@ -1,36 +1,48 @@
+'use client'
+
+import React from 'react'
+import { Search, FileText, Network, Code, Gauge, ArrowRightLeft, BarChart3 } from 'lucide-react'
+
 const seoFeatures = [
   {
     tag: 'SEO 01',
+    icon: Search,
     title: 'Search-Friendly Site Architecture',
     description: 'Organize pages, categories, navigation, and internal links so users and search engines can understand the relationship between important content.',
   },
   {
     tag: 'SEO 02',
+    icon: FileText,
     title: 'Metadata & Heading Structure',
     description: 'Configure relevant title tags, meta descriptions, headings, and indexation settings based on the agreed project scope.',
   },
   {
     tag: 'SEO 03',
+    icon: Network,
     title: 'XML Sitemap & Indexation',
     description: 'Review sitemap generation, indexation controls, canonical URLs, and other technical foundations that help search engines crawl the site effectively.',
   },
   {
     tag: 'SEO 04',
+    icon: Code,
     title: 'Schema Markup',
     description: 'Implement relevant structured data where appropriate for businesses, articles, products, services, organizations, or other supported content types.',
   },
   {
     tag: 'SEO 05',
+    icon: Gauge,
     title: 'Image & Performance Optimization',
     description: 'Optimize media, page structure, scripts, and other performance factors that affect usability and search experience.',
   },
   {
     tag: 'SEO 06',
+    icon: ArrowRightLeft,
     title: 'Redirects & SEO Preservation',
     description: 'For redesigns and migrations, review old URLs and implement appropriate redirects where needed to help preserve existing search value.',
   },
   {
     tag: 'SEO 07',
+    icon: BarChart3,
     title: 'Search Console & Analytics',
     description: 'Set up or connect relevant Google tools where included in the project scope so the site can be monitored after launch.',
   },
@@ -43,8 +55,7 @@ export default function SeoReady() {
         {/* Left-Aligned Header Block */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            SEO-Ready WordPress{' '}
-            <span className="italic text-frame-accent">Development.</span>
+            SEO-Ready WordPress Development.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -52,33 +63,40 @@ export default function SeoReady() {
           </p>
         </div>
 
-        {/* 3-Column Grid of SEO Features */}
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-          {seoFeatures.map((seo, idx) => (
-            <div
-              key={idx}
-              className="group relative flex flex-col justify-between bg-[#0f1011] p-7 sm:p-8 transition-colors duration-200 hover:bg-[#141516]"
-            >
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  {seo.tag}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-medium tracking-tight text-white">
-                  {seo.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                  {seo.description}
-                </p>
+        {/* Modality E: Editorial Divided Rows with Hairlines */}
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {seoFeatures.map((seo, idx) => {
+            const Icon = seo.icon
+            const indexLabel = String(idx + 1).padStart(2, '0')
+            return (
+              <div
+                key={idx}
+                className="group py-8 transition-colors duration-200 hover:bg-white/[0.02]"
+              >
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center md:gap-8">
+                  {/* Col 1-2: Bare Icon + Monospace Index */}
+                  <div className="md:col-span-2 flex items-center gap-4">
+                    <Icon className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {indexLabel}
+                    </span>
+                  </div>
+                  {/* Col 3-6: Headline */}
+                  <div className="md:col-span-4">
+                    <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
+                      {seo.title}
+                    </h3>
+                  </div>
+                  {/* Col 7-12: Description */}
+                  <div className="md:col-span-6">
+                    <p className="text-sm leading-relaxed text-zinc-300 sm:text-base font-normal">
+                      {seo.description}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Context Callout */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 border-l-2 border-l-frame-accent">
-          <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-            A WordPress website built with SEO-ready foundations does not guarantee rankings. Search visibility still depends on content, competition, authority, technical quality, and ongoing SEO work.
-          </p>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,12 +1,15 @@
 'use client'
 
 import React from 'react'
-import { Users2, ShieldCheck, Globe, Sparkles } from 'lucide-react'
+import { Users2, ShieldCheck, Globe, Sparkles, Download, Star, Activity } from 'lucide-react'
 
 const differences = [
   {
     step: '01',
     icon: Users2,
+    speed: 'In-House',
+    tag: 'Practitioners',
+    score: 'Zero Subcontract',
     title: 'One In-House Team',
     description:
       'Strategy advice comes directly from practitioners who also execute the work themselves—not junior account managers or abstract slide deck consultants disconnected from what implementation actually takes in code and content.',
@@ -14,6 +17,9 @@ const differences = [
   {
     step: '02',
     icon: ShieldCheck,
+    speed: 'Realistic',
+    tag: 'Pragmatic',
+    score: 'Resource-Fit',
     title: "Honest About What's Realistic",
     description:
       "We never hand over a theoretical playbook that assumes resources you've told us you don't have. Every roadmap is calibrated around your verified internal capacity, developer backlog, and realistic business timelines.",
@@ -21,6 +27,9 @@ const differences = [
   {
     step: '03',
     icon: Globe,
+    speed: 'Dual-Market',
+    tag: 'Global/Local',
+    score: '20+ Countries',
     title: 'Local & International Strategic Experience',
     description:
       'Headquartered in Dhaka with active client advisory footprints across Bangladesh, the US, UK, Australia, Canada, and the UAE. We understand both local Bangladeshi market economics and Tier-1 international competition.',
@@ -28,6 +37,9 @@ const differences = [
   {
     step: '04',
     icon: Sparkles,
+    speed: 'Objective',
+    tag: 'Consultative',
+    score: 'Zero Pressure',
     title: 'No Pressure Toward Full Execution',
     description:
       "Strategy is a genuine, standalone service here—never an aggressive top-of-funnel sales pitch designed to force you into an oversized execution retainer that your team never asked for or needed.",
@@ -40,15 +52,8 @@ export default function WhyDifferent() {
       <div className="mx-auto max-w-7xl">
         {/* Header Block */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              The Framecipher Difference
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Why We&apos;re <span className="italic text-frame-accent">Different</span>
+            Why We&apos;re Different for SEO Strategy.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -63,25 +68,44 @@ export default function WhyDifferent() {
             return (
               <div
                 key={diff.step}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518] md:p-8"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-frame-accent uppercase">
+                    <Icon className="h-7 w-7 text-purple-600" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Pillar {diff.step}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-zinc-300 transition-colors group-hover:border-frame-accent/30 group-hover:text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                  <h3 className="mt-5 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
                     {diff.title}
                   </h3>
 
-                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
                     {diff.description}
                   </p>
+                </div>
+
+                {/* Modality B Nuxt Module Telemetry Footer */}
+                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{diff.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{diff.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                      <span>{diff.score}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
+                    <span>&gt;_</span>
+                  </div>
                 </div>
               </div>
             )

@@ -1,17 +1,21 @@
 'use client'
 
 import React from 'react'
+import { Clock, Zap, ShieldAlert } from 'lucide-react'
 
 const supportTiers = [
   {
+    icon: Clock,
     tier: 'Standard Requests',
-    description: 'Routine content updates, small changes, maintenance tasks, and non-critical issues are handled according to the plan\'s normal support process.',
+    description: "Routine content updates, small changes, maintenance tasks, and non-critical issues are handled according to the plan's normal support process.",
   },
   {
+    icon: Zap,
     tier: 'Priority Issues',
     description: 'Problems affecting important website functionality, forms, integrations, or customer experiences receive higher priority where the selected plan provides it.',
   },
   {
+    icon: ShieldAlert,
     tier: 'Critical Incidents',
     description: 'Major downtime, critical checkout failures, serious security incidents, or other business-critical problems are handled through the emergency response process available under the applicable plan.',
   },
@@ -23,9 +27,12 @@ export default function SupportPriority() {
       <div className="mx-auto max-w-7xl">
         {/* Left-Aligned Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            SLA Structure
+          </span>
+
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Support Priority &amp;{' '}
-            <span className="italic text-frame-accent">Response Times.</span>
+            Support Priority &amp; Response Times.
           </h2>
 
           <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -33,33 +40,32 @@ export default function SupportPriority() {
           </p>
         </div>
 
-        {/* 3 Support Tiers Grid */}
+        {/* 3 Support Tiers Grid - Modality B Cards */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {supportTiers.map((tier, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:border-white/[0.14]"
-            >
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-xl font-medium text-white">
-                  {tier.tier}
-                </h3>
-                <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                  {tier.description}
-                </p>
+          {supportTiers.map((tier, idx) => {
+            const Icon = tier.icon
+            return (
+              <div
+                key={idx}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium text-white">
+                    {tier.tier}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {tier.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Support Agreement Callout */}
-        <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <p className="text-xs sm:text-sm font-normal text-zinc-400 italic">
-            Your maintenance agreement should state the actual response targets, support hours, emergency availability, and escalation process before the service begins.
-          </p>
+            )
+          })}
         </div>
       </div>
     </section>

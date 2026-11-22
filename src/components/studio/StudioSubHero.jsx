@@ -44,7 +44,6 @@ export default function StudioSubHero({ service }) {
       <SubHeroBreadcrumb service={service} />
       <PageHero
         eyebrow={service.eyebrow || 'In-House Studio Production'}
-        meta="Physical Soundstage / Matikata ECB Chattar, Dhaka"
         number="01"
         title={title}
         actions={

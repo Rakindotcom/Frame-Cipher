@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 
 const promptFaqs = [
   {
@@ -56,24 +56,25 @@ export default function FAQ() {
   }
 
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-4xl">
-        {/* Section Header */}
-        <div className="space-y-4 text-center max-w-2xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
+        {/* Strictly Centered Header Block */}
+        <div className="mb-14 text-center max-w-2xl mx-auto space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
             Clarity &amp; Answers // Direct Responses
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Frequently Asked Questions.
           </h2>
-          <p className="text-base font-normal leading-relaxed text-zinc-300">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             Clear, honest answers about our ecommerce SEO methodology, platform support, and commercial performance metrics.
           </p>
         </div>
 
         {/* 10 FAQs Accordion */}
-        <div className="mt-12 space-y-3">
+        <div className="space-y-3">
           {promptFaqs.map((faq, idx) => {
             const isOpen = openIndices.includes(idx)
             return (
@@ -88,35 +89,27 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-3.5 pr-4">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] text-frame-accent border border-white/[0.06] shrink-0 text-xs font-mono font-bold">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] text-purple-400 border border-white/[0.06] shrink-0 text-xs font-mono font-bold">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="font-heading text-base sm:text-lg font-semibold uppercase tracking-tight text-white">
+                    <h3 className="font-heading text-base sm:text-lg font-medium text-white">
                       {faq.question}
                     </h3>
                   </div>
 
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-zinc-300 shrink-0 group-hover:border-frame-accent/40 group-hover:text-frame-accent transition-colors">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-zinc-400 shrink-0 group-hover:border-purple-500/40 group-hover:text-purple-400 transition-colors">
                     {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] px-6 sm:px-7 pb-6 pt-4">
-                    <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                      {faq.answer}
-                    </p>
+                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0 border-t border-white/[0.06] text-sm text-zinc-300 leading-relaxed">
+                    <p className="mt-4">{faq.answer}</p>
                   </div>
                 )}
               </div>
             )
           })}
-        </div>
-
-        {/* Advisory Help Footer */}
-        <div className="mt-8 flex items-center justify-center gap-2 font-mono text-xs text-zinc-400">
-          <HelpCircle className="h-4 w-4 text-frame-accent" />
-          <span>Have a custom catalog or platform question? Talk directly with our technical team.</span>
         </div>
       </div>
     </section>

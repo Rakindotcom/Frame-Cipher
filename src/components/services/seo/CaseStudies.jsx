@@ -11,18 +11,10 @@ export default function CaseStudies() {
   return (
     <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header: Pure Unobstructed H2 */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Verified SEO Work // First-Party Evidence
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            SEO Case{' '}
-            <span className="italic text-frame-accent">Studies.</span>
+            SEO Case Studies.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">

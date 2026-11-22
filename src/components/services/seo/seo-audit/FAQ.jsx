@@ -67,17 +67,33 @@ export default function FAQ() {
     )
   }
 
+  // Schema.org FAQPage Structured Data (Section 12 & Modality H)
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: allAuditFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+      {/* Schema.org FAQPage JSON-LD Script */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+      />
+
       <div className="mx-auto max-w-4xl">
         {/* Section Header */}
         <div className="space-y-4 text-center max-w-2xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-            Clarity &amp; Answers // Direct Responses
-          </p>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
+            Frequently Asked Questions.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300">
             Clear, honest answers about our diagnostic process, scopes, timelines, tools, and guarantees.
@@ -91,25 +107,25 @@ export default function FAQ() {
             return (
               <div
                 key={idx}
-                className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/[0.14] overflow-hidden"
+                className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.14] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors focus:outline-none"
+                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors duration-200 focus:outline-none"
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-3.5 pr-4">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] text-frame-accent border border-white/[0.06] shrink-0 text-xs font-mono font-bold">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] text-purple-600 border border-white/[0.06] shrink-0 text-xs font-mono font-bold">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="font-heading text-base sm:text-lg font-semibold uppercase tracking-tight text-white">
+                    <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white">
                       {faq.question}
                     </h3>
                   </div>
 
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-zinc-300 shrink-0 group-hover:border-frame-accent/40 group-hover:text-frame-accent transition-colors">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 shrink-0 group-hover:border-purple-500/40 group-hover:text-purple-600 transition-colors duration-200">
+                    {isOpen ? <Minus className="h-4 w-4 text-purple-600" /> : <Plus className="h-4 w-4" />}
                   </span>
                 </button>
 
@@ -127,7 +143,7 @@ export default function FAQ() {
 
         {/* Help Advisory Footer */}
         <div className="mt-8 flex items-center justify-center gap-2 font-mono text-xs text-zinc-400">
-          <HelpCircle className="h-4 w-4 text-frame-accent" />
+          <HelpCircle className="h-4 w-4 text-purple-600" />
           <span>Need custom audit requirements or migration scopes? Speak with our engineering lead.</span>
         </div>
       </div>

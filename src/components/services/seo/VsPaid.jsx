@@ -33,18 +33,10 @@ export default function VsPaid() {
   return (
     <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Pure Left-Aligned Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Channel Architecture // Strategic Allocation
-            </span>
-          </div>
-
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            SEO vs Paid Search:{' '}
-            <span className="italic text-frame-accent">What&apos;s the Difference?</span>
+            SEO vs Paid Search: What&apos;s the Difference?
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -52,24 +44,24 @@ export default function VsPaid() {
           </p>
         </div>
 
-        {/* Architectural Comparison Table */}
-        <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
-          <div className="overflow-x-auto">
+        {/* Modality G Architectural Comparison Table */}
+        <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          <div className="overflow-x-auto scrollbar-none">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-white/[0.08] bg-white/[0.02] font-mono text-xs uppercase tracking-wider">
+              <thead className="border-b border-white/[0.08] bg-[#18181B]/50 font-mono text-xs uppercase tracking-wider text-zinc-400">
                 <tr>
-                  <th className="p-5 border-r border-white/[0.08] w-1/2 text-white">
+                  <th className="p-5 w-1/2">
                     Organic Search (SEO)
                   </th>
-                  <th className="p-5 w-1/2 text-frame-accent">
+                  <th className="p-5 w-1/2">
                     Paid Search (SEM / PPC)
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.08] text-zinc-300">
+              <tbody className="divide-y divide-white/[0.06] text-zinc-300">
                 {comparisonRows.map((row, rIdx) => (
-                  <tr key={rIdx} className="align-top transition-colors hover:bg-white/[0.02]">
-                    <td className="p-5 border-r border-white/[0.08] font-normal leading-relaxed text-white">
+                  <tr key={rIdx} className="align-top transition-colors duration-200 hover:bg-[#18181B]/60">
+                    <td className="p-5 font-normal leading-relaxed text-white">
                       {row.seo}
                     </td>
                     <td className="p-5 font-normal leading-relaxed text-zinc-300">
@@ -84,12 +76,12 @@ export default function VsPaid() {
 
         {/* Strategic Allocation Takeaways */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
               The appropriate mix depends on your goals, timeline, budget, competition, and customer journey.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
               Some businesses use SEO as a long-term search foundation while paid search supports launches, promotions, or specific commercial campaigns.
             </p>

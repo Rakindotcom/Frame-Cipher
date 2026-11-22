@@ -67,14 +67,11 @@ export default function CommonMistakes() {
                     </span>
                   </div>
 
-                  {/* Title & Takeaway */}
+                  {/* Title */}
                   <div className="lg:col-span-4">
                     <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                       {mistake.title}
                     </h3>
-                    <span className="mt-1 font-mono text-xs text-amber-400/90 block">
-                      &bull; {mistake.takeaway}
-                    </span>
                   </div>
 
                   {/* Consequence Explanation */}

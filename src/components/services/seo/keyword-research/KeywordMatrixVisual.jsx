@@ -73,7 +73,7 @@ export default function KeywordMatrixVisual() {
           {/* Query Bar */}
           <div className="flex items-center justify-between rounded-xl bg-[#141418] px-3.5 py-2.5 border border-white/[0.08]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Search className="h-4 w-4 text-frame-accent shrink-0" />
+              <Search className="h-4 w-4 text-purple-600 shrink-0" />
               <span className="font-mono text-xs text-white truncate">
                 cluster: &quot;enterprise b2b crm&quot;
               </span>
@@ -106,7 +106,7 @@ export default function KeywordMatrixVisual() {
             <div className="rounded-xl border border-white/[0.06] bg-[#141418] p-2.5">
               <div className="flex items-center justify-between text-zinc-400 font-mono text-[9px]">
                 <span>Top CPC</span>
-                <DollarSign className="h-3 w-3 text-frame-accent" />
+                <DollarSign className="h-3 w-3 text-purple-600" />
               </div>
               <div className="mt-1 font-heading text-lg font-bold text-white">$24.50</div>
               <span className="font-mono text-[9px] text-zinc-500">commercial value</span>
@@ -121,9 +121,9 @@ export default function KeywordMatrixVisual() {
                 <div
                   key={idx}
                   onClick={() => setActiveIdx(idx)}
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs transition-all duration-200 cursor-pointer border ${
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs transition-colors duration-200 cursor-pointer border ${
                     isSelected
-                      ? 'border-frame-accent/50 bg-frame-accent/10 text-white shadow-sm ring-1 ring-frame-accent/20'
+                      ? 'border-purple-500/50 bg-purple-500/10 text-white shadow-sm ring-1 ring-purple-500/20'
                       : 'border-white/[0.04] bg-[#141418] text-zinc-300 hover:border-white/[0.1] hover:bg-[#16161B]'
                   }`}
                 >

@@ -100,7 +100,7 @@ export default function Hero() {
 
               {/* Trust Badge / SLA */}
               <div className="flex items-center gap-3 pt-2 text-xs text-zinc-400">
-                <ShieldCheck className="h-4 w-4 text-frame-accent shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-purple-600 shrink-0" />
                 <span>
                   Interactive Figma Prototypes &bull; WCAG AA Accessibility &bull; Developer-Ready Handoff
                 </span>

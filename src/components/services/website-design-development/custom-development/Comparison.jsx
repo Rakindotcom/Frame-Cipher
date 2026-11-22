@@ -66,49 +66,45 @@ const comparisonData = [
 
 export default function Comparison() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Left-Aligned Header */}
+        {/* Left-Aligned Header: Solid White H2 */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Next.js vs WordPress,{' '}
-            <span className="italic text-frame-accent">Webflow &amp; Other Platforms.</span>
+            Next.js vs WordPress, Webflow &amp; Other Platforms.
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             The right technology depends on what your website or application needs to accomplish.
           </p>
         </div>
 
         {/* Comparison Table */}
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-          <table className="w-full text-left min-w-[720px]">
-            <thead className="border-b border-white/[0.08] bg-white/[0.02]">
-              <tr>
-                <th className="p-5 font-mono text-[11px] uppercase tracking-wider text-zinc-400">Requirement</th>
-                <th className="p-5 font-mono text-[11px] uppercase tracking-wider text-frame-accent">Next.js</th>
-                <th className="p-5 font-mono text-[11px] uppercase tracking-wider text-zinc-400">WordPress</th>
-                <th className="p-5 font-mono text-[11px] uppercase tracking-wider text-zinc-400">Webflow / Hosted Platforms</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/[0.06] text-sm">
-              {comparisonData.map((row, idx) => (
-                <tr key={idx} className="transition-colors hover:bg-white/[0.02]">
-                  <td className="p-5 font-medium text-white">{row.requirement}</td>
-                  <td className={`p-5 ${row.highlight === 'nextjs' ? 'font-medium text-frame-accent' : 'text-zinc-300'}`}>
-                    {row.nextjs}
-                  </td>
-                  <td className="p-5 text-zinc-400">{row.wordpress}</td>
-                  <td className="p-5 text-zinc-400">{row.platforms}</td>
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="overflow-x-auto scrollbar-none">
+            <table className="w-full min-w-[720px] text-left">
+              <thead className="border-b border-white/[0.08] bg-[#18181B]/50">
+                <tr>
+                  <th className="p-5 font-mono text-xs uppercase tracking-wider text-zinc-400">Requirement</th>
+                  <th className="p-5 font-mono text-xs uppercase tracking-wider text-white bg-purple-600/[0.06]">Next.js</th>
+                  <th className="p-5 font-mono text-xs uppercase tracking-wider text-zinc-400">WordPress</th>
+                  <th className="p-5 font-mono text-xs uppercase tracking-wider text-zinc-400">Webflow / Hosted Platforms</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-sm sm:text-base font-normal">
+                {comparisonData.map((row, idx) => (
+                  <tr key={idx} className="transition-colors duration-200 hover:bg-[#18181B]/60">
+                    <td className="p-5 font-medium text-white">{row.requirement}</td>
+                    <td className="p-5 font-medium text-white bg-purple-600/[0.04]">
+                      {row.nextjs}
+                    </td>
+                    <td className="p-5 text-zinc-300">{row.wordpress}</td>
+                    <td className="p-5 text-zinc-300">{row.platforms}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-
-        {/* Footnote */}
-        <p className="mt-8 text-xs sm:text-sm italic text-zinc-400">
-          We recommend the platform based on your requirements, budget, internal team, content workflow, integrations, and long-term plans.
-        </p>
       </div>
     </section>
   )

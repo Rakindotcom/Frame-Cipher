@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { MapPin, Globe2, Building2 } from 'lucide-react'
+import { MapPin, Globe2 } from 'lucide-react'
 
 const regions = [
   { name: 'Bangladesh (HQ & Domestic)', note: 'Dhaka, Chittagong, Sylhet, and national enterprise brands' },
@@ -19,15 +19,8 @@ export default function ServiceAreas() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Left Column (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
-                Where We Advise
-              </span>
-            </div>
-
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-              Global Advisory With <span className="italic text-frame-accent">Dhaka HQ Roots</span>
+              Global Advisory With Dhaka HQ Roots.
             </h2>
 
             <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
@@ -45,22 +38,22 @@ export default function ServiceAreas() {
 
           {/* Right Column (5 cols): Surface Card with Region Matrix */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-5 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+              <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                   <Globe2 className="h-4 w-4" />
                   <span>Active Advisory Footprint</span>
                 </div>
                 <span className="font-mono text-[10px] text-zinc-500">20+ Countries</span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {regions.map((region, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.04] bg-[#16161A] p-3 text-xs transition-colors hover:border-white/[0.12]"
+                    className="flex items-start gap-3 rounded-xl border border-white/[0.04] bg-[#16161A] p-3.5 text-xs transition-colors duration-200 hover:border-white/[0.12]"
                   >
-                    <MapPin className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                    <MapPin className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-heading text-sm font-medium uppercase text-white block">
                         {region.name}

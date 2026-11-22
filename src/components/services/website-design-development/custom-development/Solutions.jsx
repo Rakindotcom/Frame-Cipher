@@ -1,9 +1,21 @@
 'use client'
 
 import React from 'react'
+import {
+  Globe,
+  AppWindow,
+  LayoutDashboard,
+  Briefcase,
+  Users,
+  ShoppingBag,
+  FileText,
+  Sparkles,
+  Check,
+} from 'lucide-react'
 
 const solutionTypes = [
   {
+    icon: Globe,
     title: 'Custom Business Websites',
     desc: 'Custom websites for companies that have outgrown conventional website builders or need more specialized functionality.',
     bullets: [
@@ -16,6 +28,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: AppWindow,
     title: 'SaaS Applications',
     desc: 'We build SaaS platforms around the workflows your customers and internal teams need.',
     bullets: [
@@ -32,6 +45,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: LayoutDashboard,
     title: 'Dashboards & Customer Portals',
     desc: 'We build authenticated interfaces for customers, employees, partners, and administrators.',
     bullets: [
@@ -46,6 +60,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: Briefcase,
     title: 'CRM & Internal Business Applications',
     desc: 'When existing software does not match the way your team operates, a custom application can be designed around your actual workflow.',
     bullets: [
@@ -60,6 +75,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: Users,
     title: 'Marketplaces & Multi-User Platforms',
     desc: 'For businesses that connect multiple user groups, supporting complex multi-sided workflows.',
     bullets: [
@@ -75,6 +91,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: ShoppingBag,
     title: 'Headless Ecommerce',
     desc: 'A headless approach gives businesses more control over the storefront experience while keeping a commerce platform behind the scenes.',
     bullets: [
@@ -87,9 +104,9 @@ const solutionTypes = [
       'Content integrations',
       'Performance-focused ecommerce architecture',
     ],
-    note: 'We recommend headless ecommerce when its additional development complexity is justified by the business requirements.',
   },
   {
+    icon: FileText,
     title: 'Content & Publishing Platforms',
     desc: 'Powering content-heavy websites that need greater control over performance, design, and structured content.',
     bullets: [
@@ -102,6 +119,7 @@ const solutionTypes = [
     ],
   },
   {
+    icon: Sparkles,
     title: 'AI-Powered Web Applications',
     desc: 'When AI is part of the product itself, a custom Next.js application provides the interface around AI workflows, user accounts, dashboards, APIs, and business logic.',
     bullets: [
@@ -118,52 +136,52 @@ const solutionTypes = [
 
 export default function Solutions() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Left-Aligned Header */}
+        {/* Left-Aligned Header: Solid White H2 */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Next.js Solutions for{' '}
-            <span className="italic text-frame-accent">Different Business Needs.</span>
+            Next.js Solutions for Different Business Needs.
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Next.js can power much more than a standard marketing website. We use it when a project needs greater control over functionality, data, integrations, performance, or user experience.
           </p>
         </div>
 
-        {/* 8 Solutions Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-          {solutionTypes.map((sol, idx) => (
-            <div
-              key={idx}
-              className="group relative flex flex-col justify-between bg-[#0f1011] p-7 sm:p-8 transition-colors duration-200 hover:bg-[#141516]"
-            >
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                  {sol.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-                  {sol.desc}
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t border-white/[0.08] pt-4 text-xs text-zinc-300">
-                  {sol.bullets.map((b, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-1.5">
-                      <span className="text-frame-accent font-bold">&bull;</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+        {/* 8 Modality B Cards Grid */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {solutionTypes.map((sol, idx) => {
+            const Icon = sol.icon
+            return (
+              <div
+                key={idx}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
+                    {sol.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {sol.desc}
+                  </p>
+                  <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4 text-xs text-zinc-300 font-normal">
+                    {sol.bullets.map((b, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="leading-snug">{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              {sol.note && (
-                <p className="mt-6 border-t border-white/[0.08] pt-3 text-xs italic text-zinc-400">
-                  {sol.note}
-                </p>
-              )}
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

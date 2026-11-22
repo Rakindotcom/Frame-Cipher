@@ -1,11 +1,25 @@
 'use client'
 
 import React from 'react'
-import { Check } from 'lucide-react'
+import {
+  Globe,
+  Search,
+  Network,
+  Code2,
+  Server,
+  Compass,
+  Languages,
+  GitFork,
+  Link2,
+  RefreshCw,
+  BarChart3,
+  Check,
+} from 'lucide-react'
 
 const services = [
   {
     title: 'International Market Research & Prioritization',
+    icon: Globe,
     description: 'Not every possible country deserves the same level of SEO investment. We research potential markets based on search demand, competition, commercial opportunity, product or service relevance, and your broader expansion goals. Our analysis can include:',
     points: [
       'Country-level search demand',
@@ -22,6 +36,7 @@ const services = [
   },
   {
     title: 'International Competitor & SERP Analysis',
+    icon: Search,
     description: 'Your competitors can change from one country to another. A company with strong visibility in one market may have little presence in another. Search results can also favor different brands, page types, content formats, and SERP features depending on the market and query. We analyze:',
     points: [
       'Country-specific SERPs',
@@ -39,6 +54,7 @@ const services = [
   },
   {
     title: 'International Site Structure Strategy',
+    icon: Network,
     description: 'Your website structure influences how regional and language versions are organized, crawled, indexed, linked, and maintained.',
     groups: [
       {
@@ -69,6 +85,7 @@ const services = [
   },
   {
     title: 'Hreflang Implementation & Validation',
+    icon: Code2,
     description: 'Hreflang helps search engines understand the relationship between alternate regional or language versions of a page. We support implementation through the technical method appropriate to your website and platform. Our work can include:',
     points: [
       'Hreflang mapping',
@@ -85,6 +102,7 @@ const services = [
   },
   {
     title: 'International Technical SEO',
+    icon: Server,
     description: 'International websites need a technical foundation that works consistently across every target market. We review:',
     points: [
       'Crawlability and indexation',
@@ -104,6 +122,7 @@ const services = [
   },
   {
     title: 'Market-Specific Keyword Research',
+    icon: Compass,
     description: 'International keyword research should not rely on direct translation. The same language can have different terminology, spelling, phrasing, and commercial intent across countries. We research how people actually search in each target market. This can include:',
     points: [
       'Country-specific keyword variations',
@@ -123,6 +142,7 @@ const services = [
   },
   {
     title: 'Content Localization & On-Page SEO',
+    icon: Languages,
     description: 'Translation changes the language. Localization changes how the content works for the target market. We adapt content based on:',
     points: [
       'Page titles',
@@ -144,6 +164,7 @@ const services = [
   },
   {
     title: 'International Internal Linking & Navigation',
+    icon: GitFork,
     description: 'Adding countries and languages can make a website harder to navigate, crawl, and maintain. We review how users and search engines move between:',
     points: [
       'Country pages',
@@ -158,6 +179,7 @@ const services = [
   },
   {
     title: 'International Link Building & Local Authority',
+    icon: Link2,
     description: 'International SEO may require authority-building strategies that reflect the target market rather than repeating the same backlink approach across every country. Our strategy can focus on opportunities such as:',
     points: [
       'Local publications',
@@ -175,6 +197,7 @@ const services = [
   },
   {
     title: 'International SEO Migration & Restructuring',
+    icon: RefreshCw,
     description: 'International migrations can affect large numbers of URLs and technical relationships at the same time. We can support:',
     groups: [
       {
@@ -209,6 +232,7 @@ const services = [
   },
   {
     title: 'Per-Market Tracking & Ongoing SEO Management',
+    icon: BarChart3,
     description: 'International SEO should not be measured as one combined traffic number. A strong result in one country can hide declining visibility in another. We therefore track performance at the market level wherever reliable data is available. Reporting can include:',
     points: [
       'Country-level rankings',
@@ -228,81 +252,83 @@ const services = [
 
 export default function Offerings() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-            <span className="font-mono uppercase tracking-widest text-[11px] text-[#A855F7]">Capabilities &amp; Scope</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Our International{' '}
-            <span className="italic text-frame-accent">SEO Services</span>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+            Capabilities &amp; Scope // 11 Global Modules
+          </span>
+
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            Our International SEO Services.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             Our international SEO services combine market strategy, technical SEO, keyword research, content localization, authority building, and ongoing performance analysis.
           </p>
         </div>
 
-        {/* 11 Offerings Grid */}
+        {/* 11 Offerings Grid - Modality B */}
         <div className="grid gap-6 md:grid-cols-2">
-          {services.map((item, index) => (
-            <div
-              key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] md:p-8"
-            >
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                  Capability // {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-3 font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
-                {item.description && (
-                  <p className="mt-4 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                    {item.description}
-                  </p>
-                )}
-
-                {item.points && (
-                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
-                    {item.points.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                        <span className="leading-snug">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {item.groups &&
-                  item.groups.map((group, gIdx) => (
-                    <div key={gIdx} className="mt-4">
-                      {group.label && (
-                        <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">
-                          {group.label}
-                        </p>
-                      )}
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-white/[0.06] pt-2 text-xs sm:text-sm text-zinc-300">
-                        {group.points.map((point, bIdx) => (
-                          <li key={bIdx} className="flex items-start gap-2">
-                            <Check className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                            <span className="leading-snug">{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-
-                {item.note && (
-                  <div className="mt-6 rounded-lg border border-white/[0.06] bg-[#18181B] p-4 text-xs sm:text-sm text-zinc-300">
-                    <p className="leading-relaxed">{item.note}</p>
+          {services.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Capability {String(index + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                )}
+
+                  <h3 className="mt-6 font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  {item.description && (
+                    <p className="mt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.description}
+                    </p>
+                  )}
+
+                  {item.points && (
+                    <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                      {item.points.map((point, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.groups &&
+                    item.groups.map((group, gIdx) => (
+                      <div key={gIdx} className="mt-5">
+                        {group.label && (
+                          <p className="font-mono text-xs uppercase tracking-wider text-purple-400 mb-2">
+                            {group.label}
+                          </p>
+                        )}
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-white/[0.06] pt-3 text-xs text-zinc-300">
+                          {group.points.map((point, bIdx) => (
+                            <li key={bIdx} className="flex items-start gap-2">
+                              <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                              <span className="leading-snug">{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

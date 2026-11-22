@@ -251,7 +251,7 @@ export default function AiSearchVisual() {
             {/* Right Citing Source Cards (5 cols - Matching the Right Side of the Screenshot) */}
             <div className="lg:col-span-5 space-y-2.5">
               {/* Card 1: Framecipher (Using User's Site Icon as Requested) */}
-              <div className="rounded-xl border border-white/[0.1] bg-[#1E1E24] p-3 hover:border-[#8AB4F8]/50 transition-all cursor-pointer group shadow-sm">
+              <div className="rounded-xl border border-white/[0.1] bg-[#1E1E24] p-3 hover:border-[#8AB4F8]/50 transition-colors duration-200 cursor-pointer group shadow-sm">
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="min-w-0 flex-1">
                     {/* Site Favicon Icon + Domain Name + 3 Dots */}
@@ -282,7 +282,7 @@ export default function AiSearchVisual() {
                   </div>
 
                   {/* Thumbnail / Visual Brand Badge on Right */}
-                  <div className="h-12 w-12 rounded-lg bg-[#282832] border border-white/[0.08] p-1.5 flex flex-col items-center justify-center shrink-0 overflow-hidden group-hover:border-frame-accent/40 transition-colors">
+                  <div className="h-12 w-12 rounded-lg bg-[#282832] border border-white/[0.08] p-1.5 flex flex-col items-center justify-center shrink-0 overflow-hidden group-hover:border-purple-500/40 transition-colors">
                     <Image
                       src="/logo.webp"
                       alt="Framecipher Logo"
@@ -290,7 +290,7 @@ export default function AiSearchVisual() {
                       height={28}
                       className="h-6 w-6 object-contain"
                     />
-                    <span className="text-[7px] font-mono uppercase tracking-wider text-frame-accent mt-0.5">
+                    <span className="text-[7px] font-mono uppercase tracking-wider text-purple-600 font-semibold mt-0.5">
                       Top SEO
                     </span>
                   </div>
@@ -298,7 +298,7 @@ export default function AiSearchVisual() {
               </div>
 
               {/* Card 2: VISER X / Secondary Source with Graph Mockup from Screenshot */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#18181E] p-3 hover:border-white/[0.15] transition-all cursor-pointer group shadow-sm">
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181E] p-3 hover:border-white/[0.15] transition-colors duration-200 cursor-pointer group shadow-sm">
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="min-w-0 flex-1">
                     {/* Site Favicon Icon + Domain Name + 3 Dots */}

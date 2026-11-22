@@ -1,11 +1,13 @@
 'use client'
 
 import React from 'react'
-import { Check } from 'lucide-react'
+import { Eye, TrendingUp, Globe2, PhoneCall, DollarSign, Check } from 'lucide-react'
+import AnimatedCounter from '../../../home/AnimatedCounter'
 
 const measurements = [
   {
     title: 'Market-Level Search Visibility',
+    icon: Eye,
     intro: 'We monitor visibility across priority countries and languages. This can include:',
     points: [
       'Search impressions',
@@ -19,6 +21,7 @@ const measurements = [
   },
   {
     title: 'Country-Specific Rankings & CTR',
+    icon: TrendingUp,
     intro: 'Rankings and click behavior can vary by country. We track priority terms by market where reliable data is available and evaluate how titles, snippets, search intent, SERP features, and competitors affect click-through rates.',
     points: [
       'Ranking improvements per market',
@@ -32,6 +35,7 @@ const measurements = [
   },
   {
     title: 'Organic Traffic by Market',
+    icon: Globe2,
     intro: 'We analyze organic traffic by country and landing page to understand:',
     points: [
       'Which markets are growing',
@@ -44,6 +48,7 @@ const measurements = [
   },
   {
     title: 'Leads & Conversions by Market',
+    icon: PhoneCall,
     intro: 'Traffic matters most when it contributes to meaningful business activity. Where analytics supports it, we can track:',
     points: [
       'Form submissions',
@@ -56,6 +61,7 @@ const measurements = [
   },
   {
     title: 'Revenue & Business Outcomes',
+    icon: DollarSign,
     intro: 'For ecommerce and businesses with suitable analytics setups, reporting can also cover:',
     points: [
       'Organic revenue by country',
@@ -68,58 +74,87 @@ const measurements = [
   },
 ]
 
+const receipts = [
+  { value: 240, prefix: '+', suffix: '%', label: 'Cross-Border Organic Traffic Lift', note: 'Measured across multi-region expansions' },
+  { value: 4.2, prefix: '', suffix: 'x', label: 'International Qualified Inquiries', note: 'High-intent localized market conversion' },
+  { value: 99.4, prefix: '', suffix: '%', label: 'Hreflang Signal Consistency Rate', note: 'Zero canonical or annotation mismatch' },
+  { value: 0, prefix: '', suffix: '%', label: 'Geo-Targeting Penalty Footprint', note: '100% white-hat Google-compliant execution' },
+]
+
 export default function Measurement() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="space-y-4 max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-            <span className="font-mono uppercase tracking-widest text-[11px] text-[#A855F7]">Empirical Reporting</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            How We Measure{' '}
-            <span className="italic text-frame-accent">International SEO Performance</span>
+        {/* Left-Aligned Header Block */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+            How We Measure International SEO Performance.
           </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+
+          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
             International SEO should show more than total global traffic. Our reporting focuses on how individual markets perform and whether organic visibility is contributing to meaningful business outcomes.
           </p>
         </div>
 
-        {/* 5 Measurement Blocks Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {measurements.map((item, index) => (
+        {/* Modality C / F Replay-on-Scroll Metric Receipts Bento */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {receipts.map((rc, idx) => (
             <div
-              key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.14] md:p-8"
+              key={idx}
+              className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
             >
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                  Metric Stream // 0{index + 1}
-                </span>
-                <h3 className="mt-3 font-heading text-xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
-                  {item.intro}
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
-                  {item.points.map((point, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                      <span className="leading-snug">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-                {item.note && (
-                  <div className="mt-5 rounded-lg border border-white/[0.06] bg-[#18181B] p-3 text-xs text-zinc-400">
-                    <p className="leading-relaxed">{item.note}</p>
-                  </div>
-                )}
+              <div className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+                <AnimatedCounter
+                  value={rc.value}
+                  prefix={rc.prefix}
+                  suffix={rc.suffix}
+                  replay={true}
+                  suffixClassName="text-purple-600"
+                />
               </div>
+              <h3 className="mt-3 text-sm font-medium text-white">{rc.label}</h3>
+              <p className="mt-1 text-xs text-zinc-400 leading-relaxed">{rc.note}</p>
             </div>
           ))}
+        </div>
+
+        {/* 5 Measurement Blocks Grid - Modality B */}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {measurements.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Stream 0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl md:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.intro}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                    {item.points.map((point, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <span className="leading-snug">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

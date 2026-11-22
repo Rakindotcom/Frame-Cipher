@@ -31,16 +31,16 @@ export default function SeoReady() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
+          {/* H2 Complete Solid White Rule (Directive 3) */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            SEO-Ready Business{' '}
-            <span className="italic text-frame-accent">Website Development.</span>
+            SEO-Ready Business Website Development.
           </h2>
-          <p className="text-base text-zinc-400 sm:text-lg">
+          <p className="text-base text-zinc-300 sm:text-lg font-normal leading-relaxed">
             Your website should give future SEO campaigns a strong technical foundation from the day it launches. We build important on-page and technical elements into the development process instead of treating SEO as something to consider after launch.
           </p>
         </div>
 
-        {/* Modality 1: Editorial Divided Rows */}
+        {/* Modality E: Editorial Divided Rows with Hairlines */}
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {seoFoundations.map((pillar, idx) => (
             <div
@@ -50,32 +50,25 @@ export default function SeoReady() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline md:gap-8">
                 {/* Col 1-3: Number and Category */}
                 <div className="md:col-span-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold tabular-nums">
                     SEO 0{idx + 1}
                   </span>
                 </div>
                 {/* Col 4-6: Headline */}
                 <div className="md:col-span-4">
-                  <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white transition-colors duration-200 group-hover:text-frame-accent">
+                  <h3 className="font-heading text-lg sm:text-xl font-semibold tracking-tight text-white">
                     {pillar.title}
                   </h3>
                 </div>
                 {/* Col 7-12: Description */}
                 <div className="md:col-span-5">
-                  <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
+                  <p className="text-sm leading-relaxed text-zinc-300 sm:text-base font-normal">
                     {pillar.desc}
                   </p>
                 </div>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Disclaimer Callout Box */}
-        <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <p className="text-xs sm:text-sm font-medium leading-relaxed text-zinc-300 border-l-2 border-frame-accent pl-4">
-            <strong className="text-white uppercase tracking-wider font-mono">Please Note:</strong> A technically sound website does not guarantee rankings. Search visibility also depends on content quality, competition, authority, technical performance, and ongoing SEO work.
-          </p>
         </div>
       </div>
     </section>

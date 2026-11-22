@@ -21,12 +21,8 @@ export default function Timeline() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span>Delivery Schedules // Realistic Expectations</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white ">
-            Project <span className="italic text-frame-accent">Timelines</span> &amp; Typical Delivery
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            Project Timelines &amp; Typical Delivery.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Timelines depend on scope, readiness, and review speed, so we set expectations rather
@@ -44,8 +40,8 @@ export default function Timeline() {
           </div>
 
           {/* Right Column (5 cols) */}
-          <div className="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-            <span className="font-mono text-xs font-semibold text-frame-accent tracking-widest uppercase">
+          <div className="relative lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+            <span className="font-mono text-xs font-semibold text-purple-600 tracking-wider uppercase">
               Engagement &amp; typical delivery
             </span>
             <h3 className="mt-2 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
@@ -55,10 +51,10 @@ export default function Timeline() {
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-white/[0.08]">
-                    <th className="pb-3 text-xs font-mono uppercase tracking-wider text-frame-accent">
+                    <th className="pb-3 text-xs font-mono uppercase tracking-wider text-purple-600">
                       Project Type
                     </th>
-                    <th className="pb-3 text-xs font-mono uppercase tracking-wider text-frame-accent">
+                    <th className="pb-3 text-xs font-mono uppercase tracking-wider text-purple-600">
                       Typical Delivery
                     </th>
                   </tr>

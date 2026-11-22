@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import Image from 'next/image'
 import { Search, Plus, ArrowRight } from 'lucide-react'
 
 const queries = [
@@ -80,9 +81,15 @@ export default function SeoHeroSearchVisual() {
               ))}
             </div>
 
-            {/* User Profile Avatar */}
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-purple-500 to-indigo-600 text-white font-heading text-xs font-bold ring-2 ring-white/10">
-              FC
+            {/* User Profile Avatar with Frame Cipher Logo */}
+            <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-purple-500/40 bg-[#18181B] p-1 ring-2 ring-purple-500/20 shadow-sm">
+              <Image
+                src="/logo.webp"
+                alt="Frame Cipher"
+                width={32}
+                height={32}
+                className="h-full w-full object-contain"
+              />
             </div>
           </div>
         </div>
@@ -101,7 +108,7 @@ export default function SeoHeroSearchVisual() {
 
         {/* Google Active Search & Autocomplete Container */}
         <div className="px-4 sm:px-8 pb-8">
-          <div className="overflow-hidden rounded-[26px] border border-white/[0.14] bg-[#1c1c1f] shadow-2xl transition-all">
+          <div className="overflow-hidden rounded-[26px] border border-white/[0.14] bg-[#1c1c1f] shadow-2xl transition-shadow duration-200">
             {/* Search Input Bar (Top portion) */}
             <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-white/[0.08]">
               <div className="flex flex-1 items-center gap-3 mr-2 min-w-0">
@@ -115,7 +122,7 @@ export default function SeoHeroSearchVisual() {
               {/* "AI Mode ->" Pill Button (matches uploaded screenshot) */}
               <div className="flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#2a2a2e] px-3 py-1 font-sans text-xs font-medium text-white shadow-sm shrink-0 hover:bg-[#34343a] transition-colors cursor-default">
                 <span>AI Mode</span>
-                <ArrowRight className="h-3 w-3 text-frame-accent" />
+                <ArrowRight className="h-3 w-3 text-purple-400" />
               </div>
             </div>
 

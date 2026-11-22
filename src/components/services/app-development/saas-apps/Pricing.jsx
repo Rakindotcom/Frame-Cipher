@@ -62,21 +62,6 @@ const pricingTiers = [
   },
 ]
 
-const pricingFactors = [
-  'Number of user roles',
-  'Multi-tenant architecture',
-  'Subscription model',
-  'Billing complexity',
-  'Admin dashboards',
-  'APIs and integrations',
-  'Automation & background jobs',
-  'Analytics & tracking',
-  'Security requirements',
-  'Cloud infrastructure scale',
-  'Mobile applications',
-  'Enterprise requirements',
-]
-
 const scopeCheckpoints = [
   {
     icon: CheckCircle2,
@@ -224,24 +209,6 @@ export default function Pricing() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Pricing Factors List */}
-        <div className="relative mt-12 rounded-2xl border border-white/[0.08] bg-[#0D0D0F] p-8 md:p-10 space-y-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-          <h4 className="font-heading text-lg font-medium text-white">
-            Pricing Factors
-          </h4>
-          <p className="text-xs sm:text-sm text-zinc-400">
-            The final cost can change based on:
-          </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pt-2">
-            {pricingFactors.map((factor, idx) => (
-              <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-zinc-300">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
-                <span>{factor}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Scope, Warranty & Support Checkpoints */}

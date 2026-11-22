@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const faqs = [
@@ -94,7 +94,7 @@ export default function FAQ({ service }) {
   if (!faqList.length) return null
 
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Schema.org FAQPage Structured Data */}
         <script
@@ -115,13 +115,12 @@ export default function FAQ({ service }) {
           }}
         />
 
-        {/* Strictly Center-Aligned Header Block */}
+        {/* Section Heading: Solid White H2 */}
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions.</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+            Frequently Asked Questions.
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Transparent answers regarding deliverables, engineering standards, timelines, and guarantees.
           </p>
         </div>
@@ -133,27 +132,27 @@ export default function FAQ({ service }) {
             return (
               <div
                 key={index}
-                className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/[0.14]"
+                className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left transition-colors duration-200 focus:outline-none sm:p-6"
                   aria-expanded={isOpen}
                 >
                   <h3 className="font-heading text-base sm:text-lg font-medium text-white">
                     {faq.question}
                   </h3>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-200">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400">
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-frame-accent" />
+                      <ChevronUp className="h-4 w-4 text-purple-600" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="h-4 w-4" />
+                      <ChevronDown className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                     )}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] px-5 pb-6 pt-4 sm:px-6 sm:pb-8">
+                  <div className="border-t border-white/[0.08] px-5 pb-6 pt-4 sm:px-6 sm:pb-8">
                     <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300 whitespace-pre-line">
                       {faq.answer}
                     </p>
@@ -165,12 +164,12 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Bottom Consultation Prompt */}
-        <div className="mx-auto max-w-4xl mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 text-center space-y-4">
-          <p className="text-sm sm:text-base text-zinc-300">
+        <div className="relative overflow-hidden mx-auto max-w-4xl mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 text-center space-y-4 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <p className="text-sm sm:text-base font-normal text-zinc-300">
             Have a question about your custom Next.js application, APIs, or system architecture?
           </p>
           <div className="flex justify-center">
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact">
               Ask Our Engineering Team
             </PosterButton>
           </div>

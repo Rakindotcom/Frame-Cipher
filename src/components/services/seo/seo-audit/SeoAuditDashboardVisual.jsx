@@ -10,7 +10,7 @@ export default function SeoAuditDashboardVisual() {
       <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-purple-600/20 via-blue-500/15 to-emerald-500/15 blur-3xl pointer-events-none" />
 
       {/* Main Dashboard Window Mockup Card */}
-      <div className="group relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0E0E12] shadow-[0_25px_60px_rgba(0,0,0,0.85)] ring-1 ring-white/[0.05] transition-all duration-300 hover:border-white/[0.2]">
+      <div className="group relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0E0E12] shadow-[0_25px_60px_rgba(0,0,0,0.85)] ring-1 ring-white/[0.05] transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_25px_60px_rgba(147,51,234,0.15)]">
         
         {/* Clean Chrome Header (Dots only, no extra text) */}
         <div className="flex items-center gap-2 bg-[#141418] px-4 py-3 border-b border-white/[0.08]">

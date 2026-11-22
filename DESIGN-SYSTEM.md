@@ -160,10 +160,16 @@ components:
    - Never inject arbitrary capability strips such as `"Core Production Standards • Verified Across Every Release"` with generic bullet matrices (`Kotlin Coroutines Non-Blocking IO`, `Crashlytics Real-Time Logging 99.9% Crash-Free`, etc.) unless specifically part of the verified page content.
 14. **Dedicated Service Scope Purity (No Unsolicited Case Studies or Portfolio Grids):**
    - Sub-service pages must stay razor-focused on their specialized technical domain (offerings, architecture, security, pricing, process, SLA, FAQ). Do not inject unrequested generic case studies or portfolio showcases unless explicitly requested by the user.
-15. **Strictly Forbidden: Bottom Takeaway / Note-Type Callout Boxes:**
-   - Sections must end cleanly with their structured card grid or data table. Never append standalone bottom note-type callout boxes such as `"Native Advantage: Native development gives the application direct access to Android capabilities...",` `"Architecture Principle:",` `"Design Standard:",` `"Contractual Clarity:",` or `"QA Rule:"`. These create redundant visual clutter, interrupt section pacing, and degrade the clean architectural aesthetic.
+15. **Strictly Forbidden: Bottom Takeaway / Note-Type Callout Boxes & Advisory Disclaimers:**
+   - Sections must end cleanly with their structured card grid or data table. Never append standalone bottom note-type callout boxes, advisory disclaimers, or caveat strips such as:
+     - `"Integration availability depends on the platform, third-party software, API access, and project scope. We confirm compatibility before development begins."`
+     - `"Please Note: A technically strong website does not guarantee rankings, leads, or sales..."`
+     - `"We recommend a platform based on your actual business requirements rather than pushing one solution for every store."`
+     - `"The exact functionality depends on your platform, catalog, integrations, and business workflow. We define the required features before development begins."`
+     - `"The right structure depends on your offer, audience, traffic source, and conversion goal..."`
+   - These callout boxes create defensive, legalistic clutter, interrupt section pacing, and degrade the clean architectural aesthetic.
 16. **Strictly Forbidden: Trailing Card Footers / Explanatory Takeaway Notes:**
-   - Individual service cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences or meta-commentary (e.g. `footer: "This gives the project a clear direction before we move into technical API architecture...",` `footer: "The result is an API that your own applications...",` `footer: "This helps identify problems before they affect...",` or table footers like `"The final technology choices depend on the project's architecture..."`). Present capabilities, specifications, and deliverables directly without trailing justification or philosophical summary notes.
+   - Individual service cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences, italic quotes, or meta-commentary (e.g. `takeaway: "Good architecture means visitors find what they need without friction and take the next step.",` `takeaway: "Design isn't decoration here...",` `takeaway: "A website that doesn't talk to your CRM is...",` `footer: "This gives the project a clear direction...",` or table footers like `"The final technology choices depend on..."`). Present capabilities, specifications, and deliverables directly with their title, description, and checklist items without trailing justification or philosophical summary notes. Never include `takeaway` properties or trailing quotes in service cards.
 17. **Strictly Forbidden: Box-in-Box Pill/Badge Nesting Inside Cards & Grids ("Box-in-Box" Prohibition):**
    - Never wrap words, tags, city names, country locations, technologies, features, deliverables, or keywords inside nested little border/background boxes or pill capsules (`rounded-full border bg-... px-3 py-1`, `rounded-md border bg-...`, or `flex flex-wrap gap-2` chip badges) inside cards or grid cells.
    - Enclosing words inside miniature boxes within an already bordered card creates severe visual fragmentation, clutter, and visual fatigue ("box-in-box" antipattern).
@@ -171,6 +177,18 @@ components:
      - As clean, natural editorial prose/sentences (e.g., *"We work with businesses across Dhaka, Chattogram, Sylhet, Rajshahi, Khulna, Gazipur, Narayanganj, and nationwide."*), OR
      - As a structured vertical / multi-column list with clean emerald checkmarks (`<Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />`).
      - **NEVER** create horizontal chip tags, pill badges, or bordered box arrays inside cards.
+18. **Strictly Forbidden: Artificial Slogan Capsules, Buzzword Badges & Fluff Specs:**
+   - **No Artificial Status Slogans:** Never inject artificial status pills or slogan capsules such as `"Physical Soundstage · ECB Chattar, Dhaka"`, `"Full-Stack Growth Engine"`, or arbitrary pinging dot capsules next to breadcrumbs, hero headers, or section banners.
+   - **No Buzzword Badges:** Never inject unsolicited spec or category badges such as `"Keynote"`, `"4K Camera"`, `"Multi-Cam 4K Rig"`, `"Stage Production"`, or decorative meta-counts like `"Production Shots (7 Total)"` / `"Click any thumbnail to preview"`.
+   - **Clean Media Framing:** Media showcases and galleries must present clean, unobstructed visuals with zero text overlays on the active photography. Let the imagery speak for itself with pure, uncluttered editorial presentation. Fullscreen triggers must be minimal icon-only controls (`<Maximize2 />`) with zero accompanying text.
+19. **Strictly Forbidden: Artificial Hero Metric Mockup Bars & Fabricated KPI Strips:**
+   - Never insert fake dashboard mockup strips or metric ledger cards beneath Hero sections displaying fabricated stats like:
+     - `01 +240% Inquiry-to-Sales Conversion`
+     - `02 < 0.8s Global Page Load Speed`
+     - `03 100% Automated Lead Routing`
+     - `04 0 Lock-In Full Asset & Code Ownership`
+     - Or sub-strip footers such as: `Stack: Next.js / TailwindCSS / Headless CMS / HubSpot & Salesforce APIs` and `Tested across 3G/4G/5G Networks & Retina Viewports`
+   - Such mockups read like artificial fluff, create cognitive noise, and distract from the actual value proposition. The Hero section must transition directly into the subsequent content section without intervening metric mockup strips.
 
 ---
 

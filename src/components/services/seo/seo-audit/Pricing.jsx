@@ -68,27 +68,14 @@ const auditPackages = [
   },
 ]
 
-const includedDeliverables = [
-  'Written audit report',
-  'Prioritized recommendations',
-  'Plain-language explanations',
-  'Evidence-based findings',
-  'Implementation guidance',
-  'Findings walkthrough',
-]
-
 export default function Pricing() {
   return (
     <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white scroll-mt-20">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-            Investment &amp; Timelines // Transparent Pricing
-          </p>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            SEO Audit Pricing &amp; Timeline{' '}
-            <span className="italic text-frame-accent">in Bangladesh</span>
+            SEO Audit Pricing &amp; Timeline in Bangladesh.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
             SEO audit pricing depends on website size, platform, number of pages, technical complexity, audit depth, and whether specialized analysis is required.
@@ -103,10 +90,10 @@ export default function Pricing() {
           {auditPackages.map((pkg, idx) => (
             <div
               key={idx}
-              className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors ${
+              className={`relative flex flex-col justify-between rounded-2xl border p-8 transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-px ${
                 pkg.highlight
-                  ? 'border-frame-accent bg-[#16131c] shadow-2xl ring-1 ring-frame-accent/40'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
               }`}
             >
               <div>
@@ -115,7 +102,7 @@ export default function Pricing() {
                     Package 0{idx + 1}
                   </span>
                   {pkg.badge && (
-                    <span className="rounded-full bg-frame-accent/20 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-frame-accent border border-frame-accent/40">
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
                       {pkg.badge}
                     </span>
                   )}
@@ -136,15 +123,15 @@ export default function Pricing() {
                     {pkg.scope}
                   </div>
                   <div className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 pt-1 border-t border-white/[0.04]">
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-3 w-3 text-purple-600" />
                     <span>Delivery: {pkg.delivery}</span>
                   </div>
                 </div>
 
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
                   {pkg.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                    <li key={fIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                       <span className="leading-snug">{feat}</span>
                     </li>
                   ))}
@@ -155,35 +142,13 @@ export default function Pricing() {
                 <PosterButton
                   href="/contact"
                   variant={pkg.highlight ? 'primary' : 'outline'}
+                  className="w-full justify-center"
                 >
                   Select Package &rarr;
                 </PosterButton>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Included Deliverables Row */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div>
-            <h3 className="font-heading text-xl md:text-2xl font-semibold tracking-tight text-white">
-              All Packages Include Full Documentation
-            </h3>
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
-              {includedDeliverables.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs text-zinc-300">
-                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="shrink-0">
-            <PosterButton href="/contact">
-              Get a Custom SEO Audit Quote &rarr;
-            </PosterButton>
-          </div>
         </div>
       </div>
     </section>

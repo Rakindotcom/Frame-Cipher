@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { Check } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const packages = [
@@ -73,15 +73,8 @@ export default function Pricing() {
       <div className="mx-auto max-w-7xl">
         {/* Section Intro */}
         <div className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Investment Structure // Transparent Rates
-            </span>
-          </div>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            On-Page SEO Pricing{' '}
-            <span className="italic text-frame-accent">in Bangladesh</span>
+            On-Page SEO Pricing in Bangladesh.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             On-page SEO pricing depends on the number of pages, existing content quality, research requirements, content-writing needs, internal-linking scope, and level of implementation required.
@@ -95,8 +88,8 @@ export default function Pricing() {
               key={idx}
               className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-300 ${
                 pkg.popular
-                  ? 'border-frame-accent/50 bg-[#14121a] shadow-lg shadow-purple-950/20'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B]'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B]'
               }`}
             >
               <div>
@@ -105,7 +98,7 @@ export default function Pricing() {
                     Tier 0{idx + 1}
                   </span>
                   {pkg.popular && (
-                    <span className="rounded-full bg-frame-accent/20 border border-frame-accent/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-frame-accent">
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
                       Most Popular
                     </span>
                   )}
@@ -130,8 +123,8 @@ export default function Pricing() {
 
                 <div className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-4">
                   {pkg.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2 text-xs text-zinc-400">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                    <div key={fIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                      <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -145,16 +138,6 @@ export default function Pricing() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Footnotes verbatim */}
-        <div className="mt-8 rounded-xl border border-white/[0.06] bg-[#121214]/60 p-5 space-y-2 text-center sm:text-left">
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-            Final pricing is confirmed after reviewing the website, target pages, existing content, business goals, and required implementation scope.
-          </p>
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-            For larger websites, ecommerce stores, or projects requiring substantial new content, we can provide a custom scope and quotation.
-          </p>
         </div>
       </div>
     </section>

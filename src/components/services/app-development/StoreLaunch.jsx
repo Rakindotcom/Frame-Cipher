@@ -79,13 +79,6 @@ export default function StoreLaunch() {
             )
           })}
         </div>
-
-        {/* Disclaimer Callout */}
-        <div className="mt-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-            Final approval remains under the control of Apple and Google.
-          </p>
-        </div>
       </div>
     </section>
   )

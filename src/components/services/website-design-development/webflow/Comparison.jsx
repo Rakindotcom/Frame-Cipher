@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 
 const comparisonData = [
@@ -72,17 +74,14 @@ const platformRecommendations = [
   {
     platform: 'When We Recommend Webflow',
     desc: 'Webflow is often a practical fit when design precision, structured content, marketing-team editing, responsive control, and a managed hosting environment are important.',
-    accent: true,
   },
   {
     platform: 'When We Recommend WordPress',
     desc: 'WordPress can make more sense when the project requires a broad plugin ecosystem, complex publishing workflows, or functionality that fits naturally into the WordPress ecosystem.',
-    accent: false,
   },
   {
     platform: 'When We Recommend Wix',
     desc: 'Wix can be suitable when fast deployment, simple management, and built-in business functionality are more important than deeper design-system control.',
-    accent: false,
   },
 ]
 
@@ -90,11 +89,10 @@ export default function Comparison() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading: STRICTLY LEFT-ALIGNED */}
+        {/* Section Heading: Solid White H2 */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Webflow vs WordPress vs{' '}
-            <span className="italic text-frame-accent">Wix.</span>
+            Webflow vs WordPress vs Wix.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             The right website platform depends on design requirements, content workflows, editing needs, integrations, ecommerce complexity, and long-term technical requirements.
@@ -102,53 +100,52 @@ export default function Comparison() {
         </div>
 
         {/* Comparison Table */}
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
-          <table className="w-full text-left min-w-[700px]">
-            <thead className="border-b border-white/[0.08] bg-white/[0.02]">
-              <tr>
-                <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Factor</th>
-                <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-frame-accent">Webflow</th>
-                <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">WordPress</th>
-                <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Wix</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/[0.08] text-sm sm:text-base font-normal">
-              {comparisonData.map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="p-4 sm:p-6 font-medium text-white">{row.factor}</td>
-                  <td className={`p-4 sm:p-6 ${row.highlight === 'webflow' ? 'font-medium text-frame-accent' : 'text-white'}`}>
-                    {row.webflow}
-                  </td>
-                  <td className="p-4 sm:p-6 text-zinc-400">{row.wordpress}</td>
-                  <td className="p-4 sm:p-6 text-zinc-400">{row.wix}</td>
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="overflow-x-auto scrollbar-none">
+            <table className="w-full min-w-[700px] text-left">
+              <thead className="border-b border-white/[0.08] bg-[#18181B]/50">
+                <tr>
+                  <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Factor</th>
+                  <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-white bg-purple-600/[0.06]">Webflow</th>
+                  <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">WordPress</th>
+                  <th className="p-4 sm:p-6 font-mono text-xs uppercase tracking-wider text-zinc-400">Wix</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-sm sm:text-base font-normal">
+                {comparisonData.map((row, idx) => (
+                  <tr key={idx} className="transition-colors duration-200 hover:bg-[#18181B]/60">
+                    <td className="p-4 sm:p-6 font-medium text-white">{row.factor}</td>
+                    <td className="p-4 sm:p-6 font-medium text-white bg-purple-600/[0.04]">
+                      {row.webflow}
+                    </td>
+                    <td className="p-4 sm:p-6 text-zinc-300">{row.wordpress}</td>
+                    <td className="p-4 sm:p-6 text-zinc-300">{row.wix}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        {/* Recommendation Scenarios */}
+        {/* Recommendation Scenarios - Modality B Cards */}
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {platformRecommendations.map((card, i) => (
             <div
               key={i}
-              className={`rounded-xl border p-6 sm:p-8 bg-[#121214] transition-colors duration-200 hover:border-white/[0.14] ${
-                card.accent ? 'border-frame-accent/40' : 'border-white/[0.08]'
-              }`}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
             >
-              <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
-                {card.platform}
-              </h3>
-              <p className="mt-4 text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
-                {card.desc}
-              </p>
+              <div>
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">0{i + 1}</span>
+                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
+                  {card.platform}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                  {card.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-xs sm:text-sm italic text-zinc-400">
-          We recommend the platform based on the actual requirements rather than forcing every project into Webflow.
-        </p>
       </div>
     </section>
   )

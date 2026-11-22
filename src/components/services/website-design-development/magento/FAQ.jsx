@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { HelpCircle, ChevronDown } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 
 const faqs = [
   {
@@ -58,7 +58,7 @@ export default function FAQ({ service }) {
   const incoming = (service?.faqs && Array.isArray(service.faqs)) ? service.faqs : []
   const faqList = incoming.length >= faqs.length ? incoming : [
     ...faqs,
-    ...incoming.filter(f => !localQuestions.has(f.question?.trim().toLowerCase()))
+    ...incoming.filter(f => !localQuestions.has((f.question || f.q || '').trim().toLowerCase()))
   ]
 
   if (!faqList?.length) return null
@@ -69,10 +69,10 @@ export default function FAQ({ service }) {
     '@type': 'FAQPage',
     mainEntity: faqList.map((faq) => ({
       '@type': 'Question',
-      name: faq.question,
+      name: faq.question || faq.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: faq.answer || faq.a,
       },
     })),
   }
@@ -86,11 +86,10 @@ export default function FAQ({ service }) {
       />
 
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading: STRICTLY CENTER-ALIGNED ONLY FOR FAQ */}
+        {/* Section Heading: Strictly Center-Aligned for FAQ */}
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Common questions about our delivery process, technical standards, and engagement models.
@@ -101,36 +100,35 @@ export default function FAQ({ service }) {
         <div className="mx-auto max-w-4xl space-y-3">
           {faqList.map((faq, index) => {
             const isOpen = openIdx === index
+            const q = faq.question || faq.q
+            const a = faq.answer || faq.a
+
             return (
               <div
                 key={index}
-                className={`rounded-xl border transition-colors duration-200 overflow-hidden ${
-                  isOpen
-                    ? 'border-white/[0.14] bg-[#121214]'
-                    : 'border-white/[0.08] bg-[#121214]/60 hover:border-white/[0.12] hover:bg-[#121214]'
-                }`}
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : index)}
-                  className="flex w-full cursor-pointer items-center justify-between p-6 text-left transition-colors"
+                  className="flex w-full cursor-pointer items-center justify-between p-6 text-left transition-colors duration-200 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-base sm:text-lg md:text-xl font-medium uppercase tracking-tight text-white pr-4">
-                    {faq.question}
+                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
+                    {q}
                   </h3>
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#09090B] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 border-frame-accent/40 text-frame-accent' : 'text-zinc-400'
-                    }`}
-                  >
-                    <ChevronDown className="h-4 w-4" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400">
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4 text-purple-600" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 text-zinc-400" />
+                    )}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-white/[0.08] p-6 text-sm sm:text-base font-normal leading-relaxed text-zinc-400 whitespace-pre-line">
-                    {faq.answer}
+                  <div className="border-t border-white/[0.08] p-6 text-sm sm:text-base font-normal leading-relaxed text-zinc-300 whitespace-pre-line">
+                    {a}
                   </div>
                 )}
               </div>
@@ -139,10 +137,10 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Bottom Consultation Block */}
-        <div className="mx-auto max-w-4xl mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 text-center">
-          <p className="text-sm sm:text-base font-normal text-zinc-400">
+        <div className="mx-auto max-w-4xl mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 text-center transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+          <p className="text-sm sm:text-base font-normal text-zinc-300">
             Have a question about Adobe Commerce, B2B pricing, or ERP sync?{' '}
-            <Link href="/contact" className="font-semibold text-frame-accent hover:underline ml-1">
+            <Link href="/contact" className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold transition-colors duration-200 hover:text-white ml-1">
               Talk directly with our Magento architects &rarr;
             </Link>
           </p>
