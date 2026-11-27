@@ -1,7 +1,8 @@
 'use client'
 
 import React from 'react'
-import { DollarSign, Filter, TrendingUp, Users, CheckCircle2, Award } from 'lucide-react'
+import { Filter, TrendingUp, Users, Award, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const metrics = [
   {
@@ -40,8 +41,7 @@ export default function Metrics() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Lead Quality Measurement:{' '}
-            <span className="italic text-frame-accent">From Lead to Customer.</span>
+            Lead Quality Measurement: From Lead to Customer.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Lead generation reporting should reflect the full sales journey. We evaluate campaigns not by initial form submissions, but by the pipeline revenue they generate.
@@ -54,13 +54,13 @@ export default function Metrics() {
             return (
               <div
                 key={m.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                  <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-purple-400">
                     {m.role}
                   </span>
                 </div>
@@ -69,8 +69,8 @@ export default function Metrics() {
                   {m.title}
                 </h3>
 
-                <div className="rounded-lg border border-white/[0.06] bg-black/40 px-3.5 py-2 font-mono text-xs text-zinc-300 mb-4">
-                  <span className="text-frame-accent font-semibold">Calculation: </span>
+                <div className="rounded-xl border border-white/[0.06] bg-black/40 px-3.5 py-2 font-mono text-xs text-zinc-300 mb-4">
+                  <span className="text-purple-400 font-semibold">Calculation: </span>
                   {m.formula}
                 </div>
 
@@ -83,9 +83,9 @@ export default function Metrics() {
         </div>
 
         {/* Closed-Loop Pipeline Callout */}
-        <div className="rounded-2xl border border-frame-accent/30 bg-frame-accent/[0.05] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="rounded-2xl border border-purple-500/30 bg-purple-500/[0.04] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold">
+            <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
               Closed-Loop Pipeline Tracking
             </span>
             <h4 className="font-heading text-xl sm:text-2xl font-medium text-white">
@@ -95,12 +95,13 @@ export default function Metrics() {
               We configure your ad tracking and CRM workflows so executive dashboards clearly illustrate which ad campaigns drove verified revenue, moving far beyond superficial form-fill counts.
             </p>
           </div>
-          <a
+          <PosterButton
             href="#pricing"
-            className="inline-flex items-center gap-2 rounded-xl bg-frame-accent px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black transition-colors hover:bg-white hover:text-black shrink-0"
+            variant="primary"
+            className="shrink-0"
           >
-            <span>Review Growth Plans</span>
-          </a>
+            Review Growth Plans &rarr;
+          </PosterButton>
         </div>
       </div>
     </section>

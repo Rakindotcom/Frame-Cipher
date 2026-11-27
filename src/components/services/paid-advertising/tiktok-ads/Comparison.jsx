@@ -46,22 +46,21 @@ export default function Comparison() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            TikTok Ads vs.{' '}
-            <span className="italic text-frame-accent">Meta Ads.</span>
+            TikTok Ads vs. Meta Ads.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             TikTok and Meta both support paid social acquisition, but their creative formats and delivery mechanics differ significantly. We help you choose the right mix.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#121214]">
+        <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#121214]">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-white/[0.08] bg-white/[0.02]">
                 <th className="p-4 sm:p-5 font-mono text-xs uppercase tracking-wider text-zinc-400">
                   Strategic Factor
                 </th>
-                <th className="p-4 sm:p-5 font-mono text-xs uppercase tracking-wider text-frame-accent">
+                <th className="p-4 sm:p-5 font-mono text-xs uppercase tracking-wider text-purple-600">
                   TikTok Ads
                 </th>
                 <th className="p-4 sm:p-5 font-mono text-xs uppercase tracking-wider text-zinc-300">

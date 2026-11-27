@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShoppingCart, Award, Globe2, Store, TrendingUp, CheckCircle2 } from 'lucide-react'
+import { ShoppingCart, Award, Globe2, Store, TrendingUp, Check } from 'lucide-react'
 
 const segments = [
   {
@@ -44,8 +44,7 @@ export default function WhoFor() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Is Amazon Ads{' '}
-            <span className="italic text-frame-accent">Management For?</span>
+            Who Is Amazon Ads Management For?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Our Amazon PPC management services are engineered for sellers and brand owners who prioritize unit-level profitability, transparent reporting, and strategic marketplace growth.
@@ -58,12 +57,12 @@ export default function WhoFor() {
             return (
               <div
                 key={seg.title}
-                className={`rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
+                className={`rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
                   seg.highlights ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-xl font-medium text-white mb-2">
@@ -78,7 +77,7 @@ export default function WhoFor() {
                   <div className="mt-6 pt-5 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {seg.highlights.map((h) => (
                       <div key={h} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span>{h}</span>
                       </div>
                     ))}

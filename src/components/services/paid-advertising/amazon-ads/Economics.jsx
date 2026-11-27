@@ -40,8 +40,7 @@ export default function Economics() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            ACOS, TACOS &amp;{' '}
-            <span className="italic text-frame-accent">Amazon Profitability.</span>
+            ACOS, TACOS &amp; Amazon Profitability.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Amazon advertising should never be evaluated through one isolated metric. We structure campaigns around your actual unit economics, Amazon fulfillment fees, and blended account contribution margins.
@@ -54,13 +53,13 @@ export default function Economics() {
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                  <span className="rounded-full border border-purple-600/30 bg-purple-600/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-purple-600">
                     {item.role}
                   </span>
                 </div>
@@ -70,7 +69,7 @@ export default function Economics() {
                 </h3>
 
                 <div className="rounded-lg border border-white/[0.06] bg-black/40 px-3.5 py-2 font-mono text-xs text-zinc-300 mb-4">
-                  <span className="text-frame-accent font-semibold">Formula: </span>
+                  <span className="text-purple-600 font-semibold">Formula: </span>
                   {item.formula}
                 </div>
 
@@ -83,9 +82,9 @@ export default function Economics() {
         </div>
 
         {/* Assessment Callout Banner */}
-        <div className="rounded-2xl border border-frame-accent/30 bg-frame-accent/[0.05] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="rounded-2xl border border-purple-600/30 bg-purple-600/[0.05] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold">
+            <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
               Economics Assessment
             </span>
             <h4 className="font-heading text-xl sm:text-2xl font-medium text-white">
@@ -97,7 +96,7 @@ export default function Economics() {
           </div>
           <a
             href="#pricing"
-            className="inline-flex items-center gap-2 rounded-xl bg-frame-accent px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-black transition-colors hover:bg-white hover:text-black shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-purple-500 shrink-0"
           >
             <span>Review Amazon Pricing</span>
             <ArrowRight className="h-4 w-4" />

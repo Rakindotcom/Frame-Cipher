@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ShieldCheck, ArrowRight, BarChart2, TrendingUp } from 'lucide-react'
+import { Check, ShieldCheck, ArrowRight, BarChart3, TrendingUp } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import Link from 'next/link'
 
@@ -55,8 +55,7 @@ export default function Results() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            LinkedIn Ads Results{' '}
-            <span className="italic text-frame-accent">&amp; Case Studies.</span>
+            LinkedIn Ads Results &amp; Case Studies.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             B2B advertising results must be evaluated in commercial context. We connect audience targeting, job seniority filters, and commercial qualification criteria directly to closed-won pipeline outcomes.
@@ -68,7 +67,7 @@ export default function Results() {
           {b2bCaseStudies.map((study) => (
             <article
               key={study.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-300 hover:border-white/[0.16]"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-zinc-950">
@@ -81,20 +80,20 @@ export default function Results() {
                     />
                   </Link>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-black/30" />
-                  
+
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-                    <span className="rounded-full border border-white/[0.08] bg-[#09090B]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-frame-accent backdrop-blur-md">
+                    <span className="rounded-full border border-white/[0.08] bg-[#09090B]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-purple-400 backdrop-blur-md">
                       {study.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] text-frame-accent backdrop-blur-md">
-                      <TrendingUp className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] text-purple-400 backdrop-blur-md">
+                      <TrendingUp className="h-3 w-3 text-purple-600" />
                       Verified
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6 space-y-3">
-                  <h3 className="font-heading text-lg font-medium text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="font-heading text-lg font-medium text-white group-hover:text-purple-400 transition-colors">
                     <Link href={`/case-studies/${study.slug}`}>
                       {study.client}
                     </Link>
@@ -112,10 +111,10 @@ export default function Results() {
               <div className="border-t border-white/[0.08] bg-[#18181B]/50 px-6 py-3 flex items-center justify-between">
                 <Link
                   href={`/case-studies/${study.slug}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-frame-accent hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 hover:text-white transition-colors"
                 >
                   <span>Explore B2B Case Study</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-purple-600" />
                 </Link>
                 <span className="font-mono text-[10px] text-zinc-400 uppercase">First-Party Data</span>
               </div>
@@ -126,17 +125,24 @@ export default function Results() {
         {/* 2-Column Split: Case Study Metrics Grid vs. Context & Integrity Cards */}
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: 17 Structured Metrics (7 cols) */}
-          <div className="lg:col-span-7 space-y-4">
-            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+                Case Study Verification Standards
+              </span>
+              <BarChart3 className="h-4 w-4 text-purple-600" />
+            </div>
+
+            <p className="text-sm text-zinc-300 leading-relaxed font-normal">
               Where verified Framecipher case studies are available, we document:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
               {caseStudyMetrics.map((metric, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[#121214] p-3 text-xs sm:text-sm text-zinc-300"
+                  className="flex items-center gap-2.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs sm:text-sm text-zinc-300"
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent" />
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
                   <span>{metric}</span>
                 </div>
               ))}
@@ -145,7 +151,7 @@ export default function Results() {
 
           {/* Right Column: Context Philosophy & Standards (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
               <h3 className="font-heading text-lg font-medium text-white">
                 Why Context Matters in B2B
               </h3>
@@ -154,17 +160,18 @@ export default function Results() {
               </p>
             </div>
 
-            <div className="rounded-xl border-l-2 border-frame-accent border-white/[0.08] bg-[#121214] p-6 space-y-2">
-              <h4 className="font-mono text-xs tracking-wider text-frame-accent">
-                Verification Guarantee
-              </h4>
+            <div className="rounded-2xl border-l-2 border-purple-600 border border-white/[0.08] bg-[#121214] p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-400">
+                <ShieldCheck className="h-4 w-4 text-purple-600" />
+                <span>Verification Guarantee</span>
+              </div>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
                 We do not publish performance figures that cannot be supported by the underlying ad account or approved client analytics evidence.
               </p>
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/case-studies" variant="outline" className="w-full">
+              <PosterButton href="/case-studies" variant="outline" className="w-full justify-center">
                 View All Case Studies &rarr;
               </PosterButton>
             </div>

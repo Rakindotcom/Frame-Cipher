@@ -112,7 +112,7 @@ export default function ServiceCalculatorBanner({ platform = 'general' }) {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 text-white md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-8 md:p-12 transition-colors duration-200 hover:border-white/[0.14]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-12 transition-colors duration-200 hover:border-white/[0.14]">
           <div className="max-w-3xl space-y-3">
             <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight text-white">
               {cfg.title}

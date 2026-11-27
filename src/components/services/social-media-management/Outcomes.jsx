@@ -1,34 +1,54 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import {
+  Eye,
+  MessageSquare,
+  ShieldCheck,
+  MousePointerClick,
+  Target,
+  Users,
+  Download,
+  Star,
+  Activity,
+} from 'lucide-react'
 
 const outcomes = [
   {
     title: 'Brand Awareness',
-    body: 'Consistent, recognizable content helps your business stay visible to relevant audiences over time.',
+    icon: Eye,
+    body: 'Consistent, recognizable content helps your business stay visible to relevant audiences over time across targeted discovery feeds.',
+    telemetry: { speed: 'Daily Reach', tag: 'Top Funnel', score: 'Impression Lift' },
   },
   {
-    title: 'Engagement',
-    body: 'Useful and platform-appropriate content can encourage conversations, reactions, shares, saves, replies, and other meaningful interactions.',
+    title: 'Audience Engagement',
+    icon: MessageSquare,
+    body: 'Useful and platform-appropriate content encourages conversations, reactions, shares, saves, replies, and other meaningful interactions.',
+    telemetry: { speed: 'Real-time', tag: 'Community', score: 'High Retention' },
   },
   {
     title: 'Customer Trust',
-    body: 'Active profiles, useful information, visible customer interactions, and consistent communication can help potential customers understand and evaluate your business.',
+    icon: ShieldCheck,
+    body: 'Active profiles, useful information, visible customer interactions, and consistent communication help potential customers evaluate your business with confidence.',
+    telemetry: { speed: 'Sustained', tag: 'Validation', score: 'Authority Signal' },
   },
   {
     title: 'Website Traffic',
-    body: 'Relevant social content can direct interested audiences to your website, product pages, landing pages, blog content, or other useful resources.',
+    icon: MousePointerClick,
+    body: 'Relevant social content directs interested audiences to your website, product pages, landing pages, blog content, or other useful conversion resources.',
+    telemetry: { speed: 'Click Stream', tag: 'Referral', score: 'Qualified Traffic' },
   },
   {
     title: 'Leads & Inquiries',
-    body: 'Social profiles can support customer inquiries through comments, direct messages, profile links, calls to action, and other conversion paths.',
-    note: 'Social media alone does not guarantee leads. Results depend on the offer, audience, content, platform, and wider conversion system.',
+    icon: Target,
+    body: 'Social profiles support customer inquiries through comments, direct messages, profile links, calls to action, and structured conversion paths aligned with your broader sales system.',
+    telemetry: { speed: 'Inbound Inquiries', tag: 'Conversion', score: 'Lead Pipeline' },
   },
   {
     title: 'Community & Retention',
-    body: 'Ongoing interaction can help businesses maintain relationships with existing audiences and give customers more opportunities to stay connected with the brand.',
+    icon: Users,
+    body: 'Ongoing interaction helps businesses maintain relationships with existing audiences and gives customers more opportunities to stay connected with the brand.',
+    telemetry: { speed: 'Long-Term', tag: 'Retention', score: 'Repeat Value' },
   },
 ]
 
@@ -36,79 +56,70 @@ export default function Outcomes() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#A855F7]">
-               BUSINESS OUTCOMES 
-            </p>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What Social Media Management{' '}
-            <span className="italic text-[#A855F7]">Can Help Achieve.</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            What Social Media Management Can Help Achieve.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Social media management is not only about follower counts. A well-managed presence can support several parts of your broader marketing strategy.
+            Social media management is not only about follower counts. A well-managed presence supports several parts of your broader marketing and acquisition system.
           </p>
         </div>
 
-        {/* 6 Outcomes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {outcomes.map((outcome, index) => (
-            <article
-              key={outcome.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16]"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-                    Outcome 0{index + 1}
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase">
-                    Commercial Impact
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-xl font-medium text-white leading-snug">
-                  {outcome.title}
-                </h3>
-
-                <p className="mt-3 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-                  {outcome.body}
-                </p>
-              </div>
-
-              {outcome.note && (
-                <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                  <div className="rounded-lg border-l-2 border-[#A855F7]/40 border-white/[0.04] bg-[#18181B] p-2.5 text-[11px] text-zinc-300 leading-relaxed font-normal">
-                    {outcome.note}
+        {/* 6 Outcomes Nuxt Module Grid (Directives 20 & 22) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {outcomes.map((outcome, index) => {
+            const Icon = outcome.icon
+            return (
+              <article
+                key={outcome.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-3 mb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Outcome 0{index + 1}
+                    </span>
                   </div>
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
 
-        {/* Action Link Footer */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-              Measurement Philosophy
-            </span>
-            <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-              We measure the metrics that support these outcomes rather than reporting follower counts in isolation.
-            </p>
-          </div>
-          <Link
-            href="/services/social-media-management/reporting"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#A855F7] hover:text-white transition-colors shrink-0"
-          >
-            <span>See How Social Media Reporting Works</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+                  <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-300 transition-colors">
+                    {outcome.title}
+                  </h3>
+
+                  <p className="mt-3 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
+                    {outcome.body}
+                  </p>
+                </div>
+
+                {/* Modality B Telemetry Footer (§20 Anti-Breakdown Guardrail) */}
+                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{outcome.telemetry.speed}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                      <span>{outcome.telemetry.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                      <span>{outcome.telemetry.score}</span>
+                    </span>
+                  </div>
+                  <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
+                  </span>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const steps = [
   {
@@ -16,14 +16,12 @@ const steps = [
     body: [
       'We map the target industries, companies, job functions, seniority, locations, buying-committee roles, target-account lists, existing customer data, and retargeting audiences.',
     ],
-    note: 'Where appropriate, we evaluate Matched Audiences, Auto-Targeting, Buyer Groups, Predictive Audiences, and other available targeting capabilities.',
   },
   {
     title: 'Campaign & Creative Planning',
     body: [
       'We define the campaign objective, audience, format, offer, creative direction, conversion path, and budget around the sales stage being targeted.',
     ],
-    note: 'A cold audience may need educational content or industry insight. A warmer audience may be ready for a case study, demo, consultation, or product-specific offer.',
   },
   {
     title: 'Tracking & CRM Setup',
@@ -40,14 +38,12 @@ const steps = [
       'Qualified-lead events',
       'Conversion definitions',
     ],
-    note: 'Where supported, the goal is to create a measurement loop between advertising activity and sales outcomes.',
   },
   {
     title: 'Launch & Initial Learning',
     body: [
       'After launch, we monitor delivery, audience size, engagement, conversions, lead quality, and budget utilization.',
     ],
-    note: 'We avoid making frequent structural changes before sufficient data is available to support a decision.',
   },
   {
     title: 'Testing & Lead Quality Optimization',
@@ -64,14 +60,12 @@ const steps = [
       'Landing pages',
       'Retargeting approaches',
     ],
-    note: 'Where qualified-lead or CRM data is available, we use it to understand whether campaigns are producing prospects that actually fit the sales pipeline.',
   },
   {
     title: 'Reporting, Sales Feedback & Scaling',
     body: [
       'Reporting is connected to what the sales team can use. We review lead quality and sales feedback alongside campaign performance, then identify opportunities to scale qualified audiences, expand target accounts, improve creative, strengthen retargeting, enter new markets, improve measurement, and reallocate budget.',
     ],
-    note: 'Scaling follows evidence rather than raw lead volume.',
   },
 ]
 
@@ -82,8 +76,7 @@ export default function Process() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            How We Manage{' '}
-            <span className="italic text-frame-accent">LinkedIn Ads.</span>
+            How We Manage LinkedIn Ads.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Campaigns are built, launched, measured, and scaled through a structured process so decisions are driven by evidence rather than assumptions.
@@ -95,10 +88,17 @@ export default function Process() {
           {steps.map((step, index) => (
             <div
               key={index}
-              className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div className="space-y-4">
-                <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
+                    Stage 0{index + 1}
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
+                </div>
+
+                <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
                   {step.title}
                 </h3>
 
@@ -112,19 +112,13 @@ export default function Process() {
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-white/[0.04] pt-3">
                     {step.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="flex items-start gap-1.5 text-xs text-zinc-300">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-
-              {step.note && (
-                <div className="mt-5 border-l-2 border-frame-accent bg-frame-accent/10 p-3.5 rounded-r-lg text-xs leading-relaxed text-zinc-400">
-                  {step.note}
-                </div>
-              )}
             </div>
           ))}
         </div>

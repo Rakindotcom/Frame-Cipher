@@ -19,7 +19,7 @@ export default function WhenNotRight() {
       <div className="mx-auto max-w-7xl">
         <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-yellow-500/30 bg-yellow-500/10 text-yellow-400">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400">
               <AlertTriangle className="h-5 w-5" />
             </span>
             <div>

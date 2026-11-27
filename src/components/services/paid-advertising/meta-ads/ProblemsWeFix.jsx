@@ -56,8 +56,7 @@ export default function ProblemsWeFix() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Common Meta Ads{' '}
-            <span className="italic text-frame-accent">Problems We Fix.</span>
+            Common Meta Ads Problems We Fix.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Many struggling Meta campaigns are not failing because Facebook or Instagram don&apos;t work. They are failing because of fatigued creative, broken conversion signals, or an overly fragmented account structure.
@@ -65,7 +64,7 @@ export default function ProblemsWeFix() {
         </div>
 
         {/* Modality 1 Divided Rows (6 Problems) */}
-        <div className="border border-white/[0.08] rounded-xl bg-[#121214] overflow-hidden divide-y divide-white/[0.08] mb-12">
+        <div className="border border-white/[0.08] rounded-2xl bg-[#121214] overflow-hidden divide-y divide-white/[0.08] mb-12">
           {problems.map((problem) => (
             <div
               key={problem.num}
@@ -91,7 +90,7 @@ export default function ProblemsWeFix() {
 
                 {/* Column 3: Framecipher Engineering Fix (3 cols) */}
                 <div className="lg:col-span-3 lg:border-l lg:border-white/[0.08] lg:pl-6">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-frame-accent block mb-1">How We Fix It</span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-purple-600 font-semibold block mb-1">How We Fix It</span>
                   <p className="text-xs font-mono text-zinc-300 leading-relaxed">
                     {problem.fix}
                   </p>
@@ -102,7 +101,7 @@ export default function ProblemsWeFix() {
         </div>
 
         {/* Diagnostic Action Box */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
             <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
               Not sure why your cost per acquisition is climbing?
@@ -112,7 +111,7 @@ export default function ProblemsWeFix() {
             </p>
           </div>
           <div className="shrink-0">
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact" variant="primary">
               Get Your Free Account Audit &rarr;
             </PosterButton>
           </div>

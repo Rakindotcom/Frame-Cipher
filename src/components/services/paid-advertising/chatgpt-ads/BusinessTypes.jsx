@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShoppingBag, Cpu, Briefcase, MapPin, CheckCircle2 } from 'lucide-react'
+import { ShoppingBag, Cpu, Briefcase, MapPin, Check } from 'lucide-react'
 
 const businessTypes = [
   {
@@ -21,7 +21,6 @@ const businessTypes = [
       'Product landing pages',
       'Purchase conversion tracking',
     ],
-    tail: 'Where supported, product-feed and catalog-based campaigns can also be evaluated for suitable ecommerce accounts. The ad, product page, pricing information, availability, and checkout experience should remain aligned from impression to purchase.',
   },
   {
     title: 'SaaS & Technology Companies',
@@ -40,7 +39,6 @@ const businessTypes = [
       'Free trials',
       'Lead generation',
     ],
-    tail: 'The campaign should connect the conversational problem with a clear product solution and a relevant next step.',
   },
   {
     title: 'B2B & Professional Services',
@@ -58,7 +56,6 @@ const businessTypes = [
       'Lead conversion tracking',
       'Multi-step enquiry journeys',
     ],
-    tail: 'The emphasis stays on qualified intent rather than traffic volume alone.',
   },
   {
     title: 'Local & Service Businesses',
@@ -75,7 +72,6 @@ const businessTypes = [
       'Enquiries',
       'Local landing pages',
     ],
-    tail: 'Where location targeting and market availability support the objective, we align campaigns with the locations the business can actually serve.',
   },
 ]
 
@@ -86,8 +82,7 @@ export default function BusinessTypes() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            ChatGPT Ads Strategy for{' '}
-            <span className="italic text-frame-accent">Different Business Types.</span>
+            ChatGPT Ads Strategy for Different Business Types.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             ChatGPT Ads can support different business models, but the campaign structure should reflect how customers in each category research and make decisions.
@@ -101,17 +96,17 @@ export default function BusinessTypes() {
             return (
               <div
                 key={index}
-                className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
                       Category 0{index + 1}
                     </span>
-                    <Icon className="h-4 w-4 text-zinc-500 group-hover:text-frame-accent transition-colors" />
+                    <Icon className="h-5 w-5 text-purple-600 transition-colors" />
                   </div>
 
-                  <h3 className="font-heading text-2xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="font-heading text-2xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
                     {item.title}
                   </h3>
 
@@ -124,18 +119,12 @@ export default function BusinessTypes() {
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-white/[0.04] pt-4">
                     {item.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-
-                {item.tail && (
-                  <div className="mt-6 border-l-2 border-frame-accent bg-frame-accent/10 p-4 rounded-r-lg text-xs sm:text-sm leading-relaxed text-zinc-400">
-                    {item.tail}
-                  </div>
-                )}
               </div>
             )
           })}

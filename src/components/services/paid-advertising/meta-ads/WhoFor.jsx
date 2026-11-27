@@ -1,64 +1,64 @@
 'use client'
 
 import React from 'react'
-import { ShoppingCart, Users, MapPin, Building2, Globe2, ArrowRight } from 'lucide-react'
+import { ShoppingCart, Users, MapPin, Briefcase, Globe, ArrowRight, Check } from 'lucide-react'
 import Link from 'next/link'
 
 const audiences = [
   {
     icon: ShoppingCart,
     num: '01',
-    title: 'Ecommerce Brands',
-    focus: 'Direct ROAS & Repeat Purchases',
+    title: 'D2C Ecommerce & Retail Brands',
+    focus: 'Blended ROAS & First-Time Customer Acquisition',
     body: [
-      'Meta can support product discovery, prospecting, remarketing, catalog advertising, and repeat purchase campaigns.',
-      'We manage campaigns around product sales, catalog campaigns, Advantage+ sales, product retargeting, customer acquisition, repeat purchases, conversion value, and creative testing.',
+      'For consumer product brands, Meta Ads provide visual reach and audience scale. We manage product launches, catalog integration, Advantage+ shopping campaigns, dynamic retargeting, and seasonal promotions.',
+      'The focus is profitable acquisition economics and customer lifetime value rather than isolated vanity traffic.',
     ],
-    highlight: 'The focus is on profitable purchases and business value rather than vanity engagement metrics alone.',
+    highlight: 'Creative testing matrix paired with Advantage+ shopping campaigns and real-time catalog feeds.',
   },
   {
     icon: Users,
     num: '02',
-    title: 'Lead Generation Businesses',
-    focus: 'Cost Per Qualified Lead (CPQL)',
+    title: 'Lead Generation & Professional Services',
+    focus: 'Cost Per Qualified Lead (CPQL) & Sales Conversion %',
     body: [
-      'Meta can work well for services where customers need to discover the offer, develop interest, and submit an enquiry.',
-      'This includes professional services, education providers, home services, local services, agencies, B2B businesses, appointment-based businesses, and high-value service providers.',
+      'For service businesses, healthcare providers, education institutions, agencies, and B2B providers, Meta Ads generate qualified inquiries through instant forms and dedicated landing pages.',
+      'We focus on lead quality with qualifying questions, verification steps, and CRM synchronization rather than form fill volume alone.',
     ],
-    highlight: 'Lead quality is prioritized over maximizing raw form volume without qualification.',
+    highlight: 'Pre-qualifying Instant Forms with conditional logic and immediate sales routing via webhooks.',
   },
   {
     icon: MapPin,
     num: '03',
-    title: 'Local Businesses',
-    focus: 'Direct Foot Traffic & Local Calls',
+    title: 'Local & Service-Area Businesses',
+    focus: 'Direct Phone Calls, Store Visits & Local Bookings',
     body: [
-      'For local businesses, Meta can support awareness, local demand creation, lead generation, calls, messages, and retargeting.',
-      'Campaigns can be structured around specific cities, service areas, store locations, local offers, appointment journeys, and Messenger or WhatsApp enquiries.',
+      'For businesses serving a defined city or region, we build campaigns around geographic targeting, store visits, phone calls, and direct messaging.',
+      'Campaigns can target specific districts, postal codes, or radius parameters around physical locations across Bangladesh or abroad.',
     ],
-    highlight: 'For Bangladesh businesses, we align creative and conversion flows with local buying behavior and chat commerce.',
+    highlight: 'Hyper-local radius targeting with click-to-WhatsApp and click-to-call action prompts.',
   },
   {
-    icon: Building2,
+    icon: Briefcase,
     num: '04',
-    title: 'B2B & High-Value Services',
-    focus: 'Pipeline Opportunities & Sales Deals',
+    title: 'B2B & High-Value Ticket Offers',
+    focus: 'Pipeline Generation & Account Nurturing',
     body: [
-      'B2B and higher-ticket businesses often have longer sales cycles and require deeper consideration.',
-      'We therefore pay greater attention to lead quality, audience signals, messaging, qualification, CRM stages, qualified opportunities, sales feedback, and downstream conversion data.',
+      'B2B transactions rarely happen on impulse. We use Meta Ads to build awareness, distribute case studies, retarget decision-makers, and support longer sales cycles alongside search and email channels.',
+      'Campaigns are evaluated against pipeline value, booked consultations, and deal progression.',
     ],
-    highlight: 'The goal is to contribute genuinely useful prospects that close into bankable pipeline revenue.',
+    highlight: 'Authority-building video creative and custom audience nurturing from matched CRM lists.',
   },
   {
-    icon: Globe2,
+    icon: Globe,
     num: '05',
-    title: 'Brands Expanding Internationally',
-    focus: 'Cross-Border Unit Economics',
+    title: 'International Exporters & Cross-Border Brands',
+    focus: 'Country-by-Country Scaling & Market Economics',
     body: [
-      'Meta can reach customers across countries, but the same creative and offer do not necessarily perform equally everywhere.',
-      'International campaigns require market-specific research, localized creative, country-level targeting, language adaptation, currency and offer considerations, local landing pages, and market-level reporting.',
+      'For businesses in Bangladesh selling to the US, UK, Australia, Canada, UAE, and other markets, Meta Ads offer broad international reach.',
+      'We build country-specific campaign structures with local messaging, appropriate currency and pricing context, and tailored conversion paths.',
     ],
-    highlight: 'Each target market is evaluated on its own commercial conditions and cultural buying psychology.',
+    highlight: 'Tier-1 English and GCC market structures calibrated to country-specific purchasing power.',
   },
 ]
 
@@ -69,37 +69,36 @@ export default function WhoFor() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Meta Ads Management{' '}
-            <span className="italic text-frame-accent">Is Built For.</span>
+            Who Meta Ads Management Is Built For.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            The right creative strategy, audience inputs, and conversion flows depend entirely on your business model.
+            Campaign architecture, creative format, and conversion tracking should reflect your commercial model, customer buying cycle, and unit economics.
           </p>
         </div>
 
-        {/* Modality 3 Blueprint Matrix (5 Business Categories) */}
+        {/* Modality B Matrix (5 Business Categories) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {audiences.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.num}
-                className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Category {item.num}
                     </span>
-                    <Icon className="h-4 w-4 text-frame-accent" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                   </div>
 
-                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
                   <div className="inline-block rounded-md border border-white/[0.06] bg-[#09090B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-                    Primary Metric: <span className="text-frame-accent">{item.focus}</span>
+                    Primary Metric: <span className="text-purple-600">{item.focus}</span>
                   </div>
 
                   <div className="space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
@@ -109,20 +108,32 @@ export default function WhoFor() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.08]">
-                  <p className="text-xs font-mono text-zinc-400 leading-relaxed">
-                    <span className="text-frame-accent">Focus: </span>
-                    {item.highlight}
-                  </p>
+                {/* Telemetry Token Anti-Breakdown Guardrail */}
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
+                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Check className="h-3.5 w-3.5 text-purple-600" /> Focus
+                    </span>
+                    <span className="text-zinc-600">/</span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      Validated
+                    </span>
+                  </div>
+                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
+                  </div>
                 </div>
               </div>
             )
           })}
 
           {/* Strategic Consultation Callout */}
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-white/[0.08] bg-purple-500/[0.03] p-7 sm:p-8">
+          <div className="group flex flex-col justify-between rounded-2xl border border-dashed border-white/[0.12] bg-purple-500/[0.03] p-6 sm:p-7">
             <div className="space-y-4">
-              <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
+                Custom Architecture
+              </span>
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                 Have a specialized acquisition model?
               </h3>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -132,7 +143,7 @@ export default function WhoFor() {
             <div className="mt-6 pt-4 border-t border-white/[0.08]">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600 hover:text-white transition-colors"
               >
                 <span>Discuss Your Economics</span>
                 <ArrowRight className="h-3.5 w-3.5" />

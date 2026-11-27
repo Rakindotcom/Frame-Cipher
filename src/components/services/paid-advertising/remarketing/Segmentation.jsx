@@ -9,7 +9,6 @@ import {
   PlayCircle,
   Award,
   Database,
-  ArrowRight,
 } from 'lucide-react'
 
 const segments = [
@@ -70,8 +69,7 @@ export default function Segmentation() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Audience Segmentation for{' '}
-            <span className="italic text-frame-accent">Smarter Remarketing.</span>
+            Audience Segmentation for Smarter Remarketing.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Remarketing starts with knowing exactly who should receive which message. We architect granular audience segments mapped directly to behavioral depth, intent, and buying stages.
@@ -84,16 +82,15 @@ export default function Segmentation() {
             return (
               <div
                 key={seg.title}
-                className={`rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
-                  idx === 6 ? 'md:col-span-2 lg:col-span-3' : ''
-                }`}
+                className={`rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${idx === 6 ? 'md:col-span-2 lg:col-span-3' : ''
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-purple-600">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                    <span className="rounded-full border border-purple-600/30 bg-purple-600/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-purple-600">
                       {seg.stage}
                     </span>
                   </div>
@@ -106,7 +103,7 @@ export default function Segmentation() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] rounded-lg bg-black/30 p-3.5">
+                <div className="pt-4 border-t border-white/[0.06] rounded-xl bg-black/30 p-3.5">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold block mb-1">
                     Recommended Messaging Strategy:
                   </span>

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Briefcase, ShoppingCart, MapPin, Building2, Globe2, ArrowRight } from 'lucide-react'
+import { Briefcase, ShoppingCart, MapPin, Building2, Globe2, ArrowRight, Check } from 'lucide-react'
 import Link from 'next/link'
 
 const audiences = [
@@ -69,37 +69,36 @@ export default function WhoFor() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Google Ads Management{' '}
-            <span className="italic text-frame-accent">Is Built For.</span>
+            Who Google Ads Management Is Built For.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             The right campaign structure, tracking, and optimization approach depends on the business model behind the account.
           </p>
         </div>
 
-        {/* Modality 3 Blueprint Matrix Grid (5 Business Models) */}
+        {/* Modality B Matrix Grid (5 Business Models) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {audiences.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.num}
-                className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                       Category {item.num}
                     </span>
-                    <Icon className="h-4 w-4 text-frame-accent" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                   </div>
 
-                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 
                   <div className="inline-block rounded-md border border-white/[0.06] bg-[#09090B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-                    Primary Metric: <span className="text-frame-accent">{item.focus}</span>
+                    Primary Metric: <span className="text-purple-600">{item.focus}</span>
                   </div>
 
                   <div className="space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
@@ -109,20 +108,32 @@ export default function WhoFor() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.08]">
-                  <p className="text-xs font-mono text-zinc-400 leading-relaxed">
-                    <span className="text-frame-accent">Approach: </span>
-                    {item.highlight}
-                  </p>
+                {/* Telemetry Token Anti-Breakdown Guardrail */}
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
+                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Check className="h-3.5 w-3.5 text-purple-600" /> High-Intent
+                    </span>
+                    <span className="text-zinc-600">/</span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      Optimized
+                    </span>
+                  </div>
+                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
+                  </div>
                 </div>
               </div>
             )
           })}
 
           {/* Strategic Consultation Callout Box */}
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-white/[0.08] bg-purple-500/[0.03] p-7 sm:p-8">
+          <div className="group flex flex-col justify-between rounded-2xl border border-dashed border-white/[0.12] bg-purple-500/[0.03] p-6 sm:p-7">
             <div className="space-y-4">
-              <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
+                Custom Architecture
+              </span>
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                 Have a unique commercial model?
               </h3>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -132,7 +143,7 @@ export default function WhoFor() {
             <div className="mt-6 pt-4 border-t border-white/[0.08]">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600 hover:text-white transition-colors"
               >
                 <span>Discuss Your Economics</span>
                 <ArrowRight className="h-3.5 w-3.5" />

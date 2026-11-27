@@ -8,7 +8,7 @@ import {
   Sparkles,
   Monitor,
   Radio,
-  CheckCircle2,
+  Check,
   ChevronRight,
   ShoppingBag,
   Sliders,
@@ -31,8 +31,6 @@ const services = [
       'Competitor listing benchmarks and price-positioning analysis',
       'Structured 90-day growth and testing roadmap',
     ],
-    technicalNote:
-      'We set targets based on individual product margins and business goals rather than applying a blanket ACOS target across every ASIN in the catalog.',
   },
   {
     id: 'structure',
@@ -50,8 +48,6 @@ const services = [
       'Negative keyword and ASIN harvesting routines to eliminate wasted ad spend',
       'Search-term migration pipeline moving winners from auto to manual exact',
     ],
-    technicalNote:
-      'Continuous search-term harvesting prevents budget bleed while systematically uncovering high-intent long-tail search queries.',
   },
   {
     id: 'sponsored-products',
@@ -69,8 +65,6 @@ const services = [
       'Bid adjustments based on conversion velocity and ACOS targets',
       'Hero ASIN prioritization and low-performing variant suppression',
     ],
-    technicalNote:
-      'The objective is not simply to generate more impressions or clicks; it is to concentrate ad spend exclusively on search queries with demonstrable buying intent.',
   },
   {
     id: 'sponsored-brands',
@@ -88,8 +82,6 @@ const services = [
       'Competitor brand conquesting targeting adjacent market leaders',
       'Creative asset A/B testing (imagery, headlines, product selections)',
     ],
-    technicalNote:
-      'New-to-brand (NTB) metrics allow us to measure the true customer acquisition efficiency of Sponsored Brands vs. existing customer repeat orders.',
   },
   {
     id: 'display-ads',
@@ -107,8 +99,6 @@ const services = [
       'vCPM (viewable CPM) and CPC cost model optimization',
       'Off-Amazon audience reach extensions to capture consideration early',
     ],
-    technicalNote:
-      'Detail page placements are ideal for cross-selling complementary accessories or offering a superior price-to-feature value against direct alternatives.',
   },
   {
     id: 'amazon-dsp',
@@ -126,8 +116,6 @@ const services = [
       'Frequency capping and programmatic supply path optimization',
       'Consolidated DSP reporting and incremental reach measurement',
     ],
-    technicalNote:
-      'Amazon DSP is recommended when the product portfolio, marketing budget, and business lifecycle justify programmatic brand building alongside search capture.',
   },
   {
     id: 'retail-readiness',
@@ -145,8 +133,6 @@ const services = [
       'FBA/FBM inventory availability monitoring to avoid ad outages',
       'Parent-child variation structure review for optimal review pooling',
     ],
-    technicalNote:
-      'A bid increase cannot compensate for poor listing quality or a suppressed Buy Box. We ensure retail foundations are intact before increasing media budgets.',
   },
   {
     id: 'bid-optimization',
@@ -164,8 +150,6 @@ const services = [
       'Inventory-aware bidding that lowers bids as inventory levels deplete',
       'Transparent weekly bid change logs and performance impact tracking',
     ],
-    technicalNote:
-      'We combine Amazon dynamic bidding options with calculated placement multipliers to capture premium top-of-search ad real estate profitably.',
   },
 ]
 
@@ -178,8 +162,7 @@ export default function Includes() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Amazon Ads Management{' '}
-            <span className="italic text-frame-accent">Services.</span>
+            Amazon Ads Management Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Everything required to launch, scale, and protect Amazon advertising around measurable business profit, qualified sales, and marketplace rank.
@@ -198,9 +181,9 @@ export default function Includes() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-xl border text-left transition-colors duration-200 ${
+                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-colors duration-200 ${
                     isActive
-                      ? 'border-frame-accent bg-[#18181B] text-white'
+                      ? 'border-purple-600/60 bg-[#18181B] text-white'
                       : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
                   }`}
                 >
@@ -208,7 +191,7 @@ export default function Includes() {
                     <div
                       className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
                         isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
+                          ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
                           : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
                       }`}
                     >
@@ -225,7 +208,7 @@ export default function Includes() {
                   </div>
                   <ChevronRight
                     className={`h-4 w-4 shrink-0 transition-transform ${
-                      isActive ? 'text-frame-accent translate-x-0.5' : 'text-zinc-600'
+                      isActive ? 'text-purple-600 translate-x-0.5' : 'text-zinc-600'
                     }`}
                   />
                 </button>
@@ -236,7 +219,7 @@ export default function Includes() {
           {/* Right Active Content Panel (8 cols) */}
           <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 lg:p-10">
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-lg border border-frame-accent/40 bg-frame-accent/10 flex items-center justify-center text-frame-accent">
+              <div className="h-10 w-10 rounded-lg border border-purple-600/40 bg-purple-600/10 flex items-center justify-center text-purple-600">
                 <currentService.icon className="h-5 w-5" />
               </div>
               <div>
@@ -250,28 +233,19 @@ export default function Includes() {
               {currentService.desc}
             </p>
 
-            <div className="mb-8">
+            <div className="border-t border-white/[0.08] pt-6">
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
                 Key Deliverables &amp; Technical Execution:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {currentService.deliverables.map((del) => (
                   <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                     <span>{del}</span>
                   </div>
                 ))}
               </div>
             </div>
-
-            {currentService.technicalNote && (
-              <div className="rounded-xl border border-frame-accent/30 bg-frame-accent/[0.04] p-4 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold block mb-1">
-                  Strategy Rule:
-                </span>
-                {currentService.technicalNote}
-              </div>
-            )}
           </div>
         </div>
 
@@ -283,7 +257,7 @@ export default function Includes() {
             return (
               <div
                 key={item.id}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] overflow-hidden"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden"
               >
                 <button
                   type="button"
@@ -291,7 +265,7 @@ export default function Includes() {
                   className="w-full flex items-center justify-between p-5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-frame-accent">
+                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-purple-600">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
@@ -305,7 +279,7 @@ export default function Includes() {
                   </div>
                   <ChevronRight
                     className={`h-4 w-4 text-zinc-400 transition-transform ${
-                      isOpen ? 'rotate-90 text-frame-accent' : ''
+                      isOpen ? 'rotate-90 text-purple-600' : ''
                     }`}
                   />
                 </button>
@@ -321,16 +295,11 @@ export default function Includes() {
                       </p>
                       {item.deliverables.map((del) => (
                         <div key={del} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                           <span>{del}</span>
                         </div>
                       ))}
                     </div>
-                    {item.technicalNote && (
-                      <div className="rounded-lg border border-frame-accent/30 bg-frame-accent/[0.04] p-3 text-xs text-zinc-300">
-                        {item.technicalNote}
-                      </div>
-                    )}
                   </div>
                 )}
               </div>

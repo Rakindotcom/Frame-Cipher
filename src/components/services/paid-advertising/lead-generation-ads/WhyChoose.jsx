@@ -55,8 +55,7 @@ export default function WhyChoose() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Why Businesses Choose Framecipher for{' '}
-            <span className="italic text-frame-accent">Lead Generation.</span>
+            Why Businesses Choose Framecipher for Lead Generation.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             We replace vanity lead counts with commercial discipline, bridging the gap between digital advertising spend and closed sales pipeline.
@@ -69,12 +68,12 @@ export default function WhyChoose() {
             return (
               <div
                 key={d.title}
-                className={`rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
+                className={`rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
                   idx === 6 ? 'md:col-span-2 lg:col-span-3 xl:col-span-2' : ''
                 }`}
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-lg font-medium text-white mb-2">

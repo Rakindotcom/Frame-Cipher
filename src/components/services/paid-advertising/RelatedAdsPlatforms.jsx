@@ -19,7 +19,7 @@ export default function RelatedAdsPlatforms({ service }) {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 text-white md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10">
           <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-white">
             Compare {getServiceDisplayName(service)} With Other Channels
           </h2>
@@ -35,7 +35,7 @@ export default function RelatedAdsPlatforms({ service }) {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#09090B] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 transition-colors duration-200 hover:border-white/[0.14] hover:text-white hover:bg-white/[0.04]"
               >
                 <span>{link.anchor}</span>
-                <ArrowRight className="h-3 w-3 text-frame-accent" />
+                <ArrowRight className="h-3 w-3 text-purple-600" />
               </Link>
             ))}
           </div>

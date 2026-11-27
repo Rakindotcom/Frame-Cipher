@@ -55,23 +55,28 @@ export default function Process() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Our Pinterest Ads Management{' '}
-            <span className="italic text-frame-accent">Process.</span>
+            Our Pinterest Ads Management Process.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             From technical readiness audit and catalog curation to disciplined 10-day algorithmic learning and ongoing ROAS optimization.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {steps.map((step) => {
             const Icon = step.icon
             return (
               <div
                 key={step.num}
-                className="flex flex-col justify-between bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div>
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
+                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+                      Phase {step.num}
+                    </span>
+                    <Icon className="h-5 w-5 text-purple-600" />
+                  </div>
                   <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
                     {step.title}
                   </h3>

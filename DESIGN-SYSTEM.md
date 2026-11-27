@@ -113,8 +113,9 @@ components:
 17. [CTA Section & 6-Step Onboarding Matrix](#17-cta-section--6-step-onboarding-matrix)
 18. [Forms, Inputs & Interactive Field Controls](#18-forms-inputs--interactive-field-controls)
 19. [Content Zero-Loss Policy (Absolute Law)](#19-content-zero-loss-policy-absolute-law)
-20. [Universal 10-Point Pre-Flight Quality Checklist](#20-universal-10-point-pre-flight-quality-checklist)
+20. [Universal 14-Point Pre-Flight Quality Checklist](#20-universal-14-point-pre-flight-quality-checklist)
 21. [The Nuxt-Grade Homepage Blueprint & Visual Anatomy](#21-the-nuxt-grade-homepage-blueprint--visual-anatomy)
+22. [Master Portion-by-Portion Blueprint & Cross-Page Design Consistency Engine](#22-master-portion-by-portion-blueprint--cross-page-design-consistency-engine)
 
 ---
 
@@ -125,9 +126,10 @@ components:
 2. **Brand Palette Preservation:**
    - Brand colors are strictly **Frame Purple (`#A855F7`)**, **Deep Obsidian Black (`#09090B`)**, and **Pure White (`#FFFFFF`)**.
    - **Nuxt Green (`#00DC82`) and Deep Navy (`#020420`) are strictly banned.** Primary actions resolve to high-contrast white or Frame Purple.
-3. **Headings Color System (H1 Two-Color; H2-H4 100% Solid White):**
+3. **Headings Color System (H1 Two-Color; H2-H4 100% Solid White; Zero Kickers):**
    - **H1 Exclusivity:** The two-color display style is **strictly reserved for H1 alone** (Line 1 in Pure White `#FFFFFF`, Line 2 in Deep Purple `#9333EA` / `text-purple-600`), matching Nuxt display anatomy.
    - **H2, H3, H4 Complete White Rule:** All subsequent headings (H2, H3, H4) across the entire platform MUST BE **100% Complete Solid White** (`text-white font-medium tracking-tight`).
+   - **Strictly Banned:** All category kickers, slash labels, or highlight tags above headings (e.g. `"Methodology // 6-Step Audit Lifecycle"`, `"Overview // Architecture"`, `"Capabilities // Full-Stack"`, `"Process // Step-by-Step"`). Titles must stand pure and unobstructed.
    - **Strictly Banned:** All italic accent words or colored highlights in H2, H3, H4.
    - **Strictly Banned:** All-caps (`uppercase`) on headings (decreases reading speed by 20%).
    - **Strictly Banned:** Gradient text clipping (`bg-clip-text text-transparent bg-gradient-to-...`) on headings.
@@ -161,7 +163,8 @@ components:
 14. **Dedicated Service Scope Purity (No Unsolicited Case Studies or Portfolio Grids):**
    - Sub-service pages must stay razor-focused on their specialized technical domain (offerings, architecture, security, pricing, process, SLA, FAQ). Do not inject unrequested generic case studies or portfolio showcases unless explicitly requested by the user.
 15. **Strictly Forbidden: Bottom Takeaway / Note-Type Callout Boxes & Advisory Disclaimers:**
-   - Sections must end cleanly with their structured card grid or data table. Never append standalone bottom note-type callout boxes, advisory disclaimers, or caveat strips such as:
+   - Sections must end cleanly with their structured card grid or data table. Never append standalone bottom note-type callout boxes, advisory disclaimers, editorial justification boxes, or caveat strips such as:
+     - `"This gives your editorial team an empirical roadmap instead of an unstructured, guesswork list of article ideas."`
      - `"Integration availability depends on the platform, third-party software, API access, and project scope. We confirm compatibility before development begins."`
      - `"Please Note: A technically strong website does not guarantee rankings, leads, or sales..."`
      - `"We recommend a platform based on your actual business requirements rather than pushing one solution for every store."`
@@ -169,7 +172,7 @@ components:
      - `"The right structure depends on your offer, audience, traffic source, and conversion goal..."`
    - These callout boxes create defensive, legalistic clutter, interrupt section pacing, and degrade the clean architectural aesthetic.
 16. **Strictly Forbidden: Trailing Card Footers / Explanatory Takeaway Notes:**
-   - Individual service cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences, italic quotes, or meta-commentary (e.g. `takeaway: "Good architecture means visitors find what they need without friction and take the next step.",` `takeaway: "Design isn't decoration here...",` `takeaway: "A website that doesn't talk to your CRM is...",` `footer: "This gives the project a clear direction...",` or table footers like `"The final technology choices depend on..."`). Present capabilities, specifications, and deliverables directly with their title, description, and checklist items without trailing justification or philosophical summary notes. Never include `takeaway` properties or trailing quotes in service cards.
+   - Individual service cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences, italic quotes, context boxes (`{item.note && ...}`), or meta-commentary (e.g. `takeaway: "Good architecture means visitors find what they need without friction and take the next step.",` `takeaway: "Design isn't decoration here...",` `takeaway: "A website that doesn't talk to your CRM is...",` `footer: "This gives the project a clear direction...",` or table footers like `"The final technology choices depend on..."`). Present capabilities, specifications, and deliverables directly with their title, description, and checklist items without trailing justification or philosophical summary notes. Never include `takeaway` properties, `note` callout bays, or trailing quotes in cards.
 17. **Strictly Forbidden: Box-in-Box Pill/Badge Nesting Inside Cards & Grids ("Box-in-Box" Prohibition):**
    - Never wrap words, tags, city names, country locations, technologies, features, deliverables, or keywords inside nested little border/background boxes or pill capsules (`rounded-full border bg-... px-3 py-1`, `rounded-md border bg-...`, or `flex flex-wrap gap-2` chip badges) inside cards or grid cells.
    - Enclosing words inside miniature boxes within an already bordered card creates severe visual fragmentation, clutter, and visual fatigue ("box-in-box" antipattern).
@@ -189,6 +192,39 @@ components:
      - `04 0 Lock-In Full Asset & Code Ownership`
      - Or sub-strip footers such as: `Stack: Next.js / TailwindCSS / Headless CMS / HubSpot & Salesforce APIs` and `Tested across 3G/4G/5G Networks & Retina Viewports`
    - Such mockups read like artificial fluff, create cognitive noise, and distract from the actual value proposition. The Hero section must transition directly into the subsequent content section without intervening metric mockup strips.
+20. **Card Footers & Telemetry Token Anti-Breakdown Guardrail (Zero Multi-Line Token Wrapping):**
+   - In card footers featuring metadata tokens (e.g. `14-Day Delivery`, `Bi-Weekly Sync`, `Tech Fix`, `Redirects & Canonical`, `Toxic Footprint`), tokens MUST NEVER wrap into broken multi-line vertical fragments (e.g., `14-Day` wrapping onto one line and `Delivery` onto another).
+   - **Mandatory Footer Container Standard:**
+     `<div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">`
+   - **Mandatory Telemetry Container Standard:**
+     `<div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">`
+   - **Mandatory Individual Token Standard:**
+     `<span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">`
+   - **Concise Token Microcopy Rule:** Token labels MUST be concise (1–2 words, max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`). Avoid long compound labels that cause layout breakdown in multi-column grids.
+   - **Terminal Action Badge:**
+     `<span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">>_</span>`
+21. **Pricing Packages Architecture Clean Standard (Zero Bottom Clutter & Direct Section Termination):**
+   - Pricing sections must present tier cards cleanly and terminate **IMMEDIATELY** after the package grid.
+   - **Strictly Banned Below Pricing Tables:**
+     1. NO bottom guarantee callout containers (e.g. `"Included At Every Tier Guarantee"` / `"Every Strategy Is Delivered With Executive Rigor"`).
+     2. NO horizontal chip boxes for `"Included Across Standard Plans"` or unvetted document promises.
+     3. NO custom scope consultation bars or hybrid model prompt boxes (`"Need a hybrid model combining fractional strategy with tactical implementation? [Get a Custom Scope→]"`) docked to the pricing grid.
+     4. NO asterisk footnote disclaimers or legalistic pricing caveats (`"* Figures above represent starting market references. Final pricing is formally confirmed after scoping internal team capacity and technical roadmap complexity."` or `"Pricing note: Final pricing depends on..."`).
+   - **Canonical Pricing Component Architecture:**
+     - Package tier tag / index: `Package 0{idx + 1}` (`font-mono text-xs uppercase tracking-wider text-zinc-400`).
+     - Optional `Most Popular` badge: `bg-purple-600 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white`.
+     - Solid white H3 plan name: `<h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-white">{pkg.name}</h3>`.
+     - Price: `<span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">{pkg.price}</span>`.
+     - Scope / Delivery tray: `<div className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] p-3 border border-white/[0.04]">` with `<Clock className="h-3 w-3 text-purple-600 shrink-0" />` and `<Users className="h-3 w-3 text-purple-600 shrink-0" />`.
+     - Key Deliverables: Vertical list with emerald checkmarks (`<Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />`).
+     - Action button: `<PosterButton href="/contact" variant={pkg.highlight ? 'primary' : 'outline'} className="w-full justify-center">`.
+22. **Mandatory Bare Deep Purple Lucide Icons in All Grid Cards:**
+   - Every card in Modality B capability grids (offerings, scenarios, pillars, deliverables, criteria, readiness, phases) MUST feature a top saturated deep purple Lucide icon:
+     `<Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />`
+   - Paired with its monospace sequence index (`01`, `Scenario 01`, etc.) on the right:
+     `<span className="font-mono text-xs text-zinc-500 tabular-nums">{index}</span>`
+   - Sitting bare directly on the dark card canvas (no enclosing square gray boxes).
+   - Grid cards must NEVER be rendered as text-only without icons.
 
 ---
 
@@ -651,7 +687,7 @@ export default function FAQ({ faqs = [] }) {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white">
-            Frequently Asked <span className="italic text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
         </div>
         <div className="mx-auto max-w-4xl space-y-3">
@@ -708,13 +744,14 @@ Presents domestic and international coverage in a clean 2-column continuum:
         {area.list && (
           <div className="mt-6 border-t border-white/[0.06] pt-4">
             <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">Key Coverage Regions</span>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <ul className="mt-3 space-y-2">
               {area.list.map((item) => (
-                <span key={item} className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
-                  {item}
-                </span>
+                <li key={item} className="flex items-center gap-2 text-xs font-normal text-zinc-300">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>
@@ -727,23 +764,22 @@ Presents domestic and international coverage in a clean 2-column continuum:
 
 ## 14. Services & Offerings Section Architecture (`Offerings.jsx` / `Platforms.jsx`)
 
-Services sections present sub-services, capabilities, and platform offerings using the **Modality 3 Technical Continuum Matrix**. This structure guarantees zero content loss, high-contrast readability, deliverable chips, and full-width card footer buttons:
+Services sections present sub-services, capabilities, and platform offerings using the **Modality B Nuxt Module Card Grid Pattern**. This structure guarantees zero content loss, high-contrast readability, bare deep purple Lucide icons, vertical emerald checklists, anti-breakdown telemetry footers, and direct section termination:
 
 ```jsx
 import React from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { Check, Download, Star, Activity, ArrowRight, Shield } from 'lucide-react'
 
 export default function Offerings({ offerings = [] }) {
   return (
     <section id="offerings" className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Canonical 2-Column Section Header */}
+        {/* Canonical 2-Column Section Header (100% Solid White H2, Zero Kickers) */}
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              What our service{' '}
-              <span className="italic text-frame-accent">includes.</span>
+              What Our Service Includes.
             </h2>
           </div>
           <p className="max-w-md text-base font-normal leading-relaxed text-zinc-300">
@@ -751,73 +787,70 @@ export default function Offerings({ offerings = [] }) {
           </p>
         </div>
 
-        {/* Modality 3 Technical Continuum Matrix (Shared 1px Hairlines) */}
-        <div className="grid grid-cols-1 border-t border-l border-white/[0.08] sm:grid-cols-2 lg:grid-cols-2">
-          {offerings.map((offering) => (
-            <article
-              key={offering.number}
-              className="group flex flex-col justify-between border-r border-b border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-colors duration-200 hover:bg-white/[0.02]"
-            >
-              <div>
-                {/* Monospace Metadata Row */}
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs text-frame-accent">
-                    {offering.tag}
-                  </span>
-                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                    {offering.number}
-                  </span>
+        {/* Modality B Grid Matrix */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((offering, idx) => {
+            const Icon = offering.icon || Shield
+            return (
+              <article
+                key={offering.title || idx}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  {/* Top Row: Bare Deep Purple Lucide Icon + Monospace Index */}
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Pillar 0{idx + 1}
+                    </span>
+                  </div>
+
+                  {/* 100% Solid White H3 Heading */}
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {offering.title}
+                  </h3>
+
+                  {/* High-Contrast Description */}
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {offering.description}
+                  </p>
+
+                  {/* Vertical Deliverables Checklist with Emerald Checkmarks (NO Boxy Chips) */}
+                  {offering.items && offering.items.length > 0 && (
+                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                      {offering.items.map((item, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                {/* H3 Heading */}
-                <h3 className="mt-5 font-heading text-xl sm:text-2xl font-medium leading-snug tracking-tight text-white group-hover:text-frame-accent transition-colors">
-                  {offering.title}
-                </h3>
-
-                {/* High-Contrast Description */}
-                <p className="mt-3.5 text-sm font-normal leading-relaxed text-zinc-300">
-                  {offering.description}
-                </p>
-
-                {/* Deliverables Block with Monospace Chips */}
-                {offering.items && offering.items.length > 0 && (
-                  <div className="mt-6 border-t border-white/[0.06] pt-4">
-                    <span className="font-mono text-xs text-zinc-400 uppercase tracking-wider block">
-                      {offering.listTitle || 'Key Deliverables'}
+                {/* Footer Telemetry & Terminal Prompt (Anti-Breakdown whitespace-nowrap) */}
+                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Download className="h-3 w-3 text-zinc-400" />
+                      <span>{offering.telemetry?.speed || '14-Day'}</span>
                     </span>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {offering.items.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] tracking-wide text-zinc-300"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Star className="h-3 w-3 text-zinc-400" />
+                      <span>{offering.telemetry?.tag || 'Protocol'}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Activity className="h-3 w-3 text-purple-600" />
+                      <span>{offering.telemetry?.score || 'SLA'}</span>
+                    </span>
                   </div>
-                )}
-
-                {/* Context Note Box on Surface 2 (#18181B) */}
-                {offering.note && (
-                  <div className="mt-6 rounded-lg border border-white/[0.08] bg-[#18181B] p-4 text-xs font-normal leading-relaxed text-zinc-300">
-                    {offering.note}
-                  </div>
-                )}
-              </div>
-
-              {/* Card Footer Full-Width Pill Action Button */}
-              <div className="mt-8 border-t border-white/[0.08] pt-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[44px] h-[44px] w-full items-center justify-between rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-[13px] font-medium text-white transition-colors duration-200 hover:border-white/[0.25] hover:bg-white/[0.08]"
-                >
-                  <span>{offering.cta || `Inquire About ${offering.title}`}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </article>
-          ))}
+                  <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
+                  </span>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
@@ -829,143 +862,112 @@ export default function Offerings({ offerings = [] }) {
 
 ## 15. Pricing Packages Architecture (`Pricing.jsx`)
 
-Pricing sections present tiers using the **Architectural Divided Column Band** (3 or 4 columns) with no double borders, checkmark lists, featured tier highlighting, standard inclusions container, and pricing disclaimers:
+Pricing sections present tiers using the **Canonical 4-Column Package Grid** (`grid gap-6 md:grid-cols-2 lg:grid-cols-4`). This architecture strictly enforces:
+- **100% Solid White Headings:** Zero kickers / slash labels above titles; pure solid white H2 (`Transparent, Scope-Backed Pricing.`); solid white H3 plan names.
+- **Top Row Metadata:** Standardized `Package 0{idx + 1}` (`font-mono text-xs uppercase tracking-wider text-zinc-400`) paired with an optional `Most Popular` badge (`bg-purple-600 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white`).
+- **Scope & Delivery Tray:** Clean nested tray (`rounded-xl bg-white/[0.03] p-3 border border-white/[0.04]`) with scope description and delivery timeline with `<Clock className="h-3 w-3 text-purple-600" />`.
+- **Vertical Deliverables Checklist:** Rendered as vertical lists with emerald checkmarks (`<Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />`). No boxy chips.
+- **Full-Width High-Contrast Action:** `<PosterButton href="/contact" variant={pkg.highlight ? 'primary' : 'outline'} className="w-full justify-center">`.
+- **Direct Clean Termination (Strict Zero Bottom Clutter Rule):** The pricing section terminates **IMMEDIATELY** after the package grid. Strictly forbidden below the table:
+  1. NO bottom guarantee callout containers (`"Included At Every Tier Guarantee"` / `"Every Strategy Is Delivered With Executive Rigor"`).
+  2. NO horizontal chip boxes for `"Included Across Standard Plans"` or unvetted document guarantees.
+  3. NO custom scope consultation bars (`"Need a hybrid model... [Get a Custom Scope]"`) docked beneath the pricing cards.
+  4. NO asterisk footnote disclaimers or legalistic pricing caveats (`"* Figures above represent starting market references..."` or `"Pricing note: Final pricing depends on..."`).
 
 ```jsx
+'use client'
+
 import React from 'react'
-import { Check } from 'lucide-react'
+import { Check, Clock } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
-export default function Pricing({ plans = [], includedAcrossPlans = [] }) {
+export default function Pricing({ packages = [] }) {
   return (
-    <section id="pricing" className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-20 text-white">
+    <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white scroll-mt-20">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Transparent, scope-backed{' '}
-              <span className="italic text-frame-accent">pricing.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-base font-normal leading-relaxed text-zinc-300">
-            Pricing depends on platform count, interaction volume, coverage windows, and escalation requirements. Clear milestones with zero hidden fees.
+        {/* Section Header (100% Solid White H2, Zero Category Kickers) */}
+        <div className="space-y-4 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Transparent, Scope-Backed Pricing.
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 pt-2">
+            Pricing depends on scope, platform complexity, technical depth, and turnaround requirements. Clear deliverables with zero hidden fees.
+          </p>
+          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
+            Final pricing is formally confirmed after scoping internal team capacity, assets, and technical roadmap complexity.
           </p>
         </div>
 
-        {/* 4-Column Architectural Divided Column Band */}
-        <div className="grid grid-cols-1 border border-white/[0.08] rounded-xl bg-[#121214] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/[0.08] md:grid-cols-2 lg:grid-cols-4">
-          {plans.map((plan) => (
+        {/* 4 Packages Grid */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {packages.map((pkg, idx) => (
             <div
-              key={plan.name}
-              className={`p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 ${
-                plan.featured ? 'bg-white/[0.02]' : 'hover:bg-white/[0.01]'
+              key={idx}
+              className={`relative flex flex-col justify-between rounded-2xl border p-8 transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-px ${
+                pkg.highlight
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
               }`}
             >
               <div>
-                {/* Plan Tier Badge & Index */}
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs text-frame-accent">
-                    {plan.tier}
+                {/* Top Row: Package Tier Tag + Optional Most Popular Badge */}
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    Package 0{idx + 1}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                    {plan.number}
-                  </span>
+                  {pkg.badge && (
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                      {pkg.badge}
+                    </span>
+                  )}
                 </div>
 
-                {/* Plan Name */}
-                <h3 className="mt-5 font-heading text-xl font-medium text-white">
-                  {plan.name}
+                {/* Plan Title (Solid White H3) */}
+                <h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-white">
+                  {pkg.name}
                 </h3>
 
                 {/* Price Display */}
-                <p className="mt-3 font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white tabular-nums">
-                  {plan.price}
-                </p>
-
-                {/* Best For Tagline */}
-                <p className="mt-2 text-xs font-medium text-frame-accent">
-                  {plan.bestFor}
-                </p>
-
-                {/* Coverage Scope */}
-                {plan.coverage && (
-                  <div className="mt-6 border-t border-white/[0.08] pt-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[1.1px] text-zinc-500 block">
-                      Coverage Scope
-                    </span>
-                    <p className="mt-1 text-xs font-normal leading-relaxed text-zinc-300">
-                      {plan.coverage}
-                    </p>
-                  </div>
-                )}
-
-                {/* Deliverables Checklist with Checkmark Icons */}
-                <div className="mt-6 border-t border-white/[0.08] pt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[1.1px] text-zinc-500 block">
-                    Key Deliverables
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                    {pkg.price}
                   </span>
-                  <ul className="mt-3 space-y-2.5">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-xs font-normal text-zinc-300">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
+
+                {/* Scope & Delivery Tray */}
+                <div className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] p-3 border border-white/[0.04]">
+                  <div className="font-sans text-xs text-zinc-300 leading-snug">
+                    {pkg.scope}
+                  </div>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 pt-1 border-t border-white/[0.04]">
+                    <Clock className="h-3 w-3 text-purple-600 shrink-0" />
+                    <span>Delivery: {pkg.delivery}</span>
+                  </div>
+                </div>
+
+                {/* Deliverables Checklist with Emerald Checkmarks (NO Boxy Chips) */}
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                  {pkg.features.map((feat, fIdx) => (
+                    <li key={fIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Full-Width Action Button */}
-              <div className="mt-8 border-t border-white/[0.08] pt-6">
+              {/* High-Contrast Full-Width Action Button */}
+              <div className="mt-8 pt-4 border-t border-white/[0.06]">
                 <PosterButton
                   href="/contact"
-                  variant={plan.featured ? 'accent' : 'outline'}
+                  variant={pkg.highlight ? 'primary' : 'outline'}
                   className="w-full justify-center"
                 >
-                  Select Plan &rarr;
+                  Select Package &rarr;
                 </PosterButton>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Included Across Standard Plans Container */}
-        {includedAcrossPlans && includedAcrossPlans.length > 0 && (
-          <div className="relative overflow-hidden mt-10 rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/50 before:to-transparent">
-            <h3 className="font-heading text-lg font-medium text-white">
-              Included Across Standard Plans
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {includedAcrossPlans.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md border border-white/[0.08] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-300"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            {/* Pricing Caveat Note */}
-            <div className="mt-6 border-t border-white/[0.06] pt-4">
-              <p className="text-xs font-normal leading-relaxed text-zinc-400">
-                <strong className="text-white">Pricing note:</strong> Final pricing depends on actual platform count, volume, coverage hours, language requirements, moderation complexity, and response SLAs. Custom enterprise requirements receive dedicated proposals.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Bottom Custom Consultation Strip */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-white/[0.08] pt-8 sm:flex-row">
-          <p className="max-w-2xl text-base font-normal leading-relaxed text-zinc-300">
-            Need a tailored response SLA, multi-market coverage, or custom functionality?
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">
-              Get a Custom Scope &amp; Quote &rarr;
-            </PosterButton>
-          </div>
         </div>
       </div>
     </section>
@@ -1006,13 +1008,13 @@ Two-part master conversion finale:
 
 ---
 
-## 20. Universal 10-Point Pre-Flight Quality Checklist
+## 20. Universal 14-Point Pre-Flight Quality Checklist
 
 Before marking any service page or component refactor complete, verify every item:
 
 - [ ] **1. Content Zero-Loss Verified:** 100% of all substantive text, packages, deliverables, numbers, notes, and FAQs are preserved.
 - [ ] **2. Natural Case Solid-White Headings:** Zero `uppercase` on H1/H2/H3. All headings use `text-white font-medium tracking-tight`.
-- [ ] **3. Single Italic Accent:** Exactly one thematic word per heading carries `<span className="italic text-frame-accent">...</span>`.
+- [ ] **3. 100% Pure Solid White Headings & Zero Kicker Slashes:** No category kickers or slash labels above titles (e.g. `"Methodology // 6-Step Audit Lifecycle"` or `"Overview // Architecture"`). All H2, H3, H4 headings use 100% solid white text (`text-white font-medium tracking-tight`) with zero colored words and zero italics.
 - [ ] **4. High-Contrast Prose:** Lead paragraphs use `text-zinc-200`, body descriptions use `text-zinc-300`. No low-contrast `#A1A1AA` body copy.
 - [ ] **5. Surface Ladder Adherence:** Page on `#09090B`, primary cards on `#121214`, nested sub-cards on `#18181B`.
 - [ ] **6. Hairline 1px Precision:** All dividers and perimeter borders use `border-white/[0.08]` (or `[0.16]` on hover).
@@ -1020,6 +1022,10 @@ Before marking any service page or component refactor complete, verify every ite
 - [ ] **8. Standardized Pill Buttons:** Dual 52px symmetrical `PosterButton`s in heroes; full-width `rounded-full` pill buttons in card footers.
 - [ ] **9. Touch Targets & Tabular Metrics:** Touch targets $\ge 44\text{px}$ (`min-h-[44px]`). All prices, dates, and numbers use `tabular-nums`.
 - [ ] **10. Zero Horizontal Overflow:** Layout fits within `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` without horizontal scrollbars across all screen widths.
+- [ ] **11. Card Footers & Telemetry Anti-Breakdown:** All card footers use `overflow-hidden` container and every telemetry span declares `inline-flex items-center gap-1 whitespace-nowrap shrink-0`. Tokens are concise 1–2 words (max 10–12 chars).
+- [ ] **12. Pricing Table Clean Termination:** Section ends immediately after packages grid. Zero bottom guarantee callout containers, zero included across plans boxes, zero custom scope bars, zero asterisk footnote disclaimers.
+- [ ] **13. Mandatory Bare Deep Purple Lucide Icons:** Every Modality B card features a top saturated Lucide icon (`h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110`) sitting bare on dark canvas, paired with its monospace index. No text-only cards.
+- [ ] **14. Zero Trailing Takeaway / Justification Notes:** No defensive trailing summaries or caveat callout boxes below grids or cards (e.g., `"This gives your editorial team an empirical roadmap instead of an unstructured, guesswork list of article ideas."`, `{item.note && ...}`). Sections and cards end directly with their structured grid or vertical checklist.
 
 ---
 
@@ -1238,10 +1244,12 @@ For all structured capability and vertical matrices (`HomePillars`, `HomeTech`, 
 3. **Typography:**
    - Title: `font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight mt-5` (100% solid white, no colored words or italics).
    - Description: `mt-2 text-sm font-normal leading-relaxed text-muted` (Nuxt slate `#94A3B8`).
-4. **Telemetry Footer:**
-   - Top divider hairline: `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between`.
-   - Left telemetry metrics: `flex items-center gap-3 font-mono text-xs text-zinc-400` with mini Lucide icons (`Download`, `Star`, `Activity` in `text-purple-600`).
-   - Right CLI terminal action badge: `flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors` with `>_`.
+4. **Telemetry Footer (Anti-Breakdown Standards):**
+   - Top divider hairline & container: `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2`.
+   - Left telemetry metrics: `flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden` with mini Lucide icons (`Download`, `Star`, `Activity` in `text-purple-600`).
+   - Every individual token span MUST declare: `inline-flex items-center gap-1 whitespace-nowrap shrink-0` to guarantee zero vertical line wrapping or token fragment breakdown.
+   - Microcopy constraint: Keep labels concise (1–2 words, max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`). Avoid long compound labels that cause layout breakdown in multi-column grids.
+   - Right CLI terminal action badge: `flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors` with `>_`.
 
 ---
 
@@ -1611,8 +1619,10 @@ When creating or modifying ANY component across ANY page, the following automate
 1. **Headings Guardrail:**
    - H2, H3, H4 headings must be **100% solid white** (`text-highlighted` / `#FFFFFF`).
    - Zero italics (`italic`), zero colored spans (`text-purple-`, `text-violet-`), and zero gradient text in H2–H4 headings.
+   - Zero category kickers or slash labels above titles (e.g. `"Methodology // 6-Step Audit Lifecycle"` or `"Overview // Architecture"`). Titles must stand pure and unobstructed.
 2. **Iconography Guardrail:**
    - All Lucide icons must use signature **Deep Purple** (`text-purple-600` / `#9333EA`).
+   - Every Modality B capability card (offerings, scenarios, pillars, deliverables, criteria, readiness, phases) MUST feature a top saturated Lucide icon (`h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110` with `strokeWidth={1.75}`) sitting bare on dark canvas. Never render cards as text-only without icons.
    - Light purple variants (`text-purple-400`, `text-purple-300`, `text-purple-200`) are strictly forbidden for icons.
 3. **Card Radii Guardrail:**
    - Base cards and containers must use `rounded-2xl border border-white/[0.08] bg-[#121214]`.
@@ -1634,6 +1644,23 @@ When creating or modifying ANY component across ANY page, the following automate
    - Capability stacks, toolings, and system feature lists (e.g. `Meta Ads Manager`, `Messenger Conversations`, `Broad Targeting`, `Creative Testing`, `Advantage+`) must **NEVER** be wrapped in individual bordered pill boxes (`rounded-md border bg-[#18181B]`).
    - Instead, render them as a clean inline or grid checklist using signature deep purple tickmarks (`<Check className="h-3.5 w-3.5 text-purple-600 shrink-0" />`) with monospace text (`font-mono text-[11px] text-zinc-300`).
    - "Icon gular pashe kono ajaira texts jeno na thake" — eliminate all auxiliary junk tags, redundant labels, and badges glued next to icons.
+9. **Card Footers & Telemetry Token Anti-Breakdown Guardrail:**
+   - Multi-column grid cards must prevent metadata tokens from wrapping into broken multi-line vertical fragments (e.g. `14-Day` wrapping onto one line and `Delivery` onto another).
+   - Container must use `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2`.
+   - Telemetry tokens container: `flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden`.
+   - Every token must declare `inline-flex items-center gap-1 whitespace-nowrap shrink-0`.
+   - Token labels must be concise 1–2 word technical terms (max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`).
+10. **Pricing Table Architecture & Zero Bottom Clutter Guardrail:**
+   - Pricing sections must present tier cards cleanly and terminate **IMMEDIATELY** after the package card grid.
+   - Strictly prohibited below the table:
+     - NO bottom guarantee callout containers (`"Included At Every Tier Guarantee"` / `"Every Strategy Is Delivered With Executive Rigor"`).
+     - NO horizontal chip boxes for `"Included Across Standard Plans"`.
+     - NO custom scope consultation prompt bars (`"Need a hybrid model... [Get a Custom Scope]"`).
+     - NO asterisk footnote disclaimers below the pricing table (`"* Figures above represent starting market references..."` or `"Pricing note:..."`).
+11. **Zero Trailing Takeaway / Justification Notes Guardrail:**
+   - Sections and cards must end directly without trailing defensive summaries, philosophical justification sentences, or footnote callouts (e.g. `"This gives your editorial team an empirical roadmap instead of an unstructured, guesswork list of article ideas."`, `{offering.note && ...}`).
+12. **Vertical Deliverables Checklists Guardrail (Zero Horizontal Chip Arrays):**
+   - Deliverables, package inclusions, and tactical outputs must ALWAYS be rendered as vertical lists (`space-y-2.5`) with emerald checkmarks (`<Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />`). Never render horizontal chip tag arrays (`flex flex-wrap gap-1.5` or `gap-2`).
 
 
 

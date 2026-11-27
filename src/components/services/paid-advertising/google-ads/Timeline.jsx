@@ -41,8 +41,7 @@ export default function Timeline() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads Management{' '}
-            <span className="italic text-frame-accent">Timeline.</span>
+            Google Ads Management Timeline.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             The timeline depends on whether we are launching a new account, restructuring an existing one, or managing a complex ecommerce or international campaign.
@@ -54,9 +53,12 @@ export default function Timeline() {
           {timelineStages.map((stage) => (
             <div
               key={stage.step}
-              className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div className="space-y-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
+                  STAGE {stage.step} · {stage.period}
+                </span>
                 <h3 className="font-heading text-lg font-medium text-white">
                   {stage.title}
                 </h3>
@@ -70,7 +72,7 @@ export default function Timeline() {
                 <span className="font-mono text-[10px] uppercase text-zinc-500 block mb-1">
                   Deliverable:
                 </span>
-                <p className="text-xs font-mono text-frame-accent">
+                <p className="text-xs font-mono text-purple-600">
                   {stage.deliverable}
                 </p>
               </div>
@@ -79,9 +81,9 @@ export default function Timeline() {
         </div>
 
         {/* Realistic Expectation Callout */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex items-center gap-3 shrink-0">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-500/10 border border-white/[0.08] text-frame-accent">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-500/10 border border-white/[0.08] text-purple-600">
               <Calendar className="h-5 w-5" />
             </div>
             <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">

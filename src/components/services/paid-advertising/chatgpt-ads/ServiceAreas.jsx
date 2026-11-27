@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { MapPin, Globe, CheckCircle2 } from 'lucide-react'
+import { MapPin, Globe, Check } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const marketsList = [
@@ -23,8 +23,7 @@ export default function ServiceAreas() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            Service{' '}
-            <span className="italic text-frame-accent">Areas.</span>
+            Service Areas.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Framecipher is based in Dhaka, Bangladesh, and provides ChatGPT Ads management for businesses targeting eligible advertising markets.
@@ -35,9 +34,9 @@ export default function ServiceAreas() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Eligibility Protocols (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-4">
               <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-frame-accent" />
+                <MapPin className="h-5 w-5 text-purple-600" />
                 <h3 className="font-heading text-xl font-medium text-white">
                   For Bangladesh-Based Businesses
                 </h3>
@@ -47,9 +46,9 @@ export default function ServiceAreas() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-4">
               <div className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 text-frame-accent" />
+                <Globe className="h-5 w-5 text-purple-600" />
                 <h3 className="font-heading text-xl font-medium text-white">
                   For International Campaigns
                 </h3>
@@ -61,7 +60,7 @@ export default function ServiceAreas() {
           </div>
 
           {/* Right Column: Supported Markets Ledger (6 cols) */}
-          <div className="lg:col-span-6 rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-6">
+          <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 space-y-6">
             <h3 className="font-heading text-xl font-medium text-white">
               Broader Paid Advertising Service Coverage:
             </h3>
@@ -69,14 +68,14 @@ export default function ServiceAreas() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {marketsList.map((m, idx) => (
                 <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent" />
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
                   <span>{m}</span>
                 </div>
               ))}
             </div>
 
             <div className="pt-4 border-t border-white/[0.06]">
-              <PosterButton href="/contact" variant="accent" className="w-full">
+              <PosterButton href="/contact" variant="primary" className="w-full justify-center">
                 Check ChatGPT Ads Eligibility &rarr;
               </PosterButton>
             </div>

@@ -51,8 +51,7 @@ export default function WhyChoose() {
           {/* Left Column: Sticky Anchor (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Why Businesses Choose{' '}
-              <span className="italic text-frame-accent">Framecipher.</span>
+              Why Businesses Choose Framecipher.
             </h2>
 
             <p className="text-base font-normal leading-relaxed text-zinc-300">
@@ -60,9 +59,9 @@ export default function WhyChoose() {
             </p>
 
             {/* Permanent Account Ownership Callout Box */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-frame-accent">
-                <Eye className="h-4 w-4 text-frame-accent" />
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-600 font-semibold">
+                <Eye className="h-4 w-4 text-purple-600" />
                 <span>100% Client Ownership Policy</span>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -71,7 +70,7 @@ export default function WhyChoose() {
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/contact" variant="accent">
+              <PosterButton href="/contact" variant="primary">
                 Book an Account Walkthrough &rarr;
               </PosterButton>
             </div>
@@ -84,13 +83,13 @@ export default function WhyChoose() {
               return (
                 <div
                   key={item.num}
-                  className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-colors duration-200 hover:border-white/[0.14]"
+                  className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-colors duration-200 hover:border-white/[0.14]"
                 >
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                       Standard {item.num}
                     </span>
-                    <Icon className="h-4 w-4 text-frame-accent" />
+                    <Icon className="h-4 w-4 text-purple-600" />
                   </div>
 
                   <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -103,7 +102,7 @@ export default function WhyChoose() {
 
                   <div className="pt-2">
                     <div className="rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs font-mono text-zinc-400">
-                      <span className="text-frame-accent font-semibold">Verification: </span>
+                      <span className="text-purple-600 font-semibold">Verification: </span>
                       {item.proof}
                     </div>
                   </div>

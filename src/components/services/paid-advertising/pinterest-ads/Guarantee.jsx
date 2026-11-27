@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, XCircle, CheckCircle2 } from 'lucide-react'
+import { ShieldCheck, Check } from 'lucide-react'
 
 export default function Guarantee() {
   return (
@@ -9,8 +9,7 @@ export default function Guarantee() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What We Do{' '}
-            <span className="italic text-frame-accent">Not Guarantee.</span>
+            What We Do Not Guarantee.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Honest agencies do not make unverified revenue promises. Real advertising performance depends on the full commercial ecosystem.
@@ -19,11 +18,8 @@ export default function Guarantee() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left: What We Do Not Guarantee */}
-          <div className="rounded-xl border border-red-500/20 bg-[#121214] p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
-                <XCircle className="h-5 w-5" />
-              </span>
               <h3 className="font-heading text-xl font-medium text-white">
                 No Invented Guarantees
               </h3>
@@ -42,7 +38,7 @@ export default function Guarantee() {
                 'Real human buyer behavior and disposable income',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5">
-                  <XCircle className="h-4 w-4 text-red-400/80 shrink-0 mt-0.5" />
+                  <span className="text-purple-600 font-bold">•</span>
                   <span className="text-xs sm:text-sm text-zinc-300">{item}</span>
                 </div>
               ))}
@@ -50,9 +46,9 @@ export default function Guarantee() {
           </div>
 
           {/* Right: What We Commit To */}
-          <div className="rounded-xl border border-frame-accent/40 bg-[#121214] p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-frame-accent/30 bg-frame-accent/10 text-frame-accent">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-purple-600/30 bg-purple-600/10 text-purple-600">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <h3 className="font-heading text-xl font-medium text-white">
@@ -73,7 +69,7 @@ export default function Guarantee() {
                 'Completely transparent client account ownership and zero markup on ad spend',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="text-xs sm:text-sm text-zinc-300">{item}</span>
                 </div>
               ))}

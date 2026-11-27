@@ -8,7 +8,7 @@ import {
   Film,
   RotateCcw,
   MessageCircle,
-  CheckCircle2,
+  Check,
   ArrowRight,
   ChevronRight,
 } from 'lucide-react'
@@ -160,8 +160,7 @@ export default function Campaigns() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-12">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Meta Ads Campaigns{' '}
-            <span className="italic text-frame-accent">We Manage.</span>
+            Meta Ads Campaigns We Manage.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             We select campaign types around your business objective rather than forcing every account into the same structure.
@@ -169,12 +168,12 @@ export default function Campaigns() {
         </div>
 
         {/* Master Y-Axis Vertical Split Architecture (Tabs on Left, Content on Right) */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] overflow-hidden">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
             {/* Left Column: Vertical Y-Axis Tab Navigation (4 cols) */}
             <div className="lg:col-span-4 bg-[#09090B] flex flex-col divide-y divide-white/[0.06]">
               <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#121214]/60">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent block">
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
                   Select Campaign Structure
                 </span>
                 <span className="font-mono text-[11px] text-zinc-500">
@@ -190,30 +189,27 @@ export default function Campaigns() {
                     key={camp.id}
                     type="button"
                     onClick={() => setActiveTab(camp.id)}
-                    className={`w-full text-left p-5 sm:p-6 transition-colors duration-200 cursor-pointer select-none group relative ${
-                      isActive
-                        ? 'bg-[#121214] border-l-4 border-l-frame-accent'
-                        : 'bg-transparent hover:bg-white/[0.02] border-l-4 border-l-transparent'
-                    }`}
+                    className={`w-full text-left p-5 sm:p-6 transition-colors duration-200 cursor-pointer select-none group relative ${isActive
+                      ? 'bg-[#121214] border-l-4 border-l-purple-600'
+                      : 'bg-transparent hover:bg-white/[0.02] border-l-4 border-l-transparent'
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className={`font-mono text-xs ${isActive ? 'text-frame-accent font-semibold' : 'text-zinc-500'}`}>
+                      <span className={`font-mono text-xs ${isActive ? 'text-purple-600 font-semibold' : 'text-zinc-500'}`}>
                         {camp.num} · {camp.label}
                       </span>
-                      <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isActive ? 'text-frame-accent translate-x-1' : 'text-zinc-600 group-hover:text-zinc-400'}`} />
+                      <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isActive ? 'text-purple-600 translate-x-1' : 'text-zinc-600 group-hover:text-zinc-400'}`} />
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                        isActive
-                          ? 'border-white/[0.08] bg-purple-500/10 text-frame-accent'
-                          : 'border-white/[0.08] bg-[#18181B] text-zinc-400 group-hover:text-white'
-                      }`}>
+                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${isActive
+                        ? 'border-white/[0.08] bg-purple-500/10 text-purple-600'
+                        : 'border-white/[0.08] bg-[#18181B] text-zinc-400 group-hover:text-white'
+                        }`}>
                         <TabIcon className="h-4 w-4" />
                       </div>
-                      <h3 className={`font-heading text-sm sm:text-base font-medium uppercase tracking-tight leading-snug transition-colors ${
-                        isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                      }`}>
+                      <h3 className={`font-heading text-sm sm:text-base font-medium uppercase tracking-tight leading-snug transition-colors ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
+                        }`}>
                         {camp.title}
                       </h3>
                     </div>
@@ -238,9 +234,9 @@ export default function Campaigns() {
               </div>
 
               {/* Strategic Focus Box */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-5 sm:p-6 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-frame-accent">
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+              <div className="rounded-2xl border border-white/[0.08] bg-[#09090B] p-5 sm:p-6 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-600 font-semibold">
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                   <span>Strategic Execution Focus</span>
                 </div>
                 <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -249,9 +245,9 @@ export default function Campaigns() {
               </div>
 
               {/* Execution Checklist Grid */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-6 sm:p-8 space-y-5">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#09090B] p-6 sm:p-8 space-y-5">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                     {currentCampaign.listLabel}
                   </span>
                   <span className="font-mono text-[11px] text-zinc-500">
@@ -265,7 +261,7 @@ export default function Campaigns() {
                       key={bIdx}
                       className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-[#121214] p-3 text-xs font-medium text-zinc-200"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                       <span className="leading-snug">{bullet}</span>
                     </div>
                   ))}
@@ -275,10 +271,10 @@ export default function Campaigns() {
                   <span>Channel Focus: <strong className="text-white">{currentCampaign.metric}</strong></span>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 text-frame-accent hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 text-purple-600 hover:text-white transition-colors"
                   >
                     <span>Audit this campaign</span>
-                    <ArrowRight className="h-3 w-3" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>

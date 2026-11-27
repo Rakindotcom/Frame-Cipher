@@ -29,7 +29,7 @@ export default function Hero() {
               Paid Advertising
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" />
-            <span className="shrink-0 text-frame-accent">Remarketing</span>
+            <span className="shrink-0 text-purple-400">Remarketing</span>
           </nav>
 
           {/* Symmetrical 50/50 Master Grid */}
@@ -38,8 +38,8 @@ export default function Hero() {
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               {/* H1 Display Headline */}
               <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Remarketing Services{' '}
-                <span className="italic text-frame-accent">in Bangladesh.</span>
+                Remarketing Services
+                <span className="text-purple-600 block mt-2">in Bangladesh.</span>
               </h1>
 
               {/* Hero Narrative Paragraphs */}
@@ -51,13 +51,13 @@ export default function Hero() {
                   Framecipher provides Remarketing Services for businesses in Bangladesh and international markets. We build segmented audiences, tracking systems, suppression rules, dynamic campaigns, and remarketing strategies across Google, Meta, TikTok, Pinterest, LinkedIn, and Amazon where relevant.
                 </p>
                 <p className="text-xs sm:text-sm font-mono text-zinc-300">
-                  <span className="text-frame-accent mr-1 font-bold">✓</span> Instead of showing one ad to everyone who visited your site, we match the message, timing, and offer to where each audience is in the buying journey.
+                  <span className="text-emerald-400 mr-1.5 font-bold">✓</span> Instead of showing one ad to everyone who visited your site, we match the message, timing, and offer to where each audience is in the buying journey.
                 </p>
               </div>
 
               {/* Symmetrical 52px Button Pair */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-                <PosterButton href="/contact" variant="accent">
+                <PosterButton href="/contact" variant="primary">
                   Get a Free Consultation &rarr;
                 </PosterButton>
                 <PosterButton href="#services" variant="outline">
@@ -67,7 +67,7 @@ export default function Hero() {
 
               {/* Technical Trust Meta Indicators */}
               <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                 <span>Zero Generic Ad Loops</span>
                 <span className="text-zinc-700">|</span>
                 <span>Server-Side CAPI &amp; First-Party Tracking</span>

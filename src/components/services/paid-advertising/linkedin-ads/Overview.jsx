@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ArrowRight, Target, Users, BarChart3, ShieldCheck } from 'lucide-react'
+import { Check, Target, Users, BarChart3, ShieldCheck } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const keyElements = [
@@ -42,8 +42,7 @@ export default function Overview() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            LinkedIn Ads Built for B2B Demand,{' '}
-            <span className="italic text-frame-accent">Qualified Leads &amp; Pipeline Growth.</span>
+            LinkedIn Ads Built for B2B Demand, Qualified Leads &amp; Pipeline Growth.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             LinkedIn advertising is particularly useful when your target audience can be defined by professional characteristics such as company, industry, job function, seniority, skills, or other professional attributes.
@@ -71,7 +70,7 @@ export default function Overview() {
                   key={idx}
                   className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-300"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                   <span>{pillar}</span>
                 </div>
               ))}
@@ -79,7 +78,7 @@ export default function Overview() {
           </div>
 
           {/* Right Column: Architectural Surface Card */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:col-span-5 space-y-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:col-span-5 space-y-6">
             <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
               We Build Campaigns Around:
             </h3>
@@ -90,17 +89,17 @@ export default function Overview() {
                   className="flex items-center justify-between border-b border-white/[0.04] pb-2 text-sm text-zinc-300 group hover:text-white transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-frame-accent font-semibold">
+                    <span className="font-mono text-[11px] text-purple-600 font-semibold">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>{item}</span>
                   </span>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-zinc-600 group-hover:text-frame-accent transition-colors" />
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 </li>
               ))}
             </ul>
             <div className="pt-2">
-              <PosterButton href="/contact" variant="accent" className="w-full">
+              <PosterButton href="/contact" variant="primary" className="w-full justify-center">
                 Get a Free Consultation &rarr;
               </PosterButton>
             </div>
@@ -121,10 +120,10 @@ export default function Overview() {
             {supportedOutcomes.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#121214]/60 p-4 transition-colors hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#121214] p-4 transition-all duration-300 hover:border-white/[0.14] hover:bg-[#151518]"
               >
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black text-frame-accent">
-                  <CheckCircle2 className="h-4 w-4" />
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black text-purple-600">
+                  <Check className="h-4 w-4 text-emerald-400" strokeWidth={2.5} />
                 </div>
                 <span className="font-heading text-xs sm:text-sm font-medium tracking-tight text-white">
                   {item}

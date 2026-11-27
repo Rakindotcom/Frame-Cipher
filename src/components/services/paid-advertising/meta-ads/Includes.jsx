@@ -1,13 +1,14 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { Check, ShieldCheck, Sparkles, Target, Activity, Sliders, Layout, RefreshCw, BarChart3 } from 'lucide-react'
 import { AutoLinks } from '../../../seo/AutoLinks'
 
 const services = [
   {
     title: 'Account Audit & Campaign Strategy',
-    badge: 'Diagnostic & Architecture',
+    icon: ShieldCheck,
+    badge: 'Diagnostic',
     body: [
       'We begin by understanding the business before changing the account.',
       'For existing campaigns, we review business and ad account structure, campaign objectives, conversion events, Pixel configuration, Conversions API setup, audience strategy, creative performance, frequency, cost per result, budget distribution, landing-page experience, and historical campaign data.',
@@ -23,11 +24,11 @@ const services = [
       'Budget allocation & pacing plan',
       'Landing-page conversion flow review',
     ],
-    note: 'The result is a strategy built around the business rather than a generic Meta Ads template.',
   },
   {
     title: 'Creative Strategy & Production',
-    badge: 'High-Impact Creative',
+    icon: Sparkles,
+    badge: 'Creative',
     body: [
       'Creative is one of the most important inputs in Meta advertising, particularly when campaigns are reaching people who are not actively searching for the product.',
       'We develop creative around customer problems, product benefits, offers, proof, objections, demonstrations, before-and-after narratives where appropriate, product use cases, testimonials, social proof, and brand differentiation.',
@@ -42,11 +43,11 @@ const services = [
       'Multiple 3-second hook testing frames',
       'Advantage+ creative asset adaptations',
     ],
-    note: 'Each variation tests a meaningful hypothesis about audience, offer, message, format, or proof—never random color changes.',
   },
   {
     title: 'Audience Strategy & Advantage+ Targeting',
-    badge: 'Audience Science',
+    icon: Target,
+    badge: 'Targeting',
     body: [
       'Meta\'s targeting system has evolved beyond simply selecting interests and demographics. We combine appropriate first-party signals and audience inputs with Meta\'s automated delivery systems.',
       'Meta\'s current Advantage+ audience system allows advertisers to provide audience information and signals while using Meta\'s delivery system to find people more likely to respond.',
@@ -61,11 +62,11 @@ const services = [
       'Advantage+ audience signal inputs',
       'Broad targeting & algorithm training',
     ],
-    note: 'The audience strategy starts with the customer and the first-party data available to teach the delivery system.',
   },
   {
     title: 'Pixel, Conversions API & Tracking',
-    badge: 'Signal Resilience',
+    icon: Activity,
+    badge: 'Telemetry',
     body: [
       'Meta optimization depends on useful conversion signals. Where appropriate, we use Meta Pixel together with Conversions API to improve the quality and resilience of event data.',
       'Conversions API creates a direct connection between business data and Meta technologies to bypass browser ad-blockers and iOS privacy restrictions.',
@@ -80,11 +81,11 @@ const services = [
       'Messenger & WhatsApp conversion tags',
       'Downstream CRM sales feedback loops',
     ],
-    note: 'Accurate conversion signals train Meta\'s machine learning to bid for paying customers rather than passive window-shoppers.',
   },
   {
     title: 'Campaign, Budget & Delivery Optimization',
-    badge: 'Bid Management',
+    icon: Sliders,
+    badge: 'Bidding',
     body: [
       'Once campaigns are collecting reliable data, we monitor how spend is distributed and how campaigns are responding.',
       'We do not make major changes simply to keep an account "active." The objective is to identify what the data is telling us, determine whether enough evidence exists, and implement changes with a clear reason.',
@@ -99,11 +100,11 @@ const services = [
       'Scaling winning ad sets with stability',
       'Restructuring underperforming campaigns',
     ],
-    note: 'Decisions are driven by statistical confidence and unit economics rather than daily emotional tweaks.',
   },
   {
     title: 'Landing Page & Funnel Alignment',
-    badge: 'Post-Click CRO',
+    icon: Layout,
+    badge: 'CRO',
     body: [
       'The ad is only one part of the acquisition system. We review whether the post-click or post-message experience supports the same promise that the creative makes.',
     ],
@@ -117,11 +118,11 @@ const services = [
       'Product-page visual demonstration',
       'Seamless WhatsApp/Messenger handoff',
     ],
-    note: 'Our in-house web engineers optimize the landing page and chat flows so traffic converts into revenue.',
   },
   {
     title: 'Creative Testing & Fatigue Management',
-    badge: 'Performance Longevity',
+    icon: RefreshCw,
+    badge: 'Fatigue Cycle',
     body: [
       'Meta performance can change as audiences, competition, offers, and creative exposure change. We monitor signals such as frequency, CTR, CPA, and audience size to refresh creative before fatigue sets in.',
     ],
@@ -135,11 +136,11 @@ const services = [
       'Comment sentiment & moderation check',
       'Multiple winning creative backups',
     ],
-    note: 'Creative refresh is based on real performance data and audience exposure, keeping your account insulated from sudden CPA spikes.',
   },
   {
     title: 'Reporting & Attribution',
-    badge: 'Executive Clarity',
+    icon: BarChart3,
+    badge: 'Reporting',
     body: [
       'Reporting should explain what happened and what should happen next. We distinguish platform-reported performance from broader business results wherever the measurement setup allows us to do so.',
     ],
@@ -153,7 +154,6 @@ const services = [
       'Platform vs internal CRM data alignment',
       'Executive roadmap & next testing sprints',
     ],
-    note: 'Actionable executive insights that connect Meta ad spend directly with bankable business progression.',
   },
 ]
 
@@ -164,56 +164,74 @@ export default function Includes() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What Our Meta Ads Management{' '}
-            <span className="italic text-frame-accent">Service Includes.</span>
+            What Our Meta Ads Management Service Includes.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             From creative strategy and production to server-side Conversions API and Advantage+ campaign scaling, we manage every component as one unified growth system.
           </p>
         </div>
 
-        {/* Modality 3 Blueprint Matrix (8 Core Deliverables) */}
+        {/* Modality B Matrix (8 Core Deliverables) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((item, index) => (
-            <div
-              key={item.title}
-              className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
-            >
-              <div className="space-y-5">
-                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
+          {services.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      DELIVERABLE 0{index + 1}
+                    </span>
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
+                  </div>
 
-                <div className="space-y-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                  {item.body.map((paragraph, pIdx) => (
-                    <p key={pIdx}>
-                      <AutoLinks currentPath="/services/paid-advertising/meta-ads" allowed={["/services/content-creation/video-production"]}>
-                        {paragraph}
-                      </AutoLinks>
-                    </p>
-                  ))}
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.body.map((paragraph, pIdx) => (
+                      <p key={pIdx}>
+                        <AutoLinks currentPath="/services/paid-advertising/meta-ads" allowed={["/services/content-creation/video-production"]}>
+                          {paragraph}
+                        </AutoLinks>
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="pt-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
+                      {item.bullets.map((bullet, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="pt-2">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                        <span className="leading-snug">{bullet}</span>
-                      </div>
-                    ))}
+                {/* Telemetry Token Anti-Breakdown Guardrail */}
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
+                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Check className="h-3.5 w-3.5 text-purple-600" /> Standard
+                    </span>
+                    <span className="text-zinc-600">/</span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
                   </div>
                 </div>
               </div>
-
-              {item.note && (
-                <div className="mt-6 rounded-lg border-l-2 border-frame-accent bg-[#09090B] p-4 text-xs font-normal leading-relaxed text-zinc-400">
-                  <span className="font-semibold text-zinc-300">Standard: </span>
-                  {item.note}
-                </div>
-              )}
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

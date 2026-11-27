@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
+import { Check } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const keyAlignments = [
@@ -27,8 +27,7 @@ export default function Overview() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            ChatGPT Ads Built for{' '}
-            <span className="italic text-frame-accent">High-Intent AI Conversations.</span>
+            ChatGPT Ads Built for High-Intent AI Conversations.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Traditional advertising often starts with a keyword, audience, or placement. ChatGPT Ads start with a conversation.
@@ -56,7 +55,7 @@ export default function Overview() {
                   key={idx}
                   className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-300"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -64,7 +63,7 @@ export default function Overview() {
           </div>
 
           {/* Right Column: Architectural Surface Card */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:col-span-5 space-y-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:col-span-5 space-y-6">
             <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
               What We Align in Every Campaign:
             </h3>
@@ -75,17 +74,17 @@ export default function Overview() {
                   className="flex items-center justify-between border-b border-white/[0.04] pb-2 text-sm text-zinc-300 group hover:text-white transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-frame-accent font-semibold">
+                    <span className="font-mono text-[11px] text-purple-600 font-semibold">
                       0{index + 1}
                     </span>
                     <span>{item}</span>
                   </span>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-zinc-600 group-hover:text-frame-accent transition-colors" />
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                 </li>
               ))}
             </ul>
             <div className="pt-2">
-              <PosterButton href="/contact" variant="accent" className="w-full">
+              <PosterButton href="/contact" variant="primary" className="w-full justify-center">
                 Request a Consultation &rarr;
               </PosterButton>
             </div>

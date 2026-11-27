@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AlertCircle, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const problems = [
@@ -56,8 +56,7 @@ export default function ProblemsWeFix() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            Common LinkedIn Ads{' '}
-            <span className="italic text-frame-accent">Problems We Fix.</span>
+            Common LinkedIn Ads Problems We Fix.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Underperforming LinkedIn accounts are usually not failing because the platform is weak. They are failing because of targeting, creative, structure, or measurement problems inside the account.
@@ -69,16 +68,16 @@ export default function ProblemsWeFix() {
           {problems.map((problem, index) => (
             <div
               key={index}
-              className="group relative flex flex-col justify-between bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+              className="group relative flex flex-col justify-between bg-[#121214] p-6 transition-all duration-300 hover:border-white/[0.14] hover:bg-[#151518]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
                     Problem 0{index + 1}
                   </span>
-                  <AlertCircle className="h-4 w-4 text-zinc-600 group-hover:text-frame-accent transition-colors" />
+                  <AlertCircle className="h-4 w-4 text-purple-600 transition-colors" />
                 </div>
-                <h3 className="font-heading text-lg font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                <h3 className="font-heading text-lg font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
                   {problem.title}
                 </h3>
                 <div className="space-y-2 text-sm font-normal leading-relaxed text-zinc-300">
@@ -91,7 +90,7 @@ export default function ProblemsWeFix() {
           ))}
 
           {/* Audit CTA Card */}
-          <div className="relative flex flex-col justify-between bg-[#121214] bg-frame-accent/10 p-6 md:p-7 space-y-4">
+          <div className="relative flex flex-col justify-between bg-[#121214] border-purple-600/30 p-6 md:p-7 space-y-4">
             <div className="space-y-3">
               <h3 className="font-heading text-xl font-medium text-white">
                 Not sure which problem your account has?
@@ -101,7 +100,7 @@ export default function ProblemsWeFix() {
               </p>
             </div>
             <div className="pt-2">
-              <PosterButton href="/contact" variant="accent" className="w-full">
+              <PosterButton href="/contact" variant="primary" className="w-full justify-center">
                 Get Your Account Reviewed &rarr;
               </PosterButton>
             </div>

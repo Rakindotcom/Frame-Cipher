@@ -29,8 +29,7 @@ export default function Overview() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads Management Built Around{' '}
-            <span className="italic text-frame-accent">Conversions, Not Clicks.</span>
+            Google Ads Management Built Around Conversions, Not Clicks.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             A campaign can generate inexpensive clicks and still fail if those visitors never become leads, customers, or revenue.
@@ -41,7 +40,7 @@ export default function Overview() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start mb-16">
           {/* Left Narrative Column (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
               <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                 Engineering Full Funnel Visibility
               </h3>
@@ -58,7 +57,7 @@ export default function Overview() {
               </div>
 
               <div className="pt-4 border-t border-white/[0.06]">
-                <PosterButton href="/contact" variant="accent">
+                <PosterButton href="/contact" variant="primary">
                   Get a Free Consultation &rarr;
                 </PosterButton>
               </div>
@@ -66,7 +65,7 @@ export default function Overview() {
           </div>
 
           {/* Right Ledger Column: 9 Conversion Goals (7 cols) */}
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
               <div>
                 <h3 className="font-heading text-xl font-medium tracking-tight text-white mt-1">
@@ -82,7 +81,7 @@ export default function Overview() {
                   key={action}
                   className="flex items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.02] p-3.5 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04]"
                 >
-                  <span className="font-mono text-xs font-semibold text-frame-accent shrink-0">
+                  <span className="font-mono text-xs font-semibold text-purple-600 shrink-0">
                     0{idx + 1}
                   </span>
                   <span className="text-sm font-medium text-zinc-200">

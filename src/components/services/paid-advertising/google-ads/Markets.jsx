@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, Globe, MapPin, ArrowRight } from 'lucide-react'
+import { Check, Globe, MapPin, ArrowRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const areas = [
@@ -57,8 +57,7 @@ export default function Markets() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads for Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">International Markets.</span>
+            Google Ads for Bangladesh &amp; International Markets.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Campaign structure, targeting, budget, and conversion goals are adapted to each market rather than copied from a single-region plan.
@@ -72,12 +71,12 @@ export default function Markets() {
             return (
               <div
                 key={area.eyebrow}
-                className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-6">
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent">
-                      <Icon className="h-4 w-4 text-frame-accent" />
+                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600">
+                      <Icon className="h-4 w-4 text-purple-600" />
                       <span>{area.eyebrow}</span>
                     </div>
                     <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-3 py-0.5 font-mono text-[11px] text-zinc-400">
@@ -96,13 +95,13 @@ export default function Markets() {
                   </div>
 
                   <div className="pt-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-frame-accent block mb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 block mb-3">
                       Target Coverage &amp; Capabilities:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
                       {area.bullets.map((bullet, bIdx) => (
                         <div key={bIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                           <span className="leading-snug">{bullet}</span>
                         </div>
                       ))}
@@ -122,12 +121,12 @@ export default function Markets() {
         </div>
 
         {/* Market Assessment Action Banner */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <p className="text-base sm:text-lg font-normal text-zinc-200 max-w-2xl leading-relaxed">
             Tell us your target market and conversion goal, and we will structure the campaign around the realistic economics of that auction.
           </p>
           <div className="shrink-0">
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact" variant="primary">
               Get a Free Consultation &rarr;
             </PosterButton>
           </div>

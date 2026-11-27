@@ -32,8 +32,7 @@ export default function Timeline() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            Timeline &amp;{' '}
-            <span className="italic text-frame-accent">Engagement.</span>
+            Timeline &amp; Engagement.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             ChatGPT Ads campaign timelines depend on account eligibility, tracking requirements, creative production, campaign complexity, and current platform requirements.
@@ -45,10 +44,15 @@ export default function Timeline() {
           {phases.map((item, index) => (
             <div
               key={index}
-              className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div className="space-y-3">
-                <h3 className="font-heading text-lg font-medium text-white group-hover:text-frame-accent transition-colors">
+                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
+                    {item.phase}
+                  </span>
+                </div>
+                <h3 className="font-heading text-lg font-medium text-white group-hover:text-purple-400 transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -57,13 +61,6 @@ export default function Timeline() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Footnote Context */}
-        <div className="mt-8 border-l-2 border-frame-accent bg-frame-accent/10 p-5 rounded-r-lg">
-          <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-            Simple campaigns may move through these stages faster. International, ecommerce, multi-market, or advanced tracking projects may require additional preparation. We provide the expected timeline after reviewing the actual campaign requirements.
-          </p>
         </div>
       </div>
     </section>

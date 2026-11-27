@@ -8,7 +8,7 @@ import {
   GraduationCap,
   Shield,
   PhoneCall,
-  CheckCircle2,
+  Check,
 } from 'lucide-react'
 
 const verticals = [
@@ -80,8 +80,7 @@ export default function WhoFor() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Is Lead Generation{' '}
-            <span className="italic text-frame-accent">Ads For?</span>
+            Who Is Lead Generation Ads For?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Our lead acquisition frameworks are purpose-built for businesses whose sales models depend on qualified human conversations, proposals, and consultative closing.
@@ -94,10 +93,10 @@ export default function WhoFor() {
             return (
               <div
                 key={v.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-xl font-medium text-white mb-2">
@@ -108,10 +107,10 @@ export default function WhoFor() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
                   {v.deliverables.map((item) => (
                     <div key={item} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                       <span>{item}</span>
                     </div>
                   ))}

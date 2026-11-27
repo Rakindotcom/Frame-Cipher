@@ -1,12 +1,27 @@
 'use client'
 
 import React from 'react'
-import PosterButton from '../../home/PosterButton'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
+import {
+  Compass,
+  Calendar,
+  Sparkles,
+  Layers,
+  Video,
+  Clock,
+  MessageSquare,
+  UserCheck,
+  Radio,
+  BarChart3,
+  Check,
+  Download,
+  Star,
+  Activity,
+} from 'lucide-react'
 
 const services = [
   {
     title: 'Social Media Strategy & Account Management',
+    icon: Compass,
     paragraphs: [
       'We start by understanding your business, audience, competitors, existing social presence, and goals. This helps us build a practical social media strategy instead of relying on a generic posting template.',
       'Account management can include platform setup, ongoing management, content planning, publishing, audience engagement, and performance reviews.',
@@ -18,9 +33,11 @@ const services = [
       'Audience engagement & community monitoring',
       'Regular performance reviews & strategic iterations',
     ],
+    telemetry: { speed: 'Week 1 SLA', tag: 'Strategy', score: 'P0 Setup' },
   },
   {
     title: 'Content Strategy & Monthly Content Calendar',
+    icon: Calendar,
     paragraphs: [
       'A content calendar gives every post a clear purpose.',
       'We plan your monthly content around content pillars, campaigns, business priorities, important dates, audience interests, and platform-specific formats.',
@@ -32,9 +49,11 @@ const services = [
       'Platform-specific format specifications',
       'Documented calendar delivered in advance for review',
     ],
+    telemetry: { speed: 'Monthly Cycle', tag: 'Planning', score: 'Pre-Approved' },
   },
   {
     title: 'Social Media Content Creation',
+    icon: Sparkles,
     paragraphs: [
       'We create social content that fits your brand and the platform where it will be published.',
       'Depending on your plan, content can include captions, educational posts, promotional content, brand stories, product content, engagement posts, campaign assets, and short-form video concepts.',
@@ -47,9 +66,11 @@ const services = [
       'Engagement posts & interactive Story prompts',
       'Repurposing of existing photos and raw footage',
     ],
+    telemetry: { speed: 'Continuous', tag: 'Creative', score: 'Brand Voice' },
   },
   {
     title: 'Graphic Design & Carousels',
+    icon: Layers,
     paragraphs: [
       'Visual consistency helps people recognize your brand across social platforms.',
       'We create branded graphics, carousel posts, promotional visuals, educational designs, product-focused content, and other visual assets based on your content strategy.',
@@ -62,9 +83,11 @@ const services = [
       'Product-focused designs & feature breakdowns',
       'Platform-native aspect ratios (1:1, 4:5, 9:16)',
     ],
+    telemetry: { speed: 'Format Sprints', tag: 'Design', score: 'Hi-Res Asset' },
   },
   {
     title: 'Reels & Short-Form Video',
+    icon: Video,
     paragraphs: [
       'Short-form video is an important part of modern social content.',
       'We develop concepts and platform-ready short-form videos for formats such as Instagram Reels, Facebook Reels, TikTok videos, and YouTube Shorts where relevant to your strategy.',
@@ -77,9 +100,11 @@ const services = [
       'Behind-the-scenes culture & craftsmanship',
       'Reels, TikToks, and YouTube Shorts distribution',
     ],
+    telemetry: { speed: 'Weekly Drops', tag: 'Vertical Video', score: 'Viral Ready' },
   },
   {
     title: 'Publishing & Scheduling',
+    icon: Clock,
     paragraphs: [
       'Consistent publishing keeps your content plan moving without requiring your team to manage every post manually.',
       'We prepare, schedule, and publish approved content according to your content calendar and platform requirements.',
@@ -91,9 +116,11 @@ const services = [
       'Audience peak-activity timing optimization',
       'Data-driven schedule refinements',
     ],
+    telemetry: { speed: 'Automated SLA', tag: 'Ops Engine', score: 'Zero Lag' },
   },
   {
     title: 'Community & Inbox Management',
+    icon: MessageSquare,
     paragraphs: [
       'Social media management does not stop when a post is published.',
       'We monitor comments, direct messages, mentions, and relevant interactions across the platforms included in your plan. We respond in your approved brand voice and escalate customer-service issues or sensitive conversations to your team when needed.',
@@ -105,9 +132,11 @@ const services = [
       'Escalation of sensitive or complex queries',
       'Spam, bot, and troll interaction moderation',
     ],
+    telemetry: { speed: 'Daily Triage', tag: 'Care Desk', score: 'Brand Safe' },
   },
   {
     title: 'Profile Optimization',
+    icon: UserCheck,
     paragraphs: [
       'Your profile is often one of the first places potential customers check after discovering your brand.',
       'We can optimize important profile elements such as your bio or About section, profile and cover visuals, contact information, links, calls to action, categories, location details, and other platform-specific information.',
@@ -119,9 +148,11 @@ const services = [
       'Contact channels, links, and primary CTA buttons',
       'Category tags, location info, and platform badges',
     ],
+    telemetry: { speed: 'Day 1–3', tag: 'Profile Audit', score: 'Optimized' },
   },
   {
     title: 'Social Listening & Reputation Management',
+    icon: Radio,
     paragraphs: [
       'We monitor relevant conversations, mentions, customer feedback, and recurring questions that can influence how people perceive your brand.',
       'Social listening can reveal common customer concerns, content opportunities, reputation issues, and conversations worth joining.',
@@ -133,9 +164,11 @@ const services = [
       'Surfacing new content & engagement opportunities',
       'Early alert and escalation for reputation risks',
     ],
+    telemetry: { speed: 'Active Radar', tag: 'Monitoring', score: 'Risk Guard' },
   },
   {
     title: 'Analytics, Reporting & Optimization',
+    icon: BarChart3,
     paragraphs: [
       'Monthly reporting should explain performance, not simply display numbers.',
       'We track relevant metrics such as reach, engagement, follower growth, content performance, profile activity, website traffic, and other platform-specific signals where available.',
@@ -147,6 +180,7 @@ const services = [
       'Top-performing formats and content pillars',
       'Actionable recommendations for the next cycle',
     ],
+    telemetry: { speed: 'Monthly Brief', tag: 'Analytics', score: 'Executive' },
   },
 ]
 
@@ -154,18 +188,10 @@ export default function Offerings() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#A855F7]">
-               CAPABILITIES &amp; SCOPE 
-            </p>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What Social Media Management{' '}
-            <span className="italic text-[#A855F7]">Services Include.</span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+            What Social Media Management Services Include.
           </h2>
 
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -173,61 +199,75 @@ export default function Offerings() {
           </p>
         </div>
 
-        {/* Deliverables Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {services.map((item, index) => (
-            <article
-              key={item.title}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16]"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-                    Service {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase">
-                    Core In-House Capability
-                  </span>
+        {/* 10 Capabilities Nuxt Module Grid (Directives 20 & 22) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {services.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
+              >
+                <div>
+                  {/* Top Row: Bare Lucide Icon + Monospace Sequence Index */}
+                  <div className="flex items-center justify-between pb-3 mb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      Module {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white group-hover:text-purple-300 transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
+                    {item.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx}>{p}</p>
+                    ))}
+                  </div>
                 </div>
 
-                <h3 className="font-heading text-xl sm:text-2xl font-medium text-white leading-snug">
-                  {item.title}
-                </h3>
+                <div className="mt-6 pt-4 border-t border-white/[0.06]">
+                  {item.bullets?.length > 0 && (
+                    <ul className="space-y-2 text-xs text-zinc-300">
+                      {item.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
-                <div className="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                  {item.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx}>{p}</p>
-                  ))}
+                  {/* Modality B Telemetry Footer (§20 Anti-Breakdown Guardrail) */}
+                  <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
+                    <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <Download className="h-3 w-3 text-zinc-400 shrink-0" />
+                        <span>{item.telemetry.speed}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <Star className="h-3 w-3 text-zinc-400 shrink-0" />
+                        <span>{item.telemetry.tag}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <Activity className="h-3 w-3 text-purple-600 shrink-0" />
+                        <span>{item.telemetry.score}</span>
+                      </span>
+                    </div>
+                    <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                      &gt;_
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              {item.bullets?.length > 0 && (
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4 text-xs font-mono text-zinc-400">
-                  {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#A855F7] shrink-0 mt-0.5" />
-                      <span className="leading-snug">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
-        </div>
-
-        {/* Action Callout Banner */}
-        <div className="flex flex-col gap-6 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-              Custom Social Media Scope
-            </span>
-            <p className="text-sm sm:text-base text-zinc-300 max-w-2xl font-normal leading-relaxed">
-              Scope is agreed before work begins. If you already have photography, videos, or other brand assets, we can also organize and repurpose them into platform-ready content.
-            </p>
-          </div>
-          <PosterButton href="/contact" variant="accent" className="shrink-0">
-            Request a Custom Social Media Plan
-          </PosterButton>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

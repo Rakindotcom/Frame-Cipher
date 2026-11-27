@@ -1,13 +1,14 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Check, ShieldCheck, Search, Target, Sparkles, Activity, Sliders, Layout, ShoppingBag } from 'lucide-react'
 import { AutoLinks } from '../../../seo/AutoLinks'
 import Link from 'next/link'
 
 const services = [
   {
     title: 'Account Audit & Campaign Strategy',
+    icon: ShieldCheck,
     badge: 'Foundation',
     body: [
       'We begin by understanding the account before making changes.',
@@ -30,6 +31,7 @@ const services = [
   },
   {
     title: 'Keyword Research & Search Intent',
+    icon: Search,
     badge: 'Precision',
     body: [
       'Keyword volume alone does not tell us whether a search is valuable. We examine the intent behind the search and separate commercially meaningful queries from traffic that is unlikely to produce a useful business outcome.',
@@ -48,6 +50,7 @@ const services = [
   },
   {
     title: 'Campaign Structure & Targeting',
+    icon: Target,
     badge: 'Architecture',
     body: [
       'Campaign structure determines how clearly we can control budgets, messaging, targeting, bidding, and performance analysis. We organize campaigns around meaningful business and search themes instead of creating unnecessary complexity.',
@@ -67,6 +70,7 @@ const services = [
   },
   {
     title: 'Ad Copy & Asset Optimization',
+    icon: Sparkles,
     badge: 'Conversion Copy',
     body: [
       'Your ad is part of the conversion journey, not simply a vehicle for gaining the click. We create and refine ad messaging around search intent, customer problems, product or service benefits, differentiators, offers, calls to action, geographic relevance, and landing-page alignment.',
@@ -86,6 +90,7 @@ const services = [
   },
   {
     title: 'Conversion Tracking & Measurement',
+    icon: Activity,
     badge: 'Telemetry',
     body: [
       'Good optimization depends on reliable measurement. We configure and review conversion tracking for the actions that matter to your business, including purchases, lead forms, phone calls, appointment requests, quote requests, downloads, and ecommerce events.',
@@ -105,6 +110,7 @@ const services = [
   },
   {
     title: 'Bid, Budget & Performance Optimization',
+    icon: Sliders,
     badge: 'Algorithm Management',
     body: [
       'Once campaigns are collecting reliable data, we manage the factors that influence how the budget is allocated and how campaigns respond to performance.',
@@ -127,6 +133,7 @@ const services = [
   },
   {
     title: 'Landing Page & CRO Alignment',
+    icon: Layout,
     badge: 'Post-Click Experience',
     body: [
       'A strong ad cannot compensate for a poor post-click experience. We review whether the landing page matches the ad’s promise, makes the offer immediately clear, supports the intended conversion, loads effectively, works well on mobile, uses a relevant call to action, reduces unnecessary friction, and supports trust before the conversion.',
@@ -145,6 +152,7 @@ const services = [
   },
   {
     title: 'Shopping & Merchant Center Management',
+    icon: ShoppingBag,
     badge: 'Ecommerce Catalog',
     body: [
       'For ecommerce accounts, Google Ads performance depends heavily on the quality of the underlying product information.',
@@ -173,58 +181,75 @@ export default function Includes() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-12">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What Our Google Ads Management{' '}
-            <span className="italic text-frame-accent">Service Includes.</span>
+            What Our Google Ads Management Service Includes.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Google Ads management covers strategy, structure, tracking, ad messaging, landing-page alignment, and ongoing optimization. Each part is managed as one connected system.
           </p>
         </div>
 
-        {/* Modality 3 Blueprint Matrix Grid (8 Deliverables) */}
+        {/* Modality B Matrix Grid (8 Deliverables) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((item, index) => (
-            <div
-              key={item.title}
-              className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
-            >
-              <div className="space-y-5">
-                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
+          {services.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      DELIVERABLE 0{index + 1}
+                    </span>
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
+                  </div>
 
-                <div className="space-y-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                  {item.body.map((paragraph, pIdx) => (
-                    <p key={pIdx}>
-                      <AutoLinks currentPath="/services/paid-advertising/google-ads" allowed={["/services/seo/keyword-research"]}>
-                        {paragraph}
-                      </AutoLinks>
-                    </p>
-                  ))}
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.body.map((paragraph, pIdx) => (
+                      <p key={pIdx}>
+                        <AutoLinks currentPath="/services/paid-advertising/google-ads" allowed={["/services/seo/keyword-research"]}>
+                          {paragraph}
+                        </AutoLinks>
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* Bullets Subgrid */}
+                  <div className="pt-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
+                      {item.bullets.map((bullet, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                {/* Bullets Subgrid */}
-                <div className="pt-2">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                        <span className="leading-snug">{bullet}</span>
-                      </div>
-                    ))}
+                {/* Telemetry Token Anti-Breakdown Guardrail */}
+                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
+                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      <Check className="h-3.5 w-3.5 text-purple-600" /> Standard
+                    </span>
+                    <span className="text-zinc-600">/</span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
+                    &gt;_
                   </div>
                 </div>
               </div>
-
-              {/* Note callout */}
-              {item.note && (
-                <div className="mt-6 rounded-lg border-l-2 border-frame-accent bg-[#09090B] p-4 text-xs font-normal leading-relaxed text-zinc-400">
-                  <span className="font-semibold text-zinc-300">Standard: </span>
-                  {item.note}
-                </div>
-              )}
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

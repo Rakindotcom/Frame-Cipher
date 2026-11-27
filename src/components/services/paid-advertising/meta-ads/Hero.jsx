@@ -38,8 +38,7 @@ export default function Hero() {
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               {/* H1 Display Headline */}
               <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Best Meta Ads Management{' '}
-                <span className="italic text-frame-accent">Service in Bangladesh.</span>
+                Best Meta Ads Management <span className="text-purple-600">Service in Bangladesh.</span>
               </h1>
 
               {/* Hero Narrative Paragraphs */}
@@ -51,13 +50,13 @@ export default function Hero() {
                   Framecipher provides Meta Ads Management Service in Bangladesh built around creative strategy, conversion data, audience signals, campaign structure, and continuous optimization. We manage campaigns for businesses in Bangladesh and international markets, with strategy adapted to the offer, customer journey, market, and business economics.
                 </p>
                 <p className="text-xs sm:text-sm font-mono text-zinc-300">
-                  <span className="text-frame-accent mr-1 font-bold">✓</span> Your Meta Ads account stays under your ownership. You retain visibility into campaign activity, advertising spend, performance data, and results.
+                  <span className="text-purple-600 mr-1 font-bold">✓</span> Your Meta Ads account stays under your ownership. You retain visibility into campaign activity, advertising spend, performance data, and results.
                 </p>
               </div>
 
               {/* Symmetrical 52px Button Pair */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-                <PosterButton href="/contact" variant="accent">
+                <PosterButton href="/contact" variant="primary">
                   Get a Free Consultation &rarr;
                 </PosterButton>
                 <PosterButton href="#campaigns" variant="outline">
@@ -67,7 +66,7 @@ export default function Hero() {
 
               {/* Technical Trust Meta Indicators */}
               <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                 <span>Advantage+ AI Optimization</span>
                 <span className="text-zinc-700">|</span>
                 <span>Conversions API (CAPI)</span>

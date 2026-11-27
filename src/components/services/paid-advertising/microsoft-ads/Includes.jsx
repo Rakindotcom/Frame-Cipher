@@ -10,7 +10,7 @@ import {
   Sparkles,
   Activity,
   ArrowRightLeft,
-  CheckCircle2,
+  Check,
   ChevronRight,
 } from 'lucide-react'
 
@@ -31,8 +31,6 @@ const services = [
       'Competitor search query landscape and benchmark analysis',
       'Standardized naming conventions and reporting dashboards',
     ],
-    technicalNote:
-      'We assess whether campaigns are structured for high-intent B2B inquiries, ecommerce purchases, or remarketing, applying platform-specific network parameters.',
   },
   {
     id: 'search',
@@ -50,8 +48,6 @@ const services = [
       'Device bid adjustments (desktop-skew optimization)',
       'Landing-page relevance score enhancement',
     ],
-    technicalNote:
-      'Desktop users dominate Bing search traffic in many high-ticket B2B and financial verticals, providing higher average order values at 20–35% lower cost per click.',
   },
   {
     id: 'shopping',
@@ -69,8 +65,6 @@ const services = [
       'Search-term query audits tailored for product SKUs',
       'Dynamic product retargeting for previous store visitors',
     ],
-    technicalNote:
-      'Microsoft Shopping integrates seamlessly with Edge browser shopping assists, putting your products in front of consumers during final checkout comparisons.',
   },
   {
     id: 'linkedin',
@@ -88,8 +82,6 @@ const services = [
       'Search + LinkedIn professional audience layered experiments',
       'Pipeline quality measurement and MQL-to-SQL analytics',
     ],
-    technicalNote:
-      'Unlike costly LinkedIn Sponsored Content, Microsoft Ads lets you target specific companies and job functions at search-engine CPC rates when they actively research solutions.',
   },
   {
     id: 'audience',
@@ -107,8 +99,6 @@ const services = [
       'Cross-device frequency capping to prevent ad fatigue',
       'View-through and click-through conversion attribution analysis',
     ],
-    technicalNote:
-      'We use Microsoft Audience Ads selectively to support remarketing and demand capture rather than inflating vanity impressions on low-relevance placements.',
   },
   {
     id: 'automation',
@@ -126,8 +116,6 @@ const services = [
       'Dynamic Search Ads (DSA) deployment for large site catalogs',
       'Controlled A/B testing against manual campaign structures',
     ],
-    technicalNote:
-      'AI Max for Search dynamically matches relevant new queries and customizes ad headlines. We enforce negative keyword guardrails so automation stays on brand.',
   },
   {
     id: 'tracking',
@@ -145,8 +133,6 @@ const services = [
       'CRM offline conversion import setup for closed B2B deals',
       'Data-loss troubleshooting and attribution window calibration',
     ],
-    technicalNote:
-      'Enhanced conversions through UET send privacy-compliant customer identifiers, recovering conversion signals lost to browser tracking restrictions.',
   },
   {
     id: 'migration',
@@ -164,8 +150,6 @@ const services = [
       'Removal of duplicate or conflicting campaign elements',
       'Post-migration launch monitoring and bid calibration',
     ],
-    technicalNote:
-      'Never treat a one-click Google import as ready to run. Differences in syndicated partner networks and search query behavior require manual optimization.',
   },
 ]
 
@@ -179,8 +163,7 @@ export default function Includes() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Microsoft Ads Management{' '}
-            <span className="italic text-frame-accent">Services.</span>
+            Microsoft Ads Management Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             From search keyword strategy and LinkedIn profile overlays to merchant product shopping feeds, UET tracking, and clean Google Ads account migration.
@@ -199,27 +182,24 @@ export default function Includes() {
                   key={service.id}
                   type="button"
                   onClick={() => setActiveTab(service.id)}
-                  className={`group flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors duration-200 ${
-                    isActive
-                      ? 'border-frame-accent/60 bg-[#18181B] text-white'
-                      : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
-                  }`}
+                  className={`group flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-colors duration-200 ${isActive
+                    ? 'border-purple-600/60 bg-[#18181B] text-white'
+                    : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
+                    }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${
-                        isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
-                          : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
-                      }`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${isActive
+                        ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
+                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p
-                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${
-                          isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                        }`}
+                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
+                          }`}
                       >
                         {service.name}
                       </p>
@@ -229,11 +209,10 @@ export default function Includes() {
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                      isActive
-                        ? 'translate-x-1 text-frame-accent'
-                        : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
-                    }`}
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isActive
+                      ? 'translate-x-1 text-purple-600'
+                      : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
+                      }`}
                   />
                 </button>
               )
@@ -241,9 +220,9 @@ export default function Includes() {
           </div>
 
           {/* Right Column: Active Tab Detailed Deliverables Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
+          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
             <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-frame-accent/30 bg-frame-accent/10 text-frame-accent">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-purple-600/30 bg-purple-600/10 text-purple-600">
                 {React.createElement(currentService.icon, { className: 'h-5 w-5' })}
               </div>
               <div>
@@ -257,26 +236,20 @@ export default function Includes() {
               {currentService.desc}
             </p>
 
-            <div className="border-t border-white/[0.08] pt-6 mb-6">
+            <div className="border-t border-white/[0.08] pt-6">
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
                 What We Deliver:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {currentService.deliverables.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                     <span className="text-xs sm:text-sm text-zinc-300 leading-snug">
                       {item}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Technical Verification Note */}
-            <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-4 text-xs font-mono text-zinc-400">
-              <span className="text-frame-accent font-bold mr-1.5">TECHNICAL NOTE:</span>
-              <span>{currentService.technicalNote}</span>
             </div>
           </div>
         </div>

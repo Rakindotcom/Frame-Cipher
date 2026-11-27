@@ -1,10 +1,9 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ShieldCheck, ArrowRight, TrendingUp, BarChart3, ExternalLink } from 'lucide-react'
+import { Check, ShieldCheck, ArrowRight, TrendingUp, BarChart3 } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import Link from 'next/link'
-import Image from 'next/image'
 
 const caseStudyMetrics = [
   'Business objective & commercial model',
@@ -96,8 +95,7 @@ export default function Results() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Meta Ads Results &amp;{' '}
-            <span className="italic text-frame-accent">Case Studies.</span>
+            Meta Ads Results &amp; Case Studies.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Real campaigns managed across fragrance, fashion retail, B2B services, and education consultancy. We present verified Meta Ads performance with full commercial context, honest spend figures, and documented business outcomes.
@@ -109,7 +107,7 @@ export default function Results() {
           {verifiedMetaCaseStudies.map((study) => (
             <article
               key={study.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-300 hover:border-white/[0.16]"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div>
                 {/* Image & Header */}
@@ -125,11 +123,11 @@ export default function Results() {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-black/30" />
                   
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-                    <span className="rounded-full border border-white/[0.08] bg-[#09090B]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-frame-accent backdrop-blur-md">
+                    <span className="rounded-full border border-white/[0.08] bg-[#09090B]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-purple-400 backdrop-blur-md">
                       {study.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] text-frame-accent backdrop-blur-md">
-                      <TrendingUp className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] text-purple-400 backdrop-blur-md">
+                      <TrendingUp className="h-3 w-3 text-purple-600" />
                       Verified
                     </span>
                   </div>
@@ -145,16 +143,16 @@ export default function Results() {
                 <div className="p-6 sm:p-7 space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-heading text-xl font-medium text-white group-hover:text-frame-accent transition-colors">
+                      <h3 className="font-heading text-xl font-medium text-white group-hover:text-purple-400 transition-colors">
                         <Link href={`/case-studies/${study.slug}`}>
                           {study.client}
                         </Link>
                       </h3>
                       <div className="mt-1 flex items-baseline gap-3">
-                        <span className="font-mono text-2xl font-bold text-white">
+                        <span className="font-heading text-2xl font-bold text-white">
                           {study.outcome}
                         </span>
-                        <span className="font-mono text-xs text-frame-accent">({study.stat})</span>
+                        <span className="font-mono text-xs text-purple-400">({study.stat})</span>
                       </div>
                     </div>
                   </div>
@@ -166,7 +164,7 @@ export default function Results() {
                   {/* Metrics Bar */}
                   <div className="grid grid-cols-4 gap-2 border-t border-white/[0.06] pt-4 text-center">
                     {study.metrics.map((m, idx) => (
-                      <div key={idx} className="rounded-lg border border-white/[0.04] bg-[#18181B] p-2">
+                      <div key={idx} className="rounded-xl border border-white/[0.04] bg-[#18181B] p-2">
                         <div className="font-heading text-sm font-semibold text-white">{m.val}</div>
                         <div className="font-mono text-[10px] uppercase text-zinc-400">{m.lbl}</div>
                       </div>
@@ -179,10 +177,10 @@ export default function Results() {
               <div className="border-t border-white/[0.08] bg-[#18181B]/50 px-6 py-3.5 flex items-center justify-between">
                 <Link
                   href={`/case-studies/${study.slug}`}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-400 hover:text-white transition-colors"
                 >
                   <span>Read Full Case Study</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-purple-600" />
                 </Link>
                 <span className="font-mono text-[10px] text-zinc-400 uppercase">First-Party Data</span>
               </div>
@@ -193,25 +191,25 @@ export default function Results() {
         {/* 13 Documented Evidence Standards & Portfolio Anchor Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-start">
           {/* Left Column (7 cols) */}
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                 Our 13 Case Study Verification Variables
               </span>
-              <BarChart3 className="h-4 w-4 text-frame-accent" />
+              <BarChart3 className="h-4 w-4 text-purple-600" />
             </div>
 
             <p className="text-sm text-zinc-300 leading-relaxed font-normal">
               Where verified Framecipher case studies are published, we document every variable so you understand the exact conditions and levers behind the performance:
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono text-zinc-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-zinc-300">
               {caseStudyMetrics.map((metric, index) => (
                 <div
                   key={index}
                   className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="leading-snug">{metric}</span>
                 </div>
               ))}
@@ -220,7 +218,7 @@ export default function Results() {
 
           {/* Right Column: Lifetime Portfolio Card & CTA (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
               <h3 className="font-heading text-xl font-medium tracking-tight text-white">
                 Facebook &amp; Instagram Ads Portfolio
               </h3>
@@ -228,20 +226,20 @@ export default function Results() {
                 Across 334 campaigns and $9,988.16 in managed ad spend, these accounts generated over 14 million impressions and reached more than 5.5 million people with creative-led delivery architectures.
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2 font-mono text-xs">
-                <div className="border-l-2 border-frame-accent pl-3">
+                <div className="border-l-2 border-purple-600 pl-3">
                   <span className="block font-heading text-lg font-bold text-white">14M+</span>
                   <span className="text-zinc-400 uppercase text-[10px]">Impressions</span>
                 </div>
-                <div className="border-l-2 border-frame-accent pl-3">
+                <div className="border-l-2 border-purple-600 pl-3">
                   <span className="block font-heading text-lg font-bold text-white">5.5M+</span>
                   <span className="text-zinc-400 uppercase text-[10px]">People Reached</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border-l-2 border-frame-accent border-white/[0.08] bg-[#121214] p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-frame-accent">
-                <ShieldCheck className="h-4 w-4 text-frame-accent" />
+            <div className="rounded-2xl border-l-2 border-purple-600 border border-white/[0.08] bg-[#121214] p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-400">
+                <ShieldCheck className="h-4 w-4 text-purple-600" />
                 <span>Zero Faked Metrics Policy</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -250,7 +248,7 @@ export default function Results() {
             </div>
 
             <div className="pt-2 flex flex-col gap-3">
-              <PosterButton href="/case-studies/facebook-instagram-ads-portfolio" variant="accent" className="w-full justify-center">
+              <PosterButton href="/case-studies/facebook-instagram-ads-portfolio" variant="primary" className="w-full justify-center">
                 View 7-Account Meta Portfolio &rarr;
               </PosterButton>
               <PosterButton href="/case-studies" variant="outline" className="w-full justify-center">

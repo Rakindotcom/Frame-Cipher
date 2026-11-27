@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Globe, MapPin, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 export default function Markets() {
   return (
@@ -9,8 +9,7 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Pinterest Ads for Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">Global Markets.</span>
+            Pinterest Ads for Bangladesh &amp; Global Markets.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Whether managing campaigns remotely from Dhaka for export brands or scaling multi-region Pinterest accounts across North America, Europe, and the Middle East, our strategy adapts to market economics.
@@ -19,7 +18,7 @@ export default function Markets() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Box 1: From Bangladesh */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]">
             <h3 className="font-heading text-2xl font-medium text-white mb-3">
               Pinterest Ads Management From Bangladesh
             </h3>
@@ -36,7 +35,7 @@ export default function Markets() {
                 'Transparent real-time Ads Manager access and shared reporting dashboards',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="text-xs sm:text-sm text-zinc-300">{item}</span>
                 </div>
               ))}
@@ -44,7 +43,7 @@ export default function Markets() {
           </div>
 
           {/* Box 2: International Markets */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]">
             <h3 className="font-heading text-2xl font-medium text-white mb-3">
               International Pinterest Advertising
             </h3>
@@ -61,7 +60,7 @@ export default function Markets() {
                 'Country-level ROAS, CPA, and attribution reporting breakdowns',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="text-xs sm:text-sm text-zinc-300">{item}</span>
                 </div>
               ))}

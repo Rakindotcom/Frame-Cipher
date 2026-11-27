@@ -45,20 +45,11 @@ export default function WhyChoose() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32 space-y-6">
               <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-                Why Choose Framecipher for{' '}
-                <span className="italic text-frame-accent">Paid Advertising.</span>
+                Why Choose Framecipher for Paid Advertising.
               </h2>
               <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
                 Strategy, creative, development, and measurement working together under one in-house team.
               </p>
-              <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold block">
-                  AGENCY COMMITMENT
-                </span>
-                <p className="font-mono text-sm text-zinc-300">
-                  Zero outsourced contractor handoffs. Full engineering, design, and media team aligned under one roof in Dhaka.
-                </p>
-              </div>
             </div>
           </div>
 
@@ -72,11 +63,11 @@ export default function WhyChoose() {
                   className="group py-8 transition-colors duration-200 hover:bg-white/[0.02]"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="font-mono text-xs font-semibold text-frame-accent">
+                    <span className="font-mono text-xs font-semibold text-purple-600">
                       {item.num}
                     </span>
-                    <Icon className="h-4 w-4 text-zinc-500 group-hover:text-frame-accent transition-colors" />
-                    <h3 className="text-xl font-medium text-white transition-colors duration-200 group-hover:text-frame-accent">
+                    <Icon className="h-5 w-5 text-purple-600 transition-colors" />
+                    <h3 className="text-xl font-medium text-white">
                       {item.title}
                     </h3>
                   </div>

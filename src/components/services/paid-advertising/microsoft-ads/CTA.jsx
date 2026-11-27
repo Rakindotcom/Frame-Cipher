@@ -15,8 +15,7 @@ export default function CTA() {
       <div className="mx-auto max-w-4xl text-center space-y-8">
         {/* Display Headline */}
         <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-          Ready to Explore Microsoft Ads for{' '}
-          <span className="italic font-normal text-frame-accent">Your Business?</span>
+          Ready to Explore Microsoft Ads for Your Business?
         </h2>
 
         {/* Value Narrative */}
@@ -26,29 +25,29 @@ export default function CTA() {
 
         {/* 52px Symmetrical Button Pair */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <PosterButton href="/contact" variant="accent" className="w-full sm:w-auto">
+          <PosterButton href="/contact" variant="primary" className="w-full sm:w-auto">
             Start Your Microsoft Ads Campaign &rarr;
           </PosterButton>
           <PosterButton href="tel:+8801768146650" variant="outline" className="w-full sm:w-auto">
-            <PhoneCall className="h-4 w-4 mr-1.5" />
+            <PhoneCall className="h-4 w-4 mr-1.5 text-purple-600" />
             Direct Call (+880 1768-146650)
           </PosterButton>
         </div>
 
         {/* Technical Trust Meta Indicators */}
-        <div className="pt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-mono text-xs text-zinc-500">
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-mono text-xs text-zinc-400">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-frame-accent" />
+            <ShieldCheck className="h-3.5 w-3.5 text-purple-600" />
             <span>Google Ads Import Optimization</span>
           </div>
           <span className="text-zinc-700">|</span>
           <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
             <span>100% Client Account Ownership</span>
           </div>
           <span className="text-zinc-700">|</span>
           <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+            <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
             <span>UET Tag Verification</span>
           </div>
         </div>

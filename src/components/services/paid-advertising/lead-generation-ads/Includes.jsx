@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Sliders,
   BarChart3,
-  CheckCircle2,
+  Check,
   ChevronRight,
 } from 'lucide-react'
 
@@ -170,8 +170,7 @@ export default function Includes() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Lead Generation Ads{' '}
-            <span className="italic text-frame-accent">Services.</span>
+            Lead Generation Ads Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Everything required to build, manage, and optimize an end-to-end lead acquisition engine that connects paid advertising to qualified sales pipeline and revenue.
@@ -190,19 +189,17 @@ export default function Includes() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-xl border text-left transition-colors duration-200 ${
-                    isActive
-                      ? 'border-frame-accent bg-[#18181B] text-white'
-                      : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
-                  }`}
+                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-colors duration-200 ${isActive
+                    ? 'border-purple-600/40 bg-[#18181B] text-white shadow-sm'
+                    : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
-                        isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
-                          : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
-                      }`}
+                      className={`h-9 w-9 rounded-xl flex items-center justify-center border transition-colors ${isActive
+                        ? 'border-purple-500/40 bg-purple-500/10 text-purple-400'
+                        : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
+                        }`}
                     >
                       <Icon className="h-4.5 w-4.5" />
                     </div>
@@ -216,9 +213,8 @@ export default function Includes() {
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform ${
-                      isActive ? 'text-frame-accent translate-x-0.5' : 'text-zinc-600'
-                    }`}
+                    className={`h-4 w-4 shrink-0 transition-transform ${isActive ? 'text-purple-400 translate-x-0.5' : 'text-zinc-600'
+                      }`}
                   />
                 </button>
               )
@@ -228,7 +224,7 @@ export default function Includes() {
           {/* Right Active Content Panel (8 cols) */}
           <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 lg:p-10">
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-lg border border-frame-accent/40 bg-frame-accent/10 flex items-center justify-center text-frame-accent">
+              <div className="h-10 w-10 rounded-xl border border-purple-500/40 bg-purple-500/10 flex items-center justify-center text-purple-400">
                 <currentService.icon className="h-5 w-5" />
               </div>
               <div>
@@ -249,7 +245,7 @@ export default function Includes() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {currentService.deliverables.map((del) => (
                   <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                     <span>{del}</span>
                   </div>
                 ))}
@@ -257,8 +253,8 @@ export default function Includes() {
             </div>
 
             {currentService.technicalNote && (
-              <div className="rounded-xl border border-frame-accent/30 bg-frame-accent/[0.04] p-4 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold block mb-1">
+              <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.04] p-4 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold block mb-1">
                   Strategy Rule:
                 </span>
                 {currentService.technicalNote}
@@ -275,7 +271,7 @@ export default function Includes() {
             return (
               <div
                 key={item.id}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] overflow-hidden"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden"
               >
                 <button
                   type="button"
@@ -283,7 +279,7 @@ export default function Includes() {
                   className="w-full flex items-center justify-between p-5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-frame-accent">
+                    <div className="h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-purple-400">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
@@ -296,9 +292,8 @@ export default function Includes() {
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 text-zinc-400 transition-transform ${
-                      isOpen ? 'rotate-90 text-frame-accent' : ''
-                    }`}
+                    className={`h-4 w-4 text-zinc-400 transition-transform ${isOpen ? 'rotate-90 text-purple-400' : ''
+                      }`}
                   />
                 </button>
 
@@ -313,13 +308,13 @@ export default function Includes() {
                       </p>
                       {item.deliverables.map((del) => (
                         <div key={del} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                           <span>{del}</span>
                         </div>
                       ))}
                     </div>
                     {item.technicalNote && (
-                      <div className="rounded-lg border border-frame-accent/30 bg-frame-accent/[0.04] p-3 text-xs text-zinc-300">
+                      <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.04] p-3 text-xs text-zinc-300">
                         {item.technicalNote}
                       </div>
                     )}

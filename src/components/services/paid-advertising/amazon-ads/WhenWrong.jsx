@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AlertCircle, CheckCircle2 } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const mistakes = [
   {
@@ -67,8 +67,7 @@ export default function WhenWrong() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Where Amazon Ad Accounts{' '}
-            <span className="italic text-frame-accent">Commonly Go Wrong.</span>
+            Where Amazon Ad Accounts Commonly Go Wrong.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             One of the most frequent mistakes is treating Amazon like a pure traffic source. Amazon is a live marketplace where competing products, pricing, reviews, and stock velocity interact in real time.
@@ -79,7 +78,7 @@ export default function WhenWrong() {
           {mistakes.map((mistake) => (
             <div
               key={mistake.num}
-              className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14]"
+              className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14]"
             >
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
                 <div className="lg:col-span-5 space-y-3">
@@ -91,14 +90,14 @@ export default function WhenWrong() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-7 rounded-lg border border-white/[0.06] bg-black/40 p-5">
+                <div className="lg:col-span-7 rounded-xl border border-white/[0.06] bg-black/40 p-5">
                   <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">
                     Critical Factors We Audit &amp; Manage:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {mistake.factors.map((factor) => (
                       <div key={factor} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                         <span>{factor}</span>
                       </div>
                     ))}

@@ -51,8 +51,7 @@ export default function Overview() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Meta Ads Management Built Around Creative,{' '}
-            <span className="italic text-frame-accent">Conversion Data &amp; Buyer Behavior.</span>
+            Meta Ads Management Built Around Creative, Conversion Data &amp; Buyer Behavior.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Meta advertising differs from search advertising because users are usually not searching for your product or service when your ad appears. The campaign has to earn attention, communicate the offer quickly, create enough interest to continue the journey, and give Meta useful signals about which users are more likely to take the desired action.
@@ -60,10 +59,13 @@ export default function Overview() {
         </div>
 
         {/* 4 Pillars Modality 2 Divided Column Band */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/[0.08] rounded-xl bg-[#121214] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/[0.08] mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/[0.08] rounded-2xl bg-[#121214] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/[0.08] mb-12">
           {fourPillars.map((pillar) => (
             <div key={pillar.num} className="p-7 sm:p-8 space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
+                  {pillar.num} · {pillar.tag}
+                </span>
                 <h3 className="font-heading text-xl font-medium tracking-tight text-white">
                   {pillar.title}
                 </h3>
@@ -78,12 +80,12 @@ export default function Overview() {
         {/* 10 Supported Outcomes Ledger & Advantage+ AI Callout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-start">
           {/* Left Column: 10 Core Business Outcomes (7 cols) */}
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                 Outcomes We Build Around
               </span>
-              <Target className="h-4 w-4 text-frame-accent" />
+              <Target className="h-4 w-4 text-purple-600" />
             </div>
 
             <p className="text-sm text-zinc-300 leading-relaxed font-normal">
@@ -96,7 +98,7 @@ export default function Overview() {
                   key={idx}
                   className="flex items-center gap-2.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-purple-600 shrink-0" />
                   <span className="leading-snug">{item}</span>
                 </div>
               ))}

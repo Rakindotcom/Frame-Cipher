@@ -34,7 +34,7 @@ export default function LeadGenHeroVisual() {
 
       {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt */}
       <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
+        className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
         style={{
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transformStyle: 'preserve-3d',
@@ -115,4 +115,3 @@ export default function LeadGenHeroVisual() {
     </div>
   )
 }
-

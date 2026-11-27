@@ -10,7 +10,7 @@ import {
   Repeat,
   Gauge,
   Palette,
-  CheckCircle2,
+  Check,
   ChevronRight,
 } from 'lucide-react'
 
@@ -30,8 +30,6 @@ const services = [
       'End-to-end event payload verification and QA testing',
       'Data-quality match scoring (EMQ) optimization',
     ],
-    technicalNote:
-      'Robust server-to-browser event deduplication with matching event_id tokens prevents double-counting while preserving signals lost to ad-blockers.',
   },
   {
     id: 'segmentation',
@@ -49,8 +47,6 @@ const services = [
       'Customer lifetime value (LTV) and VIP segment creation',
       'Automated audience hygiene and exclusion routines',
     ],
-    technicalNote:
-      'We set recency windows according to your actual sales cycle and product margin rather than relying on default 30-day buckets.',
   },
   {
     id: 'cross-platform',
@@ -68,8 +64,6 @@ const services = [
       'Unified cross-channel messaging and promotional alignment',
       'Cross-platform budget pacing and attribution comparison',
     ],
-    technicalNote:
-      'Our objective is unified strategic alignment, not forcing identical creative formats onto platforms that reward distinct native aesthetics.',
   },
   {
     id: 'dynamic-catalog',
@@ -86,8 +80,6 @@ const services = [
       'Feed error diagnosis and attribute enrichment (titles, Google product category)',
       'Out-of-stock item automatic suppression from active ad delivery',
     ],
-    technicalNote:
-      'Dynamic catalog ads drastically lower effective CPAs by displaying the exact variant, size, and price the customer was considering seconds before exit.',
   },
   {
     id: 'lead-service',
@@ -104,8 +96,6 @@ const services = [
       'Direct WhatsApp and calendar booking call-to-action integration',
       'Account-based marketing (ABM) support for key enterprise accounts',
     ],
-    technicalNote:
-      'For complex services, remarketing replaces hard sales pitches with authority-building proof, client video testimonials, and de-risking guarantees.',
   },
   {
     id: 'sequential',
@@ -120,8 +110,6 @@ const services = [
       'Day 22–30: Final conversion incentive or transition to low-frequency brand re-engagement',
       'Post-Conversion: Automated transition to onboarding, cross-sell, or referral loops',
     ],
-    technicalNote:
-      'Sequential creative prevents ad fatigue by ensuring a prospect sees an evolving story rather than the identical graphic on a continuous loop.',
   },
   {
     id: 'frequency',
@@ -138,8 +126,6 @@ const services = [
       'Fatigue alert triggers (CTR drop > 25% or frequency > 4x weekly)',
       'Impression distribution balancing between mobile feed and desktop placements',
     ],
-    technicalNote:
-      'Where platforms lack direct frequency caps, we govern exposure through tight recency windows, strict audience exclusions, and rotating creative variants.',
   },
   {
     id: 'creative-testing',
@@ -156,8 +142,6 @@ const services = [
       'Seasonal and holiday promotional creative refreshes',
       'Monthly creative fatigue audits and underperforming asset sunsetting',
     ],
-    technicalNote:
-      'Testing different cognitive angles (emotional reassurance vs. empirical ROI vs. urgent scarcity) ensures we find the exact hook that unlocks the conversion.',
   },
 ]
 
@@ -170,8 +154,7 @@ export default function Includes() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Remarketing Services{' '}
-            <span className="italic text-frame-accent">We Deliver.</span>
+            Remarketing Services We Deliver.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Everything required to build, orchestrate, and optimize an omnichannel remarketing engine that re-engages qualified prospects and maximizes customer lifetime value.
@@ -190,9 +173,9 @@ export default function Includes() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-xl border text-left transition-colors duration-200 ${
+                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-colors duration-200 ${
                     isActive
-                      ? 'border-frame-accent bg-[#18181B] text-white'
+                      ? 'border-purple-600/60 bg-[#18181B] text-white'
                       : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
                   }`}
                 >
@@ -200,7 +183,7 @@ export default function Includes() {
                     <div
                       className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
                         isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
+                          ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
                           : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
                       }`}
                     >
@@ -217,7 +200,7 @@ export default function Includes() {
                   </div>
                   <ChevronRight
                     className={`h-4 w-4 shrink-0 transition-transform ${
-                      isActive ? 'text-frame-accent translate-x-0.5' : 'text-zinc-600'
+                      isActive ? 'text-purple-600 translate-x-0.5' : 'text-zinc-600'
                     }`}
                   />
                 </button>
@@ -228,7 +211,7 @@ export default function Includes() {
           {/* Right Active Content Panel (8 cols) */}
           <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 lg:p-10">
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-lg border border-frame-accent/40 bg-frame-accent/10 flex items-center justify-center text-frame-accent">
+              <div className="h-10 w-10 rounded-lg border border-purple-600/40 bg-purple-600/10 flex items-center justify-center text-purple-600">
                 <currentService.icon className="h-5 w-5" />
               </div>
               <div>
@@ -242,28 +225,19 @@ export default function Includes() {
               {currentService.desc}
             </p>
 
-            <div className="mb-8">
+            <div className="border-t border-white/[0.08] pt-6">
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
                 What We Do &amp; Deliver:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {currentService.deliverables.map((del) => (
                   <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                     <span>{del}</span>
                   </div>
                 ))}
               </div>
             </div>
-
-            {currentService.technicalNote && (
-              <div className="rounded-xl border border-frame-accent/30 bg-frame-accent/[0.04] p-4 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold block mb-1">
-                  Strategy Rule:
-                </span>
-                {currentService.technicalNote}
-              </div>
-            )}
           </div>
         </div>
 
@@ -275,7 +249,7 @@ export default function Includes() {
             return (
               <div
                 key={item.id}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] overflow-hidden"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden"
               >
                 <button
                   type="button"
@@ -283,7 +257,7 @@ export default function Includes() {
                   className="w-full flex items-center justify-between p-5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-frame-accent">
+                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-purple-600">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
@@ -297,7 +271,7 @@ export default function Includes() {
                   </div>
                   <ChevronRight
                     className={`h-4 w-4 text-zinc-400 transition-transform ${
-                      isOpen ? 'rotate-90 text-frame-accent' : ''
+                      isOpen ? 'rotate-90 text-purple-600' : ''
                     }`}
                   />
                 </button>
@@ -313,16 +287,11 @@ export default function Includes() {
                       </p>
                       {item.deliverables.map((del) => (
                         <div key={del} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                           <span>{del}</span>
                         </div>
                       ))}
                     </div>
-                    {item.technicalNote && (
-                      <div className="rounded-lg border border-frame-accent/30 bg-frame-accent/[0.04] p-3 text-xs text-zinc-300">
-                        {item.technicalNote}
-                      </div>
-                    )}
                   </div>
                 )}
               </div>

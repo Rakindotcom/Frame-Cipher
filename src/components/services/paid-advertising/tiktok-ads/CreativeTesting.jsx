@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Eye, Layers, TrendingUp, RefreshCw, CheckCircle2 } from 'lucide-react'
+import { Eye, Layers, TrendingUp, RefreshCw, Check } from 'lucide-react'
 
 const testingPillars = [
   {
@@ -36,8 +36,7 @@ export default function CreativeTesting() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Creative Testing Is the Core of{' '}
-            <span className="italic text-frame-accent">TikTok Advertising.</span>
+            Creative Testing Is the Core of TikTok Advertising.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             TikTok advertising requires a structured testing system, not one “perfect” video. We engineer repeatable experimentation across hooks, scripting, angles, and refresh cycles.
@@ -50,10 +49,10 @@ export default function CreativeTesting() {
             return (
               <div
                 key={tp.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="font-heading text-xl font-medium text-white">
@@ -68,7 +67,7 @@ export default function CreativeTesting() {
                 <div className="border-t border-white/[0.06] pt-4 space-y-2.5">
                   {tp.checks.map((c, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                       <span className="text-xs sm:text-sm text-zinc-300">{c}</span>
                     </div>
                   ))}

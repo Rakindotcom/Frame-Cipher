@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Clock, CheckCircle2 } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const phases = [
   {
@@ -58,8 +58,7 @@ export default function Timeline() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Timeline: How Long Does{' '}
-            <span className="italic text-frame-accent">Lead Gen Setup Take?</span>
+            Timeline: How Long Does Lead Gen Setup Take?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Initial setup, CRM integration, and campaign launch typically complete within 7 to 14 business days, followed by systematic weekly sales feedback loops.
@@ -73,6 +72,9 @@ export default function Timeline() {
               className="bg-[#121214] p-6 flex flex-col justify-between transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
             >
               <div>
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-bold mb-2 block">
+                  {p.phase}
+                </span>
                 <h3 className="font-heading text-xl font-medium text-white mb-2">
                   {p.title}
                 </h3>
@@ -81,10 +83,10 @@ export default function Timeline() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.06] space-y-2">
+              <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
                 {p.items.map((item) => (
                   <div key={item} className="flex items-start gap-2 text-xs text-zinc-300">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                     <span>{item}</span>
                   </div>
                 ))}

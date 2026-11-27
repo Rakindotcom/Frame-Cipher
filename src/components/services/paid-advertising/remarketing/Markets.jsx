@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Globe, MapPin, CheckCircle2 } from 'lucide-react'
+import { Globe, MapPin, Check } from 'lucide-react'
 
 const regions = [
   {
@@ -68,8 +68,7 @@ export default function Markets() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Remarketing for Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">Global Markets.</span>
+            Remarketing for Bangladesh &amp; Global Markets.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Whether re-engaging local consumers in Dhaka or recovering cart abandoners across North America, Europe, and the Middle East, we adapt language, timing, and compliance to each market.
@@ -80,19 +79,18 @@ export default function Markets() {
           {regions.map((region) => (
             <div
               key={region.title}
-              className={`rounded-xl border p-6 flex flex-col justify-between transition-colors duration-300 ${
-                region.featured
-                  ? 'border-frame-accent bg-[#141218]'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
-              }`}
+              className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-300 ${region.featured
+                ? 'border-purple-600/40 bg-[#141218] shadow-lg shadow-purple-600/5'
+                : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14]'
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <MapPin className="h-5 w-5" />
                   </div>
                   {region.featured && (
-                    <span className="rounded-full bg-frame-accent/10 border border-frame-accent/30 px-2.5 py-0.5 font-mono text-[10px] uppercase font-bold tracking-wider text-frame-accent">
+                    <span className="rounded-full bg-purple-600/10 border border-purple-500/30 px-2.5 py-0.5 font-mono text-[10px] uppercase font-bold tracking-wider text-purple-400">
                       Local Agency Hub
                     </span>
                   )}
@@ -106,10 +104,10 @@ export default function Markets() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.06] space-y-2">
+              <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
                 {region.details.map((item) => (
                   <div key={item} className="flex items-start gap-2 text-xs text-zinc-300">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                     <span>{item}</span>
                   </div>
                 ))}

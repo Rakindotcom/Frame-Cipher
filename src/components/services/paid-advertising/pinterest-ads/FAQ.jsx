@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, Sparkles, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const faqs = [
   {
@@ -82,9 +83,6 @@ const faqs = [
   },
 ]
 
-
-import PosterButton from '../../../home/PosterButton'
-
 export default function FAQ({ service }) {
   const [openIndex, setOpenIndex] = useState(null)
   const faqList = (service?.faqs && service.faqs.length > 0) ? service.faqs : faqs
@@ -117,8 +115,7 @@ export default function FAQ({ service }) {
         {/* Strictly Centered Section Header */}
         <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked{' '}
-            <span className="italic font-normal text-frame-accent">Questions.</span>
+            Frequently Asked Questions.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 max-w-2xl mx-auto">
             Everything you need to know about Pinterest Ads management, Performance+ automation, Shopping catalogs, and international territory execution.
@@ -134,7 +131,7 @@ export default function FAQ({ service }) {
             return (
               <div
                 key={idx}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.14] overflow-hidden"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-200 hover:border-white/[0.14] overflow-hidden"
               >
                 <button
                   type="button"
@@ -147,7 +144,7 @@ export default function FAQ({ service }) {
                   </h3>
                   <span className="shrink-0 rounded-full border border-white/[0.08] bg-[#18181B] p-2 text-zinc-400">
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-frame-accent" />
+                      <ChevronUp className="h-4 w-4 text-purple-600" />
                     ) : (
                       <ChevronDown className="h-4 w-4" />
                     )}
@@ -167,12 +164,12 @@ export default function FAQ({ service }) {
         </div>
 
         {/* Contact Prompt Callout */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 max-w-4xl mx-auto">
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 max-w-4xl mx-auto">
           <p className="text-sm sm:text-base font-medium text-white max-w-xl">
-            Planning a visual discovery or seasonal shopping campaign? Contact us, and we will outline an audience intent and catalog strategy.
+            Ready to capture high-intent buyers planning their next purchases? Contact us to audit your catalog and Pin creative strategy.
           </p>
           <div className="shrink-0">
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact" variant="primary">
               Request Consultation
             </PosterButton>
           </div>

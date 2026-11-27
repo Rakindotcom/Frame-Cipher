@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { AlertTriangle, Check } from 'lucide-react'
 
 const reasons = [
   {
@@ -62,10 +62,10 @@ export default function WhyFail() {
   return (
     <section className="border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Section Header */}
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Why Paid Advertising <span className="italic text-frame-accent">Campaigns Fail.</span>
+            Why Paid Advertising Campaigns Fail.
           </h2>
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
             A campaign can fail for reasons that have little to do with the advertising platform itself. We look beyond the ad account to identify where the actual problem is.
@@ -82,7 +82,7 @@ export default function WhyFail() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline md:gap-8">
                 {/* Col 1-3: Number and Category */}
                 <div className="md:col-span-3 flex items-center gap-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold">
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                     VECTOR {reason.num}
                   </span>
                   <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
@@ -92,7 +92,7 @@ export default function WhyFail() {
 
                 {/* Col 4-7: Headline */}
                 <div className="md:col-span-4">
-                  <h3 className="text-xl sm:text-2xl font-medium text-white transition-colors duration-200 group-hover:text-frame-accent">
+                  <h3 className="text-xl sm:text-2xl font-medium text-white transition-colors duration-200 group-hover:text-purple-400">
                     {reason.title}
                   </h3>
                 </div>
@@ -110,8 +110,8 @@ export default function WhyFail() {
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {reason.problems.map((prob) => (
-                          <div key={prob} className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-                            <span className="h-1 w-1 rounded-full bg-frame-accent shrink-0" />
+                          <div key={prob} className="flex items-center gap-2 font-mono text-xs text-zinc-300">
+                            <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
                             <span>{prob}</span>
                           </div>
                         ))}

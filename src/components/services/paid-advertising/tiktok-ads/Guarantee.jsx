@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, XCircle, CheckCircle2 } from 'lucide-react'
+import { ShieldCheck, XCircle, Check } from 'lucide-react'
 
 export default function Guarantee() {
   return (
@@ -9,8 +9,7 @@ export default function Guarantee() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What We{' '}
-            <span className="italic text-frame-accent">Commit To.</span>
+            What We Commit To.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             We do not make unverified promises about overnight viral success or guaranteed ROAS. Real growth requires technical integrity and continuous creative discipline.
@@ -19,7 +18,7 @@ export default function Guarantee() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left: What We Do Not Guarantee */}
-          <div className="rounded-xl border border-red-500/20 bg-[#121214] p-6 sm:p-8">
+          <div className="rounded-2xl border border-red-500/20 bg-[#121214] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
                 <XCircle className="h-5 w-5" />
@@ -50,9 +49,9 @@ export default function Guarantee() {
           </div>
 
           {/* Right: What We Firmly Commit To */}
-          <div className="rounded-xl border border-frame-accent/40 bg-[#121214] p-6 sm:p-8">
+          <div className="rounded-2xl border border-purple-600/40 bg-[#121214] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-frame-accent/30 bg-frame-accent/10 text-frame-accent">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-purple-600/30 bg-purple-600/10 text-purple-600">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <h3 className="font-heading text-xl font-medium text-white">
@@ -73,7 +72,7 @@ export default function Guarantee() {
                 'Clear, data-informed reporting and commercial strategy recommendations',
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="text-xs sm:text-sm text-zinc-300">{item}</span>
                 </div>
               ))}

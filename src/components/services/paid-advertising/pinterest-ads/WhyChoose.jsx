@@ -43,8 +43,7 @@ export default function WhyChoose() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Why Choose Framecipher for{' '}
-            <span className="italic text-frame-accent">Pinterest Ads.</span>
+            Why Choose Framecipher for Pinterest Ads.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Pinterest is a visual search and discovery engine, not a passive social feed. Here is how our specialized capabilities deliver measurable commercial outcomes.
@@ -57,11 +56,14 @@ export default function WhyChoose() {
             return (
               <div
                 key={r.title}
-                className={`rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
+                className={`rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518] flex flex-col justify-between ${
                   idx === 0 ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
                 <div>
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                    <Icon className="h-5 w-5 text-purple-600" />
+                  </div>
                   <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
                     {r.title}
                   </h3>

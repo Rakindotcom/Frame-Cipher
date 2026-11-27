@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const variables = [
   'Product consumer demand',
@@ -31,8 +31,7 @@ export default function Guarantee() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What We{' '}
-            <span className="italic text-frame-accent">Commit To.</span>
+            What We Commit To.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             We do not make fabricated guarantees of guaranteed #1 organic rankings or specific fixed ACOS percentages. Amazon is a dynamic marketplace influenced by market demand, competitor maneuvers, inventory, and reviews outside any agency’s unilateral control.
@@ -41,7 +40,7 @@ export default function Guarantee() {
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 space-y-8">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold mb-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold mb-3">
               Marketplace Variables Beyond Any Agency&apos;s Direct Control:
             </p>
             <div className="flex flex-wrap gap-2">
@@ -63,7 +62,7 @@ export default function Guarantee() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {commitments.map((c) => (
                 <div key={c} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                   <span>{c}</span>
                 </div>
               ))}

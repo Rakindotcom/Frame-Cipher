@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { TrendingUp, ShoppingBag, Globe, ShieldCheck, ArrowRight } from 'lucide-react'
+import { TrendingUp, ShoppingBag, Globe, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import PosterButton from '../../../home/PosterButton'
 
@@ -50,26 +50,25 @@ export default function Results() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Pinterest Ads Case Studies &amp;{' '}
-            <span className="italic text-frame-accent">Results.</span>
+            Pinterest Ads Case Studies &amp; Results.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Pinterest campaign performance should be evaluated in context. We do not publish invented performance figures or unverified claims. Here are the frameworks and methodologies we deploy.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {frameworks.map((fw) => {
             const Icon = fw.icon
             return (
               <div
                 key={fw.title}
-                className="flex flex-col justify-between bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
-                      <Icon className="h-5 w-5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                      <Icon className="h-5 w-5 text-purple-600" />
                     </span>
                     <h3 className="font-heading text-lg font-medium text-white">
                       {fw.title}
@@ -78,11 +77,11 @@ export default function Results() {
 
                   <div className="space-y-3 mb-6">
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400">Challenge:</p>
+                      <p className="font-mono text-[10px] uppercase text-zinc-400 font-semibold">Challenge:</p>
                       <p className="text-xs sm:text-sm text-zinc-300">{fw.challenge}</p>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400">Strategy:</p>
+                      <p className="font-mono text-[10px] uppercase text-zinc-400 font-semibold">Strategy:</p>
                       <p className="text-xs sm:text-sm text-zinc-300">{fw.solution}</p>
                     </div>
                   </div>
@@ -90,7 +89,7 @@ export default function Results() {
 
                 <div className="border-t border-white/[0.06] pt-4 grid grid-cols-3 gap-2 text-center">
                   {fw.metrics.map((m, idx) => (
-                    <div key={idx} className="bg-white/[0.02] border border-white/[0.04] rounded-lg p-2">
+                    <div key={idx} className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-2">
                       <p className="font-heading text-xs sm:text-sm font-medium text-white truncate">
                         {m.val}
                       </p>
@@ -106,10 +105,10 @@ export default function Results() {
         </div>
 
         {/* Verification Guarantee & Case Studies Hub Action Bar */}
-        <div className="flex flex-col gap-6 bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="rounded-2xl border border-white/[0.08] flex flex-col gap-6 bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-frame-accent">
-              <ShieldCheck className="h-4 w-4" />
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
+              <ShieldCheck className="h-4 w-4 text-purple-600" />
               <span>Full Context &amp; Verification Guarantee</span>
             </div>
             <p className="text-sm text-zinc-300 max-w-xl font-normal leading-relaxed">
@@ -120,7 +119,7 @@ export default function Results() {
             <PosterButton href="/case-studies" variant="outline">
               View All Case Studies &rarr;
             </PosterButton>
-            <PosterButton href="/contact" variant="accent">
+            <PosterButton href="/contact" variant="primary">
               Get Your Ad Audit &rarr;
             </PosterButton>
           </div>

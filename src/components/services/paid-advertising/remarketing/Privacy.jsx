@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Lock, ShieldCheck, Database, Layers } from 'lucide-react'
+import { ShieldCheck, Database, Layers } from 'lucide-react'
 
 const privacyPillars = [
   {
@@ -27,8 +27,7 @@ export default function Privacy() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Privacy, Consent &amp;{' '}
-            <span className="italic text-frame-accent">Modern Remarketing.</span>
+            Privacy, Consent &amp; Modern Remarketing.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Remarketing operates within an evolving privacy landscape. Browser restrictions (ITP), mobile OS privacy controls (ATT), and regional consent laws mean compliance is a core strategic foundation, not an afterthought.
@@ -41,9 +40,9 @@ export default function Privacy() {
             return (
               <div
                 key={p.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-purple-600">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-heading text-lg font-medium text-white mb-2">

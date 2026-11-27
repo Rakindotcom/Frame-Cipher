@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Activity, Target, LineChart, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Activity, Target, LineChart, ShieldCheck, Check } from 'lucide-react'
 
 const trackingComponents = [
   {
@@ -32,8 +32,7 @@ export default function Tracking() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Tracking Microsoft Ads From{' '}
-            <span className="italic text-frame-accent">Click to Conversion.</span>
+            Tracking Microsoft Ads From Click to Conversion.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Reliable tracking is essential for optimizing Microsoft Advertising campaigns against real business outcomes, cash flow, and client acquisition economics.
@@ -49,7 +48,7 @@ export default function Tracking() {
                 className="flex flex-col justify-between bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-lg font-medium text-white mb-2">
@@ -64,8 +63,8 @@ export default function Tracking() {
           })}
         </div>
 
-        <div className="mt-8 rounded-lg border border-white/[0.06] bg-[#121214] p-4 text-xs font-mono text-zinc-400 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0" />
+        <div className="mt-8 rounded-2xl border border-white/[0.06] bg-[#121214] p-4 text-xs font-mono text-zinc-400 flex items-center gap-2">
+          <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
           <span>We audit and test all UET tags and enhanced conversion parameters prior to campaign launch to protect bidding algorithm integrity.</span>
         </div>
       </div>

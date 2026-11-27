@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Sparkles, Compass, Eye, TrendingUp, Layers, Target } from 'lucide-react'
+import { Compass, TrendingUp, Layers, Target, Check } from 'lucide-react'
 
 const pillars = [
   {
@@ -35,8 +35,7 @@ export default function Overview() {
           {/* Left Column: Strategic Thesis & Context (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Pinterest Ads Built for Discovery, Planning &amp;{' '}
-              <span className="italic text-frame-accent">Purchase Intent.</span>
+              Pinterest Ads Built for Discovery, Planning &amp; Purchase Intent.
             </h2>
 
             <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -49,8 +48,9 @@ export default function Overview() {
               <p className="text-sm sm:text-base text-zinc-400">
                 A strong Pinterest campaign needs more than reach. The creative needs to fit the platform. The targeting needs to reflect what people are searching for and planning. The landing page needs to continue the same experience after the click.
               </p>
-              <p className="text-xs sm:text-sm font-mono text-zinc-300">
-                <span className="text-frame-accent font-bold mr-1.5">✓</span> Framecipher builds Pinterest campaigns around that full journey—aligning campaign objective, targeting, creative, catalog, landing page, tracking, and optimization around a defined business outcome.
+              <p className="text-xs sm:text-sm font-mono text-zinc-300 flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
+                <span>Framecipher builds Pinterest campaigns around that full journey—aligning campaign objective, targeting, creative, catalog, landing page, tracking, and optimization around a defined business outcome.</span>
               </p>
             </div>
           </div>
@@ -62,10 +62,10 @@ export default function Overview() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                  className="rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
-                    <Icon className="h-5 w-5" />
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                    <Icon className="h-5 w-5 text-purple-600" />
                   </div>
                   <h3 className="font-heading text-base font-medium text-white mb-2">
                     {pillar.title}

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Target, Filter, Database, CheckCircle2, TrendingUp, Users } from 'lucide-react'
+import { Target, Filter, Database, TrendingUp } from 'lucide-react'
 
 const pillars = [
   {
@@ -47,8 +47,7 @@ export default function Overview() {
           {/* Left Column: Strategic Thesis & Context (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              Lead Generation Built Around Sales Outcomes,{' '}
-              <span className="italic text-frame-accent">Not Form Counts.</span>
+              Lead Generation Built Around Sales Outcomes, Not Form Counts.
             </h2>
 
             <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -60,15 +59,15 @@ export default function Overview() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold mb-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6">
+              <p className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold mb-3">
                 Core Acquisition &amp; Pipeline Factors We Align:
               </p>
               <div className="flex flex-wrap gap-2">
                 {factors.map((factor) => (
                   <span
                     key={factor}
-                    className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300"
+                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300"
                   >
                     {factor}
                   </span>
@@ -84,9 +83,9 @@ export default function Overview() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                  className="rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-base font-medium text-white mb-2">

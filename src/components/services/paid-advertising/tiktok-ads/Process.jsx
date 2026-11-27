@@ -48,8 +48,7 @@ export default function Process() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Our TikTok Ads Management{' '}
-            <span className="italic text-frame-accent">Process.</span>
+            Our TikTok Ads Management Process.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             From account audit and hook scripting to server-side Events API integration and systematic creative scaling.
@@ -65,6 +64,14 @@ export default function Process() {
                 className="flex flex-col justify-between bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-purple-600">
+                      STEP {step.num}
+                    </span>
+                  </div>
                   <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
                     {step.title}
                   </h3>

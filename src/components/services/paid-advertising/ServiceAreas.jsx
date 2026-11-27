@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { MapPin, Globe2, CheckCircle2 } from 'lucide-react'
+import { MapPin, Globe2, Check } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 
 const areas = [
@@ -10,7 +10,6 @@ const areas = [
     eyebrow: 'DOMESTIC MARKET',
     title: 'Paid Advertising Services in Bangladesh',
     body: 'Framecipher helps businesses across Bangladesh plan, launch, manage, and optimize paid advertising campaigns around measurable business goals. Campaign strategy can account for local customer behavior, Bangladeshi search demand, local competition, geographic targeting, local offers, and conversion paths suited to the market.',
-    tail: 'For ecommerce businesses, campaigns can also be aligned with local purchasing behavior, delivery models, pricing, and payment options where relevant.',
   },
   {
     icon: Globe2,
@@ -36,8 +35,7 @@ export default function ServiceAreas() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Paid Advertising for Bangladesh &amp;{' '}
-            <span className="italic text-frame-accent">Global Markets.</span>
+            Paid Advertising for Bangladesh &amp; Global Markets.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Campaign strategy is adapted to the target market rather than copied from a single-region plan. We support businesses across Bangladesh and international markets.
@@ -51,18 +49,18 @@ export default function ServiceAreas() {
             return (
               <div
                 key={area.title}
-                className="relative overflow-hidden group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-6">
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold flex items-center gap-2">
+                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold flex items-center gap-2">
                       <Icon className="h-4 w-4" />
                       {area.eyebrow}
                     </span>
-                    <span className="h-2 w-2 rounded-full bg-purple-400" />
+                    <span className="h-2 w-2 rounded-full bg-purple-600" />
                   </div>
 
-                  <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
                     {area.title}
                   </h3>
 
@@ -74,19 +72,11 @@ export default function ServiceAreas() {
                     <ul className="space-y-2 pt-3 border-t border-white/[0.06]">
                       {area.bullets.map((b) => (
                         <li key={b} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                          <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                           <span>{b}</span>
                         </li>
                       ))}
                     </ul>
-                  )}
-
-                  {area.tail && (
-                    <div className="pt-3 border-t border-white/[0.06]">
-                      <p className="text-sm font-normal leading-relaxed text-zinc-400">
-                        {area.tail}
-                      </p>
-                    </div>
                   )}
                 </div>
               </div>
@@ -95,7 +85,7 @@ export default function ServiceAreas() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <PosterButton href="/contact" variant="accent">
+          <PosterButton href="/contact" variant="primary">
             Start With a Free Ad Account Audit &rarr;
           </PosterButton>
         </div>

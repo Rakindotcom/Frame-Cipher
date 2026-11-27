@@ -1,8 +1,7 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
-import { CheckCircle2, ArrowRight, ShieldCheck, Zap } from 'lucide-react'
+import { Check, Clock } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const packages = [
@@ -83,8 +82,7 @@ export default function Pricing() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads Management{' '}
-            <span className="italic text-frame-accent">Pricing.</span>
+            Google Ads Management Pricing.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Google Ads management pricing depends on campaign complexity, the number of campaign types involved, tracking requirements, ecommerce requirements, market coverage, and monthly ad spend.
@@ -92,95 +90,78 @@ export default function Pricing() {
         </div>
 
         {/* Modality 5 Symmetrical Pricing Grid (4 Tiers) */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 mb-12">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {packages.map((pkg, idx) => (
             <div
               key={pkg.name}
-              className={`flex flex-col justify-between rounded-xl border p-7 transition-colors duration-200 ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-300 ${
                 pkg.popular
-                  ? 'border-[#A855F7]/40 bg-[#121214] relative'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  ? 'border-purple-600/50 bg-[#141417] shadow-xl shadow-purple-950/20 ring-1 ring-purple-600/30'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#151518]'
               }`}
             >
-              {pkg.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full border border-white/[0.08] bg-purple-600 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-                  Most Popular
-                </div>
-              )}
-
-              <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                    Plan 0{idx + 1}
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    Package 0{idx + 1}
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">
-                    {pkg.name}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-heading text-2xl font-medium tracking-tight text-white">
-                    {pkg.name}
-                  </h3>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                      {pkg.fee}
+                  {pkg.popular && (
+                    <span className="bg-purple-600 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                      Most Popular
                     </span>
-                    <span className="font-mono text-xs text-zinc-400">{pkg.period}</span>
-                  </div>
+                  )}
                 </div>
 
-                {/* Recommended Ad Spend Box */}
-                <div className="rounded-lg border border-white/[0.06] bg-[#09090B] p-3 space-y-1">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block">
-                    Recommended Minimum Ad Spend:
-                  </span>
-                  <p className="font-mono text-xs font-semibold text-zinc-200">
-                    {pkg.spend}
-                  </p>
-                </div>
-
-                <p className="text-xs text-zinc-300 leading-relaxed font-normal min-h-[36px]">
+                <h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-white">
+                  {pkg.name}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400 min-h-[32px]">
                   {pkg.bestFor}
                 </p>
 
-                {/* Inclusions */}
-                <div className="pt-2 border-t border-white/[0.08] space-y-2.5">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent block mb-3">
-                    What&apos;s Included:
+                {/* Price Display */}
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
+                    {pkg.fee}
                   </span>
-                  {pkg.included.map((inc, iIdx) => (
-                    <div key={iIdx} className="flex items-start gap-2 text-xs font-mono text-zinc-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                      <span className="leading-snug">{inc}</span>
-                    </div>
-                  ))}
+                  <span className="font-mono text-xs text-zinc-400">{pkg.period}</span>
+                </div>
+
+                {/* Recommended Ad Spend Box */}
+                <div className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] p-3 border border-white/[0.04]">
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-300">
+                    <Clock className="h-3.5 w-3.5 text-purple-600 shrink-0" />
+                    <span className="font-medium text-white">{pkg.spend}</span>
+                  </div>
+                </div>
+
+                {/* Inclusions */}
+                <div className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-6 flex-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block font-semibold">
+                    Included Deliverables:
+                  </span>
+                  <ul className="space-y-2">
+                    {pkg.included.map((inc, iIdx) => (
+                      <li key={iIdx} className="flex items-start gap-2 text-xs text-zinc-300">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/[0.08]">
+              <div className="mt-6 pt-4 border-t border-white/[0.06]">
                 <PosterButton
                   href="/contact"
-                  variant={pkg.popular ? 'accent' : 'outline'}
-                  className="w-full justify-center text-xs"
+                  variant={pkg.popular ? 'primary' : 'outline'}
+                  className="w-full justify-center"
                 >
-                  Choose {pkg.name} Plan &rarr;
+                  Select {pkg.name}
                 </PosterButton>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Pricing Transparency Disclaimer */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-xs text-zinc-400">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-frame-accent shrink-0" />
-            <span>Ad spend is paid directly to Google via your own card. Management fees are billed monthly with zero hidden retainers.</span>
-          </div>
-          <Link href="/calculators/google-ads" className="inline-flex items-center gap-1.5 text-frame-accent hover:text-white transition-colors shrink-0">
-            <span>Calculate Your Campaign ROI</span>
-            <ArrowRight className="h-3 w-3" />
-          </Link>
         </div>
       </div>
     </section>

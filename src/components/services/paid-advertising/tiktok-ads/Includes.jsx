@@ -10,10 +10,8 @@ import {
   Sparkles,
   ShoppingBag,
   Store,
-  Layers,
   Activity,
-  BarChart2,
-  CheckCircle2,
+  Check,
   ChevronRight,
 } from 'lucide-react'
 
@@ -34,8 +32,6 @@ const services = [
       'Landing-page and funnel conversion review',
       'Competitor creative analysis and benchmark research',
     ],
-    technicalNote:
-      'A campaign designed to generate website traffic needs a fundamentally different optimization approach from one designed to generate high-value checkouts or qualified B2B inquiries.',
   },
   {
     id: 'creative',
@@ -53,8 +49,6 @@ const services = [
       'Multi-angle testing matrices (visuals, copy, audio)',
       'Performance-based creative refresh cycles',
     ],
-    technicalNote:
-      'We do not resize Instagram ads for TikTok. Creative is engineered natively with 9:16 vertical formatting, safe-zone awareness, and sound-on narrative structure.',
   },
   {
     id: 'ugc',
@@ -72,8 +66,6 @@ const services = [
       'Performance-based creator selection and roster scaling',
       'Direct integration into Spark Ads distribution',
     ],
-    technicalNote:
-      'A large follower count does not guarantee advertising conversion. We select and evaluate creators based on authentic communication, narrative clarity, and audience resonance.',
   },
   {
     id: 'spark',
@@ -91,8 +83,6 @@ const services = [
       'Creative scaling and refresh schedules for fatigue prevention',
       'Attribution tracking for organic profile lift and direct conversions',
     ],
-    technicalNote:
-      'Spark Ads preserve all organic interaction metrics (likes, comments, profile visits) directly on the post, generating compound brand equity alongside direct response conversions.',
   },
   {
     id: 'targeting',
@@ -110,8 +100,6 @@ const services = [
       'Multi-step retargeting sequences moving prospects to checkout',
       'Audience exclusion lists to prevent wasted media spend',
     ],
-    technicalNote:
-      'We test both broad targeting—giving TikTok’s algorithm room to locate high-intent buyers—and focused first-party retargeting layers to capture warmer demand.',
   },
   {
     id: 'smartplus',
@@ -129,8 +117,6 @@ const services = [
       'Controlled budget scaling based on downstream ROAS evidence',
       'Strategic manual overrides where data justifies control',
     ],
-    technicalNote:
-      'Automation does not eliminate strategy. The quality of conversion signals, creative variety, offer strength, and landing-page speed dictates Smart+ algorithmic success.',
   },
   {
     id: 'catalog',
@@ -148,8 +134,6 @@ const services = [
       'Product-level creative testing and performance monitoring',
       'Multi-currency and international catalog localization',
     ],
-    technicalNote:
-      'TikTok supports Smart+ Catalog workflows, dynamically pairing catalog item cards with video creative to serve personalized product recommendations to users.',
   },
   {
     id: 'shop',
@@ -167,8 +151,6 @@ const services = [
       'Shop-focused inventory and conversion rate optimization',
       'Alternative website/lead funnels for ineligible territories',
     ],
-    technicalNote:
-      'TikTok Shop is not currently available for Bangladesh-based entity accounts. For clients targeting supported international markets, we manage full in-platform GMV Max campaigns.',
   },
   {
     id: 'tracking',
@@ -186,8 +168,6 @@ const services = [
       'Server-side payload encryption and privacy compliance',
       'Event quality health score audits and diagnostics',
     ],
-    technicalNote:
-      'Deploying Pixel and Events API together prevents conversion loss caused by browser ad blockers, iOS privacy policies, and cookie expiration, dramatically improving algorithmic optimization.',
   },
 ]
 
@@ -201,8 +181,7 @@ export default function Includes() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What TikTok Ads Management{' '}
-            <span className="italic text-frame-accent">Includes.</span>
+            What TikTok Ads Management Includes.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             From creative scripting and Spark Ads coordination to server-side Events API tracking, Smart+ automated bidding, and international TikTok Shop execution.
@@ -221,27 +200,24 @@ export default function Includes() {
                   key={service.id}
                   type="button"
                   onClick={() => setActiveTab(service.id)}
-                  className={`group flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors duration-200 ${
-                    isActive
-                      ? 'border-frame-accent/60 bg-[#18181B] text-white'
-                      : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
-                  }`}
+                  className={`group flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-colors duration-200 ${isActive
+                    ? 'border-purple-600/60 bg-[#18181B] text-white'
+                    : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
+                    }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${
-                        isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
-                          : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
-                      }`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${isActive
+                        ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
+                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p
-                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${
-                          isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                        }`}
+                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
+                          }`}
                       >
                         {service.name}
                       </p>
@@ -251,11 +227,10 @@ export default function Includes() {
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                      isActive
-                        ? 'translate-x-1 text-frame-accent'
-                        : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
-                    }`}
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isActive
+                      ? 'translate-x-1 text-purple-600'
+                      : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
+                      }`}
                   />
                 </button>
               )
@@ -263,9 +238,9 @@ export default function Includes() {
           </div>
 
           {/* Right Column: Active Tab Detailed Deliverables Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
+          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
             <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-frame-accent/30 bg-frame-accent/10 text-frame-accent">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-purple-600/30 bg-purple-600/10 text-purple-600">
                 {React.createElement(currentService.icon, { className: 'h-5 w-5' })}
               </div>
               <div>
@@ -279,26 +254,20 @@ export default function Includes() {
               {currentService.desc}
             </p>
 
-            <div className="border-t border-white/[0.08] pt-6 mb-6">
+            <div className="border-t border-white/[0.08] pt-6">
               <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
                 What We Deliver:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {currentService.deliverables.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                     <span className="text-xs sm:text-sm text-zinc-300 leading-snug">
                       {item}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Technical Verification Note */}
-            <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-4 text-xs font-mono text-zinc-400">
-              <span className="text-frame-accent font-bold mr-1.5">TECHNICAL NOTE:</span>
-              <span>{currentService.technicalNote}</span>
             </div>
           </div>
         </div>

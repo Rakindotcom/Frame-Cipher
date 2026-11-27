@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Clock, CheckCircle2 } from 'lucide-react'
+import { Clock, Check } from 'lucide-react'
 
 const timelineStages = [
   {
@@ -41,8 +41,7 @@ export default function Timeline() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            LinkedIn Ads Management{' '}
-            <span className="italic text-frame-accent">Timeline.</span>
+            LinkedIn Ads Management Timeline.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             LinkedIn campaign timelines depend on account condition, audience size, creative requirements, tracking setup, approval time, and sales-cycle complexity.
@@ -59,8 +58,8 @@ export default function Timeline() {
             <p className="text-sm sm:text-base text-zinc-400">
               Where CRM or qualified-lead data is available, we use that information to understand campaign performance beyond the initial conversion.
             </p>
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 space-y-2 pt-5">
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-2 pt-5">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                 Pipeline Patience Principle
               </span>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -74,16 +73,21 @@ export default function Timeline() {
             {timelineStages.map((stage, index) => (
               <div
                 key={index}
-                className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="flex items-start gap-4">
-                  <span className="font-mono text-sm font-semibold text-frame-accent shrink-0 pt-0.5">
+                  <span className="font-mono text-sm font-semibold text-purple-600 shrink-0 pt-0.5">
                     0{index + 1}
                   </span>
                   <div className="space-y-1">
-                    <h3 className="font-heading text-lg font-medium text-white group-hover:text-frame-accent transition-colors">
-                      {stage.title}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-heading text-lg font-medium text-white group-hover:text-purple-400 transition-colors">
+                        {stage.title}
+                      </h3>
+                      <span className="font-mono text-xs text-zinc-500">
+                        ({stage.period})
+                      </span>
+                    </div>
                     {stage.body.map((p, pIdx) => (
                       <p key={pIdx} className="text-xs sm:text-sm font-normal text-zinc-300 leading-relaxed pt-1">
                         {p}

@@ -8,7 +8,7 @@ import {
   Zap,
   Shield,
   Repeat,
-  CheckCircle2,
+  Check,
 } from 'lucide-react'
 
 const models = [
@@ -80,8 +80,7 @@ export default function WhoFor() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Is Remarketing{' '}
-            <span className="italic text-frame-accent">Services For?</span>
+            Who Is Remarketing Services For?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Our remarketing frameworks are engineered for businesses that have already invested in driving website or app traffic and need to convert that existing momentum into revenue.
@@ -94,10 +93,10 @@ export default function WhoFor() {
             return (
               <div
                 key={m.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-xl font-medium text-white mb-2">
@@ -108,10 +107,10 @@ export default function WhoFor() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
                   {m.highlights.map((h) => (
                     <div key={h} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                       <span>{h}</span>
                     </div>
                   ))}

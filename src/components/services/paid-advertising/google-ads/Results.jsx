@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ShieldCheck, ArrowRight, TrendingUp, BarChart3 } from 'lucide-react'
+import { Check, ShieldCheck, ArrowRight, TrendingUp, BarChart3 } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import Link from 'next/link'
 
@@ -49,8 +49,7 @@ export default function Results() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads Results &amp;{' '}
-            <span className="italic text-frame-accent">Case Studies.</span>
+            Google Ads Results &amp; Case Studies.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             We believe paid advertising results should be presented with context, not isolated screenshots or headline numbers.
@@ -62,17 +61,17 @@ export default function Results() {
           {recentResults.map((item, idx) => (
             <div
               key={idx}
-              className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
             >
               <div className="space-y-4">
                 <h3 className="font-heading text-lg font-medium text-white">
                   {item.client}
                 </h3>
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-2xl font-bold text-white">
+                  <span className="font-heading text-2xl font-bold text-white">
                     {item.outcome}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500">({item.stat})</span>
+                  <span className="font-mono text-xs text-zinc-400">({item.stat})</span>
                 </div>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal">
                   {item.desc}
@@ -85,12 +84,12 @@ export default function Results() {
         {/* 10 Documented Evidence Criteria & Context Box */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-start">
           {/* Left Column: 10 Criteria (7 cols) */}
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                 Our 10 Case Study Verification Standards
               </span>
-              <BarChart3 className="h-4 w-4 text-frame-accent" />
+              <BarChart3 className="h-4 w-4 text-purple-600" />
             </div>
 
             <p className="text-sm text-zinc-300 leading-relaxed">
@@ -103,7 +102,7 @@ export default function Results() {
                   key={index}
                   className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span className="leading-snug">{metric}</span>
                 </div>
               ))}
@@ -112,7 +111,7 @@ export default function Results() {
 
           {/* Right Column: Why Context Matters & Ethics (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-4">
               <h3 className="font-heading text-xl font-medium tracking-tight text-white">
                 Why Context Matters
               </h3>
@@ -121,9 +120,9 @@ export default function Results() {
               </p>
             </div>
 
-            <div className="rounded-xl border-l-2 border-frame-accent border-white/[0.08] bg-[#121214] p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-frame-accent">
-                <ShieldCheck className="h-4 w-4 text-frame-accent" />
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-600 font-semibold">
+                <ShieldCheck className="h-4 w-4 text-purple-600" />
                 <span>Zero Fake Screenshots</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -132,7 +131,7 @@ export default function Results() {
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/case-studies" variant="accent" className="w-full justify-center">
+              <PosterButton href="/case-studies" variant="primary" className="w-full justify-center">
                 Explore Full Case Studies &rarr;
               </PosterButton>
             </div>

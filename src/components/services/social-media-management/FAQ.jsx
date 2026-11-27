@@ -1,8 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react'
-import PosterButton from '../../home/PosterButton'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import { resolveFaqs } from '../../../lib/seo/faq'
 
 const fallbackFaqs = [
@@ -64,105 +63,87 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
+  const [openIndex, setOpenIndex] = useState(null)
   const faqs =
     service?.faqs && service.faqs.length >= fallbackFaqs.length
       ? resolveFaqs(service, fallbackFaqs)
       : fallbackFaqs
-  const [openIndex, setOpenIndex] = useState(null)
 
-  const toggleFaq = (index) => {
+  const toggle = (index) => {
     setOpenIndex(openIndex === index ? null : index)
   }
-  const schemaData = {
+
+  const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
-      name: faq.question,
+      name: faq.question || faq.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer.replace(/\n+/g, ' '),
+        text: (faq.answer || faq.a || '').replace(/\n+/g, ' '),
       },
     })),
   }
 
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
-      {/* Schema.org Injection */}
+    <section id="faqs" className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+      {/* Schema.org Injection (§12) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="mx-auto max-w-4xl">
-        {/* Centered Section Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#A855F7]">
-               COMMON INQUIRIES · CLEAR ANSWERS 
-            </p>
-          </div>
-
+      <div className="mx-auto max-w-7xl">
+        {/* Strictly Centered Section Header */}
+        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked{' '}
-            <span className="italic text-[#A855F7]">Questions.</span>
+            Frequently Asked Questions.
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 max-w-2xl mx-auto">
             Clear, direct answers about our social media management deliverables, platform coverage, content creation, community care, and commercial terms.
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index
+        {/* Centered Accordion Column */}
+        <div className="mx-auto max-w-4xl space-y-3">
+          {faqs.map((faq, idx) => {
+            const isOpen = openIndex === idx
+            const qText = faq.question || faq.q
+            const aText = faq.answer || faq.a
             return (
-              <div key={index} className="transition-colors hover:bg-white/[0.01]">
+              <div
+                key={idx}
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.14] overflow-hidden"
+              >
                 <button
                   type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="flex w-full items-start justify-between gap-4 py-6 text-left transition-colors sm:py-7"
+                  onClick={() => toggle(idx)}
+                  className="flex w-full items-center justify-between p-6 text-left"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-heading text-lg sm:text-xl font-medium uppercase text-white leading-snug">
-                    {faq.question}
+                  <h3 className="font-heading text-lg sm:text-xl font-medium leading-snug tracking-tight text-white pr-4">
+                    {qText}
                   </h3>
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] transition-transform duration-200 mt-0.5 ${
-                      isOpen ? 'rotate-180 border-[#A855F7]/40 text-[#A855F7]' : 'text-zinc-400'
-                    }`}
-                  >
-                    <ChevronDown className="h-4 w-4" />
+                  <span className="shrink-0 rounded-full border border-white/[0.08] bg-[#18181B] p-2 text-zinc-400">
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4 text-purple-600" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pb-7 pr-6 sm:pr-12 animate-in fade-in-50 duration-200">
-                    <div className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300 space-y-4 whitespace-pre-line">
-                      {faq.answer}
-                    </div>
+                  <div className="border-t border-white/[0.08] px-6 pb-6 pt-4">
+                    <p className="text-base font-normal leading-relaxed text-zinc-300 whitespace-pre-line">
+                      {aText}
+                    </p>
                   </div>
                 )}
               </div>
             )
           })}
-        </div>
-
-        {/* Contact Prompt Callout */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-              Have Another Question?
-            </span>
-            <p className="text-sm font-normal text-zinc-300">
-              Speak with our social team about your brand goals, audience, and platform mix.
-            </p>
-          </div>
-          <PosterButton href="/contact" variant="accent" className="shrink-0">
-            Talk to Our Social Team
-          </PosterButton>
         </div>
       </div>
     </section>

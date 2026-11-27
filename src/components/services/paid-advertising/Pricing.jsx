@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
+import { Check, Clock } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 
 const packages = [
@@ -72,16 +72,6 @@ const packages = [
   },
 ]
 
-const typicalScope = [
-  'Strategy and media planning',
-  'Campaign setup and management',
-  'Audience and targeting configuration',
-  'Conversion tracking',
-  'Creative coordination',
-  'Ongoing optimization',
-  'Performance reporting',
-]
-
 export default function Pricing() {
   return (
     <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
@@ -89,8 +79,7 @@ export default function Pricing() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Paid Advertising{' '}
-            <span className="italic text-frame-accent">Pricing.</span>
+            Paid Advertising Pricing.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Paid advertising costs have two separate components:
@@ -103,67 +92,77 @@ export default function Pricing() {
           </p>
         </div>
 
-        {/* 4 Pricing Cards (Modality 5) */}
+        {/* 4 Pricing Cards (Modality 5 Clean Standard) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((pkg) => (
+          {packages.map((pkg, idx) => (
             <div
               key={pkg.name}
-              className={`group relative flex flex-col justify-between rounded-xl border p-7 transition-colors duration-300 ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-300 ${
                 pkg.popular
-                  ? 'border-[#A855F7]/40 bg-[#121214]'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]'
+                  ? 'border-purple-600/50 bg-[#141417] shadow-xl shadow-purple-950/20 ring-1 ring-purple-600/30'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#151518]'
               }`}
             >
-              {pkg.popular && (
-                <div className="absolute -top-3 left-6 rounded-full border border-white/[0.08] bg-purple-500/20 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
-                  Most Popular
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    Package 0{idx + 1}
+                  </span>
+                  {pkg.popular && (
+                    <span className="bg-purple-600 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                      Most Popular
+                    </span>
+                  )}
                 </div>
-              )}
 
-              <div className="space-y-4">
-                <div className="border-b border-white/[0.06] pb-3">
-                  <h3 className="font-heading text-xl font-medium tracking-tight text-white">
-                    {pkg.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-[11px] text-zinc-400">
-                    {pkg.bestFor}
-                  </p>
-                </div>
+                <h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-white">
+                  {pkg.name}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400 min-h-[32px]">
+                  {pkg.bestFor}
+                </p>
 
                 {/* Price Display */}
-                <div>
-                  <span className="font-mono text-3xl font-bold text-white">
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums">
                     {pkg.fee}
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">
-                    {pkg.cycle}
-                  </span>
+                  {pkg.cycle && (
+                    <span className="font-mono text-xs text-zinc-400">
+                      {pkg.cycle}
+                    </span>
+                  )}
                 </div>
 
-                {/* Minimum Spend Callout */}
-                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 font-mono text-[11px] text-zinc-300">
-                  <span className="text-zinc-500 block text-[9px] uppercase tracking-wider">
-                    Recommended Min Spend:
-                  </span>
-                  <span className="text-frame-accent font-semibold">{pkg.spend}</span>
+                {/* Scope / Minimum Spend Callout */}
+                <div className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] p-3 border border-white/[0.04]">
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-300">
+                    <Clock className="h-3.5 w-3.5 text-purple-600 shrink-0" />
+                    <span className="font-medium text-white">{pkg.spend}</span>
+                  </div>
                 </div>
 
                 {/* Feature Checklist */}
-                <ul className="space-y-2 pt-2 border-t border-white/[0.06]">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-6 flex-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block font-semibold">
+                    Included Deliverables:
+                  </span>
+                  <ul className="space-y-2">
+                    {pkg.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-xs text-zinc-300">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               {/* Card Action */}
-              <div className="pt-6 mt-6 border-t border-white/[0.06]">
+              <div className="mt-6 pt-4 border-t border-white/[0.06]">
                 <PosterButton
                   href="/contact"
-                  variant={pkg.popular ? 'accent' : 'outline'}
+                  variant={pkg.popular ? 'primary' : 'outline'}
                   className="w-full justify-center"
                 >
                   Select {pkg.name}
@@ -171,32 +170,6 @@ export default function Pricing() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Typical Scope Breakdown Banner */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
-            <div>
-              <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-                Typical Scope Included Across All Retainers
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                The exact scope depends on your platform mix, number of campaigns, creative requirements, tracking needs, landing-page work, and market coverage.
-              </p>
-            </div>
-            <PosterButton href="/contact" variant="accent">
-              Request a Custom Media Plan &rarr;
-            </PosterButton>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-            {typicalScope.map((item) => (
-              <div key={item} className="flex items-center gap-2 text-xs text-zinc-300 font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-purple-400 shrink-0" />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

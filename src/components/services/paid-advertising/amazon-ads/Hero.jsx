@@ -29,7 +29,7 @@ export default function Hero() {
               Paid Advertising
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" />
-            <span className="shrink-0 text-frame-accent">Amazon Ads</span>
+            <span className="shrink-0 text-purple-400">Amazon Ads</span>
           </nav>
 
           {/* Symmetrical 50/50 Master Grid */}
@@ -38,8 +38,8 @@ export default function Hero() {
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               {/* H1 Display Headline */}
               <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Amazon Ads Management Service{' '}
-                <span className="italic text-frame-accent">in Bangladesh.</span>
+                Amazon Ads Management Service
+                <span className="text-purple-600 block mt-2">in Bangladesh.</span>
               </h1>
 
               {/* Hero Narrative Paragraphs */}
@@ -51,13 +51,13 @@ export default function Hero() {
                   Framecipher provides Amazon Ads Management Service for businesses in Bangladesh and international marketplaces. We manage Sponsored Products, Sponsored Brands, Display Ads, DSP, targeting, and performance optimization around your products, margins, and growth goals.
                 </p>
                 <p className="text-xs sm:text-sm font-mono text-zinc-300">
-                  <span className="text-frame-accent mr-1 font-bold">✓</span> We look beyond clicks and ACOS, considering listing quality, pricing, inventory, conversion rate, and marketplace competition to build campaigns that are designed to perform.
+                  <span className="text-emerald-400 mr-1.5 font-bold">✓</span> We look beyond clicks and ACOS, considering listing quality, pricing, inventory, conversion rate, and marketplace competition to build campaigns that are designed to perform.
                 </p>
               </div>
 
               {/* Symmetrical 52px Button Pair */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-                <PosterButton href="/contact" variant="accent">
+                <PosterButton href="/contact" variant="primary">
                   Get a Free Consultation &rarr;
                 </PosterButton>
                 <PosterButton href="#services" variant="outline">
@@ -67,7 +67,7 @@ export default function Hero() {
 
               {/* Technical Trust Meta Indicators */}
               <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                 <span>Sponsored Products &amp; Brands</span>
                 <span className="text-zinc-700">|</span>
                 <span>Amazon DSP &amp; Display</span>

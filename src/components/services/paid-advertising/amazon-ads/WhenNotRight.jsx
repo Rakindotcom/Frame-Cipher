@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AlertTriangle, XCircle, ArrowRight } from 'lucide-react'
+import { XCircle, ArrowRight } from 'lucide-react'
 
 const signals = [
   'The product detail page is weak, lacking lifestyle photography, clear bullets, or basic A+ Content.',
@@ -18,11 +18,10 @@ export default function WhenNotRight() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-2xl border border-red-500/20 bg-red-950/[0.08] p-8 sm:p-12 lg:p-14">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12 lg:p-14">
           <div className="max-w-3xl mb-8">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              When Amazon Ads May{' '}
-              <span className="italic text-red-400">Not Be the Right Move.</span>
+              When Amazon Ads May Not Be the Right Move.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
               Paid advertising accelerates marketplace momentum, but it cannot fix fundamental product or listing readiness issues. Increasing ad spend is usually premature when:
@@ -33,7 +32,7 @@ export default function WhenNotRight() {
             {signals.map((signal) => (
               <div
                 key={signal}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-[#121214] p-4 text-sm text-zinc-300 font-normal leading-relaxed"
+                className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-black/40 p-4 text-sm text-zinc-300 font-normal leading-relaxed"
               >
                 <XCircle className="h-4 w-4 shrink-0 text-red-400 mt-0.5" />
                 <span>{signal}</span>
@@ -47,7 +46,7 @@ export default function WhenNotRight() {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-frame-accent hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-600 hover:underline shrink-0"
             >
               <span>Get an Honest Listing Audit</span>
               <ArrowRight className="h-3.5 w-3.5" />

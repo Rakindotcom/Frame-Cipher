@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { CheckCircle2, BarChart2 } from 'lucide-react'
+import { Check, BarChart3 } from 'lucide-react'
 
 const reportMetrics = [
   'Impressions',
@@ -27,8 +27,7 @@ export default function Reporting() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            Reporting &amp;{' '}
-            <span className="italic text-frame-accent">Performance Expectations.</span>
+            Reporting &amp; Performance Expectations.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Good reporting should make campaign performance easier to understand.
@@ -46,9 +45,9 @@ export default function Reporting() {
               {reportMetrics.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[#121214] p-3 text-xs sm:text-sm text-zinc-300"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#121214] p-3 text-xs sm:text-sm text-zinc-300"
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent" />
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
                   <span>{item}</span>
                 </div>
               ))}
@@ -57,7 +56,7 @@ export default function Reporting() {
 
           {/* Right Column: Narrative Analysis Cards (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
               <h3 className="font-heading text-lg font-medium text-white">
                 Platform Reporting Capabilities
               </h3>
@@ -66,7 +65,7 @@ export default function Reporting() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
               <h3 className="font-heading text-lg font-medium text-white">
                 Business-Led Interpretation
               </h3>
@@ -75,7 +74,7 @@ export default function Reporting() {
               </p>
             </div>
 
-            <div className="rounded-xl border-l-2 border-frame-accent bg-frame-accent/10 p-5">
+            <div className="rounded-2xl border-l-2 border-purple-600 border border-white/[0.08] bg-[#121214] p-5">
               <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
                 Our reporting focuses on the relationship between media delivery, user intent, conversions, and business outcomes.
               </p>

@@ -63,8 +63,7 @@ export default function Platforms() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Lead Generation Ads{' '}
-            <span className="italic text-frame-accent">by Platform.</span>
+            Lead Generation Ads by Platform.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Lead generation is a business objective, not an advertising channel. We select and synchronize platforms based on where your buyers search, evaluate, and commit to purchasing decisions.
@@ -77,21 +76,21 @@ export default function Platforms() {
             return (
               <div
                 key={ch.platform}
-                className="group rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
+                className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
+                    <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-purple-400">
                       {ch.badge}
                     </span>
                   </div>
 
                   <h3 className="font-heading text-2xl font-medium text-white mb-2 flex items-center justify-between">
                     <span>{ch.platform}</span>
-                    <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 text-frame-accent" />
+                    <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 text-purple-400" />
                   </h3>
                   <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
                     {ch.desc}
@@ -104,7 +103,7 @@ export default function Platforms() {
                   </p>
                   {ch.capabilities.map((item) => (
                     <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0 mt-1.5" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-purple-600 shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </div>
                   ))}

@@ -7,7 +7,6 @@ const verticals = [
   {
     icon: ShoppingCart,
     title: 'Ecommerce & Product Brands',
-    badge: 'Catalog & Shopping',
     desc: 'Ecommerce is a natural fit for Pinterest when products are visual, discoverable, and easy to connect with a specific need or lifestyle.',
     focusPoints: [
       'Visual product discovery in high-intent search feeds',
@@ -19,7 +18,6 @@ const verticals = [
   {
     icon: Sparkles,
     title: 'Fashion, Beauty & Lifestyle',
-    badge: 'Aesthetic & Trends',
     desc: 'Fashion, beauty, and lifestyle consumers turn to Pinterest specifically for visual styling ideas, beauty tutorials, and seasonal wardrobes.',
     focusPoints: [
       'Outfit inspiration and seasonal trend collections',
@@ -31,7 +29,6 @@ const verticals = [
   {
     icon: Home,
     title: 'Home, Weddings, Food & DIY',
-    badge: 'Planning & Milestones',
     desc: 'The heart of Pinterest. Users plan major life events, home renovations, and recipes months before making purchase decisions.',
     focusPoints: [
       'Home decor, furniture, and room makeover showcases',
@@ -43,7 +40,6 @@ const verticals = [
   {
     icon: Camera,
     title: 'Service & Visually Driven Businesses',
-    badge: 'High-Ticket Consideration',
     desc: 'Pinterest is not limited to ecommerce. Service businesses with a strong visual, project-based, or planning component achieve high lead quality.',
     focusPoints: [
       'Interior design studios and architectural practices',
@@ -60,8 +56,7 @@ export default function BusinessTypes() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Pinterest Ads Strategy for Different{' '}
-            <span className="italic text-frame-accent">Business Types.</span>
+            Pinterest Ads Strategy for Different Business Types.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Pinterest does not fit every business in the same way. We adapt campaign structure, creative formats, and bidding around how customers discover, research, save, and buy in each industry.
@@ -74,9 +69,12 @@ export default function BusinessTypes() {
             return (
               <div
                 key={v.title}
-                className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div>
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                    <Icon className="h-5 w-5 text-purple-600" />
+                  </div>
                   <h3 className="font-heading text-lg font-medium text-white mb-2">
                     {v.title}
                   </h3>
@@ -88,7 +86,7 @@ export default function BusinessTypes() {
                 <div className="border-t border-white/[0.06] pt-4 space-y-2">
                   {v.focusPoints.map((point, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <span className="h-1 w-1 rounded-full bg-frame-accent shrink-0 mt-1.5" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-purple-600 shrink-0 mt-1.5" />
                       <span className="font-mono text-xs text-zinc-300 leading-snug">
                         {point}
                       </span>

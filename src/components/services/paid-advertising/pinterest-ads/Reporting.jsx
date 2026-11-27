@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { BarChart3, TrendingUp, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { BarChart3, AlertCircle, Check } from 'lucide-react'
 
 const metrics = [
   'Impressions & Pin Clicks',
@@ -24,8 +24,7 @@ export default function Reporting() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Reporting &amp; Performance{' '}
-            <span className="italic text-frame-accent">Expectations.</span>
+            Reporting &amp; Performance Expectations.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Reporting should explain commercial performance, not simply vomit vanity metrics. We interpret the numbers within the economics of your business.
@@ -34,9 +33,9 @@ export default function Reporting() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Tracked KPI Matrix (7 cols) */}
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-frame-accent">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
                 <BarChart3 className="h-4 w-4" />
               </span>
               <h3 className="font-heading text-xl font-medium text-white">
@@ -46,8 +45,8 @@ export default function Reporting() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {metrics.map((m, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 rounded-lg border border-white/[0.04] bg-white/[0.02] p-3">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0" />
+                <div key={idx} className="flex items-center gap-2.5 rounded-xl border border-white/[0.04] bg-white/[0.02] p-3">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
                   <span className="font-mono text-xs text-zinc-300 truncate">{m}</span>
                 </div>
               ))}
@@ -56,9 +55,9 @@ export default function Reporting() {
 
           {/* Right Column: Commercial Reality Checks (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
               <div className="flex items-center gap-2.5 mb-2.5 text-zinc-300">
-                <AlertCircle className="h-4 w-4 text-frame-accent" />
+                <span className="h-2 w-2 rounded-full bg-purple-600" />
                 <h4 className="font-heading text-sm font-medium text-white">
                   CTR Does Not Guarantee Profit
                 </h4>
@@ -68,9 +67,9 @@ export default function Reporting() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
               <div className="flex items-center gap-2.5 mb-2.5 text-zinc-300">
-                <AlertCircle className="h-4 w-4 text-frame-accent" />
+                <span className="h-2 w-2 rounded-full bg-purple-600" />
                 <h4 className="font-heading text-sm font-medium text-white">
                   Lower CPC Is Not Always Better
                 </h4>
@@ -80,9 +79,9 @@ export default function Reporting() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
               <div className="flex items-center gap-2.5 mb-2.5 text-zinc-300">
-                <AlertCircle className="h-4 w-4 text-frame-accent" />
+                <span className="h-2 w-2 rounded-full bg-purple-600" />
                 <h4 className="font-heading text-sm font-medium text-white">
                   ROAS Context vs. Net Scale
                 </h4>

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { BarChart3, TrendingUp, Layers, CheckCircle2 } from 'lucide-react'
+import { BarChart3, TrendingUp, Layers, Check } from 'lucide-react'
 
 const dimensions = [
   {
@@ -45,8 +45,7 @@ export default function Metrics() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Measuring Remarketing{' '}
-            <span className="italic text-frame-accent">Performance.</span>
+            Measuring Remarketing Performance.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Remarketing should never be judged by one platform-reported number in a vacuum. We evaluate performance across audience segments, conversion depth, attribution frameworks, and incremental business revenue.
@@ -59,10 +58,10 @@ export default function Metrics() {
             return (
               <div
                 key={d.title}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-xl font-medium text-white mb-2">
@@ -73,10 +72,10 @@ export default function Metrics() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
                   {d.items.map((item) => (
                     <div key={item} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-frame-accent mt-0.5" />
+                      <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
                       <span>{item}</span>
                     </div>
                   ))}

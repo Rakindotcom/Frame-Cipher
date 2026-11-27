@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { ShieldCheck, Check, AlertTriangle } from 'lucide-react'
 
 const commitments = [
   'Clear, business-aligned campaign objectives',
@@ -30,8 +30,7 @@ export default function PerformanceCommitment() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Performance Expectations &amp;{' '}
-            <span className="italic text-frame-accent">Service Commitment.</span>
+            Performance Expectations &amp; Service Commitment.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Meta Ads performance depends on more than campaign management. Your offer, pricing, creative, market demand, competition, landing-page experience, conversion rate, sales process, customer response time, advertising budget, and tracking quality all influence the outcome.
@@ -42,7 +41,7 @@ export default function PerformanceCommitment() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-start">
           {/* Left Column: Realistic Factors & Honesty Guarantee (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 space-y-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 space-y-6">
               <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                 Why We Never Promise Fake Fixed ROAS
               </h3>
@@ -57,13 +56,13 @@ export default function PerformanceCommitment() {
               </div>
 
               <div className="pt-4 border-t border-white/[0.08] space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block font-semibold">
                   Variables Beyond The Ad Account:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
                   {externalFactors.map((factor, fIdx) => (
                     <div key={fIdx} className="flex items-start gap-2">
-                      <span className="text-frame-accent font-bold">•</span>
+                      <span className="text-purple-600 font-bold">•</span>
                       <span className="leading-snug">{factor}</span>
                     </div>
                   ))}
@@ -73,12 +72,12 @@ export default function PerformanceCommitment() {
           </div>
 
           {/* Right Column: Disciplined Process Commitments (6 cols) */}
-          <div className="lg:col-span-6 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 space-y-6">
+          <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                 What We Strictly Commit To
               </span>
-              <ShieldCheck className="h-4 w-4 text-frame-accent" />
+              <ShieldCheck className="h-4 w-4 text-purple-600" />
             </div>
 
             <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -93,13 +92,13 @@ export default function PerformanceCommitment() {
               {commitments.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs sm:text-sm font-mono text-zinc-200"
+                  className="flex items-center gap-3.5 rounded-xl border border-white/[0.04] bg-[#09090B] p-3 text-xs sm:text-sm font-mono text-zinc-200"
                 >
-                  <span className="font-bold text-frame-accent shrink-0">
+                  <span className="font-bold text-purple-600 shrink-0">
                     {String(index + 1).padStart(2, '0')}.
                   </span>
                   <span className="leading-snug">{item}</span>
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 ml-auto" />
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 ml-auto" strokeWidth={2.5} />
                 </div>
               ))}
             </div>

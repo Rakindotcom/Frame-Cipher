@@ -9,10 +9,10 @@ import {
   Activity,
   MousePointerClick,
   Sliders,
-  Calendar,
-  CheckCircle2,
+  Check,
   ChevronRight,
 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const services = [
   {
@@ -31,8 +31,6 @@ const services = [
       'Standardized campaign naming and organizational taxonomy',
       'Pre-launch verification and structured initial testing plan',
     ],
-    technicalNote:
-      "Pinterest's updated Ads Manager supports Consideration, Leads, and Sales objectives, replacing legacy Conversions and Catalog Sales buckets. We build campaigns on the current framework.",
   },
   {
     id: 'targeting',
@@ -50,8 +48,6 @@ const services = [
       'Placement considerations (Browse vs. Search feeds)',
       'Pinterest Performance+ evaluation and controlled integration',
     ],
-    technicalNote:
-      'Pinterest Performance+ introduces automation across targeting, bidding, and creative selection. We test automated algorithms while retaining strategic manual controls where data demands it.',
   },
   {
     id: 'creative',
@@ -69,8 +65,6 @@ const services = [
       'Search-optimized Pin titles, rich descriptions, and clear CTAs',
       'Seasonal creative variations testing different visual hooks',
     ],
-    technicalNote:
-      'For Performance+ campaigns, Pinterest recommends providing diverse creative options (~10 ads per ad group) to give the algorithmic auction sufficient material to identify winning variants.',
   },
   {
     id: 'shopping',
@@ -88,8 +82,6 @@ const services = [
       'Dynamic retargeting for site visitors and cart abandoners',
       'Product-level ROAS and conversion performance tracking',
     ],
-    technicalNote:
-      'Pinterest supports Product Catalog as an automated creative source for Consideration and Sales campaigns. Product Groups enable precise promotional control across inventory segments.',
   },
   {
     id: 'tracking',
@@ -107,8 +99,6 @@ const services = [
       'Test mode validation and data-quality health score audits',
       'Server-side payload encryption and privacy compliance',
     ],
-    technicalNote:
-      'Sending events via both Tag and Conversions API requires strict event_id deduplication to avoid double-counting conversions in Ads Manager and analytics.',
   },
   {
     id: 'landing',
@@ -126,8 +116,6 @@ const services = [
       'Post-click conversion path audit and dropout diagnostics',
       'Landing-page recommendations for higher conversion rates',
     ],
-    technicalNote:
-      'A continuous journey from Pin to product page drastically reduces bounce rates and increases Pinterest Relevance scores, lowering overall cost per outbound click.',
   },
   {
     id: 'optimization',
@@ -145,138 +133,124 @@ const services = [
       'Conversion rate optimization recommendations across the funnel',
       'Controlled change management protecting active learning cycles',
     ],
-    technicalNote:
-      'Frequent early adjustments reset Pinterest learning phases. We adhere to Pinterest guidance by allowing campaigns at least 10 days of stable data collection before major revisions.',
-  },
-  {
-    id: 'seasonal',
-    icon: Calendar,
-    name: 'Seasonal Campaign Planning',
-    subtitle: 'Capitalizing on Early Planning Windows',
-    desc: 'Seasonality matters profoundly on Pinterest. Users search and curate ideas months in advance of holidays, life milestones, and seasonal updates. We position your brand early in the journey.',
-    deliverables: [
-      'Seasonal demand forecasting leveraging Pinterest Trends data',
-      'Occasion-based campaign calendars (Weddings, Holidays, Summer)',
-      'Early planning window launches (building saves before peak buy)',
-      'Budget pacing scaled to peak intent and transaction weeks',
-      'Holiday-specific creative bundles and gift guides',
-      'Evergreen baseline campaigns paired with seasonal sprints',
-      'Post-season performance analysis and year-over-year benchmarks',
-      'Clear timelines protecting production and review lead times',
-    ],
-    technicalNote:
-      'Pinterest Trends reveal that planning searches spike 60 to 90 days before peak holiday spending. Early campaign deployment builds high-intent consideration at lower initial CPMs.',
   },
 ]
 
 export default function Includes() {
-  const [activeTab, setActiveTab] = useState(services[0].id)
-  const currentService = services.find((s) => s.id === activeTab) || services[0]
+  const [activeTab, setActiveTab] = useState(0)
+  const current = services[activeTab]
+  const Icon = current.icon
 
   return (
     <section id="services" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Our Pinterest Ads Management{' '}
-            <span className="italic text-frame-accent">Services.</span>
+            What Our Pinterest Ads Service Includes.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-            Full-spectrum campaign management from strategic account architecture, Pin creative production, and catalog feeds to server-side tracking, Performance+ automation, and seasonal scaling.
+            Pinterest Ads management covers strategy, audience research, Pin creative, catalog feeds, conversion tracking, post-click experience, and ongoing optimization under one roof.
           </p>
         </div>
 
-        {/* Interactive Vertical Y-Axis Tabs Layout */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* Left Column: Interactive Vertical Y-Axis Tab Buttons (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col space-y-2">
-            {services.map((service, index) => {
-              const Icon = service.icon
-              const isActive = service.id === activeTab
+        {/* Master Y-Axis Tabbed Layout: Left Sidebar + Right Display Panel */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Vertical Y-Axis Navigation Tabs (4 cols on desktop) */}
+          <div className="flex flex-col space-y-2 lg:col-span-4">
+            <div className="mb-2 hidden lg:flex items-center justify-between px-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <span>Select Service Area</span>
+              <span>07 Modules</span>
+            </div>
+
+            {services.map((srv, index) => {
+              const TabIcon = srv.icon
+              const isActive = activeTab === index
+
               return (
                 <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => setActiveTab(service.id)}
-                  className={`group flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors duration-200 ${
-                    isActive
-                      ? 'border-frame-accent/60 bg-[#18181B] text-white'
-                      : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
-                  }`}
+                  key={srv.id}
+                  onClick={() => setActiveTab(index)}
+                  className={`group relative flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all duration-200 ${isActive
+                    ? 'border-purple-600 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#151518] hover:text-white'
+                    }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${
-                        isActive
-                          ? 'border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
-                          : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${
-                          isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
+                      className={`font-mono text-xs font-semibold ${isActive ? 'text-purple-600' : 'text-zinc-500 group-hover:text-zinc-300'
                         }`}
-                      >
-                        {service.name}
-                      </p>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400 truncate">
-                        {service.subtitle}
-                      </p>
+                    >
+                      0{index + 1}
+                    </span>
+                    <TabIcon
+                      className={`h-4 w-4 shrink-0 transition-colors ${isActive ? 'text-purple-600' : 'text-zinc-500 group-hover:text-zinc-300'
+                        }`}
+                    />
+                    <div className="min-w-0">
+                      <div className="truncate font-heading text-sm font-medium leading-tight">
+                        {srv.name}
+                      </div>
+                      <div className="truncate font-mono text-[11px] text-zinc-500">
+                        {srv.subtitle}
+                      </div>
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                      isActive
-                        ? 'translate-x-1 text-frame-accent'
-                        : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
-                    }`}
+                    className={`h-4 w-4 shrink-0 transition-transform ${isActive ? 'text-purple-600 translate-x-0.5' : 'text-zinc-600 group-hover:text-zinc-400'
+                      }`}
                   />
                 </button>
               )
             })}
           </div>
 
-          {/* Right Column: Active Tab Detailed Deliverables Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-frame-accent/30 bg-frame-accent/10 text-frame-accent">
-                {React.createElement(currentService.icon, { className: 'h-5 w-5' })}
+          {/* Right Column: Display Surface Panel (8 cols on desktop) */}
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 lg:col-span-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-black text-purple-600">
+                  <Icon className="h-6 w-6 text-purple-600" />
+                </div>
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+                    Module 0{activeTab + 1}
+                  </span>
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {current.name}
+                  </h3>
+                </div>
               </div>
-              <div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
-                  {currentService.name}
-                </h3>
+
+              <div className="rounded-xl border border-white/[0.06] bg-[#09090B] px-3.5 py-1.5 font-mono text-xs text-zinc-300 self-start sm:self-auto">
+                <span className="text-purple-600 font-semibold">{current.subtitle}</span>
               </div>
             </div>
 
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed mb-6">
-              {currentService.desc}
+            <p className="text-base font-normal leading-relaxed text-zinc-300">
+              {current.desc}
             </p>
 
-            <div className="border-t border-white/[0.08] pt-6 mb-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
-                What We Deliver:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {currentService.deliverables.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                    <span className="text-xs sm:text-sm text-zinc-300 leading-snug">
-                      {item}
-                    </span>
-                  </div>
+            <div className="space-y-3 pt-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold block">
+                Deliverables &amp; Technical Scope:
+              </span>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {current.deliverables.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Technical Verification Note */}
-            <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-4 text-xs font-mono text-zinc-400">
-              <span className="text-frame-accent font-bold mr-1.5">TECHNICAL NOTE:</span>
-              <span>{currentService.technicalNote}</span>
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-white/[0.06]">
+              <span className="font-mono text-xs text-zinc-400">
+                Ready to deploy this capability for your store or brand?
+              </span>
+              <PosterButton href="/contact" variant="primary">
+                Book a Technical Consultation &rarr;
+              </PosterButton>
             </div>
           </div>
         </div>

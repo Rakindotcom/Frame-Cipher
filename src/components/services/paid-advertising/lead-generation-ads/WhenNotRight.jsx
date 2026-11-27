@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { AlertTriangle, XCircle, ArrowRight } from 'lucide-react'
+import { XCircle, ArrowRight } from 'lucide-react'
 
 const warnings = [
   'The core commercial offer or value proposition is vague, untested, or uncompetitive.',
@@ -21,8 +21,7 @@ export default function WhenNotRight() {
         <div className="rounded-2xl border border-red-500/20 bg-red-950/[0.08] p-8 sm:p-12 lg:p-14">
           <div className="max-w-3xl mb-8">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-              When Lead Generation Ads{' '}
-              <span className="italic text-red-400">May Not Be the Right Move.</span>
+              When Lead Generation Ads May Not Be the Right Move.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
               Paid lead generation advertising multiplies what is already functioning. It cannot compensate for an unproven offer, a sluggish sales follow-up process, or a disconnected CRM. Scaling ad spend is premature when:
@@ -47,7 +46,7 @@ export default function WhenNotRight() {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-frame-accent hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 hover:text-purple-300 hover:underline shrink-0"
             >
               <span>Get an Honest Funnel Audit</span>
               <ArrowRight className="h-3.5 w-3.5" />

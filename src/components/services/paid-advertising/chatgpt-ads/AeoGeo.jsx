@@ -39,8 +39,7 @@ export default function AeoGeo() {
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
-            ChatGPT Ads{' '}
-            <span className="italic text-frame-accent">+ AEO/GEO.</span>
+            ChatGPT Ads + AEO/GEO.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Paid AI advertising and organic AI visibility are strategically related, but they are not the same discipline. ChatGPT Ads are paid placements. AEO and GEO focus on how brands, entities, and information are surfaced organically within AI-generated answers. Framecipher can coordinate both when a broader AI visibility strategy makes sense for the business.
@@ -54,17 +53,17 @@ export default function AeoGeo() {
             return (
               <div
                 key={index}
-                className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-frame-accent">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
                       Surface 0{index + 1}
                     </span>
-                    <Icon className="h-4 w-4 text-zinc-500 group-hover:text-frame-accent transition-colors" />
+                    <Icon className="h-5 w-5 text-purple-600 transition-colors" />
                   </div>
 
-                  <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
                     {item.title}
                   </h3>
 

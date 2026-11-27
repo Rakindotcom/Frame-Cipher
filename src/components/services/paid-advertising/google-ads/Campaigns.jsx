@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { CheckCircle2, Search, ShoppingBag, Sparkles, Video, RefreshCw, ArrowRight } from 'lucide-react'
+import { Check, Search, ShoppingBag, Sparkles, Video, RefreshCw, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const campaigns = [
@@ -135,8 +135,7 @@ export default function Campaigns() {
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-12">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Google Ads Campaigns{' '}
-            <span className="italic text-frame-accent">We Manage.</span>
+            Google Ads Campaigns We Manage.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Different campaign types solve different advertising problems. We select campaign types based on your business model, buying journey, conversion data, product catalog, and market.
@@ -144,7 +143,7 @@ export default function Campaigns() {
         </div>
 
         {/* Modality 3 Architectural Blueprint Matrix */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] overflow-hidden">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden">
           {/* Navigation Tab Bar */}
           <div className="flex items-center border-b border-white/[0.08] bg-[#09090B] overflow-x-auto scrollbar-none">
             {campaigns.map((camp, idx) => {
@@ -157,11 +156,11 @@ export default function Campaigns() {
                   onClick={() => setActiveTab(camp.id)}
                   className={`flex items-center gap-2.5 px-5 py-4 font-mono text-xs uppercase tracking-wider whitespace-nowrap transition-colors duration-200 border-r border-white/[0.08] cursor-pointer select-none ${
                     isActive
-                      ? 'bg-[#121214] text-white border-b-2 border-b-frame-accent'
+                      ? 'bg-[#121214] text-white border-b-2 border-b-purple-600'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.02]'
                   }`}
                 >
-                  <TabIcon className={`h-4 w-4 ${isActive ? 'text-frame-accent' : 'text-zinc-500'}`} />
+                  <TabIcon className={`h-4 w-4 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`} />
                   <span>0{idx + 1}. {camp.title}</span>
                 </button>
               )
@@ -184,9 +183,9 @@ export default function Campaigns() {
                 </div>
 
                 {/* Strategy Philosophy Callout */}
-                <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-5">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-frame-accent mb-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
+                <div className="rounded-2xl border border-white/[0.08] bg-[#09090B] p-5">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-600 mb-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
                     <span>Commercial Strategy Focus</span>
                   </div>
                   <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -196,9 +195,9 @@ export default function Campaigns() {
               </div>
 
               {/* Right Column: Execution Checklist (6 cols) */}
-              <div className="lg:col-span-6 rounded-xl border border-white/[0.08] bg-[#09090B] p-6 sm:p-8 space-y-6">
+              <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#09090B] p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
+                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600">
                     {currentCampaign.listLabel}
                   </span>
                   <span className="font-mono text-[11px] text-zinc-500">
@@ -212,7 +211,7 @@ export default function Campaigns() {
                       key={bIdx}
                       className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-[#121214] p-3 text-xs font-medium text-zinc-200"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                       <span className="leading-snug">{bullet}</span>
                     </div>
                   ))}
@@ -222,7 +221,7 @@ export default function Campaigns() {
                   <span>Channel Focus: {currentCampaign.metric}</span>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 text-frame-accent hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 text-purple-600 hover:text-white transition-colors"
                   >
                     <span>Audit this campaign</span>
                     <ArrowRight className="h-3 w-3" />

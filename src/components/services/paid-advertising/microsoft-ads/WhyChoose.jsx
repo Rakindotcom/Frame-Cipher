@@ -42,8 +42,7 @@ export default function WhyChoose() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
           <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Why Businesses Choose Framecipher for{' '}
-            <span className="italic text-frame-accent">Microsoft Ads.</span>
+            Why Businesses Choose Framecipher for Microsoft Ads.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Microsoft Advertising requires platform-specific optimization, deliberate audience layering, and reliable conversion measurement. Here is how we deliver incremental growth.
@@ -51,14 +50,17 @@ export default function WhyChoose() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reasons.map((r, idx) => {
+          {reasons.map((r) => {
             const Icon = r.icon
             return (
               <div
                 key={r.title}
-                className="relative overflow-hidden flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent"
+                className="relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div>
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
                   <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
                     {r.title}
                   </h3>
