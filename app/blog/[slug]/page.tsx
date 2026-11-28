@@ -1,10 +1,10 @@
-import React from "react";
+import React, { cache } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllCanonicalPosts, getPostBySlug, getMergedPostsFromStorage } from "@/lib/blog/getBlogPosts";
 import { BlogPostClientView } from "@/components/blog/BlogPostClientView";
 import { buildBlogMetadata } from "@/lib/seo/metadata";
-import { getServerAuthors } from "@/lib/authors/serverAuthorStorage";
+import { getPublicAuthors } from "@/lib/authors/serverAuthorStorage";
 import { getPublicBlogPosts, getPublicCategories } from "@/lib/blog/serverBlogStorage";
 
 async function authorProfileFor(authorName: string) {
@@ -14,7 +14,7 @@ async function authorProfileFor(authorName: string) {
   const derivedSlug = lower
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  const allAuthors = await getServerAuthors();
+  const allAuthors = await getPublicAuthors();
   return (
     allAuthors.find(
       (a) =>
@@ -44,28 +44,24 @@ function normalizeSlug(s: string): string {
   }
 }
 
+const getPostPageData = cache(async (slug: string) => {
+  const targetSlug = normalizeSlug(slug);
+  const posts = getMergedPostsFromStorage(await getPublicBlogPosts().catch(() => []));
+  const post = posts.find(
+    (item) => normalizeSlug(item.slug) === targetSlug || normalizeSlug(item.id || "") === targetSlug
+  ) || getPostBySlug(slug) || getAllCanonicalPosts().find(
+    (item) => normalizeSlug(item.slug) === targetSlug
+  );
+  return { post, posts };
+});
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const targetSlug = normalizeSlug(slug);
-
-  let post: any = null;
-  try {
-    const serverPosts = await getPublicBlogPosts();
-    const merged = getMergedPostsFromStorage(serverPosts);
-    post = merged.find(
-      (p) =>
-        normalizeSlug(p.slug) === targetSlug ||
-        normalizeSlug(p.id || "") === targetSlug
-    );
-  } catch {}
-
-  if (!post) {
-    post = getPostBySlug(slug) || getAllCanonicalPosts().find((p) => normalizeSlug(p.slug) === targetSlug);
-  }
+  const { post } = await getPostPageData(slug);
 
   if (!post) {
     return {
@@ -83,36 +79,26 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const targetSlug = normalizeSlug(slug);
-
-  // 1. Fetch publicly visible posts and stored categories
-  const [remotePosts, dbCategories] = await Promise.all([
-    getPublicBlogPosts().catch(() => []),
+  const [{ post, posts }, dbCategories] = await Promise.all([
+    getPostPageData(slug),
     getPublicCategories().catch(() => []),
   ]);
-  const merged = getMergedPostsFromStorage(remotePosts);
 
-  // 2. Find target post
-  const matchedPost =
-    merged.find(
-      (p) =>
-        normalizeSlug(p.slug) === targetSlug ||
-        normalizeSlug(p.id || "") === targetSlug
-    ) ||
-    getPostBySlug(slug) ||
-    getAllCanonicalPosts().find((p) => normalizeSlug(p.slug) === targetSlug);
+  if (!post) notFound();
 
-  if (matchedPost) {
-    const authorProfile = await authorProfileFor(matchedPost.author);
-    return (
-      <BlogPostClientView
-        initialPost={matchedPost}
-        allPosts={merged.length > 0 ? merged : getAllCanonicalPosts()}
-        authorProfile={authorProfile}
-        initialCategories={dbCategories}
-      />
-    );
-  }
+  const authorProfile = await authorProfileFor(post.author);
+  const postPreviews = posts.map(({
+    slug, title, category, categories, excerpt, featuredImage, publishDate, readTime,
+  }) => ({
+    slug, title, category, categories, excerpt, featuredImage, publishDate, readTime,
+  }));
 
-  notFound();
+  return (
+    <BlogPostClientView
+      initialPost={post}
+      allPosts={postPreviews}
+      authorProfile={authorProfile}
+      initialCategories={dbCategories}
+    />
+  );
 }

@@ -436,16 +436,7 @@ export async function saveCategoryToFirestore(name: string): Promise<{ success: 
     } catch {}
   }
 
-  // 2. Persist to server API
-  try {
-    fetch("/api/categories", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: trimmed }),
-    }).catch(() => {});
-  } catch {}
-
-  // 3. Persist to client Firestore if configured
+  // Persist before the server invalidates the public category cache.
   if (db) {
     try {
       const slug = trimmed
@@ -463,6 +454,14 @@ export async function saveCategoryToFirestore(name: string): Promise<{ success: 
       console.warn("Firestore Save Category Note:", error?.message);
     }
   }
+
+  try {
+    await fetch("/api/categories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: trimmed }),
+    });
+  } catch {}
 
   return { success: true };
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
 import {
   getServerBlogPosts,
@@ -7,9 +7,24 @@ import {
   saveServerBlogPost,
   saveAllServerBlogPosts,
   deleteServerBlogPost,
+  PUBLIC_BLOG_POSTS_TAG,
 } from "@/lib/blog/serverBlogStorage";
 
 export const dynamic = "force-dynamic";
+
+function revalidateBlog() {
+  try {
+    revalidateTag(PUBLIC_BLOG_POSTS_TAG, { expire: 0 });
+    revalidatePath("/blog");
+    revalidatePath("/blog/[slug]", "page");
+    revalidatePath("/authors");
+    revalidatePath("/authors/[slug]", "page");
+    revalidatePath("/post-sitemap.xml");
+    revalidatePath("/category-sitemap.xml");
+  } catch (error) {
+    console.error("Blog cache invalidation failed:", error);
+  }
+}
 
 /**
  * `GET /api/blog` is readable without a session (proxy.ts allows it) and is
@@ -35,7 +50,10 @@ export async function GET(req: Request) {
     });
   } catch (error) {
     console.error("API GET /api/blog error:", error);
-    return NextResponse.json([], { status: 200 });
+    return NextResponse.json([], {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
   }
 }
 
@@ -56,14 +74,7 @@ export async function POST(req: Request) {
 
     if (Array.isArray(body?.posts)) {
       const res = await saveAllServerBlogPosts(body.posts);
-      try {
-        revalidatePath("/blog");
-        revalidatePath("/blog/[slug]", "page");
-        revalidatePath("/authors");
-        revalidatePath("/authors/[slug]", "page");
-        revalidatePath("/post-sitemap.xml");
-        revalidatePath("/category-sitemap.xml");
-      } catch {}
+      if (res.success) revalidateBlog();
       return NextResponse.json(res, { status: res.success ? 200 : 500 });
     }
 
@@ -76,14 +87,7 @@ export async function POST(req: Request) {
     }
 
     const res = await saveServerBlogPost(post);
-    try {
-      revalidatePath("/blog");
-      revalidatePath("/blog/[slug]", "page");
-      revalidatePath("/authors");
-      revalidatePath("/authors/[slug]", "page");
-      revalidatePath("/post-sitemap.xml");
-      revalidatePath("/category-sitemap.xml");
-    } catch {}
+    if (res.success) revalidateBlog();
     return NextResponse.json(res, { status: res.success ? 200 : 500 });
   } catch (error: any) {
     console.error("API POST /api/blog error:", error);
@@ -116,14 +120,7 @@ export async function DELETE(req: Request) {
     }
 
     const res = await deleteServerBlogPost(id);
-    try {
-      revalidatePath("/blog");
-      revalidatePath("/blog/[slug]", "page");
-      revalidatePath("/authors");
-      revalidatePath("/authors/[slug]", "page");
-      revalidatePath("/post-sitemap.xml");
-      revalidatePath("/category-sitemap.xml");
-    } catch {}
+    if (res.success) revalidateBlog();
     return NextResponse.json(res, { status: res.success ? 200 : 500 });
   } catch (error: any) {
     console.error("API DELETE /api/blog error:", error);

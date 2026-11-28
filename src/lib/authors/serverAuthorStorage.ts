@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { AuthorProfile } from "../../types/author";
 import { CANONICAL_AUTHORS } from "./canonicalAuthors";
 import {
@@ -33,6 +35,7 @@ const ALIAS_FILE = path.join(
 );
 
 const COLLECTION = "author_profiles";
+export const PUBLIC_AUTHORS_TAG = "public-authors";
 
 function canUseLocalFiles(): boolean {
   return process.env.NODE_ENV !== "production";
@@ -136,11 +139,7 @@ export async function getServerAuthors(): Promise<AuthorProfile[]> {
   }
 
   try {
-    const snapshot = await getDocs(query(
-      collection(publicFirestore, COLLECTION),
-      where("status", "==", "published")
-    ));
-    const authors = snapshot.docs.map((entry) => normalizeFromFirestore(entry.data(), entry.id));
+    const authors = await readPublishedAuthors();
     if (authors.length > 0) return authors;
   } catch (error) {
     console.error("Public Firestore author read failed:", error);
@@ -205,19 +204,6 @@ export async function saveServerAuthor(
   }
 }
 
-export async function getServerAuthorBySlug(
-  slug: string
-): Promise<AuthorProfile | undefined> {
-  const authors = await getServerAuthors();
-  const target = decodeURIComponent(slug).toLowerCase().trim();
-  return authors.find(
-    (a) =>
-      a.slug?.toLowerCase() === target ||
-      a.id?.toLowerCase() === target ||
-      a.name?.toLowerCase().replace(/[^a-z0-9]+/g, "-") === target
-  );
-}
-
 /**
  * An author profile is publicly readable only once published. This check is
  * defense in depth after the rule-limited Firestore query.
@@ -227,18 +213,44 @@ export function isPubliclyVisible(author: AuthorProfile | null | undefined): boo
   return author.status === "published" && Boolean(author.name && author.slug);
 }
 
-/** Authors safe to render on a public page or return from an unauthenticated API. */
-export async function getPublicAuthors(): Promise<AuthorProfile[]> {
-  const authors = await getServerAuthors();
-  return authors.filter(isPubliclyVisible);
+async function readPublishedAuthors(): Promise<AuthorProfile[]> {
+  const snapshot = await getDocs(query(
+    collection(publicFirestore, COLLECTION),
+    where("status", "==", "published")
+  ));
+  return snapshot.docs.map((entry) => normalizeFromFirestore(entry.data(), entry.id));
 }
+
+const readCachedPublicAuthors = unstable_cache(
+  async () => (await readPublishedAuthors()).filter(isPubliclyVisible),
+  [PUBLIC_AUTHORS_TAG, publicFirestore.app.options.projectId || ""],
+  { tags: [PUBLIC_AUTHORS_TAG], revalidate: 30 * 60 },
+);
+
+/** Authors safe to render on a public page or return from an unauthenticated API. */
+export const getPublicAuthors = cache(async (): Promise<AuthorProfile[]> => {
+  try {
+    if (!canUseLocalFiles()) return await readCachedPublicAuthors();
+    const authors = await readPublishedAuthors();
+    if (authors.length > 0) return authors.filter(isPubliclyVisible);
+  } catch (error) {
+    console.error("Public Firestore author read failed:", error);
+  }
+  return canUseLocalFiles() ? readLocalAuthors().filter(isPubliclyVisible) : [];
+});
 
 /** A published author by slug, or `undefined` so the page 404s on a draft. */
 export async function getPublicAuthorBySlug(
   slug: string
 ): Promise<AuthorProfile | undefined> {
-  const author = await getServerAuthorBySlug(slug);
-  return isPubliclyVisible(author) ? author : undefined;
+  const authors = await getPublicAuthors();
+  const target = decodeURIComponent(slug).toLowerCase().trim();
+  return authors.find(
+    (a) =>
+      a.slug?.toLowerCase() === target ||
+      a.id?.toLowerCase() === target ||
+      a.name?.toLowerCase().replace(/[^a-z0-9]+/g, "-") === target
+  );
 }
 
 export async function deleteServerAuthor(

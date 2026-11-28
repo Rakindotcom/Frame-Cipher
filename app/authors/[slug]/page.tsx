@@ -123,7 +123,7 @@ export default async function AuthorProfilePage({
     ([, value]) => value && value.trim().length > 0
   );
 
-  const rawPosts = await getPublicBlogPosts();
+  const rawPosts = await getPublicBlogPosts().catch(() => []);
   const allPosts = getMergedPostsFromStorage(rawPosts);
   const targetAuthorName = (author.name || "").toLowerCase().trim();
   const targetAuthorSlug = (author.slug || "").toLowerCase().trim();

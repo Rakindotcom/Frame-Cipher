@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { MetricCard } from "@/components/admin/MetricCard";
 import { RealAnalyticsDashboard } from "@/components/admin/analytics/RealAnalyticsDashboard";
 import { FRAMECIPHER_REGISTRY } from "@/lib/registry/servicesRegistry";
-import { getFirestoreAnalyticsSummary, AnalyticsSummary } from "@/lib/analytics/firestore-analytics";
+import type { AnalyticsSummary } from "@/lib/analytics/firestore-analytics";
 import {
   Activity,
   Briefcase,
@@ -19,10 +19,6 @@ export default function ServicesAnalyticsPage() {
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState("all");
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
-
-  useEffect(() => {
-    getFirestoreAnalyticsSummary(28).then(setAnalytics).catch(() => {});
-  }, []);
 
   const totalServices = useMemo(
     () => FRAMECIPHER_REGISTRY.filter((item) => item.type === "Service").length,
@@ -89,7 +85,7 @@ export default function ServicesAnalyticsPage() {
         </div>
 
         {/* Real-time telemetry overview */}
-        <RealAnalyticsDashboard />
+        <RealAnalyticsDashboard onSummary={setAnalytics} />
 
         {/* Filter and Table of Services */}
         <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 space-y-4">

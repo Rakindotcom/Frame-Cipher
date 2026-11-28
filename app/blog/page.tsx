@@ -42,7 +42,10 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const [rawPosts, dbCategories] = await Promise.all([
-    getPublicBlogPosts().catch(() => []),
+    getPublicBlogPosts().catch((error) => {
+      console.error("Public Firestore blog read failed:", error);
+      return null;
+    }),
     getPublicCategories().catch(() => []),
   ]);
   const detailedPosts = getMergedPostsFromStorage(rawPosts);
@@ -60,7 +63,11 @@ export default async function BlogPage() {
   return (
     <>
       <JsonLd data={schema} />
-      <BlogPageClient initialPosts={cleanPosts} initialCategories={dbCategories} />
+      <BlogPageClient
+        initialPosts={cleanPosts}
+        initialCategories={dbCategories}
+        postsUnavailable={rawPosts === null}
+      />
     </>
   );
 }

@@ -1,8 +1,10 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { SESSION_COOKIE, readSessionValue } from "@/lib/admin/token";
+import { PUBLIC_BLOG_POSTS_TAG } from "@/lib/blog/serverBlogStorage";
+import { PUBLIC_AUTHORS_TAG } from "@/lib/authors/serverAuthorStorage";
 
 export async function revalidateSitemaps(
   kinds: Array<"post" | "author" | "category">
@@ -20,9 +22,11 @@ export async function revalidateSitemaps(
   }
 
   if (kinds.includes("post")) {
+    updateTag(PUBLIC_BLOG_POSTS_TAG);
     revalidatePath("/post-sitemap.xml");
   }
   if (kinds.includes("author")) {
+    updateTag(PUBLIC_AUTHORS_TAG);
     revalidatePath("/author-sitemap.xml");
     revalidatePath("/authors");
     revalidatePath("/authors/[slug]", "page");

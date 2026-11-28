@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { DetailedBlogPost } from "@/lib/blog/canonicalPosts";
-import { BLOG_CATEGORIES, blogCategorySlug, getMergedPostsFromStorage } from "@/lib/blog/getBlogPosts";
-import { getAuthorBySlug } from "@/lib/authors/getAuthors";
+import type { BlogPostPreview, DetailedBlogPost } from "@/lib/blog/canonicalPosts";
+import { BLOG_CATEGORIES, blogCategorySlug } from "@/lib/blog/getBlogPosts";
 import { AuthorProfile } from "@/types/author";
 import { WordPressSidebar } from "./WordPressSidebar";
 import { BASE_URL } from "@/lib/seo/site";
@@ -26,7 +25,7 @@ import {
 
 interface BlogPostClientViewProps {
   initialPost: DetailedBlogPost;
-  allPosts: DetailedBlogPost[];
+  allPosts: BlogPostPreview[];
   authorProfile?: AuthorProfile;
   initialCategories?: string[];
 }
@@ -95,99 +94,32 @@ function blocksToHtml(blocks: any[]): string {
 
 export function BlogPostClientView({
   initialPost,
-  allPosts: initialAllPosts,
-  authorProfile,
+  allPosts,
+  authorProfile: profile,
   initialCategories = [],
 }: BlogPostClientViewProps) {
-  const [post, setPost] = useState<DetailedBlogPost>(initialPost);
-  const [allPosts, setAllPosts] = useState<DetailedBlogPost[]>(initialAllPosts);
-  const [profile, setProfile] = useState<AuthorProfile | undefined>(authorProfile);
+  const [localViews, setLocalViews] = useState<{ slug: string; count: number }>();
+  const post = localViews?.slug === initialPost.slug
+    ? { ...initialPost, views: localViews.count }
+    : initialPost;
   const [openFaqIds, setOpenFaqIds] = useState<Set<string>>(new Set([initialPost.faqs?.[0]?.id || "faq-1"]));
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
 
-  // Dynamic categories state merging base categories, server categories, and post categories
-  const [categoriesList, setCategoriesList] = useState<string[]>(() => {
-    const base = Array.from(BLOG_CATEGORIES);
-    const fromPosts = initialAllPosts.flatMap((p) => [p.category, ...(p.categories || [])]).filter(Boolean);
+  const categoriesList = useMemo(() => {
+    const fromPosts = allPosts.flatMap((post) => [post.category, ...(post.categories || [])]).filter(Boolean);
     const fromCurrent = [initialPost.category, ...(initialPost.categories || [])].filter(Boolean);
-    return Array.from(new Set([...base, ...initialCategories, ...fromCurrent, ...fromPosts]));
-  });
+    return Array.from(new Set([...BLOG_CATEGORIES, ...initialCategories, ...fromCurrent, ...fromPosts]));
+  }, [allPosts, initialCategories, initialPost]);
 
-  // Client-side category cache & API sync
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const cached = localStorage.getItem("fc_blog_categories");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setCategoriesList((prev) => Array.from(new Set([...prev, ...parsed])));
-          }
-        }
-      } catch {}
-    }
-
-    fetch("/api/categories", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((remoteCats) => {
-        if (Array.isArray(remoteCats) && remoteCats.length > 0) {
-          setCategoriesList((prev) => Array.from(new Set([...prev, ...remoteCats])));
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  // Keep categories updated if allPosts updates
-  useEffect(() => {
-    if (allPosts.length > 0) {
-      const postCats = allPosts.flatMap((p) => [p.category, ...(p.categories || [])]).filter(Boolean);
-      if (postCats.length > 0) {
-        setCategoriesList((prev) => Array.from(new Set([...prev, ...postCats])));
-      }
-    }
-  }, [allPosts]);
-
-  // Pull the latest matching author profile (canonical seed + admin/Firestore edits)
-  useEffect(() => {
-    if (!authorProfile) return;
-    getAuthorBySlug(authorProfile.slug)
-      .then((latest) => {
-        if (latest) setProfile(latest);
-      })
-      .catch(() => {});
-  }, [authorProfile?.slug]);
-
-  // Sync client-side with CMS posts from unified server API
-  useEffect(() => {
-    fetch("/api/blog")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((remotePosts) => {
-        if (Array.isArray(remotePosts) && remotePosts.length > 0) {
-          const merged = getMergedPostsFromStorage(remotePosts);
-          setAllPosts(merged);
-          const current = merged.find((p) => p.slug === initialPost.slug || p.id === initialPost.id);
-          if (current) {
-            // Only update if current has content/blocks, never erase server-rendered content
-            setPost((prev) => ({
-              ...prev,
-              ...current,
-              content: current.content?.trim() ? current.content : prev.content,
-              blocks: current.blocks && current.blocks.length > 0 ? current.blocks : prev.blocks,
-            }));
-          }
-        }
-      })
-      .catch(() => {});
-
-    // Track real reads
     try {
       const viewsKey = `framecipher_views_${initialPost.slug}`;
-      const currentViews = parseInt(localStorage.getItem(viewsKey) || "0", 10) + 1;
-      localStorage.setItem(viewsKey, currentViews.toString());
-      setPost((prev) => ({ ...prev, views: currentViews }));
+      const count = (Number(localStorage.getItem(viewsKey)) || 0) + 1;
+      localStorage.setItem(viewsKey, String(count));
+      setLocalViews({ slug: initialPost.slug, count });
     } catch {}
-  }, [initialPost.slug, initialPost.id]);
+  }, [initialPost.slug]);
 
   // Reading progress scroll tracker
   useEffect(() => {
@@ -245,7 +177,7 @@ export function BlogPostClientView({
 
   // Schema.org Graph injection adhering to Specification
   const articleUrl = (post.canonicalUrl || `${BASE_URL}/blog/${post.slug}`).replace(/\/$/, "");
-  const authorSlug = authorSlugOf(authorProfile, post.author);
+  const authorSlug = authorSlugOf(profile, post.author);
   const authorId = `${BASE_URL}/authors/${authorSlug}#person`;
 
   const cleanTitle = String(post.title ?? "").replace(/\s+/g, " ").trim();

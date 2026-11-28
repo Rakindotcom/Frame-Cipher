@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
 import {
   getServerAuthors,
@@ -7,9 +7,23 @@ import {
   saveServerAuthor,
   saveAllServerAuthors,
   deleteServerAuthor,
+  PUBLIC_AUTHORS_TAG,
 } from "@/lib/authors/serverAuthorStorage";
 
 export const dynamic = "force-dynamic";
+
+function revalidateAuthors() {
+  try {
+    revalidateTag(PUBLIC_AUTHORS_TAG, { expire: 0 });
+    revalidatePath("/authors");
+    revalidatePath("/authors/[slug]", "page");
+    revalidatePath("/blog");
+    revalidatePath("/blog/[slug]", "page");
+    revalidatePath("/author-sitemap.xml");
+  } catch (error) {
+    console.error("Author cache invalidation failed:", error);
+  }
+}
 
 /**
  * `GET /api/authors` is readable without a session (proxy.ts allows it) and is
@@ -55,12 +69,7 @@ export async function POST(req: Request) {
 
     if (Array.isArray(body?.authors)) {
       const res = await saveAllServerAuthors(body.authors);
-      try {
-        revalidatePath("/authors");
-        revalidatePath("/authors/[slug]", "page");
-        revalidatePath("/blog");
-        revalidatePath("/blog/[slug]", "page");
-      } catch {}
+      if (res.success) revalidateAuthors();
       return NextResponse.json(res, { status: res.success ? 200 : 500 });
     }
 
@@ -73,12 +82,7 @@ export async function POST(req: Request) {
     }
 
     const res = await saveServerAuthor(author);
-    try {
-      revalidatePath("/authors");
-      revalidatePath("/authors/[slug]", "page");
-      revalidatePath("/blog");
-      revalidatePath("/blog/[slug]", "page");
-    } catch {}
+    if (res.success) revalidateAuthors();
     return NextResponse.json(res, { status: res.success ? 200 : 500 });
 
   } catch (error: any) {
@@ -112,12 +116,7 @@ export async function DELETE(req: Request) {
     }
 
     const res = await deleteServerAuthor(id);
-    try {
-      revalidatePath("/authors");
-      revalidatePath("/authors/[slug]", "page");
-      revalidatePath("/blog");
-      revalidatePath("/blog/[slug]", "page");
-    } catch {}
+    if (res.success) revalidateAuthors();
     return NextResponse.json(res, { status: res.success ? 200 : 500 });
   } catch (error: any) {
     console.error("API DELETE /api/authors error:", error);

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
-  getMergedPostsFromStorage,
   BLOG_CATEGORIES,
   isLegacyDemoPost,
 } from "@/lib/blog/getBlogPosts";
@@ -20,11 +19,11 @@ import {
 } from "lucide-react";
 
 import { resolveAuthorImage } from "@/lib/authors/getAuthors";
-import { getAdminCategoriesFromFirestore } from "@/lib/firebase";
 
 interface BlogPageClientProps {
-  initialPosts?: DetailedBlogPost[];
-  initialCategories?: string[];
+  initialPosts: DetailedBlogPost[];
+  initialCategories: string[];
+  postsUnavailable?: boolean;
 }
 
 /** Strip markdown / HTML noise down to plain readable text. */
@@ -77,102 +76,33 @@ function getCardExcerpt(post: DetailedBlogPost, wordLimit = 20): string {
   return fallback || "Strategic playbooks and dispatches authored by the FrameCipher growth team.";
 }
 
-export function BlogPageClient({ initialPosts = [], initialCategories = [] }: BlogPageClientProps) {
-  const [posts, setPosts] = useState<DetailedBlogPost[]>(() =>
-    initialPosts.filter((p) => !isLegacyDemoPost(p))
-  );
+export function BlogPageClient({
+  initialPosts,
+  initialCategories,
+  postsUnavailable = false,
+}: BlogPageClientProps) {
+  const [localViews, setLocalViews] = useState<Record<string, number>>({});
   const [selectedCategory, setSelectedCategory] = useState<string>("All Articles");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Categories list combining static defaults, Firestore categories, and categories from posts
-  const [categoriesList, setCategoriesList] = useState<string[]>(() => {
-    const base = Array.from(BLOG_CATEGORIES);
-    const fromPosts = initialPosts.flatMap((p) => [p.category, ...(p.categories || [])]).filter(Boolean);
-    return Array.from(new Set([...base, ...initialCategories, ...fromPosts]));
-  });
+  const categoriesList = useMemo(() => {
+    const fromPosts = initialPosts.flatMap((post) => [post.category, ...(post.categories || [])]).filter(Boolean);
+    return Array.from(new Set([...BLOG_CATEGORIES, ...initialCategories, ...fromPosts]));
+  }, [initialCategories, initialPosts]);
 
-  // Client-side category cache & Firestore sync
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const cached = localStorage.getItem("fc_blog_categories");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setCategoriesList((prev) => Array.from(new Set([...prev, ...parsed])));
-          }
-        }
-      } catch {}
-    }
+    try {
+      setLocalViews(Object.fromEntries(initialPosts.map(({ slug }) => [
+        slug,
+        Number(localStorage.getItem(`framecipher_views_${slug}`)) || 0,
+      ])));
+    } catch {}
+  }, [initialPosts]);
 
-    fetch("/api/categories", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((remoteCats) => {
-        if (Array.isArray(remoteCats) && remoteCats.length > 0) {
-          setCategoriesList((prev) => Array.from(new Set([...prev, ...remoteCats])));
-        }
-      })
-      .catch(() => {});
-
-    getAdminCategoriesFromFirestore()
-      .then((remoteCats) => {
-        if (Array.isArray(remoteCats) && remoteCats.length > 0) {
-          setCategoriesList((prev) => Array.from(new Set([...prev, ...remoteCats])));
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  // Update categories whenever posts change
-  useEffect(() => {
-    if (posts.length > 0) {
-      const postCats = posts.flatMap((p) => [p.category, ...(p.categories || [])]).filter(Boolean);
-      if (postCats.length > 0) {
-        setCategoriesList((prev) => Array.from(new Set([...prev, ...postCats])));
-      }
-    }
-  }, [posts]);
-
-  // Refresh public posts from the rule-limited API; browser-local CMS drafts
-  // are deliberately not a source of published content.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        let apiPosts: DetailedBlogPost[] = [];
-
-        try {
-          const res = await fetch("/api/blog", { cache: "no-store" });
-          if (res.ok) {
-            const remote: unknown = await res.json();
-            apiPosts = getMergedPostsFromStorage(JSON.stringify(remote));
-          }
-        } catch (err) {
-          console.warn("Failed to fetch /api/blog:", err);
-        }
-
-        const cleanPosts = apiPosts.filter((p) => !isLegacyDemoPost(p));
-
-        const withRealViews = cleanPosts.map((p) => {
-          const v = parseInt(localStorage.getItem(`framecipher_views_${p.slug}`) || "0", 10);
-          return { ...p, views: v };
-        });
-
-        if (!cancelled) {
-          if (withRealViews.length > 0) {
-            setPosts(withRealViews);
-          } else if (initialPosts && initialPosts.length > 0) {
-            setPosts(initialPosts.filter((p) => !isLegacyDemoPost(p)));
-          }
-        }
-      } catch {
-        // preserve current initialPosts if network fails
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const posts = useMemo(() => initialPosts
+    .filter((post) => !isLegacyDemoPost(post))
+    .map((post) => ({ ...post, views: localViews[post.slug] ?? post.views })),
+  [initialPosts, localViews]);
 
   // Filter posts based on category and search query
   const filteredPosts = useMemo(() => {
@@ -255,7 +185,7 @@ export function BlogPageClient({ initialPosts = [], initialCategories = [] }: Bl
             {/* Results count pill */}
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 self-end md:self-auto">
               <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse" />
-              <span>{filteredPosts.length} Articles Published</span>
+              <span>{postsUnavailable ? "Articles unavailable" : `${filteredPosts.length} Articles Published`}</span>
             </div>
           </div>
         </div>
@@ -268,14 +198,16 @@ export function BlogPageClient({ initialPosts = [], initialCategories = [] }: Bl
               <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-12 text-center space-y-4">
                 <BookOpen className="h-10 w-10 text-zinc-500 mx-auto opacity-50" />
                 <h3 className="font-heading text-xl font-medium text-white">
-                  {searchQuery ? "No Articles Found" : "No Articles Published Yet"}
+                  {postsUnavailable ? "Articles Temporarily Unavailable" : searchQuery ? "No Articles Found" : "No Articles Published Yet"}
                 </h3>
                 <p className="text-sm text-zinc-400 max-w-md mx-auto">
-                  {searchQuery
+                  {postsUnavailable
+                    ? "We couldn’t load the published articles. Please try again in a few minutes."
+                    : searchQuery
                     ? `No published articles match "${searchQuery}". Try selecting another strategic category or clearing your search.`
                     : "Strategic playbooks and dispatches created in the FrameCipher Admin Portal will be published here automatically."}
                 </p>
-                {searchQuery && (
+                {searchQuery && !postsUnavailable && (
                   <button
                     type="button"
                     onClick={() => {

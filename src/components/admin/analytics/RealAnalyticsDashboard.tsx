@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
-  getFirestoreAnalyticsSummary,
-  AnalyticsSummary,
+  getServerAnalyticsSummary,
+  summarizeAnalyticsHits,
+  watchFirestoreAnalyticsHits,
+  type AnalyticsSummary,
+  type PageHit,
 } from "@/lib/analytics/firestore-analytics";
 import {
   Globe,
@@ -32,6 +35,9 @@ const DEVICE_ICONS: Record<string, React.ReactNode> = {
 };
 
 type Range = "7d" | "28d" | "3m";
+type AnalyticsData =
+  | { hits: PageHit[]; receivedAt: number }
+  | { fallback: AnalyticsSummary };
 
 function MiniBarChart({
   data,
@@ -75,31 +81,68 @@ export function RealAnalyticsDashboard({
 }: {
   onSummary?: (summary: AnalyticsSummary) => void;
 } = {}) {
-  const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<AnalyticsData | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [refreshCount, setRefreshCount] = useState(0);
   const [range, setRange] = useState<Range>("28d");
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "countries" | "browsers" | "pages">("overview");
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
-    const days = range === "7d" ? 7 : range === "3m" ? 90 : 28;
-    const data = await getFirestoreAnalyticsSummary(days);
-    setSummary(data);
-    onSummary?.(data);
-    setLastUpdated(new Date());
-    setLoading(false);
-  }, [range, onSummary]);
+  useEffect(() => {
+    let disposed = false;
+    const connectionTimeout = setTimeout(() => {
+      setData({
+        fallback: {
+          ...summarizeAnalyticsHits([], 90, Date.now()),
+          source: "unavailable",
+          sourceError: "Timed out connecting to Firestore.",
+        },
+      });
+    }, 15_000);
+    const stop = watchFirestoreAnalyticsHits(
+      (hits) => {
+        clearTimeout(connectionTimeout);
+        const receivedAt = Date.now();
+        setData({ hits, receivedAt });
+        setNow(receivedAt);
+      },
+      async (error) => {
+        const fallback = await getServerAnalyticsSummary(90);
+        if (disposed) return;
+        clearTimeout(connectionTimeout);
+        const sourceError = fallback.sourceError
+          || (fallback.source === "unavailable" && error instanceof Error ? error.message : null);
+        setData({ fallback: { ...fallback, sourceError } });
+      },
+    );
+    return () => {
+      disposed = true;
+      clearTimeout(connectionTimeout);
+      stop();
+    };
+  }, [refreshCount]);
 
   useEffect(() => {
-    fetchData();
-    // Auto-refresh every 10s for real-time live tracing
-    const interval = setInterval(fetchData, 10_000);
+    // Age visitors out of the live window locally, even when no new hits arrive.
+    const interval = setInterval(() => setNow(Date.now()), 10_000);
     return () => clearInterval(interval);
-  }, [fetchData]);
+  }, []);
 
-  // Loading skeleton (only when initial load has no data)
-  if (loading && !summary) {
+  const fullSummary = useMemo(() => {
+    if (!data) return null;
+    if ("fallback" in data) return data.fallback;
+    return {
+      ...summarizeAnalyticsHits(data.hits, 90, now),
+      lastUpdated: new Date(data.receivedAt).toISOString(),
+    };
+  }, [data, now]);
+
+  useEffect(() => {
+    if (fullSummary && onSummary) {
+      onSummary({ ...fullSummary, dailyCounts: fullSummary.dailyCounts.slice(-28) });
+    }
+  }, [fullSummary, onSummary]);
+
+  if (!fullSummary) {
     return (
       <div className="rounded-2xl bg-white border border-[#E2E8F0] p-8 flex flex-col items-center gap-3 shadow-sm">
         <div className="h-8 w-8 border-2 border-[#1D4ED8] border-t-transparent rounded-full animate-spin" />
@@ -108,15 +151,9 @@ export function RealAnalyticsDashboard({
     );
   }
 
-  if (!summary) {
-    return (
-      <div className="rounded-2xl bg-white border border-[#E2E8F0] p-8 flex flex-col items-center gap-3 shadow-sm text-center">
-        <Activity className="h-8 w-8 text-[#1D4ED8] animate-pulse" />
-        <p className="text-sm font-semibold text-[#64748B]">Initializing Real Analytics Engine...</p>
-      </div>
-    );
-  }
-
+  const days = range === "7d" ? 7 : range === "3m" ? 90 : 28;
+  const summary = { ...fullSummary, dailyCounts: fullSummary.dailyCounts.slice(-days) };
+  const lastUpdated = new Date(summary.lastUpdated);
   const displayDays = summary.dailyCounts;
   const maxVisitors = Math.max(...displayDays.map((d) => d.visitors), 1);
   const maxPageViews = Math.max(...displayDays.map((d) => d.pageViews ?? 0), 1);
@@ -148,11 +185,9 @@ export function RealAnalyticsDashboard({
             </div>
             <p className="text-xs text-[#64748B] mt-1 truncate">
               Recorded page views and visitor sessions by browser, device, and country
-              {lastUpdated && (
-                <span className="ml-2 text-[#94A3B8]">
-                  · Refreshed {lastUpdated.toLocaleTimeString()}
-                </span>
-              )}
+              <span className="ml-2 text-[#94A3B8]">
+                · Refreshed {lastUpdated.toLocaleTimeString()}
+              </span>
             </p>
           </div>
 
@@ -175,12 +210,15 @@ export function RealAnalyticsDashboard({
             </div>
 
             <button
-              onClick={fetchData}
-              disabled={loading}
+              onClick={() => {
+                setData(null);
+                setRefreshCount((current) => current + 1);
+              }}
               className="p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B]"
+              aria-label="Refresh analytics"
               title="Refresh"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw className="h-4 w-4" />
             </button>
           </div>
         </div>

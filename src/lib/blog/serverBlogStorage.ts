@@ -1,5 +1,9 @@
 import fs from "fs";
 import path from "path";
+import { promisify } from "node:util";
+import { gzip, gunzip } from "node:zlib";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { BlogPostItem } from "@/types/blog";
 import {
   getAdminFirestore,
@@ -34,6 +38,11 @@ const ALIAS_FILE = path.join(
 );
 
 const COLLECTION = "blog_posts";
+const PUBLIC_CONTENT_TTL = 30 * 60;
+export const PUBLIC_BLOG_POSTS_TAG = "public-blog-posts";
+export const PUBLIC_BLOG_CATEGORIES_TAG = "public-blog-categories";
+const compress = promisify(gzip);
+const decompress = promisify(gunzip);
 
 function normalizeBlogPost(post: BlogPostItem): BlogPostItem {
   return {
@@ -181,37 +190,68 @@ function toPublicPost(post: BlogPostItem): BlogPostItem {
   return rest as BlogPostItem;
 }
 
-/** Posts safe to render on a public page or return from an unauthenticated API. */
-export async function getPublicBlogPosts(): Promise<BlogPostItem[]> {
-  try {
-    const snapshot = await getDocs(query(
-      collection(publicFirestore, COLLECTION),
-      where("status", "==", "published"),
-      where("visibility", "==", "public")
-    ));
-    const posts = snapshot.docs
-      .map((entry) => normalizeFromFirestore(entry.data(), entry.id))
-      .filter(isPubliclyVisible)
-      .map(toPublicPost)
-      .sort(sortByLatest);
+async function readPublicBlogPosts(): Promise<BlogPostItem[]> {
+  const snapshot = await getDocs(query(
+    collection(publicFirestore, COLLECTION),
+    where("status", "==", "published"),
+    where("visibility", "==", "public")
+  ));
+  return snapshot.docs
+    .map((entry) => normalizeFromFirestore(entry.data(), entry.id))
+    .filter(isPubliclyVisible)
+    .map(toPublicPost)
+    .sort(sortByLatest);
+}
 
-    if (posts.length > 0) {
-      return posts;
-    }
-  } catch (error: any) {
-    // In local dev, offline mode, or when socket permissions are restricted,
-    // gracefully fall back to local cached posts so the site remains functional.
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("Public Firestore read note (falling back to local cache):", error?.message || error);
-    } else {
-      console.error("Public Firestore blog read failed:", error);
+function categoriesUsedByPosts(posts: BlogPostItem[]): string[] {
+  const categories = new Set<string>();
+  for (const post of posts) {
+    for (const category of [post.category, ...(post.categories || [])]) {
+      if (typeof category !== "string") continue;
+      const name = category.trim();
+      if (name) categories.add(name);
     }
   }
+  return [...categories];
+}
 
+const readCachedPublicBlogCatalog = unstable_cache(
+  async () => {
+    // The full article collection exceeds Next.js' 2 MB data cache entry limit.
+    const posts = await readPublicBlogPosts();
+    return {
+      compressedPosts: (await compress(JSON.stringify(posts))).toString("base64"),
+      categories: categoriesUsedByPosts(posts),
+    };
+  },
+  ["public-blog-catalog", publicFirestore.app.options.projectId || ""],
+  { tags: [PUBLIC_BLOG_POSTS_TAG], revalidate: PUBLIC_CONTENT_TTL },
+);
+
+/** Posts safe to render on a public page or return from an unauthenticated API. */
+export const getPublicBlogPosts = cache(async (): Promise<BlogPostItem[]> => {
+  if (!canUseLocalFiles()) {
+    // A failed refresh leaves the last successful result in the data cache.
+    const { compressedPosts } = await readCachedPublicBlogCatalog();
+    return JSON.parse((await decompress(Buffer.from(compressedPosts, "base64"))).toString("utf8"));
+  }
+
+  try {
+    const posts = await readPublicBlogPosts();
+    if (posts.length > 0) return posts;
+  } catch (error) {
+    console.warn("Public Firestore blog read failed, using local posts:", error);
+  }
   return readLocalFile()
     .filter(isPubliclyVisible)
     .map(toPublicPost)
     .sort(sortByLatest);
+});
+
+export async function getPublicPostCategories(): Promise<string[]> {
+  if (canUseLocalFiles()) return categoriesUsedByPosts(await getPublicBlogPosts());
+  const { categories } = await readCachedPublicBlogCatalog();
+  return categories;
 }
 
 export async function saveAllServerBlogPosts(
@@ -335,41 +375,22 @@ export async function deleteServerBlogPost(
   }
 }
 
-export async function getPublicCategories(): Promise<string[]> {
-  try {
-    const adminFs = getAdminFirestore();
-    if (adminFs) {
-      const snap = await adminFs.collection("categories").get();
-      const list: string[] = [];
-      snap.forEach((doc) => {
-        const data = doc.data();
-        if (data?.name && typeof data.name === "string") {
-          list.push(data.name);
-        }
-      });
-      if (list.length > 0) return list;
-    }
-  } catch (err) {
-    console.warn("Admin categories fetch note:", err);
-  }
-
-  try {
-    if (publicFirestore) {
-      const snapshot = await getDocs(collection(publicFirestore, "categories"));
-      const list: string[] = [];
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        if (data?.name && typeof data.name === "string") {
-          list.push(data.name);
-        }
-      });
-      if (list.length > 0) return list;
-    }
-  } catch (err) {
-    console.warn("Public categories fetch note:", err);
-  }
-  return [];
+async function readPublicCategories(): Promise<string[]> {
+  const snapshot = await getDocs(collection(publicFirestore, "categories"));
+  return snapshot.docs
+    .map((entry) => entry.data().name)
+    .filter((name): name is string => typeof name === "string" && Boolean(name));
 }
+
+const readCachedPublicCategories = unstable_cache(
+  readPublicCategories,
+  [PUBLIC_BLOG_CATEGORIES_TAG, publicFirestore.app.options.projectId || ""],
+  { tags: [PUBLIC_BLOG_CATEGORIES_TAG], revalidate: PUBLIC_CONTENT_TTL },
+);
+
+export const getPublicCategories = cache(async (): Promise<string[]> => (
+  canUseLocalFiles() ? readPublicCategories() : readCachedPublicCategories()
+));
 
 export async function saveCategoryToServer(
   name: string

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { getServerAuthors } from "@/lib/authors/serverAuthorStorage";
+import { getPublicAuthors } from "@/lib/authors/serverAuthorStorage";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import PosterButton from "@/components/home/PosterButton";
 import { ChevronRight, ShieldCheck } from "lucide-react";
@@ -64,9 +64,7 @@ const baseMarquee = [...authorMarqueeItems, ...authorMarqueeItems];
 const repeatedMarquee = [...baseMarquee, ...baseMarquee];
 
 export default async function AuthorsIndexPage() {
-  const authors = (await getServerAuthors()).filter(
-    (a) => a.status === "published" && a.name
-  );
+  const authors = await getPublicAuthors();
 
   return (
     <main className="author-page authors-page min-h-screen bg-[#09090B] text-[#FAFAFA] overflow-x-hidden [overflow-anchor:none]">

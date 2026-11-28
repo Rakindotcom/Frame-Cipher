@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { BLOG_CATEGORIES } from "@/lib/blog/getBlogPosts";
 import {
   getPublicCategories,
-  getPublicBlogPosts,
+  getPublicPostCategories,
   saveCategoryToServer,
+  PUBLIC_BLOG_CATEGORIES_TAG,
 } from "@/lib/blog/serverBlogStorage";
 
 export const dynamic = "force-dynamic";
@@ -17,14 +18,10 @@ export const dynamic = "force-dynamic";
  */
 export async function GET() {
   try {
-    const [dbCategories, publicPosts] = await Promise.all([
+    const [dbCategories, postCategories] = await Promise.all([
       getPublicCategories().catch(() => []),
-      getPublicBlogPosts().catch(() => []),
+      getPublicPostCategories().catch(() => []),
     ]);
-
-    const postCategories = publicPosts
-      .flatMap((p) => [p.category, ...(p.categories || [])])
-      .filter((c): c is string => typeof c === "string" && Boolean(c.trim()));
 
     const uniqueOther = Array.from(
       new Set(
@@ -81,11 +78,16 @@ export async function POST(req: Request) {
 
     const result = await saveCategoryToServer(name);
 
-    try {
-      revalidatePath("/blog");
-      revalidatePath("/blog/[slug]");
-      revalidatePath("/blog/category/[category]");
-    } catch {}
+    if (result.success) {
+      try {
+        revalidateTag(PUBLIC_BLOG_CATEGORIES_TAG, { expire: 0 });
+        revalidatePath("/blog");
+        revalidatePath("/blog/[slug]", "page");
+        revalidatePath("/blog/category/[category]", "page");
+      } catch (error) {
+        console.error("Category cache invalidation failed:", error);
+      }
+    }
 
     return NextResponse.json(result);
   } catch (error: any) {

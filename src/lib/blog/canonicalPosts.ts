@@ -30,6 +30,11 @@ export interface DetailedBlogPost extends BlogPostItem {
   sections: BlogArticleSection[];
 }
 
+export type BlogPostPreview = Pick<
+  DetailedBlogPost,
+  "slug" | "title" | "category" | "categories" | "excerpt" | "featuredImage" | "publishDate" | "readTime"
+>;
+
 // Demo/blog seed posts removed. Blog content now comes from the CMS
 // (Firestore) via getMergedPostsFromStorage / getBlogPostsFromFirestore.
 export const CANONICAL_BLOG_POSTS: DetailedBlogPost[] = [];
