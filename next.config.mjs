@@ -1,9 +1,14 @@
+import { randomUUID } from 'node:crypto'
 import { legacyRedirects } from './src/lib/seo/redirects.js'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Webpack reuses development chunk names. Give each dev server fresh asset URLs.
+  ...(process.env.NODE_ENV === 'development'
+    ? { deploymentId: `dev-${randomUUID()}` }
+    : {}),
   // firebase-admin resolves optional gRPC/metadata internals and node-forge at
   // runtime with dynamic requires. Bundling those into the server output breaks
   // the Admin SDK at runtime on Netlify, so it stays an external `require`
