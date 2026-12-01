@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check } from 'lucide-react'
+import { XCircle } from 'lucide-react'
 
 const pitfalls = [
   {
@@ -70,8 +70,8 @@ export default function WhyUnderperform() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-14 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Why Lead Generation Ads Underperform.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -79,20 +79,18 @@ export default function WhyUnderperform() {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {pitfalls.map((pitfall) => (
             <div
               key={pitfall.num}
-              className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14]"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
             >
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-5 space-y-3">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-bold">
-                      Pitfall {pitfall.num}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
+                  <span className="inline-block font-mono text-xs uppercase tracking-[0.14em] text-zinc-500 tabular-nums">
+                    PITFALL {pitfall.num}
+                  </span>
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium text-white leading-snug">
                     {pitfall.title}
                   </h3>
                   <p className="text-sm text-zinc-400 leading-relaxed font-normal">
@@ -100,15 +98,15 @@ export default function WhyUnderperform() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-7 rounded-xl border border-white/[0.06] bg-black/40 p-5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">
+                <div className="lg:col-span-7 border-t border-white/[0.08] pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-4">
                     Downstream Impact on Sales Pipeline:
                   </p>
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {pitfall.consequences.map((item) => (
                       <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                        <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
-                        <span>{item}</span>
+                        <XCircle className="h-4 w-4 shrink-0 text-rose-400/80 mt-0.5" aria-hidden="true" />
+                        <span className="leading-relaxed">{item}</span>
                       </div>
                     ))}
                   </div>

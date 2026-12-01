@@ -17,30 +17,30 @@ export default function WhenNotRight() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400">
-              <AlertTriangle className="h-5 w-5" />
-            </span>
-            <div>
-              <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
-                When Microsoft Ads May Not Be Your Primary Channel
-              </h3>
-            </div>
+        <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="mb-5 flex items-start gap-3.5">
+            <AlertTriangle
+              className="mt-1 h-7 w-7 shrink-0 text-purple-600"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-medium leading-[1.08] tracking-tight text-white">
+              When Microsoft Ads May Not Be Your Primary Channel
+            </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed mb-6 max-w-3xl">
+          <p className="mb-8 max-w-3xl text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
             Microsoft Ads is not automatically the right primary paid channel for every business model. In these situations, Microsoft Ads works best as a secondary channel, or another platform should take priority:
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-4 border-t border-white/[0.06] pt-6 md:grid-cols-2">
             {reasonsNotRight.map((reason, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-white/[0.02] p-3.5">
-                <XCircle className="h-4 w-4 text-zinc-500 shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-300 leading-snug">{reason}</span>
-              </div>
+              <li key={idx} className="flex items-start gap-2.5">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400/80" aria-hidden="true" />
+                <span className="text-sm text-zinc-300 leading-relaxed">{reason}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

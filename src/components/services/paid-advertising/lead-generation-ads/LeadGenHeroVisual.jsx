@@ -2,116 +2,128 @@
 
 import React, { useState } from 'react'
 
+const STAGES = [
+  { id: 'icp', y: 48, topW: 350, botW: 280, color: '#A855F7' },
+  { id: 'qual', y: 126, topW: 266, botW: 196, color: '#C084FC' },
+  { id: 'sql', y: 204, topW: 182, botW: 118, color: '#34D399' },
+]
+
 export default function LeadGenHeroVisual() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      rx: -(y / rect.height) * 16,
-      ry: (x / rect.width) * 16,
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 })
-  }
+  const [hovered, setHovered] = useState(null)
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex w-full max-w-[620px] items-center justify-center select-none py-2"
-      style={{ perspective: '1200px' }}
-    >
-      {/* 1. Deep Atmospheric Violet Brand Glow */}
+    <div className="relative mx-auto w-full max-w-[540px] select-none bg-transparent">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-purple-600/[0.08] blur-[140px]"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_55%,rgba(147,51,234,0.18),rgba(52,211,153,0.1)_48%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt */}
-      <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+      <svg
+        viewBox="0 0 540 390"
+        className="w-full h-auto overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Icon-Driven Lead Qualification Funnel to CRM Pipeline"
       >
-        {/* Subtle Architectural Grid Lines */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+        <defs>
+          <linearGradient id="lgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+          <filter id="lgGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        {/* Outer Orbit Rings (Rotating Geometries Centered in Grid) */}
-        <div className="pointer-events-none absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-white/[0.05] [animation:spin_40s_linear_infinite] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-dashed border-purple-500/25 [animation:spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-32 w-32 sm:h-48 sm:w-48 rounded-full border border-white/[0.08] [animation:spin_18s_linear_infinite] motion-reduce:animate-none" />
+        {/* Cascading Lead Particles */}
+        {[175, 225, 270, 315, 365].map((cx, i) => (
+          <circle
+            key={cx}
+            cx={cx}
+            cy="22"
+            r="3.2"
+            fill={i % 2 === 0 ? '#A855F7' : '#34D399'}
+            className="lg-drop"
+            style={{ animationDelay: `${i * 0.45}s` }}
+          />
+        ))}
 
-        {/* Core Animated 3D Lead Generation Funnel & Pipeline Nexus Emblem */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-500 ease-out hover:scale-105"
-          style={{ transform: 'translateZ(40px)' }}
-        >
-          <svg
-            className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 xl:h-52 xl:w-52 drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-[transform,border-color] duration-500"
-            viewBox="0 0 100 100"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Lead Generation Quality Funnel Visual"
-          >
-            <defs>
-              <linearGradient id="leadGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E9D5FF" />
-                <stop offset="35%" stopColor="#C084FC" />
-                <stop offset="70%" stopColor="#A855F7" />
-                <stop offset="100%" stopColor="#7E22CE" />
-              </linearGradient>
-              <filter id="leadGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="0.8" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
+        {/* 3 Geometric Funnel Tiers with Vector Icons */}
+        {STAGES.map((st, idx) => {
+          const active = hovered === st.id
+          const x1 = 270 - st.topW / 2
+          const x2 = 270 + st.topW / 2
+          const x3 = 270 + st.botW / 2
+          const x4 = 270 - st.botW / 2
+          const h = 64
+          const pts = `${x1},${st.y} ${x2},${st.y} ${x3},${st.y + h} ${x4},${st.y + h}`
 
-            {/* Precision Infiltration Funnel Vector Geometry */}
-            <path
-              d="M16 22 L84 22 L59 56 L59 80 L41 86 L41 56 Z"
-              stroke="url(#leadGrad)"
-              strokeWidth="3"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              fill="none"
-              filter="url(#leadGlow)"
-            />
+          return (
+            <g
+              key={st.id}
+              onMouseEnter={() => setHovered(st.id)}
+              onMouseLeave={() => setHovered(null)}
+              className="cursor-pointer lg-tier"
+              style={{ animationDelay: `${idx * 0.3}s` }}
+            >
+              <polygon
+                points={pts}
+                fill={active ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.025)'}
+                stroke={active ? st.color : 'rgba(255,255,255,0.14)'}
+                strokeWidth="1.4"
+              />
+              {idx === 0 && (
+                /* Users / Audience Icon */
+                <g transform="translate(258, 68)" stroke={st.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </g>
+              )}
+              {idx === 1 && (
+                /* Sliders / Filter Icon */
+                <g transform="translate(258, 146)" stroke={st.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </g>
+              )}
+              {idx === 2 && (
+                /* Verified User Check Icon */
+                <g transform="translate(258, 224)" stroke={st.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <polyline points="16 11 18 13 22 9" />
+                </g>
+              )}
+            </g>
+          )
+        })}
 
-            {/* Inbound High-Intent Traffic Beams */}
-            <line x1="30" y1="12" x2="30" y2="20" stroke="url(#leadGrad)" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="50" y1="8" x2="50" y2="20" stroke="url(#leadGrad)" strokeWidth="3" strokeLinecap="round" />
-            <line x1="70" y1="12" x2="70" y2="20" stroke="url(#leadGrad)" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="270" y1="268" x2="270" y2="306" stroke="url(#lgGrad)" strokeWidth="2.5" strokeDasharray="4 4" className="lg-stream" />
 
-            {/* Qualified Lead Conversion Node in Funnel Core */}
-            <circle cx="50" cy="42" r="6" fill="url(#leadGrad)" filter="url(#leadGlow)" />
-            <circle cx="50" cy="42" r="2.5" fill="#FFFFFF" />
+        {/* Bottom Glowing Check-Shield / Revenue Core (Pure Icon) */}
+        <g>
+          <circle cx="270" cy="340" r="32" fill="rgba(52,211,153,0.1)" stroke="#34D399" strokeWidth="2" filter="url(#lgGlow)" />
+          <g transform="translate(258, 328)" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" stroke="#34D399" />
+          </g>
+        </g>
+      </svg>
 
-            {/* Downstream Verified Deal Outcome: Target Checkmark in Pipeline */}
-            <circle cx="50" cy="72" r="10" stroke="url(#leadGrad)" strokeWidth="2" fill="none" opacity="0.8" />
-            <path
-              d="M46 72 L49 75 L55 69"
-              stroke="#FFFFFF"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        {/* Four Precision Corner Marks (Architectural Framing, Zero Text) */}
-        <div className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20" />
-        <div className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20" />
-      </div>
+      <style jsx>{`
+        .lg-drop { animation: lgFall 2.8s ease-in infinite; }
+        .lg-stream { animation: lgDash 1.4s linear infinite; }
+        .lg-tier { animation: lgBreathe 4.6s ease-in-out infinite; }
+        @keyframes lgFall { 0% { transform: translateY(0px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(250px); opacity: 0; } }
+        @keyframes lgDash { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+        @keyframes lgBreathe { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
+      `}</style>
     </div>
   )
 }

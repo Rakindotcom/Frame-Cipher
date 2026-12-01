@@ -2,13 +2,23 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, Check } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import PinterestHeroVisual from './PinterestHeroVisual'
 
 export default function Hero() {
   return (
     <div className="relative isolate bg-[#09090B] text-white">
+      {/* Ambient Radial Glow */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(168,85,247,0.22),transparent)]"
+        aria-hidden="true"
+      />
+      {/* Architectural Grid Overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 fc-grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_10%,#000_60%,transparent_100%)]"
+        aria-hidden="true"
+      />
       {/* Fixed Nav Clearance & Hero Container */}
       <section className="relative isolate overflow-hidden border-b border-white/[0.08] px-4 pt-28 pb-20 sm:px-6 md:px-8 md:pt-32 md:pb-28">
         <div className="mx-auto max-w-7xl">
@@ -29,17 +39,17 @@ export default function Hero() {
               Paid Advertising
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" />
-            <span className="shrink-0 text-purple-400">Pinterest Ads</span>
+            <span className="shrink-0 font-medium text-purple-600">Pinterest Ads</span>
           </nav>
 
           {/* Symmetrical 50/50 Master Grid */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column (6 cols on desktop) */}
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-              {/* H1 Display Headline */}
-              <h1 className="font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white break-normal hyphens-none">
-                Best Pinterest Ads Management
-                <span className="text-purple-600 block mt-2">Service in Bangladesh.</span>
+              {/* Two-Color Display H1 (Exclusive to H1, Zero Italics) */}
+              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white break-normal hyphens-none">
+                Best Pinterest Ads Management{' '}
+                <span className="block text-purple-600">Service in Bangladesh.</span>
               </h1>
 
               {/* Hero Narrative Paragraphs */}
@@ -47,37 +57,26 @@ export default function Hero() {
                 <p>
                   Reach customers while they are planning what to buy, save, or try next.
                 </p>
-                <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+                <p>
                   Framecipher provides Pinterest Ads Management Service from Dhaka for businesses targeting supported Pinterest advertising markets. We manage campaign strategy, Pin creative, audience targeting, catalog advertising, conversion tracking, optimization, and performance reporting.
                 </p>
-                <p className="text-xs sm:text-sm font-mono text-zinc-300 flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
-                  <span>Our approach combines paid advertising expertise with practical search and discovery intent. We look beyond the ad itself and consider the full journey from inspirational Pin to catalog, landing page, and conversion.</span>
+                <p className="border-l-2 border-purple-600/60 pl-4 text-sm sm:text-base text-zinc-200">
+                  Our approach combines paid advertising expertise with practical search and discovery intent. We look beyond the ad itself and consider the full journey from inspirational Pin to catalog, landing page, and conversion.
                 </p>
               </div>
 
               {/* Symmetrical 52px Button Pair */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-                <PosterButton href="/contact" variant="primary">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
                   Request a Consultation &rarr;
                 </PosterButton>
-                <PosterButton href="#services" variant="outline">
+                <PosterButton href="#services" variant="outline" className="whitespace-nowrap">
                   Explore Pinterest Ads &rarr;
                 </PosterButton>
               </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-                <span>Pinterest Tag &amp; CAPI</span>
-                <span className="text-zinc-700">|</span>
-                <span>Catalog &amp; Shopping Ads</span>
-                <span className="text-zinc-700">|</span>
-                <span>Performance+ Automation</span>
-              </div>
             </div>
 
-            {/* Right Column: Animated 3D Pinterest Icon Visual (6 cols on desktop, centered) */}
+            {/* Right Column: Animated Pinterest Visual (6 cols on desktop) */}
             <div className="flex w-full justify-center lg:col-span-6">
               <PinterestHeroVisual />
             </div>

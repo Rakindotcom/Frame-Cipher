@@ -2,16 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import {
-  ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
-  Zap,
-  Globe2,
-  Newspaper,
-  Compass,
-  Link2,
-} from 'lucide-react'
+import { ChevronRight, Globe2, Newspaper, Compass, Link2 } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import LinkBuildingVisual from './LinkBuildingVisual'
 
@@ -90,23 +81,6 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
-                  <span>100% In-House Team</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  <span>Manual Outreach Only</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
-                  <span>Zero Link Network Risk</span>
-                </div>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
                 <PosterButton href="/contact" variant="primary" className="w-full sm:w-auto justify-center">

@@ -1,8 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
-import { resolveFaqs } from '../../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const completeFaqs = [
   {
@@ -76,93 +74,12 @@ const completeFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  // Always ensure all complete FAQs are included, falling back to completeFaqs
-  const serviceFaqs = resolveFaqs(service, completeFaqs)
-  const faqs = serviceFaqs && serviceFaqs.length >= completeFaqs.length ? serviceFaqs : completeFaqs
-  const [openIndices, setOpenIndices] = useState([0])
-
-  const toggleFaq = (idx) => {
-    setOpenIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    )
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : completeFaqs
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
-      <div className="mx-auto max-w-4xl">
-        {/* Schema.org FAQPage JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: faqs.map((f) => ({
-                '@type': 'Question',
-                name: f.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: f.answer,
-                },
-              })),
-            }),
-          }}
-        />
-
-        {/* Strictly Centered Header Block */}
-        <div className="mb-14 text-center max-w-2xl mx-auto space-y-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
-            Direct Answers // Global FAQ
-          </span>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
-            Transparent answers regarding international SEO, market targeting, hreflang, timelines, and guarantees.
-          </p>
-        </div>
-
-        {/* 17 FAQs Accordion */}
-        <div className="space-y-3">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndices.includes(index)
-            return (
-              <div
-                key={index}
-                className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/[0.14] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-center gap-3.5 pr-4">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] text-purple-400 border border-white/[0.06] shrink-0 text-xs font-mono font-bold">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="font-heading text-base sm:text-lg font-medium text-white">
-                      {faq.question}
-                    </h3>
-                  </div>
-
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-zinc-400 shrink-0 group-hover:border-purple-500/40 group-hover:text-purple-400 transition-colors">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0 border-t border-white/[0.06] text-sm text-zinc-300 leading-relaxed">
-                    <p className="mt-4">{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions."
+      subtitle="Transparent answers regarding international SEO, market targeting, hreflang, timelines, and guarantees."
+      faqs={resolvedFaqs}
+    />
   )
 }

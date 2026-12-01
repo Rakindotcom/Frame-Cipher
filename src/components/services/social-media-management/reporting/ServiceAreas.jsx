@@ -1,4 +1,6 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
+
+import UnifiedServiceAreasSection from '@/components/shared/UnifiedServiceAreasSection'
 
 const areas = [
   {
@@ -13,29 +15,10 @@ const areas = [
 
 export default function ServiceAreas() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Service areas"
-          title="Monthly Reporting &amp; Analytics Service Areas"
-        >
-          Performance benchmarks, platform mix, and audience composition differ by market, so reporting is
-          contextualized rather than averaged.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {areas.map((area) => (
-            <article key={area.title} className="bg-[#09090B] p-7 md:p-8">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {area.title}
-              </h3>
-              <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                {area.body}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <UnifiedServiceAreasSection
+      title="Monthly Reporting & Analytics Service Areas"
+      description="Performance benchmarks, platform mix, and audience composition differ by market, so reporting is contextualized rather than averaged."
+      areas={areas}
+    />
   )
 }

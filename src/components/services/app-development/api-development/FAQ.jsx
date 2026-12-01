@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const defaultFaqs = [
   {
@@ -51,70 +50,11 @@ const defaultFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(0)
-  const faqs = service?.faqs && service.faqs.length > 0 ? service.faqs : defaultFaqs
-
-  const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? -1 : index)
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : defaultFaqs
   return (
-    <section
-      id="faq"
-      className="border-b border-white/[0.08] bg-[#09090B] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-8 md:pt-28 md:pb-16 scroll-mt-20"
-    >
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-14 text-center space-y-4">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked Questions About API Development &amp; Integration.
-          </h2>
-
-          <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
-            Common questions about custom API engineering, third-party connections, rate limits, security, and maintenance.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            const questionText = faq.question || faq.q
-            const answerText = faq.answer || faq.a
-
-            return (
-              <div
-                key={index}
-                className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/[0.14] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium text-white pr-4">
-                    {questionText}
-                  </h3>
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-zinc-400 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 bg-purple-600/10 border-purple-500/30 text-purple-600' : ''
-                    }`}
-                  >
-                    <ChevronDown className="h-4 w-4" />
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] px-6 pb-6 pt-4 sm:px-7 sm:pb-7">
-                    <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                      {answerText}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

@@ -130,7 +130,7 @@ export default function Pricing() {
 
                 <div className="mt-6 pb-6 border-b border-white/[0.08]">
                   <div className="flex items-baseline gap-1">
-                    <span className="font-heading text-4xl font-bold text-white">
+                    <span className="font-heading text-4xl font-bold text-white tabular-nums whitespace-nowrap">
                       {plan.price}
                     </span>
                     {plan.frequency && (

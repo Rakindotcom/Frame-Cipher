@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, Check, Zap } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 import PaidAdsHeroVisual from './PaidAdsHeroVisual'
 
@@ -56,22 +56,6 @@ export default function Hero() {
                 <PosterButton href="/tools/ads-calculator" variant="outline">
                   Calculate Media Spend &amp; ROAS &rarr;
                 </PosterButton>
-              </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-400" strokeWidth={2.5} />
-                  <span>One In-House Team</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600" />
-                  <span>Built for Conversions</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600" />
-                  <span>Zero Wasted Ad Spend</span>
-                </div>
               </div>
             </div>
 

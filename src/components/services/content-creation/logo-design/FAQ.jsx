@@ -1,7 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { SectionIntro } from '../../../Kinetic'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -67,60 +66,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = service?.faqs?.length ? service.faqs : fallbackFaqs
-  const [searchQuery, setSearchQuery] = useState('')
-
-  const filteredFaqs = faqs.filter(faq =>
-    faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-4xl">
-        <SectionIntro
-          eyebrow="Direct Clarity"
-          title="Frequently Asked Questions"
-        >
-          Detailed answers covering our logo design capabilities, vector deliverables, revision workflows, and commercial ownership rights.
-        </SectionIntro>
-
-        {/* SEARCH BOX */}
-        <div className="mt-8 mb-8">
-          <input
-            type="text"
-            placeholder="Search FAQs (e.g. concepts, vector, trademark, redesign, favicon, Bangla)..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full border border-white/[0.08] bg-[#09090B] p-4 text-xs sm:text-sm font-medium text-[#FAFAFA] placeholder:text-[#A1A1AA] focus:border-[#A855F7]/40 focus:outline-none wide:text-lg"
-          />
-        </div>
-
-        <div className="space-y-4">
-          {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq, index) => (
-              <details
-                key={index}
-                className="group border border-white/[0.08] bg-[#09090B] open:border-[#A855F7]/40 transition-colors"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between p-6 font-heading text-lg md:text-xl font-bold uppercase tracking-tight text-[#FAFAFA] marker:content-none">
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                  <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center border border-white/[0.08] text-[#A855F7] transition-transform duration-200 group-open:rotate-45 font-mono text-lg">
-                    +
-                  </span>
-                </summary>
-                <div className="border-t border-white/[0.08] p-6 text-sm md:text-base font-medium leading-relaxed text-[#A1A1AA] wide:text-lg">
-                  {faq.answer}
-                </div>
-              </details>
-            ))
-          ) : (
-            <div className="border-2 border-dashed border-white/[0.08] p-8 text-center text-sm font-medium text-[#A1A1AA] wide:text-lg">
-              No matching questions found for &ldquo;{searchQuery}&rdquo;. Try another search term or contact our design team directly.
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

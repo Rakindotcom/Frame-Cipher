@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Box, Sparkles, Video, Monitor, Radio, Store, ArrowUpRight } from 'lucide-react'
+import { Box, Sparkles, Video, Monitor, Radio, Store } from 'lucide-react'
 
 const solutions = [
   {
@@ -46,8 +46,8 @@ export default function Solutions() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-14 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Amazon Advertising Solutions We Manage.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -55,31 +55,36 @@ export default function Solutions() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {solutions.map((item) => {
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {solutions.map((item, idx) => {
             const Icon = item.icon
             return (
               <div
                 key={item.title}
-                className="group relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-purple-600">
-                    <Icon className="h-5 w-5" />
+                <div>
+                  <div className="mb-5 flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <span className="rounded-full border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+
+                  <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
                     {item.badge}
-                  </span>
+                  </p>
+                  <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-
-                <h3 className="font-heading text-xl font-medium text-white mb-2.5 flex items-center justify-between">
-                  <span>{item.title}</span>
-                  <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 text-purple-600" />
-                </h3>
-
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
-                  {item.desc}
-                </p>
               </div>
             )
           })}

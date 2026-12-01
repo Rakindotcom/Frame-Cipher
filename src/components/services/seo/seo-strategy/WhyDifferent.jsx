@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Users2, ShieldCheck, Globe, Sparkles, Download, Star, Activity } from 'lucide-react'
+import { Users2, ShieldCheck, Globe, Sparkles } from 'lucide-react'
 
 const differences = [
   {
@@ -85,27 +85,6 @@ export default function WhyDifferent() {
                   <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
                     {diff.description}
                   </p>
-                </div>
-
-                {/* Modality B Nuxt Module Telemetry Footer */}
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Download className="h-3 w-3 text-zinc-400 shrink-0" />
-                      <span>{diff.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Star className="h-3 w-3 text-zinc-400 shrink-0" />
-                      <span>{diff.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Activity className="h-3 w-3 text-purple-600 shrink-0" />
-                      <span>{diff.score}</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
-                    <span>&gt;_</span>
-                  </div>
                 </div>
               </div>
             )

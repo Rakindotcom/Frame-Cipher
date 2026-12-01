@@ -68,10 +68,10 @@ function RateCardTable() {
             <span className="font-heading text-sm font-medium text-white">
               {service}
             </span>
-            <span className="font-mono text-sm text-zinc-300">
+            <span className="font-mono text-sm text-zinc-300 tabular-nums whitespace-nowrap">
               {rate}
             </span>
-            <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 md:justify-end transition-colors group-hover:text-white">
+            <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 md:justify-end whitespace-nowrap transition-colors group-hover:text-white">
               <span>{serviceAnchors[i] || 'Studio service'}</span>
               <ArrowRight className="h-3 w-3" />
             </span>

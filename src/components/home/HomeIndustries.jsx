@@ -12,9 +12,6 @@ import {
   ShieldCheck,
   User,
   Camera,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 import { industryDetails, outcomes } from '../../data/agency'
 
@@ -81,29 +78,6 @@ export default function HomeIndustries() {
                   <p className="mt-2 text-sm font-normal leading-relaxed text-white transition-colors duration-200 group-hover:text-default">
                     {item.line}
                   </p>
-                </div>
-
-                {/* Nuxt Module Card Telemetry Footer */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1" title="Distribution Channels">
-                      <Download className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>Omni</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="System Architecture">
-                      <Star className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>Turnkey</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Conversion Reliability">
-                      <Activity className="h-3.5 w-3.5 text-purple-600" />
-                      <span>99</span>
-                    </span>
-                  </div>
-
-                  {/* Nuxt Terminal Prompt Badge (>_) */}
-                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
-                  </div>
                 </div>
               </article>
             )

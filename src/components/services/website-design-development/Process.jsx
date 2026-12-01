@@ -100,17 +100,6 @@ export default function Process() {
                     {step.description}
                   </p>
                 </div>
-
-                {/* Dedicated Deliverable Tray with Vector Emerald Checkmark */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06]">
-                  <span className="font-mono text-[10px] uppercase tracking-[1.1px] text-zinc-400 block mb-1.5 font-semibold">
-                    Key Deliverable
-                  </span>
-                  <div className="flex items-start gap-2.5 text-xs font-normal text-zinc-200">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                    <span>{step.deliverable}</span>
-                  </div>
-                </div>
               </article>
             )
           })}

@@ -1,7 +1,6 @@
 'use client'
 
-import React from 'react'
-import { resolveFaqs } from '../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -59,61 +58,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = (service?.faqs && service.faqs.length >= fallbackFaqs.length) ? resolveFaqs(service, fallbackFaqs) : fallbackFaqs
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section id="faq" className="border-b border-white/[0.08] bg-[#09090B] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-8 md:pt-28 md:pb-16 scroll-mt-20">
-      {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      <div className="mx-auto max-w-7xl">
-        {/* Strictly Center-Aligned Header (§5.3 Standard) */}
-        <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
-            Common questions about our app development process, platform choices, backend infrastructure, and ongoing support.
-          </p>
-        </div>
-
-        {/* Center-Aligned Accordion Container (max-w-4xl) */}
-        <div className="mx-auto max-w-4xl space-y-3">
-          {faqs.map((faq, index) => (
-            <details
-              key={index}
-              className="group rounded-xl border border-white/[0.08] bg-[#121214] transition-colors open:border-white/[0.18] hover:border-white/[0.18]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between p-6 font-heading text-base sm:text-lg md:text-xl font-medium tracking-tight text-white marker:content-none">
-                <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] font-mono text-sm text-purple-600 transition-transform duration-200 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <div className="border-t border-white/[0.08] p-6 text-sm md:text-base font-normal leading-relaxed text-zinc-300 whitespace-pre-line">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

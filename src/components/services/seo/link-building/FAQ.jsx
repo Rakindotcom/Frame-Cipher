@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const allLinkBuildingFaqs = [
   {
@@ -72,68 +71,12 @@ const allLinkBuildingFaqs = [
 ]
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggleAccordion = (index) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
+  const resolvedFaqs = allLinkBuildingFaqs
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24">
-      <div className="mx-auto max-w-4xl">
-        {/* Section Header - Strictly Centered per Design System */}
-        <div className="space-y-4 text-center mx-auto max-w-2xl">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
-            Common questions about off-page SEO, link building methods, timelines, pricing, and campaign expectations.
-          </p>
-        </div>
-
-        {/* Accordion List with Hairline Architectural Borders */}
-        <div className="mt-12 space-y-3">
-          {allLinkBuildingFaqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            return (
-              <div
-                key={index}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors hover:border-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/30 before:to-transparent"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(index)}
-                  className="flex w-full items-center justify-between p-6 text-left transition-colors"
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
-                    {faq.question}
-                  </h3>
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                      isOpen
-                        ? 'border-purple-500/40 bg-purple-600/20 text-purple-400'
-                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-300'
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus className="h-4 w-4" />
-                    ) : (
-                      <Plus className="h-4 w-4" />
-                    )}
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 pb-6 pt-0 border-t border-white/[0.06] text-sm sm:text-base text-zinc-300 leading-relaxed mt-2 pt-4">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions."
+      subtitle="Common questions about off-page SEO, link building methods, timelines, pricing, and campaign expectations."
+      faqs={resolvedFaqs}
+    />
   )
 }

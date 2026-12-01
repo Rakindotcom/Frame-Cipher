@@ -44,7 +44,7 @@ export default function ServiceAreas() {
         {/* 2-Column Market Grid */}
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
           {/* Bangladesh Focus */}
-          <div className=" rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
+          <div className=" rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
             <span className="font-mono text-xs font-semibold text-frame-accent">
               Local Presence
             </span>
@@ -96,7 +96,7 @@ export default function ServiceAreas() {
           </div>
 
           {/* International Markets */}
-          <div className=" rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
+          <div className=" rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
             <span className="font-mono text-xs font-semibold text-frame-accent">
               Global Support
             </span>
@@ -131,7 +131,7 @@ export default function ServiceAreas() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="mb-14 max-w-3xl space-y-4">
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
               Market-Specific Strategy

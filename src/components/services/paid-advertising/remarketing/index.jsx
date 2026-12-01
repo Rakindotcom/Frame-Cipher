@@ -40,7 +40,9 @@ export default function PaidAdvertisingRemarketingService({ service }) {
   return (
     <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero />
-      <TypeMarquee items={marqueeItems} slow />
+      <div className="border-b border-white/[0.08] bg-[#09090B] py-4">
+        <TypeMarquee items={marqueeItems} slow />
+      </div>
       <Overview />
       <WhenWrong />
       <Segmentation />

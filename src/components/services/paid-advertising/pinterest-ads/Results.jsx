@@ -2,7 +2,6 @@
 
 import React from 'react'
 import { TrendingUp, ShoppingBag, Globe, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
 import PosterButton from '../../../home/PosterButton'
 
 const frameworks = [
@@ -48,52 +47,52 @@ export default function Results() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-14 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Pinterest Ads Case Studies &amp; Results.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             Pinterest campaign performance should be evaluated in context. We do not publish invented performance figures or unverified claims. Here are the frameworks and methodologies we deploy.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {frameworks.map((fw) => {
+          {frameworks.map((fw, fIdx) => {
             const Icon = fw.icon
             return (
               <div
                 key={fw.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-purple-600">
-                      <Icon className="h-5 w-5 text-purple-600" />
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      0{fIdx + 1}
                     </span>
-                    <h3 className="font-heading text-lg font-medium text-white">
-                      {fw.title}
-                    </h3>
                   </div>
 
-                  <div className="space-y-3 mb-6">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400 font-semibold">Challenge:</p>
-                      <p className="text-xs sm:text-sm text-zinc-300">{fw.challenge}</p>
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400 font-semibold">Strategy:</p>
-                      <p className="text-xs sm:text-sm text-zinc-300">{fw.solution}</p>
-                    </div>
+                  <h3 className="font-heading text-xl font-semibold text-white">
+                    {fw.title}
+                  </h3>
+
+                  <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
+                    <p>{fw.challenge}</p>
+                    <p className="text-zinc-400">{fw.solution}</p>
                   </div>
                 </div>
 
-                <div className="border-t border-white/[0.06] pt-4 grid grid-cols-3 gap-2 text-center">
+                <div className="mt-6 border-t border-white/[0.08] pt-4 grid grid-cols-3 divide-x divide-white/[0.08] text-center">
                   {fw.metrics.map((m, idx) => (
-                    <div key={idx} className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-2">
-                      <p className="font-heading text-xs sm:text-sm font-medium text-white truncate">
+                    <div key={idx} className="px-1.5">
+                      <p className="font-heading text-xs sm:text-sm font-semibold text-white tabular-nums whitespace-nowrap">
                         {m.val}
                       </p>
-                      <p className="font-mono text-[9px] uppercase text-zinc-400 truncate">
+                      <p className="font-mono text-[10px] uppercase text-zinc-400 truncate mt-0.5">
                         {m.label}
                       </p>
                     </div>
@@ -106,20 +105,22 @@ export default function Results() {
 
         {/* Verification Guarantee & Case Studies Hub Action Bar */}
         <div className="rounded-2xl border border-white/[0.08] flex flex-col gap-6 bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
-              <ShieldCheck className="h-4 w-4 text-purple-600" />
-              <span>Full Context &amp; Verification Guarantee</span>
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <ShieldCheck className="h-6 w-6 text-purple-600 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-200 font-semibold">
+                Full Context &amp; Verification Guarantee
+              </span>
             </div>
             <p className="text-sm text-zinc-300 max-w-xl font-normal leading-relaxed">
               Case-study metrics are published only when supported by real client account verification and non-disclosure approvals.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <PosterButton href="/case-studies" variant="outline">
+            <PosterButton href="/case-studies" variant="outline" className="whitespace-nowrap">
               View All Case Studies &rarr;
             </PosterButton>
-            <PosterButton href="/contact" variant="primary">
+            <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
               Get Your Ad Audit &rarr;
             </PosterButton>
           </div>

@@ -9,15 +9,16 @@ import {
   Monitor,
   Radio,
   Check,
-  ChevronRight,
   ShoppingBag,
   Sliders,
 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const services = [
   {
     id: 'strategy',
     icon: Settings,
+    shortName: 'Strategy & Setup',
     name: 'Campaign Strategy & Account Setup',
     subtitle: 'Account Architecture & Profitability Framework',
     desc: 'The account structure affects how easily performance can be understood, isolated, and scaled. We start with product economics, category dynamics, profit margins, and historical advertising data before launching or restructuring any campaign.',
@@ -35,6 +36,7 @@ const services = [
   {
     id: 'structure',
     icon: GitBranch,
+    shortName: 'Auto & Manual',
     name: 'Automatic & Manual Campaign Structure',
     subtitle: 'Discovery, Isolation & Scale Workflows',
     desc: 'Amazon campaigns require a deliberate balance between algorithmic discovery and manual control. Automatic campaigns harvest new customer search queries and ASIN targets, while manual campaigns isolate proven high-converting keywords.',
@@ -52,6 +54,7 @@ const services = [
   {
     id: 'sponsored-products',
     icon: Search,
+    shortName: 'Sponsored Products',
     name: 'Sponsored Products & Keywords',
     subtitle: 'The Primary Marketplace Revenue Engine',
     desc: 'Sponsored Products represent the highest-converting real estate on Amazon. We manage keyword research, negative matching, placement bid adjustments, and SKU-level profitability with relentless daily discipline.',
@@ -69,6 +72,7 @@ const services = [
   {
     id: 'sponsored-brands',
     icon: Sparkles,
+    shortName: 'Sponsored Brands',
     name: 'Sponsored Brands & Storefronts',
     subtitle: 'High-Impact Brand Presence & Multi-Product Showcases',
     desc: 'For Brand Registry enrolled accounts, Sponsored Brands build brand equity, capture top-of-search headline banners, and funnel qualified shoppers into branded storefronts free from competitor distractions.',
@@ -86,6 +90,7 @@ const services = [
   {
     id: 'display-ads',
     icon: Monitor,
+    shortName: 'Display & Retargeting',
     name: 'Display Ads & Retargeting',
     subtitle: 'Shopper Remarketing & Competitor Conquesting',
     desc: 'Display advertising (previously Sponsored Display) reaches shoppers across their entire consideration journey—on product detail pages beneath competitor buy boxes, in customer review sections, and across off-Amazon partner destinations.',
@@ -103,6 +108,7 @@ const services = [
   {
     id: 'amazon-dsp',
     icon: Radio,
+    shortName: 'Amazon DSP',
     name: 'Amazon DSP (Programmatic)',
     subtitle: 'Exclusive First-Party Shopper Audiences at Scale',
     desc: 'Amazon DSP gives established brands programmatic access to Amazon first-party audience segments across Amazon sites, Prime Video, Twitch, Freevee, Fire TV, and top open-web exchanges.',
@@ -120,6 +126,7 @@ const services = [
   {
     id: 'retail-readiness',
     icon: ShoppingBag,
+    shortName: 'Listing Readiness',
     name: 'Listing Readiness & Retail Health',
     subtitle: 'Detail Page Foundation & Buy Box Protection',
     desc: 'Ads can only convert when the underlying listing is retail-ready. We monitor and advise on title optimization, bullet benefits, image gallery compliance, A+ content, pricing competitiveness, and Buy Box stability.',
@@ -137,6 +144,7 @@ const services = [
   {
     id: 'bid-optimization',
     icon: Sliders,
+    shortName: 'Bid Optimization',
     name: 'Bid, Placement & Budget Optimization',
     subtitle: 'Dynamic Algorithmic & Manual Bidding Control',
     desc: 'Managing Amazon PPC requires continuous calibration of bids, placement adjustments (Top of Search vs. Product Pages), dayparting pacing, and budget allocation between high-margin hero SKUs and emerging products.',
@@ -155,13 +163,15 @@ const services = [
 
 export default function Includes() {
   const [activeTab, setActiveTab] = useState(services[0].id)
-  const currentService = services.find((s) => s.id === activeTab) || services[0]
+  const activeIndex = services.findIndex((s) => s.id === activeTab)
+  const currentService = services[activeIndex] || services[0]
+  const ActiveIcon = currentService.icon
 
   return (
     <section id="services" className="scroll-mt-20 relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-10 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Amazon Ads Management Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -169,142 +179,101 @@ export default function Includes() {
           </p>
         </div>
 
-        {/* Desktop Y-Axis Interactive Tabs Layout */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-8">
-          {/* Left Vertical Tab Navigation (4 cols) */}
-          <div className="lg:col-span-4 space-y-2">
-            {services.map((item) => {
-              const Icon = item.icon
-              const isActive = activeTab === item.id
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-colors duration-200 ${
-                    isActive
-                      ? 'border-purple-600/60 bg-[#18181B] text-white'
-                      : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`h-9 w-9 rounded-lg flex items-center justify-center border transition-colors ${
-                        isActive
-                          ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
-                          : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
-                      }`}
-                    >
-                      <Icon className="h-4.5 w-4.5" />
-                    </div>
-                    <div>
-                      <p className="font-heading text-sm font-medium leading-snug">
-                        {item.name}
-                      </p>
-                      <p className="text-[11px] text-zinc-400 font-mono">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform ${
-                      isActive ? 'text-purple-600 translate-x-0.5' : 'text-zinc-600'
-                    }`}
-                  />
-                </button>
-              )
-            })}
-          </div>
+        {/* Single-Row Segmented Pill Tabs */}
+        <div
+          role="tablist"
+          aria-label="Amazon Ads management services"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {services.map((service, idx) => {
+            const Icon = service.icon
+            const isActive = service.id === activeTab
+            return (
+              <button
+                key={service.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(service.id)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                  isActive
+                    ? 'border-purple-600/60 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                }`}
+              >
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{service.shortName}</span>
+              </button>
+            )
+          })}
+        </div>
 
-          {/* Right Active Content Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 lg:p-10">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-lg border border-purple-600/40 bg-purple-600/10 flex items-center justify-center text-purple-600">
-                <currentService.icon className="h-5 w-5" />
-              </div>
+        {/* Peer 2-Column Modality B Stage */}
+        <div
+          role="tabpanel"
+          className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+        >
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Service Overview */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
-                <h3 className="font-heading text-2xl font-medium text-white">
+                <div className="mb-5 flex items-center justify-between">
+                  <ActiveIcon
+                    className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-2xl sm:text-3xl font-medium leading-tight text-white">
                   {currentService.name}
                 </h3>
+                <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                  {currentService.subtitle}
+                </p>
+                <p className="mt-4 text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+                  {currentService.desc}
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <PosterButton href="/contact" variant="outline" className="whitespace-nowrap">
+                  Discuss {currentService.shortName} &rarr;
+                </PosterButton>
               </div>
             </div>
 
-            <p className="text-base text-zinc-300 font-normal leading-relaxed mb-8">
-              {currentService.desc}
-            </p>
-
-            <div className="border-t border-white/[0.08] pt-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
+            {/* Right Column: Deliverables Checklist */}
+            <div className="lg:col-span-7 border-t border-white/[0.08] pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
                 Key Deliverables &amp; Technical Execution:
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                 {currentService.deliverables.map((del) => (
-                  <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
-                    <span>{del}</span>
+                  <div key={del} className="flex items-start gap-2.5">
+                    <Check
+                      className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                      {del}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Mobile Accordion View */}
-        <div className="lg:hidden space-y-3">
-          {services.map((item) => {
-            const Icon = item.icon
-            const isOpen = activeTab === item.id
-            return (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveTab(isOpen ? '' : item.id)}
-                  className="w-full flex items-center justify-between p-5 text-left"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-purple-600">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="font-heading text-base font-medium text-white">
-                        {item.name}
-                      </p>
-                      <p className="text-[11px] text-zinc-400 font-mono">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 text-zinc-400 transition-transform ${
-                      isOpen ? 'rotate-90 text-purple-600' : ''
-                    }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] p-5 pt-3 space-y-4">
-                    <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-                      {item.desc}
-                    </p>
-                    <div className="space-y-2">
-                      <p className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                        Deliverables:
-                      </p>
-                      {item.deliverables.map((del) => (
-                        <div key={del} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
-                          <span>{del}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )
-          })}
         </div>
       </div>
     </section>

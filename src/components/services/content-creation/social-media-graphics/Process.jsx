@@ -125,16 +125,6 @@ export default function Process() {
                   {step.desc}
                 </p>
               </div>
-
-              <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                  Deliverable
-                </span>
-                <span className="text-xs font-bold text-[#FAFAFA] flex items-start gap-1.5">
-                  <CheckIcon className="h-3.5 w-3.5 mt-0.5" />
-                  <span className="leading-snug">{step.deliverable}</span>
-                </span>
-              </div>
             </div>
           ))}
         </div>

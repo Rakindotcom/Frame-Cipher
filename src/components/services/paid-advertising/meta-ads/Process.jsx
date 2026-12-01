@@ -85,11 +85,11 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Eyebrow & Headline */}
+        {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             How We Manage Meta Ads.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -104,14 +104,18 @@ export default function Process() {
             return (
               <div
                 key={step.num}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      STAGE {step.num} · {step.phase}
+                  <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                      Stage {step.num} · {step.phase}
                     </span>
-                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                   </div>
 
                   <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
@@ -126,35 +130,19 @@ export default function Process() {
 
                   {step.bullets && (
                     <div className="pt-2">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block mb-2 font-semibold">
-                        Key Levers Tested:
+                      <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-2.5">
+                        Key Levers Tested
                       </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono text-zinc-300">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-sm font-normal text-zinc-300">
                         {step.bullets.map((bullet, bIdx) => (
-                          <div key={bIdx} className="flex items-start gap-1.5">
-                            <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <li key={bIdx} className="flex items-start gap-2">
+                            <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                             <span className="leading-snug">{bullet}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   )}
-                </div>
-
-                {/* Telemetry Token Anti-Breakdown Guardrail */}
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
-                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Check className="h-3.5 w-3.5 text-purple-600" /> Empirical
-                    </span>
-                    <span className="text-zinc-600">/</span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      {step.phase}
-                    </span>
-                  </div>
-                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
-                  </div>
                 </div>
               </div>
             )

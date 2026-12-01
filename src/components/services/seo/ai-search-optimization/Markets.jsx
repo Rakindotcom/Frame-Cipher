@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check, Download, Star, Activity } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const marketBlocks = [
   {
@@ -119,27 +119,6 @@ export default function Markets() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Modality B Nuxt Module Telemetry Footer */}
-              <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-                  <span className="inline-flex items-center gap-1">
-                    <Download className="h-3 w-3 text-zinc-400" />
-                    <span>{item.speed}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Star className="h-3 w-3 text-zinc-400" />
-                    <span>{item.tag}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Activity className="h-3 w-3 text-purple-600" />
-                    <span>{item.score}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20">
-                  <span>&gt;_</span>
-                </div>
               </div>
             </div>
           ))}

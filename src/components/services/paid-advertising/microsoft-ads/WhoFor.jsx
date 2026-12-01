@@ -36,7 +36,7 @@ export default function WhoFor() {
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Who Is Microsoft Ads Management For?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -44,21 +44,28 @@ export default function WhoFor() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {targets.map((t, idx) => {
             const Icon = t.icon
             return (
               <div
                 key={t.title}
-                className={`rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between ${
+                className={`group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
                   idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
-                    <Icon className="h-5 w-5" />
+                  <div className="mb-5 flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2">
+                  <h3 className="font-heading text-lg sm:text-xl font-medium text-white mb-2.5">
                     {t.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">

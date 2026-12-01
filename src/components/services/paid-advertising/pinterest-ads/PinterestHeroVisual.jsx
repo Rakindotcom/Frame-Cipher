@@ -2,94 +2,126 @@
 
 import React, { useState } from 'react'
 
+const PINS = [
+  { id: 'p1', x: 56, y: 48, w: 126, h: 158, color: '#E11D48' },
+  { id: 'p2', x: 204, y: 30, w: 132, h: 192, color: '#A855F7' },
+  { id: 'p3', x: 358, y: 58, w: 126, h: 148, color: '#34D399' },
+  { id: 'p4', x: 56, y: 224, w: 126, h: 118, color: '#C084FC' },
+  { id: 'p5', x: 204, y: 240, w: 132, h: 108, color: '#34D399' },
+  { id: 'p6', x: 358, y: 224, w: 126, h: 118, color: '#E11D48' },
+]
+
 export default function PinterestHeroVisual() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      rx: -(y / rect.height) * 16,
-      ry: (x / rect.width) * 16,
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 })
-  }
+  const [hovered, setHovered] = useState(null)
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex w-full max-w-[620px] items-center justify-center select-none py-2"
-      style={{ perspective: '1200px' }}
-    >
-      {/* 1. Deep Atmospheric Violet Brand Glow */}
+    <div className="relative mx-auto w-full max-w-[540px] select-none bg-transparent">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-purple-600/[0.08] blur-[140px]"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(225,29,72,0.14),rgba(147,51,234,0.12)_50%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt (Strictly Zero Text, Pure Centered Grid) */}
-      <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+      <svg
+        viewBox="0 0 540 380"
+        className="w-full h-auto overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Pinterest Masonry Visual Discovery Pins and Visual Search Lens"
       >
-        {/* Subtle Architectural Grid Lines */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+        <defs>
+          <filter id="pinGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        {/* Outer Orbit Rings (Rotating Geometries Centered in Grid) */}
-        <div className="pointer-events-none absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-white/[0.05] [animation:spin_40s_linear_infinite] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-dashed border-purple-500/25 [animation:spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-32 w-32 sm:h-48 sm:w-48 rounded-full border border-white/[0.08] [animation:spin_18s_linear_infinite] motion-reduce:animate-none" />
+        {PINS.map((pin, idx) => {
+          const active = hovered === pin.id
+          const cx = pin.x + pin.w / 2
+          const cy = pin.y + pin.h / 2
+          return (
+            <g
+              key={pin.id}
+              onMouseEnter={() => setHovered(pin.id)}
+              onMouseLeave={() => setHovered(null)}
+              className="cursor-pointer pin-float"
+              style={{ animationDelay: `${idx * 0.35}s` }}
+            >
+              <rect
+                x={pin.x}
+                y={pin.y}
+                width={pin.w}
+                height={pin.h}
+                rx="18"
+                fill={active ? 'rgba(255,255,255,0.065)' : 'rgba(255,255,255,0.025)'}
+                stroke={active ? pin.color : 'rgba(255,255,255,0.12)'}
+                strokeWidth="1.25"
+              />
+              {/* Bookmark / Pin Dot in Top-Right */}
+              <circle cx={pin.x + pin.w - 18} cy={pin.y + 18} r="5" fill={pin.color} opacity="0.85" />
 
-        {/* Core Animated 3D Pinterest Emblem (Dead Center of Grid, No Background Behind It) */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-500 ease-out hover:scale-105"
-          style={{ transform: 'translateZ(40px)' }}
-        >
-          <svg
-            className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 xl:h-52 xl:w-52 drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-[transform,border-color] duration-500"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Pinterest advertising performance visual"
-          >
-            <defs>
-              <linearGradient id="pinterestGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E9D5FF" />
-                <stop offset="35%" stopColor="#C084FC" />
-                <stop offset="70%" stopColor="#A855F7" />
-                <stop offset="100%" stopColor="#7E22CE" />
-              </linearGradient>
-              <filter id="pinterestGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="0.4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
+              {/* Centered Platform Icon per Pin */}
+              {idx === 0 && (
+                /* Shopping Bag Icon */
+                <g transform={`translate(${cx - 12}, ${cy - 12})`} stroke={pin.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </g>
+              )}
+              {idx === 2 && (
+                /* Image / Photo Icon */
+                <g transform={`translate(${cx - 12}, ${cy - 12})`} stroke={pin.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </g>
+              )}
+              {idx === 3 && (
+                /* Search Icon */
+                <g transform={`translate(${cx - 11}, ${cy - 11})`} stroke={pin.color} strokeWidth="2" strokeLinecap="round">
+                  <circle cx="10" cy="10" r="7" />
+                  <line x1="20" y1="20" x2="15" y2="15" />
+                </g>
+              )}
+              {idx === 4 && (
+                /* Heart / Save Icon */
+                <g transform={`translate(${cx - 12}, ${cy - 12})`} stroke={pin.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+                </g>
+              )}
+              {idx === 5 && (
+                /* Tag / Price Icon */
+                <g transform={`translate(${cx - 12}, ${cy - 12})`} stroke={pin.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2H2v10l9.3 9.3a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4L12 2Z" />
+                  <circle cx="7" cy="7" r="1.5" fill={pin.color} stroke="none" />
+                </g>
+              )}
+            </g>
+          )
+        })}
 
-            {/* Official Pinterest Circular Badge with Stylized "P" Cutout */}
-            <path
-              d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12.001-5.372 12.001-12C24.018 5.367 18.643 0 12.017 0z"
-              fill="url(#pinterestGrad)"
-              filter="url(#pinterestGlow)"
-            />
-          </svg>
-        </div>
+        {/* Animated Visual Search Crosshair Lens over Hero Pin */}
+        <g className="pin-lens" pointerEvents="none">
+          <circle cx="270" cy="126" r="30" stroke="#A855F7" strokeWidth="2" strokeDasharray="6 4" filter="url(#pinGlow)" />
+          <circle cx="270" cy="126" r="6" fill="#34D399" />
+          <line x1="270" y1="86" x2="270" y2="98" stroke="#34D399" strokeWidth="1.6" />
+          <line x1="270" y1="154" x2="270" y2="166" stroke="#34D399" strokeWidth="1.6" />
+          <line x1="230" y1="126" x2="242" y2="126" stroke="#34D399" strokeWidth="1.6" />
+          <line x1="298" y1="126" x2="310" y2="126" stroke="#34D399" strokeWidth="1.6" />
+        </g>
+      </svg>
 
-        {/* Four Precision Corner Marks (Architectural Framing, Zero Text) */}
-        <div className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20" />
-        <div className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20" />
-      </div>
+      <style jsx>{`
+        .pin-float { animation: pinBob 5.2s ease-in-out infinite; }
+        .pin-lens { transform-origin: 270px 126px; animation: pinScan 4.2s ease-in-out infinite; }
+        @keyframes pinBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+        @keyframes pinScan { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 1; } }
+      `}</style>
     </div>
   )
 }
-

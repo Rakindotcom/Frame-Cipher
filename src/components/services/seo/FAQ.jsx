@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { ChevronDown, HelpCircle } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const documentFaqs = [
   {
@@ -62,136 +61,13 @@ const documentFaqs = [
   },
 ]
 
-function normalizeQuestion(q) {
-  return (q || '').toLowerCase().replace(/[^a-z0-9]/g, '')
-}
-
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  // Merge document FAQs with any dynamic service FAQs without duplicates
-  const mergedFaqs = React.useMemo(() => {
-    const seen = new Set()
-    const result = []
-
-    // 1. Add all document FAQs first (ensuring 100% of user content is present)
-    for (const f of documentFaqs) {
-      const k = normalizeQuestion(f.question)
-      seen.add(k)
-      result.push(f)
-    }
-
-    // 2. Add any additional unique FAQs from service prop
-    if (service?.faqs && Array.isArray(service.faqs)) {
-      for (const f of service.faqs) {
-        const q = f.question || f.q
-        const a = f.answer || f.a
-        if (!q || !a) continue
-        const k = normalizeQuestion(q)
-        if (!seen.has(k)) {
-          seen.add(k)
-          result.push({ question: q, answer: a })
-        }
-      }
-    }
-
-    return result
-  }, [service])
-
-  const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx)
-  }
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: mergedFaqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : documentFaqs
   return (
-    <section
-      id="faq"
-      className="border-b border-white/[0.08] bg-[#09090B] px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 md:px-8 md:pt-28 md:pb-16 text-white scroll-mt-20"
-    >
-      {/* Schema.org FAQPage JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      <div className="mx-auto max-w-7xl">
-        {/* Strictly Center-Aligned Header (§5.3 Standard) */}
-        <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl font-medium tracking-tight text-white leading-tight">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Common questions about SEO pricing, timelines, audits, AI search, and the services covered in a campaign.
-          </p>
-        </div>
-
-        {/* Accordion Container (max-w-4xl centered) */}
-        <div className="mx-auto max-w-4xl space-y-3">
-          {mergedFaqs.map((faq, idx) => {
-            const isOpen = openIndex === idx
-            return (
-              <div
-                key={idx}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-6 sm:p-7 text-left transition-colors duration-200 focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
-                    {faq.question}
-                  </h3>
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 transition-transform duration-200 ${
-                      isOpen
-                        ? 'rotate-180 border-purple-500/40 bg-purple-500/10 text-purple-400'
-                        : ''
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <ChevronDown className="h-4 w-4" />
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] px-6 sm:px-7 pt-4 pb-6 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                    <p>{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Support Callout */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-zinc-400 font-mono text-xs">
-            <HelpCircle className="h-4 w-4 text-purple-600" aria-hidden="true" />
-            <span>Have an SEO question not covered here?</span>
-            <a
-              href="/contact"
-              className="text-purple-400 underline underline-offset-4 hover:text-white transition-colors duration-200 ml-1"
-            >
-              Talk directly with our SEO strategists
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions."
+      subtitle="Common questions about SEO pricing, timelines, audits, AI search, and the services covered in a campaign."
+      faqs={resolvedFaqs}
+    />
   )
 }

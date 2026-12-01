@@ -171,8 +171,8 @@ components:
      - `"The exact functionality depends on your platform, catalog, integrations, and business workflow. We define the required features before development begins."`
      - `"The right structure depends on your offer, audience, traffic source, and conversion goal..."`
    - These callout boxes create defensive, legalistic clutter, interrupt section pacing, and degrade the clean architectural aesthetic.
-16. **Strictly Forbidden: Trailing Card Footers / Explanatory Takeaway Notes:**
-   - Individual service cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences, italic quotes, context boxes (`{item.note && ...}`), or meta-commentary (e.g. `takeaway: "Good architecture means visitors find what they need without friction and take the next step.",` `takeaway: "Design isn't decoration here...",` `takeaway: "A website that doesn't talk to your CRM is...",` `footer: "This gives the project a clear direction...",` or table footers like `"The final technology choices depend on..."`). Present capabilities, specifications, and deliverables directly with their title, description, and checklist items without trailing justification or philosophical summary notes. Never include `takeaway` properties, `note` callout bays, or trailing quotes in cards.
+16. **Strictly Forbidden: Trailing Card Footers / Explanatory Takeaway Notes / Meta-Label Caption Trays:**
+   - Individual service cards, timeline phase cards, process step cards, feature cards, and data tables must NEVER contain trailing explanatory footnote sentences, italic quotes, context boxes (`{item.note && ...}`), single-line `Deliverable` / `Key Deliverable` / `You Receive:` / `Core Responsibility` / `Verification:` / `Channel Focus:` / `Primary Metric:` / `Execution Standard:` / `Commercial Strategy Focus` / `Strategic Execution Focus` caption trays, or meta-commentary (`takeaway`, `footer`, etc.). Present capabilities, phases, and specifications directly with their title, description, and checklist items without trailing caption trays or justification notes.
 17. **Strictly Forbidden: Box-in-Box Pill/Badge Nesting Inside Cards & Grids ("Box-in-Box" Prohibition):**
    - Never wrap words, tags, city names, country locations, technologies, features, deliverables, or keywords inside nested little border/background boxes or pill capsules (`rounded-full border bg-... px-3 py-1`, `rounded-md border bg-...`, or `flex flex-wrap gap-2` chip badges) inside cards or grid cells.
    - Enclosing words inside miniature boxes within an already bordered card creates severe visual fragmentation, clutter, and visual fatigue ("box-in-box" antipattern).
@@ -192,17 +192,10 @@ components:
      - `04 0 Lock-In Full Asset & Code Ownership`
      - Or sub-strip footers such as: `Stack: Next.js / TailwindCSS / Headless CMS / HubSpot & Salesforce APIs` and `Tested across 3G/4G/5G Networks & Retina Viewports`
    - Such mockups read like artificial fluff, create cognitive noise, and distract from the actual value proposition. The Hero section must transition directly into the subsequent content section without intervening metric mockup strips.
-20. **Card Footers & Telemetry Token Anti-Breakdown Guardrail (Zero Multi-Line Token Wrapping):**
-   - In card footers featuring metadata tokens (e.g. `14-Day Delivery`, `Bi-Weekly Sync`, `Tech Fix`, `Redirects & Canonical`, `Toxic Footprint`), tokens MUST NEVER wrap into broken multi-line vertical fragments (e.g., `14-Day` wrapping onto one line and `Delivery` onto another).
-   - **Mandatory Footer Container Standard:**
-     `<div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">`
-   - **Mandatory Telemetry Container Standard:**
-     `<div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">`
-   - **Mandatory Individual Token Standard:**
-     `<span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">`
-   - **Concise Token Microcopy Rule:** Token labels MUST be concise (1–2 words, max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`). Avoid long compound labels that cause layout breakdown in multi-column grids.
-   - **Terminal Action Badge:**
-     `<span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">>_</span>`
+20. **Strictly Forbidden: Hero CLI Command Pills, Trust Meta Indicator Strips & Faux Card Telemetry Footers (`>_` Badges):**
+   - **No Hero CLI / Terminal Command Pills:** Never render fake terminal command pills or CLI prompt boxes in Hero sections (e.g., `$ npx frame-cipher audit`, `Free 20-min growth architecture session`, `fc services --cluster=all`, `fc audit --scope=...`, or `<Terminal />` command capsules).
+   - **No Hero or CTA Inline Trust Meta Indicator Strips:** Never render horizontal 3-item `font-mono` icon+text trust indicator strips in Hero or CTA sections (e.g., `Advantage+ AI Optimization · Conversions API (CAPI) · Direct Account Ownership`, `Zero Long-Term Lock-in | Direct Client Account Ownership | Server-Side Tracking Validated`, `Conversion-first strategy · Transparent account access · Continuous optimization`). Hero and CTA left columns must remain pure: H1/H2, narrative paragraphs, and `PosterButton`s only.
+   - **No Card Telemetry Footers or `>_` Badges:** Never append Nuxt-style decorative telemetry footer bars to cards displaying fake status tokens (`Download`, `Star`, `Activity` icons with labels like `Audit & Angle`, `Growth OS`, `100%`, `14-Day`, `SLA`, etc.) or `>_` terminal prompt badges. Cards must end cleanly after their description, deliverable checklist, or real interactive action link.
 21. **Pricing Packages Architecture Clean Standard (Zero Bottom Clutter & Direct Section Termination):**
    - Pricing sections must present tier cards cleanly and terminate **IMMEDIATELY** after the package grid.
    - **Strictly Banned Below Pricing Tables:**
@@ -827,27 +820,6 @@ export default function Offerings({ offerings = [] }) {
                     </ul>
                   )}
                 </div>
-
-                {/* Footer Telemetry & Terminal Prompt (Anti-Breakdown whitespace-nowrap) */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 min-w-0 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Download className="h-3 w-3 text-zinc-400" />
-                      <span>{offering.telemetry?.speed || '14-Day'}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Star className="h-3 w-3 text-zinc-400" />
-                      <span>{offering.telemetry?.tag || 'Protocol'}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Activity className="h-3 w-3 text-purple-600" />
-                      <span>{offering.telemetry?.score || 'SLA'}</span>
-                    </span>
-                  </div>
-                  <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
-                  </span>
-                </div>
               </article>
             )
           })}
@@ -1040,7 +1012,7 @@ Nuxt's UI works because every screen height introduces a distinct visual modalit
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │ SECTION 1: HERO DISPLAY (Symmetrical 2-Column Grid)                   │
-│ [Left: Eyebrow + H1 + Copy + Dual PosterButtons + Command Pill]        │
+│ [Left: H1 + Copy + Dual PosterButtons]                                 │
 │ [Right: Borderless 3D Wireframe Ecosystem Globe + 6 Platform Badges]  │
 ├────────────────────────────────────────────────────────────────────────┤
 │ SECTION 2: CLIENT LOGO MARQUEE (Monochrome Grayscale Infinite Loop)    │
@@ -1056,7 +1028,7 @@ Nuxt's UI works because every screen height introduces a distinct visual modalit
 │ [8-Col Bento + Replay-on-Scroll Universal Animated Counters]          │
 ├────────────────────────────────────────────────────────────────────────┤
 │ SECTION 7: ONE ROOF. NO VENDOR DRIFT. (Service Pillars)                │
-│ [3-Col Nuxt Module Card Grid with Telemetry Footers & >_ Badges]       │
+│ [3-Col Nuxt Module Card Grid with Bare Deep Purple Icons]              │
 ├────────────────────────────────────────────────────────────────────────┤
 │ SECTION 8: EDITORIAL WORK & CASE STUDIES (Verified Data Receipts)      │
 │ [rounded-2xl Cards + rounded-xl Purple Action Buttons + Counter Stats] │
@@ -1094,10 +1066,6 @@ The Home Hero is engineered as a **Symmetrical Two-Column Layout** (`grid lg:gri
 4. **Action CTA Cluster:**
    - Primary: `<PosterButton href="/contact">Book a strategy call</PosterButton>`.
    - Secondary: `<PosterButton href="/projects" variant="outline">Explore our work</PosterButton>`.
-5. **Nuxt-Style CLI Command Box:**
-   - Interactive pill: `inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs text-zinc-300`.
-   - Terminal prompt: Deep purple `Terminal` icon (`text-purple-600 h-3.5 w-3.5`), muted `$`, and copyable `$ npx frame-cipher audit`.
-   - Explanatory microcopy: `font-mono text-xs text-zinc-500`: `Free 20-min growth architecture session`.
 
 #### Right Column: 3D Polar Perspective Wireframe Globe (`HeroGlobeVisual.jsx`):
 1. **Zero-Container Canvas:** The globe sits borderless, cardless, and bare directly on the deep obsidian canvas (`#09090B`). Bounding gray boxes, card containers, and wrapper borders are strictly forbidden.
@@ -1181,10 +1149,6 @@ The 5 Service Pillars are codified under the **Nuxt Module Card Grid Pattern** i
 3. **Bare Canvas Deep Purple Icons:** Lucide icons (`Compass`, `TrendingUp`, `Sparkles`, `Video`, `Code2`) rendered at `h-7 w-7 text-purple-600` sitting bare directly on the card canvas (no enclosing square boxes or gray backgrounds).
 4. **Top-Right Sequence Index:** Monospace index numbers (`01` through `05`) in `font-mono text-xs text-zinc-500 tabular-nums`.
 5. **Solid White H3 Titles:** `font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight mt-5`. Full-card link hit area via `after:absolute after:inset-0`.
-6. **Telemetry Footer & Terminal Prompt:**
-   - Divider: `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between`.
-   - Left telemetry: `flex items-center gap-3 font-mono text-xs text-zinc-400` with `Download` (PDF overview), `Star` (SLA rating), and `Activity` (100% in-house) in `text-purple-600`.
-   - Right CLI badge: `flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors` with `>_`.
 
 ---
 
@@ -1205,28 +1169,28 @@ The 5 Service Pillars are codified under the **Nuxt Module Card Grid Pattern** i
 
 | Section Order | Component Name | Visual Modality Pattern | Key Visual & Interactive Rules |
 | :--- | :--- | :--- | :--- |
-| **01** | `HomeHero.jsx` | Symmetrical 2-Column Grid + 3D Ecosystem Globe | Left column hosts H1, eyebrow, copy, dual PosterButtons, CLI command pill; Right column hosts borderless 3D wireframe globe (`HeroGlobeVisual.jsx`) with 6 dark-glass squircle platform badges (Next.js, Nuxt, Meta, Instagram, YouTube, LinkedIn). |
+| **01** | `HomeHero.jsx` | Symmetrical 2-Column Grid + 3D Ecosystem Globe | Left column hosts H1, copy, dual PosterButtons; Right column hosts borderless 3D wireframe globe (`HeroGlobeVisual.jsx`) with 6 dark-glass squircle platform badges (Next.js, Nuxt, Meta, Instagram, YouTube, LinkedIn). |
 | **02** | `Clients.jsx` | Monochrome Client Marquee + Proof Bar | Solid white H2 (`text-highlighted`), infinite grayscale loop, live meta bar with purple accent dots and counter stats. |
 | **03** | `HomeProblems.jsx` | 2-Column Comparative Ledger | Compounding cost of agency fragmentation vs Frame Cipher standard. |
 | **04** | `HomeBuild.jsx` | "Everything You Need" Feature Grid | Dedicated glowing Lucide icon chips (`TrendingUp`, `Globe`, `Cpu`, `Video`, `Search`, `Sparkles`), deliverable tags. |
 | **05** | `HomeStudioShowcase.jsx`| Zero-Jump 3-Column Transform Slider | Pure 16:10 camera POVs, transform-based sliding, touch swipe, zero text overlays, studio address chip. |
 | **06** | `HomeMarqueeStats.jsx` | 8-Column Platform Proof Bento | Replay-on-scroll universal counters, section-level scroll detection, tabular nums, purple suffixes (`°`, `+`, `/7`, `%`). |
-| **07** | `HomePillars.jsx` | Nuxt Module Card Grid (5 Pillars) | 3-column desktop layout, bare deep purple icons, sequence numbers `01`–`05`, solid white H3 with full-card link, telemetry footers, and `>_` terminal prompts. |
+| **07** | `HomePillars.jsx` | Nuxt Module Card Grid (5 Pillars) | 3-column desktop layout, bare deep purple icons, sequence numbers `01`–`05`, solid white H3 with full-card link. |
 | **08** | `HomeLoop.jsx` | 6-Step Operating Loop | Vertical numbered continuum with monospace indicators. |
-| **09** | `HomeManifesto.jsx` | Nuxt Module Card Grid (3 Pillars) | Deep purple pillar icon, sequence numbering, white semibold title, description, telemetry footer, and `>_` prompt. |
+| **09** | `HomeManifesto.jsx` | Nuxt Module Card Grid (3 Pillars) | Deep purple pillar icon, sequence numbering, white semibold title, description. |
 | **10** | `HomeFeaturedWork.jsx` | Editorial Work Showcase | 16:10 preview frames on `rounded-2xl` cards with subtitle copy and `rounded-xl` purple hover action buttons. |
 | **11** | `HomePortfolioShowcase.jsx`| Website & SEO Proof Cards | High-res site screenshots, live metric callouts with `<AnimatedCounter />`, `rounded-2xl` cards, and `rounded-xl` action buttons. |
 | **12** | `HomeCaseStudies.jsx` | Verified Data Receipts | Performance receipts on Surface 2 (`#18181B`) with subtitle copy, tabular counter numbers, and `rounded-xl` action buttons. |
-| **13** | `HomeCalculatorsGrid.jsx`| Nuxt Module Card Grid (10 Calculators)| Deep purple calculator icon, engine tag, white semibold title, textbook equation block, telemetry footer, and `>_` prompt. |
-| **14** | `HomeProcess.jsx` | Nuxt Module Card Grid (6 Phases) | Deep purple phase icon, phase numbering, white semibold title, description, deliverable badge, telemetry footer, and `>_` prompt. |
-| **15** | `HomeEngagement.jsx` | Nuxt Module Card Grid (3 Columns, 5 Tiers)| Deep purple icon, white semibold title, best-for block, telemetry footer (`Download`, `Star`, `Activity`), and `>_` prompt. |
-| **16** | `HomeIndustries.jsx` | Nuxt Module Card Grid (13 Verticals) | Deep purple sector icon, sector numbering, white semibold title, description, telemetry footer, and `>_` prompt. |
+| **13** | `HomeCalculatorsGrid.jsx`| Nuxt Module Card Grid (10 Calculators)| Deep purple calculator icon, engine tag, white semibold title, textbook equation block. |
+| **14** | `HomeProcess.jsx` | Nuxt Module Card Grid (6 Phases) | Deep purple phase icon, phase numbering, white semibold title, description, deliverable badge. |
+| **15** | `HomeEngagement.jsx` | Nuxt Module Card Grid (3 Columns, 5 Tiers)| Deep purple icon, white semibold title, best-for block. |
+| **16** | `HomeIndustries.jsx` | Nuxt Module Card Grid (13 Verticals) | Deep purple sector icon, sector numbering, white semibold title, description. |
 | **17** | `HomeWhy.jsx` | Result Anchor + Divided Ledger | Sticky result anchor card + 5-step divided reason list. |
-| **18** | `HomeTech.jsx` | Nuxt Module Card Grid (4 Groups) | Deep purple tech icon, white semibold title, tech chip stack, telemetry footer, and `>_` prompt. |
+| **18** | `HomeTech.jsx` | Nuxt Module Card Grid (4 Groups) | Deep purple tech icon, white semibold title, tech checklist stack. |
 | **19** | `HomeComparison.jsx` | Structured Data Ledger Table | Full-width responsive comparison table (Integrated vs Fragmented) with green `Check` and red `X` crossmark. |
 | **20** | `HomeAbout.jsx` | Multinational Machine Showcase | Display heading, metric proof cards with `<AnimatedCounter />`, 4:3 founder portraits, social links. |
 | **21** | `HomeFAQ.jsx` | Centered Accordion List + JSON-LD | Centered max-w-4xl accordion list with circular plus toggles and Schema.org FAQPage data. |
-| **22** | `HomeCTA.jsx` | Nuxt Module Card Grid + Master Banner | 6-step onboarding roadmap with Nuxt module card layout (`Download`, `Star`, `Activity`, `>_`) + master conversion banner. |
+| **22** | `HomeCTA.jsx` | Nuxt Module Card Grid + Master Banner | 6-step onboarding roadmap with Nuxt module card layout + master conversion banner. |
 
 ---
 
@@ -1244,12 +1208,8 @@ For all structured capability and vertical matrices (`HomePillars`, `HomeTech`, 
 3. **Typography:**
    - Title: `font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight mt-5` (100% solid white, no colored words or italics).
    - Description: `mt-2 text-sm font-normal leading-relaxed text-muted` (Nuxt slate `#94A3B8`).
-4. **Telemetry Footer (Anti-Breakdown Standards):**
-   - Top divider hairline & container: `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2`.
-   - Left telemetry metrics: `flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden` with mini Lucide icons (`Download`, `Star`, `Activity` in `text-purple-600`).
-   - Every individual token span MUST declare: `inline-flex items-center gap-1 whitespace-nowrap shrink-0` to guarantee zero vertical line wrapping or token fragment breakdown.
-   - Microcopy constraint: Keep labels concise (1–2 words, max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`). Avoid long compound labels that cause layout breakdown in multi-column grids.
-   - Right CLI terminal action badge: `flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors` with `>_`.
+4. **Clean Card Termination (Zero Faux Telemetry):**
+   - Cards terminate cleanly after their description, deliverable checklist, or real interactive link. Do NOT append decorative `Download`/`Star`/`Activity` telemetry footers or `>_` terminal prompt badges.
 
 ---
 
@@ -1280,7 +1240,6 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
   - H1 Headline: `text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-tight leading-[1.04]`. Line 1 is solid white `text-highlighted`; Line 2 is signature `text-purple-600`. Zero italics.
   - Body copy with deep purple keyword link underlines (`text-white underline decoration-purple-600/50 hover:text-purple-600`).
   - Dual `PosterButton` actions (Primary & Outline, min-h-[44px]).
-  - Nuxt CLI command box: `inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs` with `$ npx frame-cipher audit`.
 - **Right Column (3D Globe):**
   - Bare canvas floating directly on `#09090B` (zero card wrapper, zero container borders).
   - 3D Polar Perspective Sphere: 7 longitudinal meridians converging at top pole (`y: 140`) and 6 downward-curved concentric perspective latitude rings.
@@ -1349,7 +1308,6 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
   - Surface: `rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 relative transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B]`.
   - Top Row: Deep purple module icons (`text-purple-600 h-7 w-7`) bare on canvas, sequence numbering (`01`–`06`).
   - Typography: Solid white H3 titles, muted descriptions (`text-muted`).
-  - Telemetry Footer: Divider hairline, `Download`, `Star`, and `Activity` metrics in `text-purple-600`, right CLI terminal badge with `>_`.
 
 ---
 
@@ -1373,7 +1331,6 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
   - Deep purple Lucide icons (`Compass`, `TrendingUp`, `Sparkles`, `Video`, `Code2` in `text-purple-600 h-7 w-7`).
   - Top-right sequence numbers `01`–`05` in `font-mono text-xs text-zinc-500 tabular-nums`.
   - Solid white H3 titles with full-card clickable link area (`after:absolute after:inset-0`).
-  - Telemetry footer with `Download` (PDF overview), `Star` (SLA rating), `Activity` (100% in-house), and `>_` terminal action prompt.
 
 ---
 
@@ -1388,7 +1345,7 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
 #### Portion 11: The Sovereign Manifesto (`HomeManifesto.jsx`)
 - **Design Modality:** Modality B (3-Pillar Architectural Card Grid).
 - **Layout & Grid:** `grid grid-cols-1 lg:grid-cols-3 gap-6` (`rounded-2xl border border-white/[0.08] bg-[#121214]`).
-- **Rules:** Deep purple bare canvas icons, sequence numbers `01`–`03`, solid white titles, telemetry footer with `>_` terminal badges.
+- **Rules:** Deep purple bare canvas icons, sequence numbers `01`–`03`, solid white titles.
 
 ---
 
@@ -1443,28 +1400,27 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
 - **Card Elements:**
   - Deep purple calculator icons (`Calculator`, `Percent`, `TrendingUp`, `BarChart3` in `text-purple-600 h-7 w-7`).
   - Mathematical textbook equation block in monospace.
-  - Telemetry footer with `Download` (PDF formula), `Star` (rating), `Activity` (100%), and `>_` terminal prompt.
 
 ---
 
 #### Portion 18: 6-Phase Execution Roadmap (`HomeProcess.jsx`)
 - **Design Modality:** Modality B (Nuxt Module Card Grid - 6 Execution Phases).
 - **Layout & Grid:** `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6`.
-- **Rules:** Phase index `01`–`06`, deliverable chip, deep purple phase icon, solid white H3, telemetry footer, `>_` terminal prompt.
+- **Rules:** Phase index `01`–`06`, deliverable chip, deep purple phase icon, solid white H3.
 
 ---
 
 #### Portion 19: Partnership Models & Engagement Tiers (`HomeEngagement.jsx`)
 - **Design Modality:** Modality B (Nuxt Module Card Grid - 3 Columns, 5 Tiers).
 - **Layout & Grid:** Symmetrical 3-column layout on desktop (`grid-cols-1 md:grid-cols-3 gap-6`).
-- **Rules:** Tier icon in `text-purple-600`, best-for block, deliverable scope, telemetry footer, and `>_` terminal badge.
+- **Rules:** Tier icon in `text-purple-600`, best-for block, deliverable scope.
 
 ---
 
 #### Portion 20: Industry Verticals Served (`HomeIndustries.jsx`)
 - **Design Modality:** Modality B (Nuxt Module Card Grid - 13 Specialized Verticals).
 - **Layout & Grid:** Symmetrical responsive matrix.
-- **Rules:** Sector icon in `text-purple-600`, sector index, telemetry footer, and `>_` terminal badge.
+- **Rules:** Sector icon in `text-purple-600`, sector index, solid white H3, description.
 
 ---
 
@@ -1479,7 +1435,7 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
 #### Portion 22: Tech Stack & Cloud Infrastructure (`HomeTech.jsx`)
 - **Design Modality:** Modality B (Nuxt Module Card Grid - 4 Core Tech Groups).
 - **Layout & Grid:** `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6`.
-- **Rules:** Tech chip stack in monospace, telemetry footer (`Download`, `Star`, `Activity`), and `>_` prompt.
+- **Rules:** Tech checklist stack with emerald checkmarks, bare deep purple icons, solid white H3.
 
 ---
 
@@ -1507,7 +1463,7 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
 #### Portion 26: Master Onboarding Roadmap & Conversion CTA (`HomeCTA.jsx`)
 - **Design Modality:** Modality B (6-Step Nuxt Module Roadmap) + Master Conversion Banner.
 - **Layout & Grid:** 6-card onboarding grid + master high-contrast banner with dual PosterButtons.
-- **Rules:** Full Nuxt module card layout (`Download` timeline, `Star` SLA, `Activity` readiness, `>_` prompt) leading into the primary conversion shell with `rounded-2xl` borders and dual action buttons.
+- **Rules:** Clean 6-step module card layout leading into the primary conversion shell with `rounded-2xl` borders and dual action buttons.
 
 ---
 
@@ -1536,15 +1492,14 @@ Every section across the entire Frame Cipher website must be composed from one o
 
 1. **Modality A (Symmetrical 2-Column Hero Grid):**
    - Container: `grid lg:grid-cols-[1.1fr_1fr] lg:items-center gap-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8`.
-   - Left: Eyebrow capsule pill + Two-Tone H1 (Line 1 `text-highlighted`, Line 2 `text-purple-600`) + Copy with purple links + Dual `PosterButton`s (52px height) + Monospace CLI command pill.
-   - Right: Interactive visual (e.g. 3D wireframe globe, interactive terminal, or architectural canvas) floating bare directly on `#09090B`.
+   - Left: Two-Tone H1 (Line 1 `text-highlighted`, Line 2 `text-purple-600`) + Copy with purple links + Dual `PosterButton`s (52px height). No CLI command pills or eyebrow status capsules.
+   - Right: Interactive visual (e.g. 3D wireframe globe, interactive dashboard, or architectural canvas) floating bare directly on `#09090B`.
 
 2. **Modality B (Nuxt Module Card Grid Pattern):**
    - Container: `rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 relative transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B]`.
    - Top Row: Deep purple Lucide icon (`text-purple-600 h-7 w-7`) bare on canvas + sequence number `01`–`06` (`font-mono text-xs text-zinc-500 tabular-nums`).
    - Title: `font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight mt-5`. Full-card click area via `after:absolute after:inset-0`.
-   - Body: `mt-2 text-sm font-normal leading-relaxed text-muted`.
-   - Telemetry Footer: `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between` with mini purple icons (`Download`, `Star`, `Activity`) and right CLI terminal badge (`>_`).
+   - Body: `mt-2 text-sm font-normal leading-relaxed text-muted`. Zero faux telemetry footers or `>_` badges.
 
 3. **Modality C (Multi-Column Replay-on-Scroll Metric Bento):**
    - Container: `grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-px bg-white/[0.08] border-y border-white/[0.08]`.
@@ -1595,9 +1550,9 @@ To maintain 100% design consistency across the entire website, every sub-page mu
 | **`/about`** | FAQs & Due Diligence | **Modality H** | Centered `max-w-4xl` accordion with `rounded-2xl` items, Schema.org FAQPage data. |
 | **`/about`** | Conversion CTA | **Modality B + Master** | `rounded-2xl` conversion shell on `#121214` with dual PosterButtons. |
 | **`/services/*` (74+ Pages)**| Service Page Hero | **Modality A** | Two-tone H1, breadcrumb, PosterButtons, delivery SLA chip, category proof badge. |
-| **`/services/*`** | Capability Architecture| **Modality B** | 6-card Nuxt module grid (`Download`, `Star`, `Activity`, `>_`), bare purple icons. |
+| **`/services/*`** | Capability Architecture| **Modality B** | 6-card Nuxt module grid, bare purple icons, clean card termination. |
 | **`/services/*`** | Pricing & Deliverables | **Modality G** | Structured comparison table (Scope / Timeline / Deliverables / Price) with `Check`/`X`. |
-| **`/services/*`** | Execution Process | **Modality B** | 4-to-6 phase Nuxt module roadmap with phase numbers and telemetry footers. |
+| **`/services/*`** | Execution Process | **Modality B** | 4-to-6 phase Nuxt module roadmap with phase numbers and bare purple icons. |
 | **`/services/*`** | Verified Case Proof | **Modality F** | Surface 2 receipts (`#18181B`) with `<AnimatedCounter />` and `rounded-xl` action buttons. |
 | **`/services/*`** | Sub-Service FAQs | **Modality H** | Centered accordion with Schema.org JSON-LD FAQPage injection. |
 | **`/studio/*` (Studio Hub)** | Studio Hero | **Modality A** | Two-tone H1, physical Dhaka campus address chip, 16:10 video preview bay. |
@@ -1608,7 +1563,7 @@ To maintain 100% design consistency across the entire website, every sub-page mu
 | **`/case-studies/*`** | Case Study Deep-Dive | **Modality F + E** | Surface 2 metric receipts, before/after attribution ledger, full-width performance graph. |
 | **`/blog/*` (Insights)** | Article Directory | **Modality F** | 3-column editorial grid, category badges, publication dates, `rounded-xl` read buttons. |
 | **`/contact` (Consultation)** | Consultation Hero | **Modality A** | 2-column layout: Left strategy brief form; Right direct executive channels + Dhaka map. |
-| **`/tools/*` (Calculators)** | Growth Calculators | **Modality B** | Interactive math equation inputs, live formula calculations, PDF export with `>_`. |
+| **`/tools/*` (Calculators)** | Growth Calculators | **Modality B** | Interactive math equation inputs, live formula calculations, PDF export. |
 
 ---
 

@@ -316,7 +316,7 @@ export default function Pricing() {
             <p className="text-sm sm:text-base text-zinc-300 mb-6">
               Development projects include the launch support and handover defined in the project agreement. Ongoing maintenance can be provided separately and may include:
             </p>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {maintenanceItems.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200">
                   <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />

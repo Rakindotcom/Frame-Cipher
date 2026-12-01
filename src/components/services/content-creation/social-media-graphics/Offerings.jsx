@@ -208,23 +208,16 @@ export default function Offerings() {
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.06] pt-3 space-y-3">
-                <p className="text-[11px] font-mono text-[#A1A1AA] leading-relaxed">
-                  <strong className="text-[#FAFAFA] uppercase block text-[10px] mb-0.5">Strategic Role:</strong>
-                  {item.takeaway}
-                </p>
-
-                {item.link && (
-                  <div className="pt-1">
-                    <Link
-                      href={item.link.href}
-                      className="text-xs font-mono font-bold uppercase text-[#A855F7] hover:underline inline-flex items-center gap-1"
-                    >
-                      {item.link.text} &rarr;
-                    </Link>
-                  </div>
-                )}
-              </div>
+              {item.link && (
+                <div className="mt-6 border-t border-white/[0.06] pt-4">
+                  <Link
+                    href={item.link.href}
+                    className="text-xs font-mono font-bold uppercase text-[#A855F7] hover:underline inline-flex items-center gap-1"
+                  >
+                    {item.link.text} &rarr;
+                  </Link>
+                </div>
+              )}
             </div>
           ))}
         </div>

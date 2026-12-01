@@ -68,9 +68,8 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header (100% Solid White H2, Zero Kickers) */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Social Media Management Pricing in Bangladesh.
           </h2>
 
@@ -79,20 +78,19 @@ export default function Pricing() {
           </p>
         </div>
 
-        {/* Structured Plans Grid (Directive 21 Architecture) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {packages.map((pkg, index) => (
             <div
               key={pkg.name}
-              className={`flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors duration-200 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent ${
+              className={`relative overflow-hidden flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors duration-200 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
                 pkg.popular
-                  ? 'border-purple-500/40 bg-[#121214] shadow-[0_0_40px_rgba(168,85,247,0.12)]'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  ? 'border-purple-600/50 bg-[#18181B]'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B]'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 tabular-nums">
                     Package 0{index + 1}
                   </span>
                   {pkg.popular && (
@@ -107,46 +105,46 @@ export default function Pricing() {
                 </h3>
 
                 <div className="my-5 border-y border-white/[0.06] py-4">
-                  <span className="block font-mono text-[10px] uppercase text-zinc-400">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                     Starting Investment
                   </span>
-                  <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums mt-1">
+                  <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums mt-1 whitespace-nowrap">
                     {pkg.price}
                   </div>
-                  <span className="block font-mono text-[10px] uppercase text-zinc-400 mt-1">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mt-1">
                     {pkg.priceNote}
                   </span>
                 </div>
 
-                {/* Scope & Audience Delivery Tray */}
-                <div className="space-y-2 rounded-xl bg-white/[0.03] p-3.5 border border-white/[0.04] mb-5">
+                {/* Flat Scope & Audience Summary (Zero box-in-box) */}
+                <div className="space-y-2.5 pb-5">
                   <div className="flex items-start gap-2.5 text-xs text-zinc-300">
-                    <Clock className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" />
+                    <Clock className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="leading-snug">{pkg.covered}</span>
                   </div>
                   <div className="flex items-start gap-2.5 text-xs text-zinc-400">
-                    <Users className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" />
+                    <Users className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="leading-snug">{pkg.bestFor}</span>
                   </div>
                 </div>
 
-                <ul className="space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                <ul className="space-y-2.5 border-t border-white/[0.06] pt-5 text-xs text-zinc-300">
                   {pkg.features.map((feat, fIdx) => (
                     <li key={fIdx} className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                       <span className="leading-snug">{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-7 pt-4 border-t border-white/[0.06]">
+              <div className="mt-7 pt-5 border-t border-white/[0.06]">
                 <PosterButton
                   href="/contact"
                   variant={pkg.popular ? 'primary' : 'outline'}
-                  className="w-full justify-center"
+                  className="w-full justify-center whitespace-nowrap"
                 >
-                  Choose {pkg.name}
+                  Choose {pkg.name} &rarr;
                 </PosterButton>
               </div>
             </div>

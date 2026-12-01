@@ -75,16 +75,6 @@ export default function Hero() {
                   Discuss Your Needs
                 </PosterButton>
               </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                <span className="h-1 w-1 rounded-full bg-frame-accent" />
-                <span>Zero automated holding replies</span>
-                <span className="text-zinc-700">|</span>
-                <span>In-house moderation</span>
-                <span className="text-zinc-700">|</span>
-                <span>Brand voice consistency</span>
-              </div>
             </div>
 
             {/* Right Column: Interactive Stage & Channels Control */}

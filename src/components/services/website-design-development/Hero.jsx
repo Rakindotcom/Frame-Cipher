@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { ChevronRight, ArrowRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 import { AutoLinks } from '../../seo/AutoLinks'
 import { Ambient3DCanvas } from '../../ui/ambient-3d-canvas'
@@ -66,16 +66,6 @@ export default function Hero() {
                 <PosterButton href="#sub-services" variant="outline">
                   Explore Services (12)
                 </PosterButton>
-              </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-                <span>Zero bloated page builders</span>
-                <span className="text-zinc-700">|</span>
-                <span>Sub-second edge caching</span>
-                <span className="text-zinc-700">|</span>
-                <span>Full source code ownership</span>
               </div>
             </div>
 

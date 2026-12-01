@@ -65,7 +65,7 @@ export default function ServiceAreas() {
               </p>
 
               <div className="mt-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block whitespace-nowrap shrink-0">
                   Key Focus Territories
                 </span>
                 <ul className="space-y-2.5">
@@ -100,7 +100,7 @@ export default function ServiceAreas() {
               </p>
 
               <div className="mt-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block whitespace-nowrap shrink-0">
                   Target Territories
                 </span>
                 <ul className="space-y-2.5">

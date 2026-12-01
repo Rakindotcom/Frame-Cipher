@@ -1,95 +1,136 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
+
+const LEFT_BARS = [42, 74, 56, 92, 64, 82, 48]
+const RIGHT_BARS = [54, 86, 62, 96, 70, 52, 78]
 
 export default function TikTokHeroVisual() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      rx: -(y / rect.height) * 16,
-      ry: (x / rect.width) * 16,
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 })
-  }
-
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex w-full max-w-[620px] items-center justify-center select-none py-2"
-      style={{ perspective: '1200px' }}
-    >
-      {/* 1. Deep Atmospheric Violet Brand Glow */}
+    <div className="relative mx-auto w-full max-w-[540px] select-none bg-transparent">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-purple-600/[0.08] blur-[140px]"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(236,72,153,0.15),rgba(34,211,238,0.1)_48%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt (Strictly Zero Text, Pure Centered Grid) */}
-      <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+      <svg
+        viewBox="0 0 540 380"
+        className="w-full h-auto overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="TikTok 9:16 Vertical Creative Frame with Animated Soundwave Equalizer"
       >
-        {/* Subtle Architectural Grid Lines */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+        <defs>
+          <linearGradient id="ttFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#22D3EE" />
+            <stop offset="50%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#EC4899" />
+          </linearGradient>
+          <filter id="ttGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        {/* Outer Orbit Rings (Rotating Geometries Centered in Grid) */}
-        <div className="pointer-events-none absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-white/[0.05] [animation:spin_40s_linear_infinite] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-dashed border-purple-500/25 [animation:spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-32 w-32 sm:h-48 sm:w-48 rounded-full border border-white/[0.08] [animation:spin_18s_linear_infinite] motion-reduce:animate-none" />
+        {/* Left Animated Equalizer Bars */}
+        {LEFT_BARS.map((h, i) => (
+          <rect
+            key={`l-${i}`}
+            x={48 + i * 16}
+            y={190 - h / 2}
+            width="6"
+            height={h}
+            rx="3"
+            fill={i % 2 === 0 ? '#22D3EE' : '#A855F7'}
+            opacity="0.72"
+            className="tt-eq"
+            style={{ animationDelay: `${i * 0.16}s` }}
+          />
+        ))}
 
-        {/* Core Animated 3D TikTok Note Emblem (Dead Center of Grid, No Background Behind It) */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-500 ease-out hover:scale-105"
-          style={{ transform: 'translateZ(40px)' }}
-        >
-          <svg
-            className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 xl:h-52 xl:w-52 drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-[transform,border-color] duration-500"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="TikTok advertising performance visual"
-          >
-            <defs>
-              <linearGradient id="tiktokGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E9D5FF" />
-                <stop offset="35%" stopColor="#C084FC" />
-                <stop offset="70%" stopColor="#A855F7" />
-                <stop offset="100%" stopColor="#7E22CE" />
-              </linearGradient>
-              <filter id="tiktokGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="0.4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
+        {/* Right Animated Equalizer Bars */}
+        {RIGHT_BARS.map((h, i) => (
+          <rect
+            key={`r-${i}`}
+            x={384 + i * 16}
+            y={190 - h / 2}
+            width="6"
+            height={h}
+            rx="3"
+            fill={i % 2 === 0 ? '#EC4899' : '#34D399'}
+            opacity="0.72"
+            className="tt-eq"
+            style={{ animationDelay: `${i * 0.18 + 0.2}s` }}
+          />
+        ))}
 
-            {/* Official TikTok Musical Note Vector Geometry - Pure and Transparent */}
-            <path
-              d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
-              fill="url(#tiktokGrad)"
-              filter="url(#tiktokGlow)"
-            />
-          </svg>
-        </div>
+        {/* Center Borderless Floating 9:16 Vertical Video Frame */}
+        <g className="tt-frame-float">
+          <rect
+            x="184"
+            y="34"
+            width="172"
+            height="312"
+            rx="28"
+            fill="rgba(255,255,255,0.025)"
+            stroke="url(#ttFrame)"
+            strokeWidth="2"
+            filter="url(#ttGlow)"
+          />
 
-        {/* Four Precision Corner Marks (Architectural Framing, Zero Text) */}
-        <div className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20" />
-        <div className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20" />
-      </div>
+          {/* Top Music Note + Live Pulse Dot */}
+          <circle cx="212" cy="60" r="4" fill="#EC4899" className="tt-rec" />
+          <g transform="translate(316, 48)" stroke="#22D3EE" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 18V5l10-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="16" cy="16" r="3" />
+          </g>
+
+          {/* Center Play / Retention Ring */}
+          <circle cx="270" cy="176" r="40" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />
+          <circle cx="270" cy="176" r="40" stroke="url(#ttFrame)" strokeWidth="3.2" strokeDasharray="172 80" strokeLinecap="round" className="tt-spin" />
+          <polygon points="262,161 288,176 262,191" fill="#FFFFFF" opacity="0.92" />
+
+          {/* Right-side Vertical Social Action Icons (Heart, Comment, Share) */}
+          <g transform="translate(320, 212)" stroke="#EC4899" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="tt-spark">
+            <path d="M16 4.5a3.8 3.8 0 0 0-5.4 0L10 5.1l-.6-.6a3.8 3.8 0 0 0-5.4 5.4l.6.6L10 16l5.4-5.5.6-.6a3.8 3.8 0 0 0 0-5.4z" />
+          </g>
+          <g transform="translate(321, 244)" stroke="#22D3EE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 11a2 2 0 0 1-2 2H6l-3 3V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2z" />
+          </g>
+          <g transform="translate(321, 274)" stroke="#34D399" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="11 4 17 9 11 14" />
+            <path d="M3 16v-2a5 5 0 0 1 5-5h9" />
+          </g>
+
+          {/* Bottom Skeleton Caption + Shopping Cart Icon Pill */}
+          <rect x="204" y="280" width="94" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+          <rect x="204" y="293" width="66" height="4.5" rx="2.25" fill="rgba(255,255,255,0.12)" />
+          <rect x="204" y="308" width="132" height="22" rx="11" fill="rgba(168,85,247,0.25)" stroke="#A855F7" strokeWidth="1" />
+          <g transform="translate(261, 311)" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="6" cy="13" r="1" fill="#34D399" stroke="none" />
+            <circle cx="13" cy="13" r="1" fill="#34D399" stroke="none" />
+            <path d="M1 2h2.5l1.8 8h8.2l1.6-6H4.5" />
+          </g>
+        </g>
+      </svg>
+
+      <style jsx>{`
+        .tt-frame-float { animation: ttBob 5s ease-in-out infinite; }
+        .tt-spin { transform-origin: 270px 176px; animation: ttRot 4.5s linear infinite; }
+        .tt-eq { transform-box: fill-box; transform-origin: center; animation: ttWave 1.6s ease-in-out infinite; }
+        .tt-rec { animation: ttBlink 1.4s ease-in-out infinite; }
+        .tt-spark { animation: ttPulse 2.2s ease-in-out infinite; }
+        @keyframes ttBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+        @keyframes ttRot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes ttWave { 0%, 100% { transform: scaleY(0.55); opacity: 0.45; } 50% { transform: scaleY(1.15); opacity: 0.95; } }
+        @keyframes ttBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+        @keyframes ttPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      `}</style>
     </div>
   )
 }
-

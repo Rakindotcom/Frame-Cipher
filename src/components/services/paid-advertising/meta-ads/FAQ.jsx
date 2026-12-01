@@ -1,8 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -60,97 +58,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-  const faqList = (service?.faqs && service.faqs.length > 0) ? service.faqs : fallbackFaqs
-
-  const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx)
-  }
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqList.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question || faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer || faq.a,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section id="faqs" className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      <div className="mx-auto max-w-7xl">
-        {/* Strictly Centered Section Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 max-w-2xl mx-auto">
-            Clear, actionable answers regarding Facebook and Instagram ads management fees in Bangladesh, account ownership, creative production, tracking, and scaling.
-          </p>
-        </div>
-
-        {/* Centered Accordion Column */}
-        <div className="mx-auto max-w-4xl space-y-3">
-          {faqList.map((faq, idx) => {
-            const isOpen = openIndex === idx
-            const qText = faq.question || faq.q
-            const aText = faq.answer || faq.a
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-200 hover:border-white/[0.14] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-6 text-left"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-lg sm:text-xl font-medium leading-snug tracking-tight text-white pr-4">
-                    {qText}
-                  </h3>
-                  <span className="shrink-0 rounded-full border border-white/[0.08] bg-[#18181B] p-2 text-zinc-400">
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-purple-600" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4" />
-                    )}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.08] px-6 pb-6 pt-4">
-                    <p className="text-base font-normal leading-relaxed text-zinc-300 whitespace-pre-line">
-                      {aText}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Contact Prompt Callout */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 max-w-4xl mx-auto">
-          <p className="text-sm sm:text-base font-medium text-white max-w-xl">
-            Ready to turn Facebook &amp; Instagram into a predictable acquisition channel? Contact us, and we will map out your creative testing sprint.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact" variant="primary">
-              Request Consultation
-            </PosterButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

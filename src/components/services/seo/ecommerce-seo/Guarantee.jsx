@@ -68,10 +68,6 @@ export default function Guarantee() {
                 ))}
               </ul>
             </div>
-
-            <p className="mt-8 font-mono text-[11px] text-zinc-400 border-t border-emerald-500/20 pt-4 leading-relaxed">
-              <span className="text-emerald-400 mr-1.5 font-bold">→</span>We deliver rigorous engineering and documented milestones that you approve at every step.
-            </p>
           </div>
 
           {/* What We Cannot Guarantee */}
@@ -98,10 +94,6 @@ export default function Guarantee() {
                 ))}
               </ul>
             </div>
-
-            <p className="mt-8 font-mono text-[11px] text-zinc-400 border-t border-white/[0.06] pt-4 leading-relaxed">
-              <span className="text-rose-400 mr-1.5 font-bold">→</span>No legitimate agency can guarantee fixed organic revenue, #1 positions, or permanent keyword rankings.
-            </p>
           </div>
         </div>
       </div>

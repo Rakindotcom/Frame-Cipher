@@ -76,15 +76,6 @@ export default function ContentVsStrategy() {
                   {item.description}
                 </p>
               </div>
-
-              <div className="mt-8 border-t border-white/[0.08]/60 pt-4">
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                  Core Responsibility
-                </span>
-                <span className="text-xs font-semibold text-[#FAFAFA]">
-                  {item.deliverable}
-                </span>
-              </div>
             </div>
           ))}
         </div>

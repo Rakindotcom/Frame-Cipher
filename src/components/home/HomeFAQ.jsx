@@ -1,3 +1,7 @@
+'use client'
+
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
+
 const faqs = [
   {
     question: 'How does Frame Cipher charge for its work?',
@@ -27,69 +31,11 @@ const faqs = [
 ]
 
 export default function HomeFAQ() {
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
-
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28 overflow-hidden">
-      {/* Schema.org FAQPage JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-14 max-w-3xl mx-auto text-center">
-          <h2 className="font-heading text-3xl sm:text-5xl font-semibold leading-[1.05] tracking-tight text-highlighted">
-            Before you ask
-          </h2>
-          <p className="mt-5 max-w-2xl mx-auto text-base font-normal leading-relaxed text-white md:text-lg">
-            The short answers to the questions we hear most before any engagement starts.
-          </p>
-        </div>
-
-        {/* Accordion List */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <details
-              key={faq.question}
-              className="group relative rounded-xl border border-white/[0.08] bg-[#121214] transition-colors duration-300 hover:border-white/[0.16] open:border-white/[0.16] overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-frame-accent/40 before:to-transparent before:opacity-0 group-open:before:opacity-100 hover:before:opacity-100"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between p-6 sm:p-7 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frame-accent focus-visible:ring-inset touch-manipulation select-none [&::-webkit-details-marker]:hidden">
-                <div className="flex items-center gap-4 pr-4">
-                  <span className="font-mono text-xs sm:text-sm text-frame-accent tabular-nums tracking-wider">
-                    0{index + 1}
-                  </span>
-                  <h3 className="font-heading text-lg sm:text-xl font-semibold text-highlighted">
-                    {faq.question}
-                  </h3>
-                </div>
-                <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04] text-zinc-300 text-base font-medium transition-transform duration-200 group-open:rotate-45"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="border-t border-white/[0.08] px-6 pb-6 pt-4 sm:px-7 sm:pb-7 text-white bg-[#09090B]">
-                <p className="text-sm md:text-base font-normal leading-relaxed text-white">
-                  {faq.answer}
-                </p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Before you ask"
+      subtitle="The short answers to the questions we hear most before any engagement starts."
+      faqs={faqs}
+    />
   )
 }

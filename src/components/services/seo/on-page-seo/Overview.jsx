@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Search, CheckCircle2, Sliders, Target } from 'lucide-react'
+import { Search, Check, Sliders, Target } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const intentChecklist = [
@@ -18,59 +18,58 @@ const intentChecklist = [
 
 export default function Overview() {
   return (
-    <section className="relative isolate bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white border-b border-white/[0.08]">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Search Intent First // Content Architecture
-            </span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            On-Page SEO Built Around{' '}
-            <span className="italic text-frame-accent">Search Intent</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            On-Page SEO Built Around Search Intent.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             On-page SEO is more than adding keywords to a page. A strong page needs to answer the right question, cover the right topics, use a clear structure, and make it easy for users to take the next step.
           </p>
         </div>
 
         {/* Content Layout */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Full Verbatim Paragraphs (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 text-base sm:text-lg leading-relaxed text-zinc-300">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-5 text-base font-normal leading-relaxed text-zinc-300">
               <p>
                 We begin by analyzing the search intent behind the target query. The same keyword can require very different content depending on whether someone wants an answer, comparison, service, product, location, or solution.
               </p>
               <p>
                 For example, a user searching for a product may expect product information, pricing, reviews, specifications, and a clear path to purchase. Someone searching for an informational topic may instead want an explanation, examples, supporting evidence, and answers to related questions.
               </p>
-              <p className="border-l-2 border-frame-accent/40 pl-4 text-zinc-200">
+              <p className="border-l-2 border-purple-600/60 pl-4 text-zinc-200">
                 Our on-page SEO work connects those expectations with the page itself.
               </p>
             </div>
 
-            {/* Quick Intent Principles */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="rounded-xl border border-white/[0.06] bg-[#121214]/60 p-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-frame-accent">
-                  <Target className="h-4 w-4" />
-                  <span>Right Result for the Query</span>
+            {/* Intent Principles */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+                <div className="flex items-center justify-between">
+                  <Target className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
                 </div>
-                <p className="mt-2 text-xs text-zinc-400">
+                <h3 className="mt-5 font-heading text-lg font-medium tracking-tight text-white">
+                  Right Result for the Query
+                </h3>
+                <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300">
                   The goal is not to make a page look optimized on paper. The goal is to make the page the right result for the search intent it targets.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-[#121214]/60 p-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-frame-accent">
-                  <Sliders className="h-4 w-4" />
-                  <span>Frictionless Decision Flow</span>
+              <div className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+                <div className="flex items-center justify-between">
+                  <Sliders className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
                 </div>
-                <p className="mt-2 text-xs text-zinc-400">
+                <h3 className="mt-5 font-heading text-lg font-medium tracking-tight text-white">
+                  Frictionless Decision Flow
+                </h3>
+                <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300">
                   Every section guides visitors towards informed choices, connecting search queries with relevant conversion paths.
                 </p>
               </div>
@@ -78,27 +77,29 @@ export default function Overview() {
           </div>
 
           {/* Right Column: We Look At Checklist (5 cols) */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-frame-accent">
-              <Search className="h-3.5 w-3.5" />
-              <span>Diagnostic Checklist</span>
+          <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between">
+              <Search className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+                Diagnostic Checklist
+              </span>
             </div>
 
             <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white leading-snug">
               We look at:
             </h3>
 
-            <div className="space-y-2.5">
+            <ul className="space-y-2.5 border-t border-white/[0.06] pt-5">
               {intentChecklist.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 font-normal">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-0.5" />
-                  <span>{item}</span>
-                </div>
+                <li key={idx} className="flex items-start gap-2.5 text-sm font-normal text-zinc-200">
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="border-t border-white/[0.08] pt-6">
-              <PosterButton href="/contact">
+            <div className="border-t border-white/[0.06] pt-6">
+              <PosterButton href="/contact" className="w-full justify-center whitespace-nowrap">
                 Get Free Consultation &rarr;
               </PosterButton>
             </div>

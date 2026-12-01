@@ -162,7 +162,7 @@ export default function Pricing() {
           </div>
 
           {/* HIGH-LEVEL COMPARISON TABLE - Modality G */}
-          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div className="overflow-x-auto scrollbar-none">
               <table className="w-full text-left min-w-[640px]">
                 <thead className="border-b border-white/[0.08] bg-[#18181B]/50">
@@ -207,7 +207,7 @@ export default function Pricing() {
           </div>
 
           {/* DETAILED PLAN CARDS - Modality B */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {packages.map((pkg, idx) => (
               <div
                 key={idx}
@@ -285,7 +285,7 @@ export default function Pricing() {
               <p className="font-mono text-xs uppercase tracking-wider text-white mb-3">
                 The audit can review:
               </p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm font-normal text-zinc-200">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 text-xs sm:text-sm font-normal text-zinc-200">
                 {auditReviewItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
@@ -362,7 +362,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
             <div className="overflow-x-auto scrollbar-none">
               <table className="w-full text-left min-w-[640px]">
                 <thead className="border-b border-white/[0.08] bg-[#18181B]/50">

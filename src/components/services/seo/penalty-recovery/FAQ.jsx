@@ -1,8 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus } from 'lucide-react'
-import { resolveFaqs } from '../../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -56,89 +54,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = resolveFaqs(service, fallbackFaqs)
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx)
-  }
-
-  // Schema.org FAQPage Microdata
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section id="faq" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 sm:px-6 md:px-8 md:py-24 scroll-mt-20">
-      {/* Schema.org FAQPage Microdata Injection */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replaceAll('<', '\\u003c'),
-        }}
-      />
-
-      <div className="mx-auto max-w-4xl">
-        {/* Canonical Center-Aligned Header (§5.3) */}
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto">
-            Clear answers about Google manual actions, algorithmic drops, core updates, and reconsideration reviews.
-          </p>
-        </div>
-
-        {/* Accordion List */}
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx
-            return (
-              <div
-                key={idx}
-                className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
-                  isOpen
-                    ? 'border-white/[0.16] bg-[#18181B]'
-                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.12]'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full flex cursor-pointer items-center justify-between p-6 sm:p-7 text-left font-heading text-base sm:text-lg md:text-xl font-medium tracking-tight text-white transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium text-white pr-4">
-                    {faq.question}
-                  </h3>
-                  <span
-                    className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#18181B] text-purple-600 transition-transform duration-200 ${
-                      isOpen ? 'rotate-45 bg-purple-600 text-white' : ''
-                    }`}
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] p-6 sm:p-7 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

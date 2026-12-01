@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 import ThreeSixtyHeroVisual from './ThreeSixtyHeroVisual'
 
@@ -51,22 +51,6 @@ export default function Hero() {
                 <PosterButton href="#pillars" variant="outline">
                   Explore the 6 Growth Pillars
                 </PosterButton>
-              </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>One In-House Team</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>6 Connected Engines</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Full-Funnel Accountability</span>
-                </div>
               </div>
             </div>
 

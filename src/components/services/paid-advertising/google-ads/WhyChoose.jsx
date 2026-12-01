@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ShieldCheck, CheckCircle2, Lock, Eye, Layers, Search, Cpu } from 'lucide-react'
+import { ShieldCheck, Lock, Eye, Layers, Search, Cpu } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const advantages = [
@@ -44,13 +44,13 @@ const advantages = [
 
 export default function WhyChoose() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Modality 4 Asymmetrical Editorial Split (5 cols sticky + 7 cols feed) */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Sticky Anchor (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
               Why Businesses Choose Framecipher.
             </h2>
 
@@ -60,17 +60,19 @@ export default function WhyChoose() {
 
             {/* Permanent Account Ownership Callout Box */}
             <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-600 font-semibold">
-                <Eye className="h-4 w-4 text-purple-600" />
-                <span>100% Client Ownership Policy</span>
+              <div className="flex items-center gap-3">
+                <Eye className="h-6 w-6 text-purple-600 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-200 font-semibold">
+                  100% Client Ownership Policy
+                </span>
               </div>
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-sm text-zinc-400 leading-relaxed">
                 Your ad accounts, conversion data, pixel tags, and billing profiles always remain strictly under your company email. If you ever leave, you keep 100% of the historical asset.
               </p>
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/contact" variant="primary">
+              <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
                 Book an Account Walkthrough &rarr;
               </PosterButton>
             </div>
@@ -83,13 +85,17 @@ export default function WhyChoose() {
               return (
                 <div
                   key={item.num}
-                  className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-colors duration-200 hover:border-white/[0.14]"
+                  className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
                 >
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
+                  <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 tabular-nums whitespace-nowrap">
                       Standard {item.num}
                     </span>
-                    <Icon className="h-4 w-4 text-purple-600" />
                   </div>
 
                   <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -99,13 +105,6 @@ export default function WhyChoose() {
                   <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
                     {item.body}
                   </p>
-
-                  <div className="pt-2">
-                    <div className="rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs font-mono text-zinc-400">
-                      <span className="text-purple-600 font-semibold">Verification: </span>
-                      {item.proof}
-                    </div>
-                  </div>
                 </div>
               )
             })}

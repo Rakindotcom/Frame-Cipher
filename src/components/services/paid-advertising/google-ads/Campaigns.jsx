@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Check, Search, ShoppingBag, Sparkles, Video, RefreshCw, ArrowRight } from 'lucide-react'
-import Link from 'next/link'
+import { Check, Search, ShoppingBag, Sparkles, Video, RefreshCw } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const campaigns = [
   {
@@ -126,15 +126,16 @@ const campaigns = [
 
 export default function Campaigns() {
   const [activeTab, setActiveTab] = useState(campaigns[0].id)
-  const currentCampaign = campaigns.find((c) => c.id === activeTab) || campaigns[0]
+  const activeIndex = campaigns.findIndex((c) => c.id === activeTab)
+  const currentCampaign = campaigns[activeIndex] || campaigns[0]
   const IconComponent = currentCampaign.icon
 
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Eyebrow & Headline */}
-        <div className="max-w-3xl space-y-4 mb-12">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4 mb-10">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Google Ads Campaigns We Manage.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -142,92 +143,101 @@ export default function Campaigns() {
           </p>
         </div>
 
-        {/* Modality 3 Architectural Blueprint Matrix */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden">
-          {/* Navigation Tab Bar */}
-          <div className="flex items-center border-b border-white/[0.08] bg-[#09090B] overflow-x-auto scrollbar-none">
-            {campaigns.map((camp, idx) => {
-              const isActive = camp.id === activeTab
-              const TabIcon = camp.icon
-              return (
-                <button
-                  key={camp.id}
-                  type="button"
-                  onClick={() => setActiveTab(camp.id)}
-                  className={`flex items-center gap-2.5 px-5 py-4 font-mono text-xs uppercase tracking-wider whitespace-nowrap transition-colors duration-200 border-r border-white/[0.08] cursor-pointer select-none ${
-                    isActive
-                      ? 'bg-[#121214] text-white border-b-2 border-b-purple-600'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.02]'
-                  }`}
-                >
-                  <TabIcon className={`h-4 w-4 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`} />
-                  <span>0{idx + 1}. {camp.title}</span>
-                </button>
-              )
-            })}
+        {/* Single-Row Segmented Pill Selector Bar (Never Wraps) */}
+        <div
+          role="tablist"
+          aria-label="Google Ads Campaign Types"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {campaigns.map((camp, idx) => {
+            const isActive = camp.id === activeTab
+            const TabIcon = camp.icon
+            return (
+              <button
+                key={camp.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(camp.id)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer select-none ${
+                  isActive
+                    ? 'border-purple-600/70 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                }`}
+              >
+                <TabIcon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">0{idx + 1}</span>
+                <span>{camp.title}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Peer 2-Column Modality B Stage (Zero Nested Box-in-Box) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Card: Narrative & Strategy Focus (6 cols) */}
+          <div className="lg:col-span-6 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <IconComponent
+                  className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  0{(activeIndex >= 0 ? activeIndex : 0) + 1} / 0{campaigns.length} · {currentCampaign.label}
+                </span>
+              </div>
+
+              <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
+                {currentCampaign.title}
+              </h3>
+
+              <div className="space-y-4 text-base font-normal leading-relaxed text-zinc-300">
+                {currentCampaign.body.map((p, pIdx) => (
+                  <p key={pIdx}>{p}</p>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Active Campaign Detail Stage */}
-          <div className="p-6 sm:p-10 lg:p-12">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-              {/* Left Column: Narrative & Intent (6 cols) */}
-              <div className="lg:col-span-6 space-y-6">
-                <h3 className="font-heading text-2xl sm:text-4xl font-medium tracking-tight text-white">
-                  {currentCampaign.title}
-                </h3>
-
-                <div className="space-y-4 text-base font-normal leading-relaxed text-zinc-300">
-                  {currentCampaign.body.map((p, pIdx) => (
-                    <p key={pIdx}>{p}</p>
-                  ))}
-                </div>
-
-                {/* Strategy Philosophy Callout */}
-                <div className="rounded-2xl border border-white/[0.08] bg-[#09090B] p-5">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-600 mb-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-                    <span>Commercial Strategy Focus</span>
-                  </div>
-                  <p className="text-sm font-normal leading-relaxed text-zinc-300">
-                    {currentCampaign.tail}
-                  </p>
-                </div>
+          {/* Right Card: Execution Checklist & CTA (6 cols) */}
+          <div className="lg:col-span-6 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <h4 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white">
+                  {currentCampaign.listLabel}
+                </h4>
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  {currentCampaign.bullets.length} Signals
+                </span>
               </div>
 
-              {/* Right Column: Execution Checklist (6 cols) */}
-              <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#09090B] p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600">
-                    {currentCampaign.listLabel}
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    {currentCampaign.bullets.length} Core Signals
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {currentCampaign.bullets.map((bullet, bIdx) => (
-                    <div
-                      key={bIdx}
-                      className="flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-[#121214] p-3 text-xs font-medium text-zinc-200"
-                    >
-                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                      <span className="leading-snug">{bullet}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-2 flex items-center justify-between border-t border-white/[0.08] text-xs font-mono text-zinc-400">
-                  <span>Channel Focus: {currentCampaign.metric}</span>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-1.5 text-purple-600 hover:text-white transition-colors"
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                {currentCampaign.bullets.map((bullet, bIdx) => (
+                  <li
+                    key={bIdx}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
                   >
-                    <span>Audit this campaign</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 flex items-center justify-end border-t border-white/[0.08] pt-5">
+              <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
+                Audit this campaign &rarr;
+              </PosterButton>
             </div>
           </div>
         </div>

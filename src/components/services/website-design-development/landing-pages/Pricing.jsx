@@ -151,7 +151,7 @@ export default function Pricing() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  <h3 className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl tabular-nums whitespace-nowrap">
                     {pkg.name}
                   </h3>
                   {pkg.featured && (
@@ -204,7 +204,7 @@ export default function Pricing() {
         {/* Technical Architecture & Platform Comparison Matrix */}
         <div className="mb-16">
           <div className="mb-6">
-            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
               Technical Architecture &amp; Platform Comparison
             </h3>
             <p className="text-sm text-zinc-400 mt-1">
@@ -263,7 +263,7 @@ export default function Pricing() {
 
         {/* TIMELINE / DURATION */}
         <div className="mb-16 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
             Landing Page Development Timeline
           </h3>
           <p className="mt-2 text-sm md:text-base text-zinc-300 leading-relaxed max-w-4xl font-normal">
@@ -298,7 +298,7 @@ export default function Pricing() {
 
         {/* LOCAL & INTERNATIONAL CAMPAIGNS */}
         <div className="mb-16 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
             Landing Page Development for Local &amp; International Campaigns
           </h3>
           <p className="mt-2 text-sm md:text-base text-zinc-300 leading-relaxed max-w-4xl font-normal">
@@ -342,7 +342,7 @@ export default function Pricing() {
 
         {/* POST-LAUNCH SUPPORT & MAINTENANCE */}
         <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
             Post-Launch Support &amp; Landing Page Maintenance
           </h3>
 

@@ -64,7 +64,7 @@ export default function ServiceAreas() {
               </p>
 
               <div className="mt-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap shrink-0">
                   Regional Focus Factors:
                 </span>
                 <ul className="grid sm:grid-cols-2 gap-3 pt-1">
@@ -99,7 +99,7 @@ export default function ServiceAreas() {
               </p>
 
               <div className="mt-8 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap shrink-0">
                   International Focus Factors:
                 </span>
                 <ul className="grid sm:grid-cols-2 gap-3 pt-1">

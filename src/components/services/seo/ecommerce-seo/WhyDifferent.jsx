@@ -140,12 +140,6 @@ export default function WhyDifferent() {
                     ))}
                   </ul>
                 </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-xs text-zinc-400 leading-relaxed">
-                    &rarr; {item.summary}
-                  </p>
-                </div>
               </div>
             )
           })}

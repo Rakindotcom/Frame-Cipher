@@ -184,11 +184,6 @@ export default function Offerings() {
                   </ul>
                 </div>
               </div>
-
-              <div className="mt-6 border-t border-white/[0.06] pt-3 text-[11px] font-mono text-[#A1A1AA] leading-relaxed">
-                <strong className="text-[#FAFAFA] uppercase block text-[10px] mb-0.5">Strategic Purpose:</strong>
-                {item.takeaway}
-              </div>
             </div>
           ))}
         </div>

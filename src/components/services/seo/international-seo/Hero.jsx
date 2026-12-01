@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import InternationalSeoVisual from './InternationalSeoVisual'
 
@@ -50,23 +50,6 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-purple-600" />
-                  <span>Hreflang &amp; Canonical Auditing</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600" />
-                  <span>Subfolder vs ccTLD Strategy</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600" />
-                  <span>Zero Cross-Border Penalty Risk</span>
-                </div>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
                 <PosterButton href="/contact">

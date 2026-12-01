@@ -13,8 +13,6 @@ import {
   BarChart3,
   Target,
   ShieldCheck,
-  Download,
-  Star,
 } from 'lucide-react'
 
 const services = [
@@ -245,27 +243,6 @@ export default function Offerings() {
                       ))}
                     </ul>
                   )}
-                </div>
-
-                {/* Footer Telemetry (Anti-Breakdown whitespace-nowrap) */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[11px] text-zinc-400 min-w-0 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Download className="h-3 w-3 text-zinc-400" />
-                      <span>{item.telemetry.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Star className="h-3 w-3 text-zinc-400" />
-                      <span>{item.telemetry.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Activity className="h-3 w-3 text-purple-600" />
-                      <span>{item.telemetry.score}</span>
-                    </span>
-                  </div>
-                  <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
-                  </span>
                 </div>
               </div>
             )

@@ -6,9 +6,6 @@ import {
   BarChart3,
   Search,
   Compass,
-  Download,
-  Star,
-  Activity,
   Send,
   CheckCircle2,
   ListFilter,
@@ -123,22 +120,6 @@ export default function GettingStarted() {
                     {req.body}
                   </p>
                 </div>
-
-                {/* Telemetry Footer */}
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-[11px] font-mono text-zinc-500">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Download className="h-3 w-3 text-purple-400/80" /> 100%
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="h-3 w-3 text-purple-400/80" /> Verified
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Activity className="h-3 w-3 text-purple-400/80" /> Ready
-                    </span>
-                  </div>
-                  <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-400">&gt;_</span>
-                </div>
               </div>
             )
           })}
@@ -178,22 +159,6 @@ export default function GettingStarted() {
                     <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
                       {step.body}
                     </p>
-                  </div>
-
-                  {/* Telemetry Footer */}
-                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-[11px] font-mono text-zinc-500">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1">
-                        <Download className="h-3 w-3 text-purple-400/80" /> Sprint
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="h-3 w-3 text-purple-400/80" /> Review
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Activity className="h-3 w-3 text-purple-400/80" /> SLA
-                      </span>
-                    </div>
-                    <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-400">&gt;_</span>
                   </div>
                 </div>
               )

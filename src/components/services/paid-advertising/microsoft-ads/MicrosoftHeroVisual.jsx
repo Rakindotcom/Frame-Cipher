@@ -2,103 +2,118 @@
 
 import React, { useState } from 'react'
 
+const PANES = [
+  { id: 'bing', x: 112, y: 60, color: '#38BDF8' },
+  { id: 'copilot', x: 280, y: 60, color: '#A855F7' },
+  { id: 'edge', x: 112, y: 196, color: '#34D399' },
+  { id: 'linkedin', x: 280, y: 196, color: '#C084FC' },
+]
+
 export default function MicrosoftHeroVisual() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      rx: -(y / rect.height) * 16,
-      ry: (x / rect.width) * 16,
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 })
-  }
+  const [hovered, setHovered] = useState(null)
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex w-full max-w-[620px] items-center justify-center select-none py-2"
-      style={{ perspective: '1200px' }}
-    >
-      {/* 1. Deep Atmospheric Violet Brand Glow */}
+    <div className="relative mx-auto w-full max-w-[540px] select-none bg-transparent">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-purple-600/[0.08] blur-[140px]"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(14,165,233,0.16),rgba(147,51,234,0.12)_50%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt (Strictly Zero Text, Pure Centered Grid) */}
-      <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+      <svg
+        viewBox="0 0 540 370"
+        className="w-full h-auto overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Microsoft Advertising 4-Pane Window Icon Grid"
       >
-        {/* Subtle Architectural Grid Lines */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+        <defs>
+          <linearGradient id="msCross" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="50%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+          <filter id="msGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        {/* Outer Orbit Rings (Rotating Geometries Centered in Grid) */}
-        <div className="pointer-events-none absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-white/[0.05] [animation:spin_40s_linear_infinite] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-dashed border-purple-500/25 [animation:spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-32 w-32 sm:h-48 sm:w-48 rounded-full border border-white/[0.08] [animation:spin_18s_linear_infinite] motion-reduce:animate-none" />
+        <line x1="270" y1="36" x2="270" y2="334" stroke="url(#msCross)" strokeWidth="1.5" strokeDasharray="4 5" className="ms-flow" />
+        <line x1="88" y1="186" x2="452" y2="186" stroke="url(#msCross)" strokeWidth="1.5" strokeDasharray="4 5" className="ms-flow" />
 
-        {/* Core Animated 3D Microsoft Emblem (Dead Center of Grid, No Background Behind It) */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-500 ease-out hover:scale-105"
-          style={{ transform: 'translateZ(40px)' }}
-        >
-          <svg
-            className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 xl:h-52 xl:w-52 drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-[transform,border-color] duration-500"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Microsoft advertising performance visual"
-          >
-            <defs>
-              <linearGradient id="msftGradTL" x1="1" y1="1" x2="11.5" y2="11.5" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E9D5FF" />
-                <stop offset="100%" stopColor="#C084FC" />
-              </linearGradient>
-              <linearGradient id="msftGradTR" x1="12.5" y1="1" x2="23" y2="11.5" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#C084FC" />
-                <stop offset="100%" stopColor="#A855F7" />
-              </linearGradient>
-              <linearGradient id="msftGradBL" x1="1" y1="12.5" x2="11.5" y2="23" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#A855F7" />
-                <stop offset="100%" stopColor="#9333EA" />
-              </linearGradient>
-              <linearGradient id="msftGradBR" x1="12.5" y1="12.5" x2="23" y2="23" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#9333EA" />
-                <stop offset="100%" stopColor="#7E22CE" />
-              </linearGradient>
-              <filter id="msftGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="0.4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
+        {PANES.map((pane, idx) => {
+          const active = hovered === pane.id
+          return (
+            <g
+              key={pane.id}
+              onMouseEnter={() => setHovered(pane.id)}
+              onMouseLeave={() => setHovered(null)}
+              className="cursor-pointer ms-pane"
+              style={{ animationDelay: `${idx * 0.35}s` }}
+            >
+              <rect
+                x={pane.x}
+                y={pane.y}
+                width="148"
+                height="116"
+                rx="16"
+                fill={active ? 'rgba(255,255,255,0.065)' : 'rgba(255,255,255,0.025)'}
+                stroke={active ? pane.color : 'rgba(255,255,255,0.12)'}
+                strokeWidth="1.35"
+              />
 
-            {/* Official Microsoft 4-Quadrant Emblem Geometry in Brand Monochromatic Violet */}
-            <rect x="1" y="1" width="10" height="10" rx="1.5" fill="url(#msftGradTL)" filter="url(#msftGlow)" />
-            <rect x="13" y="1" width="10" height="10" rx="1.5" fill="url(#msftGradTR)" filter="url(#msftGlow)" />
-            <rect x="1" y="13" width="10" height="10" rx="1.5" fill="url(#msftGradBL)" filter="url(#msftGlow)" />
-            <rect x="13" y="13" width="10" height="10" rx="1.5" fill="url(#msftGradBR)" filter="url(#msftGlow)" />
-          </svg>
-        </div>
+              {/* Centered Platform Icon per Pane */}
+              {idx === 0 && (
+                /* Search Magnifier Icon */
+                <g transform={`translate(${pane.x + 60}, ${pane.y + 30})`} stroke={pane.color} strokeWidth="2.2" strokeLinecap="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="22" y1="22" x2="17" y2="17" />
+                </g>
+              )}
+              {idx === 1 && (
+                /* Sparkles / Copilot AI Icon */
+                <g transform={`translate(${pane.x + 60}, ${pane.y + 30})`} stroke={pane.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </g>
+              )}
+              {idx === 2 && (
+                /* Globe / Edge Network Icon */
+                <g transform={`translate(${pane.x + 60}, ${pane.y + 30})`} stroke={pane.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </g>
+              )}
+              {idx === 3 && (
+                /* Briefcase / LinkedIn B2B Layer Icon */
+                <g transform={`translate(${pane.x + 60}, ${pane.y + 30})`} stroke={pane.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </g>
+              )}
 
-        {/* Four Precision Corner Marks (Architectural Framing, Zero Text) */}
-        <div className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20" />
-        <div className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20" />
-      </div>
+              {/* Signal Strength Bar */}
+              <rect x={pane.x + 24} y={pane.y + 82} width="100" height="5" rx="2.5" fill="rgba(255,255,255,0.08)" />
+              <rect x={pane.x + 24} y={pane.y + 82} width={76 + (idx % 2) * 14} height="5" rx="2.5" fill={pane.color} opacity="0.85" />
+            </g>
+          )
+        })}
+
+        {/* Central Shield / Conversion Tag Pulse Core */}
+        <circle cx="270" cy="186" r="20" fill="#09090B" stroke="url(#msCross)" strokeWidth="2" filter="url(#msGlow)" />
+        <path d="M265 186l3.5 3.5 7-7" stroke="#34D399" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+
+      <style jsx>{`
+        .ms-flow { animation: msDash 2s linear infinite; }
+        .ms-pane { animation: msFloat 4.8s ease-in-out infinite; }
+        @keyframes msDash { from { stroke-dashoffset: 27; } to { stroke-dashoffset: 0; } }
+        @keyframes msFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+      `}</style>
     </div>
   )
 }
-

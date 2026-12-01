@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Search, Share2, Briefcase, PlusCircle, ArrowUpRight } from 'lucide-react'
+import { Search, Share2, Briefcase, PlusCircle, Check } from 'lucide-react'
 
 const channels = [
   {
@@ -61,8 +61,8 @@ export default function Platforms() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-14 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Lead Generation Ads by Platform.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -70,41 +70,45 @@ export default function Platforms() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {channels.map((ch) => {
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {channels.map((ch, idx) => {
             const Icon = ch.icon
             return (
               <div
                 key={ch.platform}
-                className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B] flex flex-col justify-between"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-purple-600">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-purple-400">
-                      {ch.badge}
+                  <div className="mb-5 flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
 
-                  <h3 className="font-heading text-2xl font-medium text-white mb-2 flex items-center justify-between">
-                    <span>{ch.platform}</span>
-                    <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 text-purple-400" />
+                  <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
+                    {ch.badge}
+                  </p>
+                  <h3 className="font-heading text-2xl font-medium text-white mb-2.5">
+                    {ch.platform}
                   </h3>
                   <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
                     {ch.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] space-y-2">
-                  <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">
+                <div className="pt-5 border-t border-white/[0.06] space-y-2.5">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-3">
                     Key Execution Capabilities:
                   </p>
                   {ch.capabilities.map((item) => (
                     <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-purple-600 shrink-0 mt-1.5" />
-                      <span>{item}</span>
+                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                      <span className="leading-relaxed">{item}</span>
                     </div>
                   ))}
                 </div>

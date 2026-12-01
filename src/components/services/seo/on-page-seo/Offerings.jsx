@@ -11,6 +11,7 @@ import {
   Link,
   SlidersHorizontal,
   RefreshCw,
+  Check,
 } from 'lucide-react'
 
 const offerings = [
@@ -33,7 +34,7 @@ const offerings = [
       'Content updates for outdated information',
       'New content recommendations where genuine gaps exist',
     ],
-    footnote:
+    detail:
       'We do not use a fixed word-count formula for every page. The appropriate content depth depends on the topic, search intent, competition, and information users need to make a decision. A service page does not need to become a long article to rank. A product page does not need hundreds of words of filler. Each page should contain the information required to satisfy its specific intent.',
   },
   {
@@ -54,7 +55,7 @@ const offerings = [
       'Page differentiation recommendations',
       'Redirect or consolidation recommendations where appropriate',
     ],
-    footnote:
+    detail:
       'For example, if three pages target nearly the same search intent, creating more content for all three may not solve the problem. One page may need to become the primary resource while the others are repositioned, consolidated, or redirected where appropriate. This approach helps create clearer relationships between keywords, pages, and search intent.',
   },
   {
@@ -62,7 +63,7 @@ const offerings = [
     icon: FileCode,
     title: 'Metadata & Heading Optimization',
     description:
-      'Search results need a clear description of what each page offers. Page titles, meta descriptions, and headings help communicate that purpose. We optimize metadata and heading structures based on the page\'s target intent rather than inserting keywords mechanically.',
+      "Search results need a clear description of what each page offers. Page titles, meta descriptions, and headings help communicate that purpose. We optimize metadata and heading structures based on the page's target intent rather than inserting keywords mechanically.",
     bullets: [
       'Title tag optimization',
       'Meta description writing',
@@ -75,8 +76,8 @@ const offerings = [
       'Duplicate title and metadata review',
       'Image alt text recommendations',
     ],
-    footnote:
-      'A title should describe the page accurately while giving searchers a reason to consider it. A meta description should reinforce the page\'s value rather than simply repeat keywords. Heading structures also help users scan the page and understand how the information is organized. We keep the structure meaningful instead of forcing keywords into every heading.',
+    detail:
+      "A title should describe the page accurately while giving searchers a reason to consider it. A meta description should reinforce the page's value rather than simply repeat keywords. Heading structures also help users scan the page and understand how the information is organized. We keep the structure meaningful instead of forcing keywords into every heading.",
   },
   {
     num: '04',
@@ -97,7 +98,7 @@ const offerings = [
       'Important-page discovery paths',
       'Internal-link opportunities from existing content',
     ],
-    footnote:
+    detail:
       'We avoid repetitive exact-match anchor text when it does not read naturally. Instead, internal links should help users discover relevant information while making the relationship between pages clear. For example, an article about website speed may naturally link to a technical SEO service, while a guide about ecommerce platforms may link to a relevant ecommerce development or ecommerce SEO page.',
   },
   {
@@ -118,7 +119,7 @@ const offerings = [
       'Media accessibility considerations',
       'Recommendations for unnecessary or oversized media',
     ],
-    footnote:
+    detail:
       'Alt text is written primarily to describe meaningful images for accessibility. We do not fill alt attributes with repeated keywords when those keywords do not accurately describe the image. Where image performance requires deeper technical work, such as advanced delivery or server-level optimization, we coordinate that work with the technical SEO or development scope rather than treating every performance issue as an on-page issue.',
   },
   {
@@ -138,7 +139,7 @@ const offerings = [
       'Natural use of related search terms',
       'Content relationships across the website',
     ],
-    footnote:
+    detail:
       'For example, a page about ecommerce website development may naturally need to address products, catalogs, checkout, payment gateways, order management, shipping, mobile experience, and ecommerce platforms. The goal is not to insert a predetermined list of “LSI keywords.” Instead, we make sure the content covers the concepts users reasonably expect when searching for that topic.',
   },
   {
@@ -159,7 +160,7 @@ const offerings = [
       'Search-friendly page structure',
       'Duplicate page-element review',
     ],
-    footnote:
+    detail:
       'Structured data is implemented only when it accurately represents the visible content and is appropriate for the page. We also keep the boundary clear between on-page and technical SEO. Broader issues involving crawling, indexation, JavaScript rendering, server performance, or site-wide technical architecture are handled within our technical SEO scope.',
   },
   {
@@ -181,8 +182,8 @@ const offerings = [
       'Friction reduction',
       'Alignment between search intent and page CTA',
     ],
-    footnote:
-      'A user searching for an informational answer may need a different next step from someone searching for a service. We therefore align the CTA and page structure with the visitor\'s stage and intent instead of placing the same sales message on every page.',
+    detail:
+      "A user searching for an informational answer may need a different next step from someone searching for a service. We therefore align the CTA and page structure with the visitor's stage and intent instead of placing the same sales message on every page.",
   },
   {
     num: '09',
@@ -203,81 +204,74 @@ const offerings = [
       'Declining-page analysis',
       'Optimization recommendations',
     ],
-    footnote:
+    detail:
       'We use performance data to decide what needs attention rather than rewriting pages simply because they have reached a certain age.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="relative isolate bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white border-b border-white/[0.08]">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro */}
-        <div className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Core Deliverables // On-Page Disciplines
-            </span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            Our On-Page <span className="italic text-frame-accent">SEO Services</span>
+        {/* Section Intro (100% Solid White H2, Zero Kickers) */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Our On-Page SEO Services.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             Our on-page SEO services cover the content and page-level elements that influence how search engines understand a page and how users interact with it. The exact scope depends on your website, page type, target market, existing content, and business goals.
           </p>
         </div>
 
-        {/* 9 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 9 Services Grid (Modality B: Bare Deep Purple Icons + Emerald Checkmarks) */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {offerings.map((item) => {
             const Icon = item.icon
             return (
-              <div
+              <article
                 key={item.num}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-frame-accent/10 border border-frame-accent/20 text-frame-accent">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-zinc-500 group-hover:text-frame-accent transition-colors">
-                      SVC_{item.num}
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {item.num}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-heading text-xl font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm text-zinc-300 font-normal leading-relaxed">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
-                  <div className="mt-4 border-t border-white/[0.06] pt-3">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-frame-accent">
-                      Scope Checklist:
-                    </span>
-                    <ul className="mt-2 space-y-1.5">
-                      {item.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-2 text-xs text-zinc-400 font-normal">
-                          <span className="h-1.5 w-1.5 rounded-full bg-frame-accent/60 mt-1.5 shrink-0" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {item.footnote && (
-                  <div className="mt-5 border-t border-white/[0.06] pt-3">
-                    <p className="text-xs text-zinc-400 font-normal leading-relaxed italic border-l-2 border-white/[0.1] pl-2.5">
-                      {item.footnote}
+                  {item.detail && (
+                    <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-400">
+                      {item.detail}
                     </p>
-                  </div>
-                )}
-              </div>
+                  )}
+
+                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4">
+                    {item.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-2.5 text-sm font-normal text-zinc-200">
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
             )
           })}
         </div>

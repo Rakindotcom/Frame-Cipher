@@ -8,9 +8,6 @@ import {
   TrendingUp,
   Briefcase,
   ShieldCheck,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 
 const measureAreas = [
@@ -90,31 +87,6 @@ export default function Measurement() {
                     {item.body}
                   </p>
                 </div>
-
-                {/* Modality B Nuxt Module Telemetry Footer */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1" title="Protocol">
-                      <Download className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{item.telemetry.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Domain">
-                      <Star className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{item.telemetry.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Severity">
-                      <Activity className="h-3.5 w-3.5 text-purple-600" />
-                      <span>{item.telemetry.score}</span>
-                    </span>
-                  </div>
-
-                  <span
-                    className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors"
-                    aria-hidden="true"
-                  >
-                    &gt;_
-                  </span>
-                </div>
               </div>
             )
           })}
@@ -138,30 +110,6 @@ export default function Measurement() {
               <p className="mt-3 text-sm text-zinc-300 font-normal leading-relaxed">
                 We do not attribute every ranking or traffic change to link building alone. Organic performance is also affected by technical health, content depth, competitive moves, and algorithm updates. Where other factors explain movement, we say so.
               </p>
-            </div>
-
-            <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-              <div className="flex items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="inline-flex items-center gap-1" title="Protocol">
-                  <Download className="h-3.5 w-3.5 text-zinc-400" />
-                  <span>Integrity</span>
-                </span>
-                <span className="inline-flex items-center gap-1" title="Domain">
-                  <Star className="h-3.5 w-3.5 text-zinc-400" />
-                  <span>Attribution</span>
-                </span>
-                <span className="inline-flex items-center gap-1" title="Severity">
-                  <Activity className="h-3.5 w-3.5 text-purple-600" />
-                  <span>SLA</span>
-                </span>
-              </div>
-
-              <span
-                className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors"
-                aria-hidden="true"
-              >
-                &gt;_
-              </span>
             </div>
           </div>
         </div>

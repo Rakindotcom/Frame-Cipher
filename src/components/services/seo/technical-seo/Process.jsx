@@ -8,8 +8,6 @@ import {
   CheckCircle2,
   Activity,
   ShieldCheck,
-  Download,
-  Star,
 } from 'lucide-react'
 
 const steps = [
@@ -106,31 +104,6 @@ export default function Process() {
                       </p>
                     )}
                   </div>
-                </div>
-
-                {/* Modality B Nuxt Module Telemetry Footer */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1" title="Horizon">
-                      <Download className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{step.telemetry.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Stage">
-                      <Star className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{step.telemetry.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Confidence">
-                      <Activity className="h-3.5 w-3.5 text-purple-600" />
-                      <span>{step.telemetry.score}</span>
-                    </span>
-                  </div>
-
-                  <span
-                    className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors"
-                    aria-hidden="true"
-                  >
-                    &gt;_
-                  </span>
                 </div>
               </div>
             )

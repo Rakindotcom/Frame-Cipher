@@ -1,7 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const aboutFaqs = [
   {
@@ -47,89 +46,11 @@ const aboutFaqs = [
 ]
 
 export default function AboutFAQ() {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggleFaq = (index) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
-  // Schema.org FAQPage JSON-LD
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: aboutFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
-
   return (
-    <section className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
-      {/* Schema.org FAQPage Injection */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      <div className="mx-auto max-w-7xl">
-        {/* Centered Section Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
-            Everything You Need to Know.
-          </h2>
-          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg mx-auto max-w-2xl">
-            Direct, transparent answers regarding our multinational operational structure, engineering standards, global client collaboration, and company vision.
-          </p>
-        </div>
-
-        {/* Centered Accordion Container */}
-        <div className="mx-auto max-w-4xl space-y-3">
-          {aboutFaqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            return (
-              <div
-                key={faq.question}
-                className="group relative rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden transition-all duration-300 hover:border-purple-600/40 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-inset cursor-pointer touch-manipulation select-none"
-                  aria-expanded={isOpen}
-                >
-                  <span className="flex items-center gap-3.5 pr-4">
-                    <span className="font-mono text-xs text-zinc-400 tabular-nums font-semibold">
-                      0{index + 1}
-                    </span>
-                    <h3 className="font-semibold text-sm sm:text-base text-white">
-                      {faq.question}
-                    </h3>
-                  </span>
-                  <span className="shrink-0 text-zinc-400">
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-purple-600" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4" />
-                    )}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.08] px-5 pb-6 pt-3 sm:px-6">
-                    <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-200">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      subtitle="Clear answers on our engineering standards, international delivery, intellectual property, and in-house team."
+      faqs={aboutFaqs}
+    />
   )
 }

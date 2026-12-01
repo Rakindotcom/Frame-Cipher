@@ -6,9 +6,6 @@ import {
   Sparkles,
   ShieldCheck,
   Globe,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 
 const reasons = [
@@ -82,22 +79,6 @@ export default function WhyChoose() {
                   <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
                     {reason.body}
                   </p>
-                </div>
-
-                {/* Telemetry Footer */}
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-[11px] font-mono text-zinc-500">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Download className="h-3 w-3 text-purple-400/80" /> 100%
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="h-3 w-3 text-purple-400/80" /> {reason.tag}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Activity className="h-3 w-3 text-purple-400/80" /> Active
-                    </span>
-                  </div>
-                  <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-400">&gt;_</span>
                 </div>
               </div>
             )

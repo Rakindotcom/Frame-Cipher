@@ -89,7 +89,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Packages Grid */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((pkg, idx) => (
             <div
               key={idx}
@@ -105,7 +105,7 @@ export default function Pricing() {
                     Package 0{idx + 1}
                   </span>
                   {pkg.badge && (
-                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs whitespace-nowrap shrink-0">
                       {pkg.badge}
                     </span>
                   )}
@@ -116,7 +116,7 @@ export default function Pricing() {
                 </h3>
 
                 <div className="mt-4 flex items-baseline gap-1">
-                  <span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  <span className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums whitespace-nowrap">
                     {pkg.price}
                   </span>
                   {pkg.period && (

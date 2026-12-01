@@ -96,7 +96,7 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {packages.map((pkg) => (
             <article
               key={pkg.name}
@@ -169,7 +169,7 @@ export default function Pricing() {
         </div>
 
         {/* Ad Spend & Boundary Note */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="mb-14 max-w-3xl space-y-4">
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
               Transparent Scope

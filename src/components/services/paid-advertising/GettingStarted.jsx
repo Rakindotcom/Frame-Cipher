@@ -14,9 +14,6 @@ import {
   FileText,
   Sliders,
   TrendingUp,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 import PosterButton from '../../home/PosterButton'
 
@@ -185,27 +182,6 @@ export default function GettingStarted() {
                 )
               })}
             </div>
-
-            {/* Intake Security & SLA Telemetry Footer */}
-            <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-              <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                  <ShieldCheck className="h-3 w-3 text-purple-600 shrink-0" />
-                  <span>NDA Safe</span>
-                </span>
-                <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                  <Clock className="h-3 w-3 text-zinc-400 shrink-0" />
-                  <span>24h Triage</span>
-                </span>
-                <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                  <Activity className="h-3 w-3 text-purple-600 shrink-0" />
-                  <span>Read-Only</span>
-                </span>
-              </div>
-              <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0">
-                &gt;_
-              </span>
-            </div>
           </div>
         </div>
 
@@ -245,27 +221,6 @@ export default function GettingStarted() {
                     <p className="mt-2.5 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
                       {step.body}
                     </p>
-                  </div>
-
-                  {/* Modality B Telemetry Footer (§20 Anti-Breakdown) */}
-                  <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-                    <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <Download className="h-3 w-3 text-zinc-400 shrink-0" />
-                        <span>{step.telemetry.speed}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <Star className="h-3 w-3 text-zinc-400 shrink-0" />
-                        <span>{step.telemetry.tag}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <Activity className="h-3 w-3 text-purple-600 shrink-0" />
-                        <span>{step.telemetry.score}</span>
-                      </span>
-                    </div>
-                    <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                      &gt;_
-                    </span>
                   </div>
                 </div>
               )

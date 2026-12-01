@@ -144,7 +144,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {pricingTiers.map((tier, i) => (
             <div
               key={i}
@@ -214,7 +214,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {approvalCheckpoints.map((item, idx) => {
               const Icon = item.icon
               return (

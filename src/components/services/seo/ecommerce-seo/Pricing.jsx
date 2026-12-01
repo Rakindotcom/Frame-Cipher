@@ -96,7 +96,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Plans Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan, idx) => (
             <div
               key={idx}
@@ -123,7 +123,7 @@ export default function Pricing() {
                 </h3>
 
                 <div className="mt-4 flex items-baseline gap-1">
-                  <span className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                  <span className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
                     {plan.price}
                   </span>
                   {plan.period && (

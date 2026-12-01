@@ -12,9 +12,6 @@ import {
   ShoppingBag,
   Bot,
   ArrowRight,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -191,33 +188,6 @@ export default function Platforms() {
                       ))}
                     </ul>
                   )}
-                </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
-                  {/* Footer Telemetry (Anti-Breakdown whitespace-nowrap) */}
-                  <div className="flex items-center justify-between overflow-hidden gap-2">
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-400 min-w-0 overflow-hidden">
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <Download className="h-3 w-3 text-zinc-400" />
-                        <span>{platform.telemetry.speed}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <Activity className="h-3 w-3 text-purple-600" />
-                        <span>{platform.telemetry.score}</span>
-                      </span>
-                    </div>
-                    <span className="flex h-5 px-1.5 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[10px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:text-purple-600 transition-colors">
-                      &gt;_
-                    </span>
-                  </div>
-
-                  <Link
-                    href={platform.slug}
-                    className="inline-flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white transition-all"
-                  >
-                    <span>Explore Channel</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-purple-600 group-hover:translate-x-1 transition-transform" />
-                  </Link>
                 </div>
               </div>
             )

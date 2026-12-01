@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { TrendingUp, ShoppingBag, Target, Layers, BarChart3 } from 'lucide-react'
+import { ShoppingBag, Target, Layers, BarChart3, Check } from 'lucide-react'
 
 const pillars = [
   {
@@ -43,11 +43,10 @@ export default function Overview() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        {/* SoftWebGrove 2-Column Master Layout */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Strategic Thesis & Context (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
               Amazon Ads Built Around Products, Profitability &amp; Marketplace Performance.
             </h2>
 
@@ -60,36 +59,41 @@ export default function Overview() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold mb-3">
+            <div className="border-t border-white/[0.08] pt-6">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400 mb-4">
                 Key Marketplace Interdependencies
               </p>
-              <div className="flex flex-wrap gap-2">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                 {factors.map((factor) => (
-                  <span
-                    key={factor}
-                    className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300"
-                  >
-                    {factor}
-                  </span>
+                  <li key={factor} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{factor}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
 
           {/* Right Column: 4 Architecture Alignment Vectors (6 cols) */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {pillars.map((pillar) => {
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {pillars.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-colors duration-300 hover:border-white/[0.14] hover:bg-[#18181B]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-purple-600">
-                    <Icon className="h-5 w-5" />
+                  <div className="mb-5 flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <h3 className="font-heading text-base font-medium text-white mb-2">
+                  <h3 className="font-heading text-base sm:text-lg font-medium text-white mb-2">
                     {pillar.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">

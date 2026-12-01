@@ -90,7 +90,7 @@ export default function Process() {
   return (
     <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        
+
         {/* PROCESS INTRO */}
         <SectionIntro
           eyebrow="Workflow Rigor"
@@ -121,16 +121,6 @@ export default function Process() {
                 <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
                   {step.desc}
                 </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                  Deliverable
-                </span>
-                <span className="text-xs font-bold text-[#FAFAFA] flex items-start gap-1.5">
-                  <CheckIcon className="h-3.5 w-3.5 mt-0.5" />
-                  <span className="leading-snug">{step.deliverable}</span>
-                </span>
               </div>
             </div>
           ))}

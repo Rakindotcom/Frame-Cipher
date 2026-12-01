@@ -50,11 +50,11 @@ const b2bCaseStudies = [
 
 export default function Results() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             LinkedIn Ads Results &amp; Case Studies.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -62,97 +62,102 @@ export default function Results() {
           </p>
         </div>
 
-        {/* Featured B2B Case Study Snapshots */}
+        {/* Modality F: Pure Editorial B2B Case Study Cards (Zero Photo Overlays / Scrims) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
           {b2bCaseStudies.map((study) => (
             <article
               key={study.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
             >
               <div>
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-zinc-950">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#09090B]">
                   <Link href={`/case-studies/${study.slug}`} className="block h-full w-full">
                     <img
                       src={study.image}
                       alt={`${study.client} B2B performance`}
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
                   </Link>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-black/30" />
-
-                  <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-                    <span className="rounded-full border border-white/[0.08] bg-[#09090B]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-purple-400 backdrop-blur-md">
-                      {study.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[11px] text-purple-400 backdrop-blur-md">
-                      <TrendingUp className="h-3 w-3 text-purple-600" />
-                      Verified
-                    </span>
-                  </div>
                 </div>
 
-                <div className="p-6 space-y-3">
-                  <h3 className="font-heading text-lg font-medium text-white group-hover:text-purple-400 transition-colors">
-                    <Link href={`/case-studies/${study.slug}`}>
-                      {study.client}
-                    </Link>
-                  </h3>
-                  <div className="flex items-baseline gap-2 font-mono text-lg font-bold text-white">
-                    <span>{study.outcome}</span>
-                    <span className="text-xs text-zinc-400 font-normal">({study.stat})</span>
+                <div className="p-6 sm:p-7 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3 font-mono text-xs text-zinc-400">
+                    <span className="flex items-center gap-2 whitespace-nowrap">
+                      <TrendingUp className="h-4 w-4 text-purple-600 shrink-0" aria-hidden="true" />
+                      <span>{study.category}</span>
+                    </span>
+                    <span className="tabular-nums whitespace-nowrap">{study.spend}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal">
+
+                  <div>
+                    <h3 className="font-heading text-xl font-medium text-white">
+                      <Link href={`/case-studies/${study.slug}`}>
+                        {study.client}
+                      </Link>
+                    </h3>
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-heading text-2xl font-bold text-white tabular-nums whitespace-nowrap">
+                        {study.outcome}
+                      </span>
+                      <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                        ({study.stat})
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-zinc-400 leading-relaxed font-normal">
                     {study.desc}
                   </p>
                 </div>
               </div>
 
-              <div className="border-t border-white/[0.08] bg-[#18181B]/50 px-6 py-3 flex items-center justify-between">
+              <div className="px-6 pb-6 sm:px-7 sm:pb-7">
                 <Link
                   href={`/case-studies/${study.slug}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 hover:text-white transition-colors"
+                  className="inline-flex w-full min-h-[44px] items-center justify-between rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white"
                 >
-                  <span>Explore B2B Case Study</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-purple-600" />
+                  <span className="whitespace-nowrap">Explore B2B Case Study</span>
+                  <ArrowRight className="h-4 w-4 text-purple-600 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
-                <span className="font-mono text-[10px] text-zinc-400 uppercase">First-Party Data</span>
               </div>
             </article>
           ))}
         </div>
 
         {/* 2-Column Split: Case Study Metrics Grid vs. Context & Integrity Cards */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Column: 17 Structured Metrics (7 cols) */}
-          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
-                Case Study Verification Standards
+          <div className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 space-y-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div className="flex items-center gap-3">
+                <BarChart3 className="h-7 w-7 text-purple-600 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-200 font-semibold">
+                  Case Study Verification Standards
+                </span>
+              </div>
+              <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                17 Standards
               </span>
-              <BarChart3 className="h-4 w-4 text-purple-600" />
             </div>
 
             <p className="text-sm text-zinc-300 leading-relaxed font-normal">
               Where verified Framecipher case studies are available, we document:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-zinc-300">
               {caseStudyMetrics.map((metric, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2.5 rounded-lg border border-white/[0.04] bg-[#09090B] p-3 text-xs sm:text-sm text-zinc-300"
-                >
-                  <Check className="h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
-                  <span>{metric}</span>
-                </div>
+                <li key={index} className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-snug">{metric}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Right Column: Context Philosophy & Standards (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-3">
-              <h3 className="font-heading text-lg font-medium text-white">
+              <h3 className="font-heading text-xl font-medium text-white">
                 Why Context Matters in B2B
               </h3>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
@@ -160,10 +165,12 @@ export default function Results() {
               </p>
             </div>
 
-            <div className="rounded-2xl border-l-2 border-purple-600 border border-white/[0.08] bg-[#121214] p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-purple-400">
-                <ShieldCheck className="h-4 w-4 text-purple-600" />
-                <span>Verification Guarantee</span>
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 space-y-3">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="h-6 w-6 text-purple-600 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-200 font-semibold">
+                  Verification Guarantee
+                </span>
               </div>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
                 We do not publish performance figures that cannot be supported by the underlying ad account or approved client analytics evidence.
@@ -171,7 +178,7 @@ export default function Results() {
             </div>
 
             <div className="pt-2">
-              <PosterButton href="/case-studies" variant="outline" className="w-full justify-center">
+              <PosterButton href="/case-studies" variant="outline" className="w-full justify-center whitespace-nowrap">
                 View All Case Studies &rarr;
               </PosterButton>
             </div>

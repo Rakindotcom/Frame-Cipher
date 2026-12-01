@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check, Compass, Users, FileSpreadsheet, GraduationCap, TrendingUp, Download, Star, Activity } from 'lucide-react'
+import { Check, Compass, Users, FileSpreadsheet, GraduationCap, TrendingUp } from 'lucide-react'
 
 const services = [
   {
@@ -188,27 +188,6 @@ export default function Offerings() {
                         </li>
                       ))}
                     </ul>
-                  </div>
-                </div>
-
-                {/* Modality B Nuxt Module Telemetry Footer */}
-                <div className="mt-6 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] text-zinc-400 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Download className="h-3 w-3 shrink-0 text-zinc-400" />
-                      <span>{item.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Star className="h-3 w-3 shrink-0 text-zinc-400" />
-                      <span>{item.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Activity className="h-3 w-3 shrink-0 text-purple-600" />
-                      <span>{item.score}</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
-                    <span>&gt;_</span>
                   </div>
                 </div>
               </div>

@@ -109,7 +109,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Tier Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {pricingTiers.map((tier, i) => (
             <div
               key={i}
@@ -189,7 +189,7 @@ export default function Pricing() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {scopeCheckpoints.map((item, idx) => (
-              <div key={idx} className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div key={idx} className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors hover:border-white/[0.14] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
                 <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
                   0{idx + 1}
                 </span>

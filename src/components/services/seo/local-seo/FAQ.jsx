@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const allLocalSeoFaqs = [
   {
@@ -67,72 +66,12 @@ const allLocalSeoFaqs = [
 ]
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggleAccordion = (index) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
+  const resolvedFaqs = allLocalSeoFaqs
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
-      <div className="mx-auto max-w-4xl">
-        {/* Strictly Centered Header Block */}
-        <div className="mb-14 text-center mx-auto max-w-2xl space-y-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
-            Direct Answers
-          </span>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-400">
-            Direct, transparent answers about Google Business Profile optimization, Map Pack rankings, reviews, and local search strategies.
-          </p>
-        </div>
-
-        {/* Accordion List - Modality H */}
-        <div className="space-y-3">
-          {allLocalSeoFaqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            return (
-              <div
-                key={index}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(index)}
-                  className="flex w-full items-center justify-between p-6 text-left transition-colors"
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">
-                    {faq.question}
-                  </h3>
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                      isOpen
-                        ? 'border-purple-500/40 bg-purple-600/20 text-purple-400'
-                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-300'
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus className="h-4 w-4 text-purple-400" />
-                    ) : (
-                      <Plus className="h-4 w-4 text-zinc-400" />
-                    )}
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 pb-6 pt-0 border-t border-white/[0.06] text-sm sm:text-base text-zinc-300 leading-relaxed mt-2 pt-4">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions."
+      subtitle="Direct, transparent answers about Google Business Profile optimization, Map Pack rankings, reviews, and local search strategies."
+      faqs={resolvedFaqs}
+    />
   )
 }

@@ -1,8 +1,8 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
 import { Calculator, TrendingUp, Search, Video, Bot } from 'lucide-react'
+import PosterButton from '../../home/PosterButton'
 
 const CONFIGS = {
   meta: {
@@ -108,28 +108,35 @@ const CONFIGS = {
 
 export default function ServiceCalculatorBanner({ platform = 'general' }) {
   const cfg = CONFIGS[platform] || CONFIGS.general
+  const Icon = cfg.icon
 
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 text-white md:px-8 md:py-20">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 text-white sm:px-6 md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-12 transition-colors duration-200 hover:border-white/[0.14]">
-          <div className="max-w-3xl space-y-3">
-            <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight text-white">
+        <div className="group relative overflow-hidden flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="max-w-3xl space-y-4">
+            <div className="flex items-center gap-3">
+              <Icon
+                className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+                {cfg.badge}
+              </span>
+            </div>
+            <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
               {cfg.title}
             </h3>
-            <p className="text-sm md:text-base text-zinc-300 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
               {cfg.description}
             </p>
           </div>
 
           <div className="shrink-0 pt-2 lg:pt-0">
-            <Link
-              href={cfg.href}
-              className="group sw-btn sw-btn-primary inline-flex min-h-[52px] h-[52px] items-center justify-center px-6 md:px-8 text-[15px] font-medium leading-none transition-colors duration-200"
-            >
-              <span>{cfg.ctaText}</span>
-              <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-            </Link>
+            <PosterButton href={cfg.href} variant="primary" className="whitespace-nowrap">
+              {cfg.ctaText} &rarr;
+            </PosterButton>
           </div>
         </div>
       </div>

@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const faqs = [
   {
@@ -52,101 +50,11 @@ const faqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const localQuestions = new Set(faqs.map(f => f.question.trim().toLowerCase()))
-  const incoming = (service?.faqs && Array.isArray(service.faqs)) ? service.faqs : []
-  const faqList = incoming.length >= faqs.length ? incoming : [
-    ...faqs,
-    ...incoming.filter(f => !localQuestions.has((f.question || f.q || '').trim().toLowerCase()))
-  ]
-  if (!faqList?.length) return null
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : faqs
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Schema.org FAQPage JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": faqList.map((f) => ({
-                "@type": "Question",
-                "name": f.question || f.q,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": f.answer || f.a
-                }
-              }))
-            }).replaceAll('<', '\\u003c')
-          }}
-        />
-
-        {/* Centered Header Block */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300 font-normal">
-            Common questions about landing page architecture, turnaround times, ad tracking, and CRM integrations.
-          </p>
-        </div>
-
-        {/* Accordion Stack */}
-        <div className="mx-auto max-w-4xl space-y-4">
-          {faqList.map((faq, index) => {
-            const isOpen = openIndex === index
-            const q = faq.question || faq.q
-            const a = faq.answer || faq.a
-
-            return (
-              <div
-                key={index}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors duration-200 focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-semibold tracking-tight text-white pr-4">
-                    {q}
-                  </h3>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#09090B] text-zinc-400">
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-purple-600" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 text-zinc-400" />
-                    )}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.08] px-6 py-5 text-sm sm:text-base leading-relaxed text-zinc-300 font-normal whitespace-pre-line">
-                    {a}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Bottom Consultation Assistance */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center">
-          <p className="text-sm font-medium text-zinc-400 sm:text-base">
-            Have a question about your campaign timeline or traffic tracking?{' '}
-            <Link
-              href="/contact"
-              className="font-semibold text-purple-400 underline transition-colors duration-200 hover:text-white ml-1"
-            >
-              Talk directly with our campaign engineering team &rarr;
-            </Link>
-          </p>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

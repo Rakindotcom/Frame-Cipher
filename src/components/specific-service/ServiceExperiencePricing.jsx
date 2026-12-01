@@ -70,11 +70,11 @@ export default function ServiceExperiencePricing({ service, pricing }) {
             : cleanText(service.pricing?.intro || 'Final pricing is confirmed after a free scope review.')}
         </SectionHeading>
         {packages.length > 0 && (
-          <div className="mb-8 grid gap-4 lg:grid-cols-3">
+          <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {packages.map((pkg) => (
-              <article key={pkg.name} className={`${surface} min-w-0 rounded-xl p-7`}>
-                <h3 className="font-heading text-2xl font-semibold text-white">{pkg.name}</h3>
-                <p className="mt-5 text-2xl font-bold text-violet-300">{pkg.price}</p>
+              <article key={pkg.name} className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#121214] p-7">
+                <h3 className="font-heading text-xl font-semibold text-white">{pkg.name}</h3>
+                <p className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-white tabular-nums whitespace-nowrap">{pkg.price}</p>
                 {pkg.description && <p className="mt-3 text-sm leading-6 text-zinc-400">{pkg.description}</p>}
                 {pkg.features?.length > 0 && (
                   <ul className="mt-5 space-y-2 text-sm leading-6 text-zinc-300">

@@ -74,10 +74,6 @@ export default function Guarantee() {
                 ))}
               </ul>
             </div>
-
-            <p className="mt-8 font-mono text-[11px] text-zinc-400 border-t border-emerald-500/20 pt-4 leading-relaxed">
-              <span className="text-emerald-400 mr-1.5 font-bold">→</span>We deliver rigorous engineering and documented milestones that you approve at every step.
-            </p>
           </div>
 
           {/* Non-Guarantees Card */}
@@ -108,10 +104,6 @@ export default function Guarantee() {
                 ))}
               </ul>
             </div>
-
-            <p className="mt-8 font-mono text-[11px] text-zinc-400 border-t border-white/[0.06] pt-4 leading-relaxed">
-              <span className="text-rose-400 mr-1.5 font-bold">→</span>Our focus is to build a technically sound, market-specific SEO foundation and improve it through ongoing analysis, implementation, and performance data.
-            </p>
           </div>
         </div>
       </div>

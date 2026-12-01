@@ -9,8 +9,6 @@ import {
   RotateCcw,
   Sparkles,
   Check,
-  ChevronRight,
-  ArrowRight,
 } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
@@ -160,11 +158,11 @@ export default function Campaigns() {
   const Icon = current.icon
 
   return (
-    <section id="campaigns" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section id="campaigns" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
+        <div className="mb-10 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             LinkedIn Ads Campaigns We Manage.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -172,109 +170,95 @@ export default function Campaigns() {
           </p>
         </div>
 
-        {/* Master Y-Axis Tabbed Layout: Left Sidebar + Right Display Panel */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Vertical Y-Axis Navigation Tabs (4 cols on desktop) */}
-          <div className="flex flex-col space-y-2 lg:col-span-4">
-            <div className="mb-2 hidden lg:flex items-center justify-between px-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              <span>Select Campaign Type</span>
-              <span>06 Formats</span>
+        {/* Single-Row Segmented Pill Selector Bar (Never Wraps) */}
+        <div
+          role="tablist"
+          aria-label="LinkedIn Ads Campaign Types"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {campaigns.map((camp, index) => {
+            const TabIcon = camp.icon
+            const isActive = activeTab === index
+            return (
+              <button
+                key={camp.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(index)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer select-none ${
+                  isActive
+                    ? 'border-purple-600/70 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                }`}
+              >
+                <TabIcon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">{camp.num}</span>
+                <span>{camp.title}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Peer 2-Column Modality B Stage (Zero Nested Box-in-Box) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Card: Narrative & Context (6 cols) */}
+          <div className="lg:col-span-6 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <Icon
+                  className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  {current.num} / 0{campaigns.length} · {current.label}
+                </span>
+              </div>
+
+              <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
+                {current.title}
+              </h3>
+
+              <div className="space-y-4 text-base font-normal leading-relaxed text-zinc-300">
+                {current.body.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+                <p className="text-sm sm:text-base text-zinc-400">
+                  {current.tail}
+                </p>
+              </div>
             </div>
-
-            {campaigns.map((camp, index) => {
-              const TabIcon = camp.icon
-              const isActive = activeTab === index
-
-              return (
-                <button
-                  key={camp.id}
-                  onClick={() => setActiveTab(index)}
-                  className={`group relative flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all duration-200 ${isActive
-                    ? 'border-purple-600 bg-[#18181B] text-white'
-                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#151518] hover:text-white'
-                    }`}
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      className={`font-mono text-xs font-semibold ${isActive ? 'text-purple-600' : 'text-zinc-500 group-hover:text-zinc-300'
-                        }`}
-                    >
-                      {camp.num}
-                    </span>
-                    <TabIcon
-                      className={`h-4 w-4 shrink-0 transition-colors ${isActive ? 'text-purple-600' : 'text-zinc-500 group-hover:text-zinc-300'
-                        }`}
-                    />
-                    <div className="min-w-0">
-                      <div className="truncate font-heading text-sm font-medium leading-tight">
-                        {camp.title}
-                      </div>
-                      <div className="truncate font-mono text-[11px] text-zinc-500">
-                        {camp.label}
-                      </div>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform ${isActive ? 'text-purple-600 translate-x-0.5' : 'text-zinc-600 group-hover:text-zinc-400'
-                      }`}
-                  />
-                </button>
-              )
-            })}
           </div>
 
-          {/* Right Column: Display Surface Panel (8 cols on desktop) */}
-          <div className="relative rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 lg:col-span-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-black text-purple-600">
-                  <Icon className="h-6 w-6 text-purple-600" />
-                </div>
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold">
-                    Format 0{activeTab + 1}
-                  </span>
-                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-                    {current.title}
-                  </h3>
-                </div>
+          {/* Right Card: Capabilities Checklist & CTA (6 cols) */}
+          <div className="lg:col-span-6 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <h4 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white">
+                  {current.listLabel}
+                </h4>
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  {current.bullets.length} Capabilities
+                </span>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-[#09090B] px-3.5 py-1.5 font-mono text-xs text-zinc-300 flex items-center gap-1.5 self-start sm:self-auto">
-                <span className="text-purple-600 font-semibold">Focus:</span>
-                <span>{current.metric}</span>
-              </div>
-            </div>
-
-            <div className="space-y-3 text-base font-normal leading-relaxed text-zinc-300">
-              {current.body.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            <div className="space-y-3 pt-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold block">
-                {current.listLabel}
-              </span>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
                 {current.bullets.map((bullet, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                    <span>{bullet}</span>
+                  <li key={idx} className="flex items-start gap-2.5 text-sm font-normal text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{bullet}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-xl border border-white/[0.06] bg-[#09090B] p-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              {current.tail}
-            </div>
-
-            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-white/[0.06]">
-              <span className="font-mono text-xs text-zinc-400">
-                Ready to configure this campaign type for your pipeline?
-              </span>
-              <PosterButton href="/contact" variant="primary">
+            <div className="mt-8 flex items-center justify-end border-t border-white/[0.08] pt-5">
+              <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
                 Consult With Our B2B Team &rarr;
               </PosterButton>
             </div>

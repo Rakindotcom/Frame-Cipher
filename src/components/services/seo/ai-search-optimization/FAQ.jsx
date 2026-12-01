@@ -1,8 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus } from 'lucide-react'
-import { resolveFaqs } from '../../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -60,85 +58,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = resolveFaqs(service, fallbackFaqs)
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggleFaq = (index) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
-  // Schema.org FAQPage JSON-LD
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] py-20 sm:py-24 md:py-28 text-white">
-      {/* Schema.org FAQPage Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replaceAll('<', '\\u003c') }}
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Canonical Centered FAQ Header (§5.3) */}
-        <div className="mx-auto mb-16 max-w-3xl text-center space-y-4">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Common questions about AI Search Optimization, AEO, GEO, measurement, and what we can and
-            can&apos;t guarantee.
-          </p>
-        </div>
-
-        {/* Centered Accordion Stack (§5.3) */}
-        <div className="mx-auto max-w-4xl space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            return (
-              <div
-                key={index}
-                className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
-                  isOpen
-                    ? 'border-white/[0.16] bg-[#18181B]'
-                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.12]'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="flex w-full cursor-pointer items-center justify-between p-6 sm:p-7 text-left font-heading text-base sm:text-lg md:text-xl font-medium tracking-tight text-white transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                  <span
-                    className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#18181B] text-purple-600 transition-transform duration-200 ${
-                      isOpen ? 'rotate-45 bg-purple-600 text-white' : ''
-                    }`}
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] p-6 sm:p-7 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

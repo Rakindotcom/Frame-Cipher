@@ -137,7 +137,7 @@ export default function Pricing() {
               }`}
             >
               <div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
                   {pkg.name}
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400 font-normal">
@@ -184,7 +184,7 @@ export default function Pricing() {
             <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold">
               Side-by-Side Breakdown
             </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
               Technical Architecture &amp; Platform Comparison.
             </h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal">

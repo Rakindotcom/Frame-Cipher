@@ -34,11 +34,11 @@ const pillars = [
 
 export default function AeoGeo() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 max-w-3xl space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.98] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             ChatGPT Ads + AEO/GEO.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -46,24 +46,28 @@ export default function AeoGeo() {
           </p>
         </div>
 
-        {/* 3-Column Pillar Cards */}
+        {/* 3-Column Modality B Pillar Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((item, index) => {
             const Icon = item.icon
             return (
               <div
                 key={index}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-purple-600 font-semibold">
-                      Surface 0{index + 1}
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      0{index + 1}
                     </span>
-                    <Icon className="h-5 w-5 text-purple-600 transition-colors" />
                   </div>
 
-                  <h3 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
 

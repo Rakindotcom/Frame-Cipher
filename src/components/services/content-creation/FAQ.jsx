@@ -1,5 +1,6 @@
-import { SectionIntro } from '../../Kinetic'
-import { resolveFaqs } from '../../../lib/seo/faq'
+'use client'
+
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -57,37 +58,11 @@ const fallbackFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = resolveFaqs(service, fallbackFaqs)
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section id="faq" className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
-      <div className="mx-auto max-w-4xl">
-        <SectionIntro
-          eyebrow="Direct Answers"
-          title="Frequently Asked Questions"
-          index="07"
-        >
-          Common questions about our content creation services, production capabilities, delivery timelines, and international arrangements.
-        </SectionIntro>
-
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <details
-              key={index}
-              className="group border border-white/[0.08] bg-[#09090B] open:border-[#A855F7]/40 transition-colors"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between p-6 font-heading text-lg md:text-xl font-bold uppercase tracking-tight text-[#FAFAFA] marker:content-none select-none hover:text-[#A855F7] transition-colors">
-                <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                <span className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center border border-white/[0.08] text-[#A855F7] transition-transform duration-200 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <div className="border-t border-white/[0.08] p-6 text-sm md:text-base font-medium leading-relaxed text-[#A1A1AA] wide:text-lg">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

@@ -85,7 +85,7 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards Grid - 4 Tiers */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan, index) => (
             <div
               key={index}
@@ -113,7 +113,7 @@ export default function Pricing() {
 
                 <div className="mt-5 pb-5 border-b border-white/[0.08]">
                   <div className="flex items-baseline gap-1">
-                    <span className="font-heading text-3xl sm:text-4xl font-bold text-white">
+                    <span className="font-heading text-3xl sm:text-4xl font-bold text-white tabular-nums whitespace-nowrap">
                       {plan.price}
                     </span>
                     {plan.frequency && (

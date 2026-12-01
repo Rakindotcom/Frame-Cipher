@@ -141,7 +141,7 @@ export default function Pricing() {
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-purple-600 mb-4 block">
             Common Cost Drivers Include:
           </span>
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
             {costDrivers.map((driver, idx) => (
               <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200">
                 <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
@@ -152,7 +152,7 @@ export default function Pricing() {
         </div>
 
         {/* PACKAGES CARDS - Modality B */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {packages.map((pkg, i) => (
             <div
               key={i}
@@ -234,7 +234,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <div className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
               <div>
                 <span className="font-mono text-xs text-zinc-500 tabular-nums">
@@ -312,7 +312,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-4">
             {supportItems.map((item, idx) => (
               <div key={idx} className="flex items-start gap-3">
                 <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />

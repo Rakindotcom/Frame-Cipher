@@ -109,7 +109,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Package Tiers Grid (Guaranteed Non-clipping headers) */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {packages.map((pkg, index) => (
             <div
               key={pkg.name}

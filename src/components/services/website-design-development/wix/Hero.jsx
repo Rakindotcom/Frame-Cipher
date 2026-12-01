@@ -151,16 +151,6 @@ export default function Hero() {
                   View Pricing &amp; Plans
                 </PosterButton>
               </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                <span className="h-1 w-1 rounded-full bg-purple-600" />
-                <span>Wix &amp; Wix Studio Certified</span>
-                <span className="text-zinc-700">|</span>
-                <span>Velo &amp; Custom APIs</span>
-                <span className="text-zinc-700">|</span>
-                <span>Full Client Self-Editing</span>
-              </div>
             </div>
 
             {/* Right Column: 3D Ambient Visual */}

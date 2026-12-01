@@ -165,7 +165,7 @@ export default function Pricing() {
           </div>
 
           {/* High-Level Comparison Table */}
-          <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] shadow-xl before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] shadow-xl before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <div className="border-b border-white/[0.08] px-6 py-4 flex items-center justify-between bg-[#18181B]">
               <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                 Project Scope &amp; Starting Cost Matrix
@@ -218,7 +218,7 @@ export default function Pricing() {
           </div>
 
           {/* 4 Package Tiers Grid with Full-Width Symmetrical Buttons */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {pricingTiers.map((tier, i) => (
               <div
                 key={i}
@@ -297,7 +297,7 @@ export default function Pricing() {
             {approvalCheckpoints.map((item, i) => (
               <div
                 key={i}
-                className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:bg-[#18181B] hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:bg-[#18181B] hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-purple-600 font-semibold">
@@ -333,7 +333,7 @@ export default function Pricing() {
             {postLaunchItems.map((item, idx) => (
               <div
                 key={idx}
-                className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:bg-[#18181B] hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:bg-[#18181B] hover:border-white/[0.16] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-purple-600 font-semibold">

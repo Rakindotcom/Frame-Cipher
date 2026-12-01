@@ -12,8 +12,8 @@ import {
   Store,
   Activity,
   Check,
-  ChevronRight,
 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const services = [
   {
@@ -173,101 +173,107 @@ const services = [
 
 export default function Includes() {
   const [activeTab, setActiveTab] = useState(services[0].id)
-  const currentService = services.find((s) => s.id === activeTab) || services[0]
+  const activeIndex = services.findIndex((s) => s.id === activeTab)
+  const currentService = services[activeIndex] || services[0]
+  const CurrentIcon = currentService.icon
 
   return (
-    <section id="services" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
+    <section id="services" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white scroll-mt-20">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="mb-14 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-10 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             What TikTok Ads Management Includes.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
             From creative scripting and Spark Ads coordination to server-side Events API tracking, Smart+ automated bidding, and international TikTok Shop execution.
           </p>
         </div>
 
-        {/* Interactive Vertical Y-Axis Tabs Layout */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* Left Column: Interactive Vertical Y-Axis Tab Buttons (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col space-y-2">
-            {services.map((service) => {
-              const Icon = service.icon
-              const isActive = service.id === activeTab
-              return (
-                <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => setActiveTab(service.id)}
-                  className={`group flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-colors duration-200 ${isActive
-                    ? 'border-purple-600/60 bg-[#18181B] text-white'
-                    : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
-                    }`}
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${isActive
-                        ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
-                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
-                        }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                          }`}
-                      >
-                        {service.name}
-                      </p>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400 truncate">
-                        {service.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isActive
-                      ? 'translate-x-1 text-purple-600'
-                      : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
-                      }`}
-                  />
-                </button>
-              )
-            })}
+        {/* Single-Row Segmented Pill Selector Bar (Never Wraps) */}
+        <div
+          role="tablist"
+          aria-label="TikTok Ads Service Modules"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {services.map((service, idx) => {
+            const TabIcon = service.icon
+            const isActive = service.id === activeTab
+            return (
+              <button
+                key={service.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(service.id)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer select-none ${
+                  isActive
+                    ? 'border-purple-600/70 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                }`}
+              >
+                <TabIcon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">0{idx + 1}</span>
+                <span>{service.name}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Peer 2-Column Modality B Stage (Zero Boxed Icons / Zero Box-in-Box) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="lg:col-span-5 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <CurrentIcon
+                  className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  0{(activeIndex >= 0 ? activeIndex : 0) + 1} / 0{services.length} · {currentService.subtitle}
+                </span>
+              </div>
+
+              <h3 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight text-white">
+                {currentService.name}
+              </h3>
+
+              <p className="text-base font-normal leading-relaxed text-zinc-300">
+                {currentService.desc}
+              </p>
+            </div>
           </div>
 
-          {/* Right Column: Active Tab Detailed Deliverables Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-purple-600/30 bg-purple-600/10 text-purple-600">
-                {React.createElement(currentService.icon, { className: 'h-5 w-5' })}
+          <div className="lg:col-span-7 group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+                <h4 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white">
+                  What We Deliver
+                </h4>
+                <span className="font-mono text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                  {currentService.deliverables.length} Items
+                </span>
               </div>
-              <div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
-                  {currentService.name}
-                </h3>
-              </div>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                {currentService.deliverables.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed mb-6">
-              {currentService.desc}
-            </p>
-
-            <div className="border-t border-white/[0.08] pt-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
-                What We Deliver:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {currentService.deliverables.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                    <span className="text-xs sm:text-sm text-zinc-300 leading-snug">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-8 flex items-center justify-end border-t border-white/[0.08] pt-5">
+              <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
+                Get Free Consultation &rarr;
+              </PosterButton>
             </div>
           </div>
         </div>

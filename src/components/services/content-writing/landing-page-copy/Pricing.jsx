@@ -1,4 +1,6 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
+
+import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
 
 const packages = [
   {
@@ -82,112 +84,13 @@ const packages = [
   },
 ]
 
-const notIncluded = [
-  'Landing page design and development',
-  'Analytics implementation',
-  'Ad management and campaign management',
-  'Testing platform setup and statistical analysis',
-]
-
 export default function Pricing() {
+  const resolvedPackages = packages
   return (
-    <section
-      id="pricing"
-      className="scroll-mt-20 border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Pricing &amp; packages" title="Landing Page Copywriting Pricing">
-          Pricing depends on the offer, research requirements, page length, complexity, traffic source, number of
-          stakeholders, and testing requirements.
-        </SectionIntro>
-
-        {/* PACKAGE CARDS */}
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 xl:grid-cols-4">
-          {packages.map((pkg) => (
-            <article key={pkg.number} className="flex flex-col bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-frame-muted">
-                Package {pkg.number}
-              </span>
-
-              <h3 className="mt-4 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                {pkg.name}
-              </h3>
-              <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">{pkg.bestFor}</p>
-
-              <div className="mt-6 border-y border-white/[0.08]/60 py-5">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                  Starting Price
-                </span>
-                <p className="mt-1 font-heading text-2xl font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-3xl">
-                  {pkg.price}
-                </p>
-                <p className="mt-3 border-t border-white/[0.08]/40 pt-2 text-[11px] font-semibold text-[#A1A1AA]">
-                  Typical timeline: {pkg.timeline}
-                </p>
-              </div>
-
-              <span className="mt-6 text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                What&rsquo;s Included
-              </span>
-              <ul className="mt-3 flex-1 space-y-2">
-                {pkg.includes.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-xs font-medium leading-relaxed text-[#FAFAFA] md:text-sm"
-                  >
-                    <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#A855F7]">
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7">
-                <PosterButton href="/contact" variant="outline" className="w-full">
-                  Choose {pkg.name}
-                </PosterButton>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* NOT INCLUDED */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-[0.8fr_1.2fr]">
-          <div className="bg-[#121214]/40 p-7 md:p-8">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              Quoted Separately
-            </h3>
-            <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-              These are not part of the copywriting packages unless they are explicitly included in the agreed
-              scope.
-            </p>
-          </div>
-          <ul className="grid gap-px bg-frame-border md:grid-cols-2">
-            {notIncluded.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2.5 bg-[#09090B] p-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"
-              >
-                <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#A855F7]">
-                  &times;
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Every package is scoped around one agreed brief, and final pricing is confirmed after we review your
-            offer, audience, traffic source, and requirements.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Request a Custom Quote &rarr;</PosterButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <UnifiedPricingSection
+      title="Landing Page Copywriting Pricing"
+      description="Pricing depends on the offer, research requirements, page length, complexity, traffic source, number of stakeholders, and testing requirements."
+      packages={resolvedPackages}
+    />
   )
 }

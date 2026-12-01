@@ -515,15 +515,15 @@ export function renderContextualParagraph(text, options = {}) {
   const isBlocked = (href) =>
     (usedUrls && usedUrls.has(href)) || (allowedSet && !allowedSet.has(href))
 
-  // Class names based on theme
+  // Class names based on theme (clean white text with subtle underline, zero purple text inside normal copy)
   let linkClassName =
-    'text-violet-400 underline decoration-violet-400/70 underline-offset-2 hover:text-violet-300 hover:decoration-violet-300 font-semibold transition-colors duration-200'
+    'text-white underline decoration-white/30 underline-offset-4 hover:decoration-purple-600 font-medium transition-colors duration-200'
   if (theme === 'violet') {
     linkClassName =
-      'text-violet-400 underline decoration-violet-400/70 underline-offset-2 hover:text-violet-300 hover:decoration-violet-300 font-semibold transition-colors duration-200'
+      'text-white underline decoration-white/30 underline-offset-4 hover:decoration-purple-600 font-medium transition-colors duration-200'
   } else if (theme === 'emerald') {
     linkClassName =
-      'text-violet-400 underline decoration-violet-400/70 underline-offset-2 hover:text-violet-300 hover:decoration-violet-300 font-semibold transition-colors duration-200'
+      'text-white underline decoration-white/30 underline-offset-4 hover:decoration-purple-600 font-medium transition-colors duration-200'
   }
 
   // Filter available rules: exclude current page and optionally already used URLs

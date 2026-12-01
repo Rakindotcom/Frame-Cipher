@@ -85,15 +85,6 @@ export default function Process() {
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-white/[0.08] pt-3 lg:mt-0 lg:border-t-0 lg:pt-0 lg:text-right shrink-0">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 block">
-                    You Receive:
-                  </span>
-                  <div className="mt-1 flex items-center lg:justify-end gap-2 text-xs text-zinc-200 font-medium">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} />
-                    <span>{step.deliverable}</span>
-                  </div>
-                </div>
               </div>
             )
           })}

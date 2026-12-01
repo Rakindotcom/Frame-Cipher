@@ -166,12 +166,6 @@ export default function Process() {
                     ))}
                   </ul>
                 </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
-                    <span className="text-purple-400 mr-1.5 font-bold">→</span>{item.summary}
-                  </p>
-                </div>
               </div>
             )
           })}

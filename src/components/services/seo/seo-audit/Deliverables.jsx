@@ -8,9 +8,6 @@ import {
   Calendar,
   Presentation,
   Check,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 
 const deliverables = [
@@ -134,33 +131,6 @@ export default function Deliverables() {
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
-                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
-                  </p>
-
-                  {/* Modality B Nuxt Module Telemetry Footer (§21.8 & §22.2) */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-                      <span className="inline-flex items-center gap-1" title="Protocol">
-                        <Download className="h-3 w-3 text-zinc-400" />
-                        <span>{item.telemetry.speed}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1" title="Tag">
-                        <Star className="h-3 w-3 text-zinc-400" />
-                        <span>{item.telemetry.tag}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1" title="Priority">
-                        <Activity className="h-3 w-3 text-purple-600" />
-                        <span>{item.telemetry.score}</span>
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20">
-                      <span>&gt;_</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             )

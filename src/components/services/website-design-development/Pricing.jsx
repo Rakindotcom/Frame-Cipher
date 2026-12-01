@@ -90,7 +90,7 @@ export default function Pricing() {
         </div>
 
         {/* Nuxt-Grade Module Cards Grid (Independent 4-Column Grid with gap-6) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {packages.map((pkg) => (
             <article
               key={pkg.name}

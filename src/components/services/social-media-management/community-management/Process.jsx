@@ -94,15 +94,6 @@ export default function Process() {
                   {step.body}
                 </p>
               </div>
-
-              <div className="mt-8 border-t border-white/[0.08] pt-4">
-                <span className="font-mono text-[10px] uppercase tracking-[1.1px] text-zinc-500 block">
-                  Deliverable
-                </span>
-                <span className="mt-1 font-heading text-xs text-zinc-200 block">
-                  {step.deliverable}
-                </span>
-              </div>
             </article>
           ))}
         </div>

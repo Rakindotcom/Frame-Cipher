@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Briefcase, Clock, Shuffle, ArrowUpRight, Download, Star, Activity } from 'lucide-react'
+import { Briefcase, Clock, Shuffle, ArrowUpRight } from 'lucide-react'
 
 const models = [
   {
@@ -74,27 +74,6 @@ export default function EngagementModels() {
                   <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
                     {model.body}
                   </p>
-                </div>
-
-                {/* Modality B Nuxt Module Telemetry Footer */}
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 font-mono text-[11px] text-zinc-400 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                      <Download className="h-3 w-3 shrink-0 text-zinc-400" />
-                      <span>{model.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                      <Star className="h-3 w-3 shrink-0 text-zinc-400" />
-                      <span>{model.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                      <Activity className="h-3 w-3 shrink-0 text-purple-600" />
-                      <span>{model.score}</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 font-mono text-[10px] text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
-                    <span>&gt;_</span>
-                  </div>
                 </div>
               </div>
             )

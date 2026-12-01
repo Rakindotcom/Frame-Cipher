@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import PosterButton from '../home/PosterButton'
-import { ChevronRight, Terminal } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import ServicesGlobeVisual from './ServicesGlobeVisual'
 
 const inlineLink =
@@ -83,14 +83,6 @@ export default function ServicesHero({ totalServices = 74, pillarNames = [] }) {
                 <PosterButton href="/services#all-services" variant="outline">
                   Explore 74+ Services
                 </PosterButton>
-              </div>
-
-              {/* Quick Terminal Command Box */}
-              <div className="mt-8 hidden sm:inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 backdrop-blur-sm">
-                <Terminal className="h-3.5 w-3.5 text-purple-400 shrink-0" />
-                <span className="font-mono text-xs text-zinc-400">
-                  fc services --cluster=all --sla=guaranteed
-                </span>
               </div>
             </div>
 

@@ -173,7 +173,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Tier Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {pricingTiers.map((tier, i) => (
             <div
               key={i}
@@ -292,7 +292,7 @@ export default function Pricing() {
           <p className="mb-6 text-sm text-zinc-400">
             Enterprise applications can support daily business operations, so post-launch services should match the organization&apos;s technical and operational requirements.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
             {postLaunchItems.map((item, idx) => {
               const Icon = item.icon
               return (

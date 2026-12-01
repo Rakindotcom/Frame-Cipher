@@ -1,15 +1,7 @@
-import { Rocket, Zap, TrendingUp, Users, ShieldCheck, Download, Star, Activity } from 'lucide-react'
+import { Rocket, Zap, TrendingUp, Users, ShieldCheck } from 'lucide-react'
 import { engagementModels } from '../../data/agency'
 
 const modelIcons = [Rocket, Zap, TrendingUp, Users, ShieldCheck]
-
-const modelTelemetry = [
-  { speed: '2-3 Wks', tag: 'Fixed', score: '99' },
-  { speed: 'Monthly', tag: 'Retainer', score: '100' },
-  { speed: 'Bi-Weekly', tag: 'Studio', score: '98' },
-  { speed: '3-6 Wks', tag: 'Agile', score: '99' },
-  { speed: 'Dedicated', tag: 'Full 360', score: '100' },
-]
 
 export default function HomeEngagement() {
   return (
@@ -28,7 +20,6 @@ export default function HomeEngagement() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {engagementModels.map((model, index) => {
             const IconComponent = modelIcons[index] || Rocket
-            const telemetry = modelTelemetry[index] || { speed: 'Sprint', tag: 'Custom', score: '100' }
             return (
               <article
                 key={model.title}
@@ -70,29 +61,6 @@ export default function HomeEngagement() {
                     <p className="mt-1 text-xs sm:text-sm font-normal leading-relaxed text-white transition-colors duration-200 group-hover:text-default">
                       {model.includes}
                     </p>
-                  </div>
-                </div>
-
-                {/* Nuxt Module Card Telemetry Footer */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5 font-mono text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1" title="Delivery Timeline">
-                      <Download className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{telemetry.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Model Scope">
-                      <Star className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{telemetry.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Engagement Health">
-                      <Activity className="h-3.5 w-3.5 text-purple-600" />
-                      <span>{telemetry.score}</span>
-                    </span>
-                  </div>
-
-                  {/* Nuxt Terminal Prompt Badge (>_) */}
-                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
                   </div>
                 </div>
               </article>

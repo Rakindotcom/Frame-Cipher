@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import PenaltyRecoveryVisual from './PenaltyRecoveryVisual'
 
@@ -46,12 +46,6 @@ export default function Hero({ service }) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column (6 cols on lg = 50%) */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Modality A CLI Command Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs text-zinc-300">
-                <span className="text-purple-600 font-semibold">&gt;_</span>
-                <span>fc recovery --mode=forensic-triage --target=unnatural-links-core</span>
-              </div>
-
               {/* Display H1 */}
               <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
                 Google Penalty Recovery Services{' '}
@@ -62,23 +56,6 @@ export default function Hero({ service }) {
               <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  <span>Diagnose Before Remediation</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600" />
-                  <span>Manual Actions &amp; Core Updates</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  <span>Documented Reconsideration</span>
-                </div>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
                 <PosterButton href="/contact">

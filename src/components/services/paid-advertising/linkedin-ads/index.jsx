@@ -37,7 +37,7 @@ export default function PaidAdvertisingLinkedinAdsService({ service }) {
   return (
     <main className="min-h-screen bg-[#09090B] text-white selection:bg-purple-500/30 selection:text-white">
       <Hero />
-      <div className="border-b border-white/[0.08] bg-[#121214]/60 py-3 font-mono text-xs text-zinc-400">
+      <div className="border-b border-white/[0.08] bg-[#09090B] py-4 font-mono text-xs text-zinc-400">
         <TypeMarquee items={marqueeItems} slow />
       </div>
       <Overview />

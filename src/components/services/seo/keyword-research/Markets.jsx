@@ -94,7 +94,7 @@ export default function Markets() {
                 <div>
                   <div className="flex items-center justify-between">
                     <Icon className="h-7 w-7 text-purple-600" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 whitespace-nowrap shrink-0">
                       Market 0{item.number}
                     </span>
                   </div>

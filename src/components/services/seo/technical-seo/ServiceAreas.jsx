@@ -54,7 +54,7 @@ export default function ServiceAreas() {
                 We work with businesses targeting customers in Dhaka and across Bangladesh. Technical recommendations can account for mobile-first browsing, local search requirements, website platforms, hosting environments, and the technical needs of Bangladesh-focused businesses.
               </p>
               <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3 whitespace-nowrap shrink-0">
                   Key Coverage Nodes
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -86,7 +86,7 @@ export default function ServiceAreas() {
                 We also support businesses targeting customers in markets including the US, UK, Australia, Canada, and UAE. International technical SEO may require market-specific site structures, hreflang implementation, localized URLs, canonical relationships, international sitemaps, and other technical signals.
               </p>
               <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3 whitespace-nowrap shrink-0">
                   Operating Timezones &amp; Markets
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

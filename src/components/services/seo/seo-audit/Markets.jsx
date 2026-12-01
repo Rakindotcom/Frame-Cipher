@@ -89,11 +89,8 @@ export default function Markets() {
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
-                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
-                    <span className="text-purple-600 mr-1.5 font-bold">&rarr;</span>{mkt.summary}
-                  </p>
-                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.04] font-mono text-[11px] text-zinc-500">
+                <div className="mt-6 border-t border-white/[0.06] pt-4">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500">
                     <span>Coverage Nodes:</span>
                     <span className="text-zinc-300">{coverageNodes}</span>
                   </div>

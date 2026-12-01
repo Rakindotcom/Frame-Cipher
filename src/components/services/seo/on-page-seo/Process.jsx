@@ -10,7 +10,7 @@ import {
   BarChart3,
   RefreshCw,
   Eye,
-  CheckCircle2,
+  Check,
 } from 'lucide-react'
 
 const steps = [
@@ -19,7 +19,7 @@ const steps = [
     icon: Search,
     title: 'Page & Search Intent Audit',
     para1:
-      'We begin by reviewing the target page, its current search visibility, target queries, existing content, and the search results for relevant terms. We examine what type of content Google currently surfaces and identify whether the page\'s purpose matches that intent.',
+      "We begin by reviewing the target page, its current search visibility, target queries, existing content, and the search results for relevant terms. We examine what type of content Google currently surfaces and identify whether the page's purpose matches that intent.",
     details: [
       'Existing rankings and Search Console data',
       'Current titles and descriptions',
@@ -42,7 +42,7 @@ const steps = [
     icon: FileText,
     title: 'Content & Structure Planning',
     para1:
-      'After understanding the search intent and keyword relationship, we determine what the page should contain. The structure is designed around the user\'s needs rather than a fixed template.',
+      "After understanding the search intent and keyword relationship, we determine what the page should contain. The structure is designed around the user's needs rather than a fixed template.",
     details: [
       'Recommended page sections and missing topics',
       'Supporting concepts and heading hierarchy',
@@ -56,7 +56,7 @@ const steps = [
     icon: Code2,
     title: 'Implementation',
     para1:
-      'Approved recommendations are implemented according to the project scope. Where development work is required beyond the on-page scope, we coordinate with your existing developers or Framecipher\'s development team.',
+      "Approved recommendations are implemented according to the project scope. Where development work is required beyond the on-page scope, we coordinate with your existing developers or Framecipher's development team.",
     details: [
       'Content rewriting & new content creation',
       'Metadata updates & heading restructuring',
@@ -100,99 +100,97 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="relative isolate bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white border-b border-white/[0.08]">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro */}
-        <div className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Execution Framework // 7-Stage Sequence
-            </span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            How We Approach{' '}
-            <span className="italic text-frame-accent">On-Page SEO</span>
+        {/* Section Intro (100% Solid White H2, Zero Kickers) */}
+        <div className="mb-14 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How We Approach On-Page SEO.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
             We use a structured workflow so optimization decisions are based on evidence rather than a generic checklist.
           </p>
         </div>
 
-        {/* 7 Steps Grid + 1 Balance Card */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 7 Steps + Governance Card (xl:grid-cols-4 prevents cramped lines on 1024px) */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {steps.map((step) => {
             const Icon = step.icon
             return (
-              <div
+              <article
                 key={step.num}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-all duration-300 hover:border-frame-accent/40 hover:bg-[#151518]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-frame-accent/10 border border-frame-accent/20 text-frame-accent">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <span className="font-mono text-xs font-semibold text-frame-accent">
-                        Stage {step.num}
-                      </span>
-                    </div>
-                    <span className="font-mono text-xs text-zinc-500">
-                      STEP_{step.num}
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      Step {step.num}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-heading text-lg font-medium tracking-tight text-white group-hover:text-frame-accent transition-colors">
+                  <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                     {step.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {step.para1}
                   </p>
 
                   {step.para2 && (
-                    <p className="mt-2 text-xs text-zinc-400 font-normal leading-relaxed border-l-2 border-white/[0.1] pl-2.5">
+                    <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-400">
                       {step.para2}
                     </p>
                   )}
 
                   {step.details && (
-                    <div className="mt-3 border-t border-white/[0.06] pt-2.5">
-                      <ul className="space-y-1">
-                        {step.details.map((detail, dIdx) => (
-                          <li key={dIdx} className="flex items-start gap-1.5 text-[11px] text-zinc-400">
-                            <span className="h-1 w-1 rounded-full bg-frame-accent/60 mt-1.5 shrink-0" />
-                            <span>{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                      {step.details.map((detail, dIdx) => (
+                        <li key={dIdx} className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200">
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
-              </div>
+              </article>
             )
           })}
 
-          {/* 8th Transparency Callout Card to balance 4x2 grid */}
-          <div className="relative flex flex-col justify-between rounded-2xl border border-frame-accent/40 bg-gradient-to-br from-frame-accent/10 via-[#121214] to-[#121214] p-6">
+          {/* 8th Governance Card to balance 4x2 grid */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-purple-600/40 bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-purple-600/60 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                <Eye className="h-4 w-4" />
-                <span>Governance &amp; Review</span>
+              <div className="flex items-center justify-between">
+                <Eye
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                  08
+                </span>
               </div>
-              <h3 className="mt-4 font-heading text-lg font-medium tracking-tight text-white">
+              <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
                 Review-Based Implementation
               </h3>
-              <p className="mt-2.5 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
+              <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                 We work with a review and approval process so important content changes do not go live without your visibility. Essential for brand messaging, technical claims, and pricing integrity.
               </p>
             </div>
-            <div className="mt-6 flex items-center gap-2 font-mono text-xs text-frame-accent">
-              <CheckCircle2 className="h-4 w-4" />
+            <div className="mt-6 flex items-center gap-2 border-t border-white/[0.06] pt-4 text-sm font-normal text-zinc-200">
+              <Check className="h-4 w-4 text-emerald-400 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               <span>Full Staging Approval Included</span>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap, Terminal } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import SeoStrategyVisual from './SeoStrategyVisual'
 
@@ -62,31 +62,6 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Custom Strategy, Not a Template</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Works With Your Existing Team</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Honest About What&apos;s Realistic</span>
-                </div>
-              </div>
-
-              {/* CLI Command Pill (§22.2 Modality A) */}
-              <div className="pt-1">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs text-zinc-400 shadow-xs">
-                  <Terminal className="h-3.5 w-3.5 text-purple-600" />
-                  <span>fc strategy --model=fractional --roadmap=30-60-90</span>
-                </div>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <PosterButton href="/contact">

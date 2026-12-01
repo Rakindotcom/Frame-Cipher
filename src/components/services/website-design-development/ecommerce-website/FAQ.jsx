@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const faqs = [
   {
@@ -56,98 +54,11 @@ const faqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const localQuestions = new Set(faqs.map(f => f.question.trim().toLowerCase()))
-  const incoming = (service?.faqs && Array.isArray(service.faqs)) ? service.faqs : []
-  const faqList = incoming.length >= faqs.length ? incoming : [
-    ...faqs,
-    ...incoming.filter(f => !localQuestions.has((f.question || f.q || '').trim().toLowerCase()))
-  ]
-  if (!faqList?.length) return null
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : faqs
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Schema.org FAQPage JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": faqList.map((f) => ({
-                "@type": "Question",
-                "name": f.question || f.q,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": f.answer || f.a
-                }
-              }))
-            }).replaceAll('<', '\\u003c')
-          }}
-        />
-
-        {/* Centered Header Block */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base text-zinc-400 sm:text-lg font-normal leading-relaxed">
-            Common questions about ecommerce platforms, payment gateways, courier integrations, and project delivery.
-          </p>
-        </div>
-
-        {/* Centered Accordion Column */}
-        <div className="mx-auto max-w-4xl space-y-3">
-          {faqList.map((faq, index) => {
-            const isOpen = openIndex === index
-            const q = faq.question || faq.q
-            const a = faq.answer || faq.a
-            return (
-              <div
-                key={index}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-white/[0.16] hover:bg-[#18181B]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-semibold tracking-tight text-white">
-                    {q}
-                  </h3>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-200">
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-purple-600" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 text-zinc-400" />
-                    )}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] px-5 pb-6 pt-4 sm:px-6 sm:pb-8">
-                    <p className="text-sm leading-relaxed text-zinc-300 sm:text-base font-normal whitespace-pre-line">
-                      {a}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Direct Specialist Assistance Banner */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center">
-          <p className="text-sm font-medium text-zinc-400 sm:text-base">
-            Have a question about gateway fees, inventory sync, or platform choice?{' '}
-            <Link href="/contact" className="font-semibold text-purple-400 underline hover:text-white transition-colors">
-              Talk directly with our ecommerce specialists &rarr;
-            </Link>
-          </p>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

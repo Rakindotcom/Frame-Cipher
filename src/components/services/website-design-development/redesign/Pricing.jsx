@@ -96,7 +96,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Pricing Tier Cards - Modality B */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {pricingTiers.map((tier, idx) => (
             <div
               key={idx}

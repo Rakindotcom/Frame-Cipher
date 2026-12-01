@@ -2,96 +2,153 @@
 
 import React, { useState } from 'react'
 
+const CITATIONS = [
+  { id: 'brand', y: 92, color: '#34D399', bars: [78, 52] },
+  { id: 'compare', y: 174, color: '#A855F7', bars: [86, 60] },
+  { id: 'action', y: 256, color: '#C084FC', bars: [72, 48] },
+]
+
 export default function ChatGptHeroVisual() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      rx: -(y / rect.height) * 16,
-      ry: (x / rect.width) * 16,
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 })
-  }
+  const [hovered, setHovered] = useState(null)
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mx-auto flex w-full max-w-[620px] items-center justify-center select-none py-2"
-      style={{ perspective: '1200px' }}
-    >
-      {/* 1. Deep Atmospheric Violet Brand Glow */}
+    <div className="relative mx-auto w-full max-w-[540px] select-none bg-transparent">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-purple-600/[0.08] blur-[140px]"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_48%_50%,rgba(16,185,129,0.16),rgba(147,51,234,0.14)_48%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* 2. Interactive 3D Dark Surface Stage with Parallax Tilt (Strictly Zero Text, Pure Centered Grid) */}
-      <div
-        className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 transition-[transform,border-color] duration-300 ease-out hover:border-white/[0.14] flex items-center justify-center"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+      <svg
+        viewBox="0 0 540 390"
+        className="w-full h-auto overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="AI Prompt-to-Citation Neural Constellation Visual"
       >
-        {/* Subtle Architectural Grid Lines */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+        <defs>
+          <linearGradient id="gptGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#34D399" />
+            <stop offset="50%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#C084FC" />
+          </linearGradient>
+          <filter id="gptGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        {/* Outer Orbit Rings (Rotating Geometries Centered in Grid) */}
-        <div className="pointer-events-none absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-white/[0.05] [animation:spin_40s_linear_infinite] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-dashed border-purple-500/25 [animation:spin_25s_linear_infinite_reverse] motion-reduce:animate-none" />
-        <div className="pointer-events-none absolute h-32 w-32 sm:h-48 sm:w-48 rounded-full border border-white/[0.08] [animation:spin_18s_linear_infinite] motion-reduce:animate-none" />
+        {/* Left: Chat Bubble Prompt Icon + Typing Waveform */}
+        <g className="gpt-float">
+          <rect x="28" y="156" width="136" height="84" rx="18" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.25" />
+          {/* Message Square Icon */}
+          <g transform="translate(44, 174)" stroke="#34D399" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M18 13a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />
+          </g>
+          <rect x="74" y="178" width="72" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+          <rect x="74" y="190" width="54" height="4.5" rx="2.25" fill="rgba(255,255,255,0.14)" />
+          {/* Animated Prompt Dots */}
+          <circle cx="48" cy="218" r="3" fill="#34D399" className="gpt-cursor" />
+          <circle cx="60" cy="218" r="3" fill="#A855F7" className="gpt-cursor" style={{ animationDelay: '0.3s' }} />
+          <circle cx="72" cy="218" r="3" fill="#C084FC" className="gpt-cursor" style={{ animationDelay: '0.6s' }} />
+        </g>
 
-        {/* Core Animated 3D OpenAI / ChatGPT Radial Knot Emblem (Completely Transparent, No Background Behind It) */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-500 ease-out hover:scale-105"
-          style={{ transform: 'translateZ(40px)' }}
-        >
-          {/* Hardware-accelerated continuous rotation wrapper */}
-          <div className="[animation:spin_60s_linear_infinite] motion-reduce:animate-none">
-            <svg
-              className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 xl:h-52 xl:w-52 drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-[transform,border-color] duration-500"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="ChatGPT Ads Performance Visual"
+        <path d="M 164 198 L 216 198" stroke="url(#gptGrad)" strokeWidth="2" strokeDasharray="4 5" className="gpt-stream" />
+
+        {/* Center: Rotating 6-Petal AI Neural Bloom + Sparkle Core Icon */}
+        <g className="gpt-bloom">
+          <circle cx="272" cy="198" r="58" stroke="rgba(52,211,153,0.2)" strokeDasharray="3 5" />
+          {[0, 60, 120, 180, 240, 300].map((deg) => (
+            <ellipse
+              key={deg}
+              cx="272"
+              cy="198"
+              rx="40"
+              ry="16"
+              stroke="url(#gptGrad)"
+              strokeWidth="1.4"
+              opacity="0.75"
+              transform={`rotate(${deg} 272 198)`}
+            />
+          ))}
+        </g>
+        <circle cx="272" cy="198" r="20" fill="#09090B" stroke="#34D399" strokeWidth="2" filter="url(#gptGlow)" />
+        {/* 4-Point AI Sparkle Icon */}
+        <path
+          d="M 272 186 L 275 195 L 284 198 L 275 201 L 272 210 L 269 201 L 260 198 L 269 195 Z"
+          fill="#FFFFFF"
+        />
+
+        {/* Right: 3 Icon-Only Citation & Answer Nodes */}
+        {CITATIONS.map((c, i) => {
+          const active = hovered === c.id
+          return (
+            <g
+              key={c.id}
+              onMouseEnter={() => setHovered(c.id)}
+              onMouseLeave={() => setHovered(null)}
+              className="cursor-pointer"
             >
-              <defs>
-                <linearGradient id="chatgptGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#E9D5FF" />
-                  <stop offset="35%" stopColor="#C084FC" />
-                  <stop offset="70%" stopColor="#A855F7" />
-                  <stop offset="100%" stopColor="#7E22CE" />
-                </linearGradient>
-                <filter id="chatgptGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="0.4" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
-
-              {/* Exact official OpenAI / ChatGPT 6-loop knot vector geometry - hollow and transparent */}
               <path
-                d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
-                fill="url(#chatgptGrad)"
-                filter="url(#chatgptGlow)"
+                d={`M 326 198 C 350 198, 350 ${c.y + 28}, 374 ${c.y + 28}`}
+                stroke={active ? c.color : 'rgba(148,163,184,0.25)'}
+                strokeWidth={active ? '2' : '1.25'}
+                strokeDasharray="4 4"
+                className="gpt-stream"
+                style={{ animationDelay: `${i * 0.35}s` }}
               />
-            </svg>
-          </div>
-        </div>
+              <g className="gpt-float" style={{ animationDelay: `${i * 0.4}s` }}>
+                <rect
+                  x="374"
+                  y={c.y}
+                  width="140"
+                  height="56"
+                  rx="14"
+                  fill={active ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.025)'}
+                  stroke={active ? c.color : 'rgba(255,255,255,0.12)'}
+                  strokeWidth="1.25"
+                />
+                {i === 0 && (
+                  /* Verified Check Badge Icon */
+                  <g transform={`translate(390, ${c.y + 18})`} stroke={c.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="10" cy="10" r="9" />
+                    <path d="M6.5 10L9 12.5L13.5 7.5" />
+                  </g>
+                )}
+                {i === 1 && (
+                  /* Link / Citation Icon */
+                  <g transform={`translate(390, ${c.y + 18})`} stroke={c.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 12a4 4 0 0 0 6 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5" />
+                    <path d="M12 8a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5" />
+                  </g>
+                )}
+                {i === 2 && (
+                  /* Zap / Action Icon */
+                  <g transform={`translate(390, ${c.y + 18})`} stroke={c.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="11 2 3 11 10 11 9 18 17 9 10 9 11 2" />
+                  </g>
+                )}
+                <rect x="420" y={c.y + 20} width={c.bars[0]} height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+                <rect x="420" y={c.y + 32} width={c.bars[1]} height="4.5" rx="2.25" fill={c.color} opacity="0.7" />
+              </g>
+            </g>
+          )
+        })}
+      </svg>
 
-        {/* Four Precision Corner Marks (Architectural Framing, Zero Text) */}
-        <div className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20" />
-        <div className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20" />
-      </div>
+      <style jsx>{`
+        .gpt-bloom { transform-origin: 272px 198px; animation: gptSpin 26s linear infinite; }
+        .gpt-stream { animation: gptDash 1.8s linear infinite; }
+        .gpt-float { animation: gptBob 4.6s ease-in-out infinite; }
+        .gpt-cursor { animation: gptBlink 1.5s ease-in-out infinite; }
+        @keyframes gptSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes gptDash { from { stroke-dashoffset: 27; } to { stroke-dashoffset: 0; } }
+        @keyframes gptBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+        @keyframes gptBlink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+      `}</style>
     </div>
   )
 }

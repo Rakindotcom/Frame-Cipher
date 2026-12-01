@@ -95,15 +95,6 @@ export default function Process() {
                     {step.desc}
                   </p>
                 </div>
-
-                <div className="mt-6 border-t border-white/10 pt-3">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 block">
-                    You Receive:
-                  </span>
-                  <span className="text-xs text-zinc-300 font-medium mt-1 block">
-                    {step.deliverable}
-                  </span>
-                </div>
               </div>
             )
           })}

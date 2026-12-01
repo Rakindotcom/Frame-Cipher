@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const officialFaqs = [
   {
@@ -67,85 +66,12 @@ const officialFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx)
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : officialFaqs
   return (
-    <section className="relative isolate bg-[#09090B] px-4 pt-20 pb-12 sm:px-6 md:px-8 md:pt-28 md:pb-16 text-white border-b border-white/[0.08]">
-      {/* Schema.org FAQPage JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: officialFaqs.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.answer,
-              },
-            })),
-          }).replaceAll('<', '\\u003c'),
-        }}
-      />
-      <div className="mx-auto max-w-4xl">
-        {/* Centered Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Direct Answers // Content &amp; Intent Clarity
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-tight">
-            Frequently Asked{' '}
-            <span className="italic text-frame-accent">Questions</span>
-          </h2>
-
-          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-            Common questions about on-page SEO, content, internal linking, timelines, and engagement models.
-          </p>
-        </div>
-
-        {/* Accordion list */}
-        <div className="space-y-3.5">
-          {officialFaqs.map((faq, idx) => {
-            const isOpen = openIndex === idx
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden transition-colors hover:border-white/[0.14]"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium uppercase tracking-tight text-white pr-4">
-                    {faq.question}
-                  </h3>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-300">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] p-5 sm:p-6 pt-4 text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked{' '} Questions"
+      subtitle="Common questions about on-page SEO, content, internal linking, timelines, and engagement models."
+      faqs={resolvedFaqs}
+    />
   )
 }

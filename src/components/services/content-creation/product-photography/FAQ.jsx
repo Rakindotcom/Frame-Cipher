@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
-import { resolveFaqs } from '../../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const fallbackFaqs = [
   {
@@ -67,124 +65,12 @@ const fallbackFaqs = [
   }
 ]
 
-const categories = ["All", "Capabilities", "Marketplaces", "Post-Production", "Production", "Pricing", "Logistics", "Timeline"]
-
 export default function FAQ({ service }) {
-  const faqs = resolveFaqs(service, fallbackFaqs)
-  const [activeCategory, setActiveCategory] = useState("All")
-  const [searchQuery, setSearchQuery] = useState("")
-
-  const filteredFaqs = faqs.filter((faq) => {
-    const matchesCategory = activeCategory === "All" || faq.category === activeCategory
-    const matchesSearch =
-      faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesCategory && matchesSearch
-  })
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-4xl">
-        
-        {/* SECTION HEADER */}
-        <SectionIntro
-          eyebrow="Direct Answers"
-          title="Frequently Asked Questions"
-          align="center"
-        >
-          Common questions about our commercial studio workflows, marketplace compliance, turnaround times, and sample logistics.
-        </SectionIntro>
-
-        {/* INTERACTIVE CONTROLS: SEARCH & CATEGORIES */}
-        <div className="mt-8 space-y-4">
-          <div className="relative">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search questions (e.g., Amazon, retouching, pricing, shipping)..."
-              className="w-full border border-white/[0.08] bg-[#09090B] px-4 py-3 text-xs md:text-sm font-mono placeholder:text-[#A1A1AA] focus:border-[#A855F7]/40 focus:outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-bold text-[#A1A1AA] hover:text-[#FAFAFA]"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`border-2 px-3 py-1 font-mono text-xs font-bold uppercase transition ${
-                  activeCategory === cat
-                    ? 'border-[#A855F7]/40 bg-frame-accent text-[#FAFAFA]'
-                    : 'border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-frame-fg hover:text-[#FAFAFA]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* ACCORDION FAQ LIST */}
-        <div className="mt-8 space-y-4">
-          {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq, index) => (
-              <details
-                key={index}
-                className="group border border-white/[0.08] bg-[#09090B] open:border-[#A855F7]/40 transition-colors"
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between p-6 font-heading text-base md:text-lg font-bold uppercase tracking-tight text-[#FAFAFA] marker:content-none text-left">
-                  <span className="flex items-start gap-3">
-                    <span className="font-mono text-xs text-[#A855F7] border border-[#A855F7]/30 px-1.5 py-0.5 shrink-0 hidden sm:inline-block mt-0.5">
-                      {faq.category}
-                    </span>
-                    <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white leading-snug">{faq.question}</h3>
-                  </span>
-                  <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center border border-white/[0.08] text-[#A855F7] transition-transform duration-200 group-open:rotate-45 mt-0.5">
-                    +
-                  </span>
-                </summary>
-                <div className="border-t border-white/[0.08] p-6 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {faq.answer}
-                </div>
-              </details>
-            ))
-          ) : (
-            <div className="border border-white/[0.08] bg-[#121214] p-8 text-center">
-              <p className="font-mono text-xs text-[#A1A1AA]">
-                No matching questions found for &ldquo;{searchQuery}&rdquo;.
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* CONTACT PROMPT */}
-        <div className="mt-12 border border-white/[0.08] bg-[#121214] p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left">
-            <h4 className="font-heading text-base font-bold tracking-tight text-[#FAFAFA]">
-              Have a Specific Product or Shoot Question?
-            </h4>
-            <p className="text-xs font-medium text-[#A1A1AA] mt-0.5">
-              Our studio directors will clarify logistics, lighting requirements, and platform guidelines.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <PosterButton href="/contact">
-              Ask Our Studio Team &rarr;
-            </PosterButton>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const faqs = [
   {
@@ -52,99 +50,11 @@ const faqs = [
 ]
 
 export default function FAQ({ service }) {
-  const [openIndex, setOpenIndex] = useState(null)
-
-  const localQuestions = new Set(faqs.map(f => f.question.trim().toLowerCase()))
-  const incoming = (service?.faqs && Array.isArray(service.faqs)) ? service.faqs : []
-  const faqList = incoming.length >= faqs.length ? incoming : [
-    ...faqs,
-    ...incoming.filter(f => !localQuestions.has((f.question || f.q || '').trim().toLowerCase()))
-  ]
-  if (!faqList?.length) return null
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : faqs
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Schema.org FAQPage JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": faqList.map((f) => ({
-                "@type": "Question",
-                "name": f.question || f.q,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": f.answer || f.a
-                }
-              }))
-            }).replaceAll('<', '\\u003c')
-          }}
-        />
-
-        {/* Centered Header Block (Center-Only FAQ Standard) */}
-        <div className="mx-auto max-w-3xl text-center space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
-            Common questions about our delivery process, technical standards, and engagement models.
-          </p>
-        </div>
-
-        {/* Centered Accordion Stack */}
-        <div className="mx-auto max-w-4xl space-y-4">
-          {faqList.map((faq, index) => {
-            const isOpen = openIndex === index
-            const q = faq.question || faq.q
-            const a = faq.answer || faq.a
-
-            return (
-              <div
-                key={index}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors duration-200 focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{q}</h3>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400">
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-purple-600" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 text-zinc-400" />
-                    )}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.08] px-6 py-5 text-sm sm:text-base leading-relaxed text-zinc-300 whitespace-pre-line">
-                    {a}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Centered Consultation Assistance */}
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/[0.08] bg-[#121214] p-6 text-center transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
-          <p className="text-sm font-normal text-zinc-300">
-            Have a question about custom plugins, multisite, or page builder choice?{' '}
-            <Link
-              href="/contact"
-              className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold transition-colors duration-200 hover:text-white ml-1"
-            >
-              Talk directly with our WordPress engineering team &rarr;
-            </Link>
-          </p>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

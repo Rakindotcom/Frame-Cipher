@@ -7,9 +7,6 @@ import {
   LineChart,
   TrendingUp,
   Check,
-  Download,
-  Star,
-  Activity,
 } from 'lucide-react'
 
 const timelineStages = [
@@ -126,27 +123,6 @@ export default function Timeline() {
                   </div>
                 ))}
               </div>
-
-              {/* Telemetry Footer */}
-              <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-                <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                    <Download className="h-3 w-3 text-zinc-400 shrink-0" />
-                    <span>SLA Model</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                    <Star className="h-3 w-3 text-zinc-400 shrink-0" />
-                    <span>Bi-Weekly</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                    <Activity className="h-3 w-3 text-purple-600 shrink-0" />
-                    <span>100% Active</span>
-                  </span>
-                </div>
-                <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                  &gt;_
-                </span>
-              </div>
             </div>
           </div>
 
@@ -198,27 +174,6 @@ export default function Timeline() {
                             <span className="leading-snug">{item}</span>
                           </div>
                         ))}
-                      </div>
-
-                      {/* Modality B Telemetry Footer (§20 Anti-Breakdown) */}
-                      <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2">
-                        <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                            <Download className="h-3 w-3 text-zinc-400 shrink-0" />
-                            <span>{stage.telemetry.speed}</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                            <Star className="h-3 w-3 text-zinc-400 shrink-0" />
-                            <span>{stage.telemetry.tag}</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                            <Activity className="h-3 w-3 text-purple-600 shrink-0" />
-                            <span>{stage.telemetry.score}</span>
-                          </span>
-                        </div>
-                        <span className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                          &gt;_
-                        </span>
                       </div>
                     </div>
                   </div>

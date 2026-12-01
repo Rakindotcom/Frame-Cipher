@@ -74,7 +74,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Cards Grid (Modality B Nuxt Module Cards) */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {packages.map((pkg, idx) => (
             <div
               key={idx}
@@ -90,7 +90,7 @@ export default function Pricing() {
                     Tier 0{idx + 1}
                   </span>
                   {pkg.popular && (
-                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-xs whitespace-nowrap shrink-0">
                       Most Popular
                     </span>
                   )}

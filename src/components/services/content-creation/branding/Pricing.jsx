@@ -1,12 +1,6 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
 
 const defaultPackages = [
   {
@@ -60,154 +54,13 @@ const defaultPackages = [
   }
 ]
 
-const includedAcrossScopes = [
-  'Collaborative brand discovery & strategic alignment session',
-  'Competitive landscape & category conventions review',
-  'Tailored visual identity development & color calibration',
-  'Brand voice, tone & key messaging documentation',
-  'Actionable Brand Guidelines manual with usage rules',
-  'Production-ready vector and web asset preparation',
-  'Structured revision rounds at defined project milestones',
-  'Organized, cloud-accessible final asset library handover'
-]
-
 export default function Pricing({ service }) {
-  const packages = service?.pricing?.packages?.length ? service.pricing.packages : defaultPackages
-
+  const resolvedPackages = service?.pricing?.packages?.length ? service.pricing.packages : defaultPackages
   return (
-    <section id="pricing" className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-20">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Commercial Investment"
-          title="Branding Service Pricing in Bangladesh"
-        >
-          Branding investment varies based on whether your business requires a visual system built around an existing logo or an end-to-end strategic rebrand.
-        </SectionIntro>
-
-        {/* 3 PRICING TIERS */}
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {packages.map((pkg, index) => {
-            const isHighlighted = pkg.popular || index === 1
-            return (
-              <div
-                key={index}
-                className={`border-2 p-6 md:p-8 flex flex-col justify-between ${
-                  isHighlighted
-                    ? 'border-[#A855F7]/40 bg-[#A855F7]/[0.05]'
-                    : 'border-white/[0.08] bg-[#09090B]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3 min-h-[22px]">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                      Package 0{index + 1}
-                    </span>
-                    {isHighlighted && (
-                      <span className="border border-[#A855F7]/40 bg-frame-accent px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#FAFAFA]">
-                        Recommended
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                    {pkg.name}
-                  </h3>
-                  <div className="mt-6 border-y border-white/[0.08]/60 py-4">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                      Starting Investment
-                    </span>
-                    <div className="mt-1 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                      {pkg.price}
-                    </div>
-                  </div>
-                  {pkg.suitableFor && (
-                    <p className="mt-3 text-xs font-semibold text-[#A1A1AA] leading-relaxed">
-                      {pkg.suitableFor}
-                    </p>
-                  )}
-                  {pkg.features?.length > 0 && (
-                    <ul className="mt-6 space-y-2.5 text-xs font-medium text-zinc-200">
-                      {pkg.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2">
-                          <CheckIcon />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="mt-8">
-                  <PosterButton
-                    href="/contact"
-                    variant={isHighlighted ? 'accent' : 'outline'}
-                    className="w-full text-center"
-                  >
-                    Select {pkg.name.split('/')[0].trim()}
-                  </PosterButton>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* INCLUDED IN RELEVANT SCOPE */}
-        <div className="mt-12 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <div className="border-b border-white/[0.06] pb-3">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Core Assurance
-            </span>
-            <h4 className="mt-1 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-              Included in the Relevant Project Scope
-            </h4>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {includedAcrossScopes.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 border border-white/[0.08] bg-[#09090B] p-3.5">
-                <CheckIcon />
-                <span className="text-xs font-medium text-[#FAFAFA] leading-snug">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* GEOGRAPHIC MARKETS: BANGLADESH & INTERNATIONAL */}
-        <div className="mt-16 border-t border-white/[0.08] pt-16">
-          <div className="max-w-3xl">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Global Standards / Cultural Context
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Branding Services in Bangladesh & International Markets
-            </h3>
-          </div>
-
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8">
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Domestic Ecosystem
-              </span>
-              <h4 className="mt-2 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Branding in Bangladesh
-              </h4>
-              <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                We support startups, SMEs, ecommerce platforms, product lines, lifestyle brands, and established enterprises across Dhaka and Bangladesh. For domestic operations, our brand systems specifically account for bilingual Bangla-English copywriting voice, custom Bangla typography pairings, and local consumer trust signals.
-              </p>
-            </div>
-
-            <div className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8">
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Global Operations
-              </span>
-              <h4 className="mt-2 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Branding for International Businesses
-              </h4>
-              <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                We work remotely with businesses in the US, UK, Australia, Canada, and UAE. Brand strategy and visual direction are adapted to international market expectations, digital accessibility standards, and category conventions rather than applying one region’s conventions everywhere.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <UnifiedPricingSection
+      title="Branding Service Pricing in Bangladesh"
+      description="Branding investment varies based on whether your business requires a visual system built around an existing logo or an end-to-end strategic rebrand."
+      packages={resolvedPackages}
+    />
   )
 }

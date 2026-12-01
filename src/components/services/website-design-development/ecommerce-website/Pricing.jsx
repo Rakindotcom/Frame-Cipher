@@ -163,7 +163,7 @@ export default function Pricing() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  <h3 className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl tabular-nums whitespace-nowrap">
                     {pkg.name}
                   </h3>
                   {pkg.featured && (
@@ -219,7 +219,7 @@ export default function Pricing() {
         {/* Comparison Matrix Table */}
         <div className="mb-16">
           <div className="mb-6">
-            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
               Package Feature Comparison
             </h3>
             <p className="text-sm text-zinc-400 mt-1">
@@ -262,7 +262,7 @@ export default function Pricing() {
         {/* Timeline & Scope Breakdown */}
         <div className="mb-16">
           <div className="mb-6">
-            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white tabular-nums whitespace-nowrap">
               Estimated Delivery Timelines
             </h3>
             <p className="text-sm text-zinc-400 mt-1">
@@ -294,7 +294,7 @@ export default function Pricing() {
 
         {/* Ownership & Handover Standard Card */}
         <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10">
-          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white mb-2">
+          <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white mb-2 tabular-nums whitespace-nowrap">
             What You Own After Delivery
           </h3>
           <p className="text-sm text-zinc-400 mb-6 max-w-3xl leading-relaxed">

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Compass, TrendingUp, Sparkles, Video, Code2, Download, Star, Activity } from 'lucide-react'
+import { Compass, TrendingUp, Sparkles, Video, Code2 } from 'lucide-react'
 import { servicePillars } from '../../data/agency'
 
 const pillarLinks = {
@@ -16,14 +16,6 @@ const pillarIcons = {
   Creative: Sparkles,
   Media: Video,
   Technology: Code2,
-}
-
-const pillarTelemetry = {
-  Strategy: { speed: 'GTM', tag: 'Audit', score: '100' },
-  Marketing: { speed: 'Scale', tag: 'Paid/SEO', score: '99' },
-  Creative: { speed: 'Vector', tag: 'Identity', score: '100' },
-  Media: { speed: '4K/Pro', tag: 'Studio', score: '98' },
-  Technology: { speed: 'Next.js', tag: 'Fullstack', score: '100' },
 }
 
 export default function HomePillars() {
@@ -46,7 +38,6 @@ export default function HomePillars() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {servicePillars.map((pillar, index) => {
             const IconComponent = pillarIcons[pillar.title] || Sparkles
-            const stats = pillarTelemetry[pillar.title] || { speed: 'System', tag: 'Core', score: '100' }
             const href = pillarLinks[pillar.title] || '/services'
 
             return (
@@ -81,32 +72,6 @@ export default function HomePillars() {
                   <p className="mt-2 text-sm font-normal leading-relaxed text-white transition-colors duration-200 group-hover:text-default">
                     {pillar.description}
                   </p>
-                </div>
-
-                {/* Nuxt Module Card Telemetry Footer */}
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1" title="Execution Speed">
-                      <Download className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{stats.speed}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Capability Focus">
-                      <Star className="h-3.5 w-3.5 text-zinc-400" />
-                      <span>{stats.tag}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1" title="Integration Readiness">
-                      <Activity className="h-3.5 w-3.5 text-purple-600" />
-                      <span>{stats.score}</span>
-                    </span>
-                  </div>
-
-                  {/* Terminal CLI prompt pill */}
-                  <span
-                    className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors"
-                    aria-hidden="true"
-                  >
-                    &gt;_
-                  </span>
                 </div>
               </article>
             )

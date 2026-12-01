@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import PosterButton from '../home/PosterButton'
 import AnimatedCounter from '../home/AnimatedCounter'
-import { ChevronRight, Terminal, Check, ArrowRight } from 'lucide-react'
+import { ChevronRight, Check, ArrowRight } from 'lucide-react'
 
 const inlineLink =
   'text-white underline underline-offset-4 decoration-white/30 hover:decoration-purple-500 hover:text-purple-400 transition-colors font-medium'
@@ -84,18 +84,6 @@ export default function ProjectsHero() {
                 <PosterButton href="#portfolio-controls" variant="outline">
                   Filter Archive Work
                 </PosterButton>
-              </div>
-
-              {/* Quick CLI Command Box */}
-              <div className="pt-6 flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs text-zinc-300">
-                  <Terminal className="h-3.5 w-3.5 text-purple-600" />
-                  <span className="text-zinc-500">$</span>
-                  <span>npx frame-cipher projects --all</span>
-                </div>
-                <span className="font-mono text-xs text-zinc-500">
-                  Web Architecture · Cinema Video · Brand Systems · Copy
-                </span>
               </div>
             </div>
 

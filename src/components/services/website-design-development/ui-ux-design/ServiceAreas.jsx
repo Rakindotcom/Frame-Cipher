@@ -35,7 +35,7 @@ export default function ServiceAreas() {
         {/* 2 Regional Cards */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {/* Global Projects */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors hover:border-white/[0.14]">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors hover:border-white/[0.14]">
             <h3 className="mt-3 font-heading text-xl md:text-2xl font-medium text-white">
               Global Projects
             </h3>
@@ -55,7 +55,7 @@ export default function ServiceAreas() {
           </div>
 
           {/* Bangladesh Businesses */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors hover:border-white/[0.14]">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-10 transition-colors hover:border-white/[0.14]">
             <h3 className="mt-3 font-heading text-xl md:text-2xl font-medium text-white">
               Bangladesh Businesses
             </h3>

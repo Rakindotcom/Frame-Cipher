@@ -56,7 +56,7 @@ export default function ServiceAreas() {
                 We help businesses across Bangladesh, including Dhaka and other major cities, improve organic visibility through local SEO, keyword research, technical SEO, content optimization, Google Business Profile optimization, and competitor analysis. We support businesses targeting local areas, multiple cities, or customers nationwide.
               </p>
               <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3 whitespace-nowrap shrink-0">
                   Key Coverage Nodes
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -88,7 +88,7 @@ export default function ServiceAreas() {
                 We help businesses target international markets, including the US, UK, Australia, Canada, and UAE. Our approach includes market-specific keyword research, localized content, technical SEO, international site architecture, and competitor analysis based on each target market.
               </p>
               <div className="mt-6 border-t border-white/[0.06] pt-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3 whitespace-nowrap shrink-0">
                   Operating Timezones &amp; Markets
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, Mic, Video, Camera, Sparkles, Terminal } from 'lucide-react'
+import { ChevronRight, Mic, Video, Camera, Sparkles } from 'lucide-react'
 import PosterButton from '../home/PosterButton'
 import StudioHeroVisual from './StudioHeroVisual'
 import { TypeMarquee } from '../Kinetic'
@@ -66,18 +66,6 @@ export default function StudioHero() {
               <PosterButton href="#pricing" variant="outline" className="h-[52px]">
                 See Packages and Prices
               </PosterButton>
-            </div>
-
-            {/* Quick Command Box */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0D0D0F] px-3.5 py-1.5 font-mono text-xs text-zinc-300">
-                <Terminal className="h-3.5 w-3.5 text-purple-600" />
-                <span className="text-zinc-500">$</span>
-                <span>npx frame-cipher studio --inspect</span>
-              </div>
-              <span className="font-mono text-xs text-zinc-400">
-                Itemised quote in 48 hours
-              </span>
             </div>
           </div>
 

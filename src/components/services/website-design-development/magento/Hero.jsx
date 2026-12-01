@@ -109,16 +109,6 @@ export default function Hero() {
                   View Pricing &amp; Plans
                 </PosterButton>
               </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
-                <span className="h-1 w-1 rounded-full bg-purple-600" />
-                <span>Magento 2 &amp; Adobe Commerce</span>
-                <span className="text-zinc-700">|</span>
-                <span>Hyvä Theme Architecture</span>
-                <span className="text-zinc-700">|</span>
-                <span>100K+ SKU Scaling</span>
-              </div>
             </div>
 
             {/* Right Column: 3D Ambient Visual */}

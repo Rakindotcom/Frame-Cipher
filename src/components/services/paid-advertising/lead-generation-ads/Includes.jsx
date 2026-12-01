@@ -11,13 +11,14 @@ import {
   Sliders,
   BarChart3,
   Check,
-  ChevronRight,
 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const services = [
   {
     id: 'strategy',
     icon: Compass,
+    shortName: 'Platform Strategy',
     name: 'Platform & Campaign Strategy',
     subtitle: 'Buyer Intent & Channel Architecture',
     desc: 'We start with your buyer personas, deal size, sales cycle, and margins before selecting channels. We align Google, Meta, and LinkedIn into a coherent acquisition funnel rather than running disjointed campaigns.',
@@ -36,6 +37,7 @@ const services = [
   {
     id: 'destination',
     icon: Layout,
+    shortName: 'Lead Destinations',
     name: 'Lead Destination & Form Strategy',
     subtitle: 'Friction-Calibrated Conversion Paths',
     desc: 'Choosing the right capture point determines both submission volume and lead readiness. We deploy website landing pages, native in-app forms, click-to-WhatsApp funnels, and calendar booking flows.',
@@ -54,6 +56,7 @@ const services = [
   {
     id: 'form-qualification',
     icon: Filter,
+    shortName: 'Qualification',
     name: 'Form & Qualification Design',
     subtitle: 'Filtering Noise Before It Hits Sales',
     desc: 'Balancing form completion rates with lead qualification. We engineer strategic drop-downs, budget selectors, and custom questions that filter out low-intent contacts without tanking conversion rates.',
@@ -72,6 +75,7 @@ const services = [
   {
     id: 'offer-creative',
     icon: Sparkles,
+    shortName: 'Offer & Creative',
     name: 'Offer & Creative Strategy',
     subtitle: 'High-Utility Value Propositions',
     desc: 'The offer dictates who responds. We design and test consultation offers, quote calculators, live product demos, and executive audits that attract qualified decision-makers rather than freebie seekers.',
@@ -90,6 +94,7 @@ const services = [
   {
     id: 'crm-routing',
     icon: Database,
+    shortName: 'CRM Routing',
     name: 'CRM Integration & Instant Routing',
     subtitle: 'Sub-Minute Lead Delivery to Sales Reps',
     desc: 'A lead loses 80% of its value if left sitting in an inbox. We configure real-time webhooks, direct API syncs, and automated routing into your CRM within seconds of form submission.',
@@ -108,6 +113,7 @@ const services = [
   {
     id: 'offline-feedback',
     icon: TrendingUp,
+    shortName: 'Offline Feedback',
     name: 'Offline Conversion & CRM Feedback',
     subtitle: 'Feeding Sales Reality Back to Ad Algorithms',
     desc: 'Connecting downstream sales milestones back into Google Ads (Enhanced Conversions for Leads / Data Manager) and Meta CAPI so smart bidding optimizes for revenue, not just form fills.',
@@ -126,6 +132,7 @@ const services = [
   {
     id: 'testing',
     icon: Sliders,
+    shortName: 'Campaign Testing',
     name: 'Creative & Campaign Testing',
     subtitle: 'Continuous Pipeline Iteration',
     desc: 'We execute systematic testing across ad headlines, audience segments, qualification questions, landing page layouts, and lead hooks to systematically lower your Cost Per Qualified Lead (CPQL).',
@@ -144,6 +151,7 @@ const services = [
   {
     id: 'reporting',
     icon: BarChart3,
+    shortName: 'Sales Reporting',
     name: 'Sales-Aligned Reporting & Analytics',
     subtitle: 'Full-Funnel Pipeline Visibility',
     desc: 'Transparent executive reporting that connects ad spend directly to Cost Per Qualified Lead (CPQL), sales pipeline generated, customer acquisition cost (CAC), and closed revenue.',
@@ -163,13 +171,15 @@ const services = [
 
 export default function Includes() {
   const [activeTab, setActiveTab] = useState(services[0].id)
-  const currentService = services.find((s) => s.id === activeTab) || services[0]
+  const activeIndex = services.findIndex((s) => s.id === activeTab)
+  const currentService = services[activeIndex] || services[0]
+  const ActiveIcon = currentService.icon
 
   return (
     <section id="services" className="scroll-mt-20 relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-10 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Lead Generation Ads Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -177,152 +187,107 @@ export default function Includes() {
           </p>
         </div>
 
-        {/* Desktop Y-Axis Interactive Tabs Layout */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-8">
-          {/* Left Vertical Tab Navigation (4 cols) */}
-          <div className="lg:col-span-4 space-y-2">
-            {services.map((item) => {
-              const Icon = item.icon
-              const isActive = activeTab === item.id
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-colors duration-200 ${isActive
-                    ? 'border-purple-600/40 bg-[#18181B] text-white shadow-sm'
-                    : 'border-white/[0.06] bg-[#121214] text-zinc-400 hover:border-white/[0.12] hover:bg-[#151518] hover:text-zinc-200'
-                    }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`h-9 w-9 rounded-xl flex items-center justify-center border transition-colors ${isActive
-                        ? 'border-purple-500/40 bg-purple-500/10 text-purple-400'
-                        : 'border-white/[0.08] bg-white/[0.02] text-zinc-400'
-                        }`}
-                    >
-                      <Icon className="h-4.5 w-4.5" />
-                    </div>
-                    <div>
-                      <p className="font-heading text-sm font-medium leading-snug">
-                        {item.name}
-                      </p>
-                      <p className="text-[11px] text-zinc-400 font-mono">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform ${isActive ? 'text-purple-400 translate-x-0.5' : 'text-zinc-600'
-                      }`}
-                  />
-                </button>
-              )
-            })}
-          </div>
+        {/* Single-Row Segmented Pill Tabs */}
+        <div
+          role="tablist"
+          aria-label="Lead generation ads services"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {services.map((service, idx) => {
+            const Icon = service.icon
+            const isActive = service.id === activeTab
+            return (
+              <button
+                key={service.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(service.id)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                  isActive
+                    ? 'border-purple-600/60 bg-[#18181B] text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                }`}
+              >
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{service.shortName}</span>
+              </button>
+            )
+          })}
+        </div>
 
-          {/* Right Active Content Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 lg:p-10">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-xl border border-purple-500/40 bg-purple-500/10 flex items-center justify-center text-purple-400">
-                <currentService.icon className="h-5 w-5" />
-              </div>
+        {/* Peer 2-Column Modality B Stage */}
+        <div
+          role="tabpanel"
+          className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+        >
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Service Overview */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
-                <h3 className="font-heading text-2xl font-medium text-white">
+                <div className="mb-5 flex items-center justify-between">
+                  <ActiveIcon
+                    className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-2xl sm:text-3xl font-medium leading-tight text-white">
                   {currentService.name}
                 </h3>
+                <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                  {currentService.subtitle}
+                </p>
+                <p className="mt-4 text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+                  {currentService.desc}
+                </p>
+
+                {currentService.technicalNote && (
+                  <p className="mt-5 border-l-2 border-purple-600/60 pl-4 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {currentService.technicalNote}
+                  </p>
+                )}
+              </div>
+
+              <div className="pt-2">
+                <PosterButton href="/contact" variant="outline" className="whitespace-nowrap">
+                  Discuss {currentService.shortName} &rarr;
+                </PosterButton>
               </div>
             </div>
 
-            <p className="text-base text-zinc-300 font-normal leading-relaxed mb-8">
-              {currentService.desc}
-            </p>
-
-            <div className="mb-8">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
+            {/* Right Column: Deliverables Checklist */}
+            <div className="lg:col-span-7 border-t border-white/[0.08] pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
                 What We Do &amp; Deliver:
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                 {currentService.deliverables.map((del) => (
-                  <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <Check className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
-                    <span>{del}</span>
+                  <div key={del} className="flex items-start gap-2.5">
+                    <Check
+                      className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                      {del}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
-
-            {currentService.technicalNote && (
-              <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.04] p-4 text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-semibold block mb-1">
-                  Strategy Rule:
-                </span>
-                {currentService.technicalNote}
-              </div>
-            )}
           </div>
-        </div>
-
-        {/* Mobile Accordion View */}
-        <div className="lg:hidden space-y-3">
-          {services.map((item) => {
-            const Icon = item.icon
-            const isOpen = activeTab === item.id
-            return (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveTab(isOpen ? '' : item.id)}
-                  className="w-full flex items-center justify-between p-5 text-left"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-purple-400">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="font-heading text-base font-medium text-white">
-                        {item.name}
-                      </p>
-                      <p className="text-[11px] text-zinc-400 font-mono">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 text-zinc-400 transition-transform ${isOpen ? 'rotate-90 text-purple-400' : ''
-                      }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-white/[0.06] p-5 pt-3 space-y-4">
-                    <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-                      {item.desc}
-                    </p>
-                    <div className="space-y-2">
-                      <p className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                        Deliverables:
-                      </p>
-                      {item.deliverables.map((del) => (
-                        <div key={del} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400 mt-0.5" strokeWidth={2.5} />
-                          <span>{del}</span>
-                        </div>
-                      ))}
-                    </div>
-                    {item.technicalNote && (
-                      <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.04] p-3 text-xs text-zinc-300">
-                        {item.technicalNote}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )
-          })}
         </div>
       </div>
     </section>

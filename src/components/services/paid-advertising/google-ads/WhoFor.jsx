@@ -1,8 +1,8 @@
 'use client'
 
 import React from 'react'
-import { Briefcase, ShoppingCart, MapPin, Building2, Globe2, ArrowRight, Check } from 'lucide-react'
-import Link from 'next/link'
+import { Briefcase, ShoppingCart, MapPin, Building2, Globe2, Sparkles } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const audiences = [
   {
@@ -64,11 +64,11 @@ const audiences = [
 
 export default function WhoFor() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         {/* Eyebrow & Headline */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Who Google Ads Management Is Built For.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -83,23 +83,23 @@ export default function WhoFor() {
             return (
               <div
                 key={item.num}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Category {item.num}
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                      {item.num}
                     </span>
-                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                   </div>
 
                   <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
-
-                  <div className="inline-block rounded-md border border-white/[0.06] bg-[#09090B] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-                    Primary Metric: <span className="text-purple-600">{item.focus}</span>
-                  </div>
 
                   <div className="space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.body.map((p, pIdx) => (
@@ -107,47 +107,37 @@ export default function WhoFor() {
                     ))}
                   </div>
                 </div>
-
-                {/* Telemetry Token Anti-Breakdown Guardrail */}
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2 overflow-hidden">
-                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden">
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      <Check className="h-3.5 w-3.5 text-purple-600" /> High-Intent
-                    </span>
-                    <span className="text-zinc-600">/</span>
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      Optimized
-                    </span>
-                  </div>
-                  <div className="flex h-6 px-2 items-center justify-center rounded border border-white/[0.1] bg-white/[0.04] text-[11px] font-mono text-zinc-400 shrink-0 group-hover:border-purple-600/50 group-hover:bg-purple-600/10 group-hover:text-purple-600 transition-colors">
-                    &gt;_
-                  </div>
-                </div>
               </div>
             )
           })}
 
-          {/* Strategic Consultation Callout Box */}
-          <div className="group flex flex-col justify-between rounded-2xl border border-dashed border-white/[0.12] bg-purple-500/[0.03] p-6 sm:p-7">
+          {/* Strategic Consultation Card */}
+          <div className="group flex flex-col justify-between rounded-2xl border border-purple-600/40 bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-purple-600/70 hover:bg-[#18181B]">
             <div className="space-y-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-purple-600 font-semibold block">
-                Custom Architecture
-              </span>
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                <Sparkles
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                  06
+                </span>
+              </div>
               <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                 Have a unique commercial model?
               </h3>
+              <p className="font-mono text-xs text-zinc-400">
+                Custom Architecture
+              </p>
               <p className="text-sm font-normal leading-relaxed text-zinc-300">
                 Whether you operate a SaaS platform, a dual B2B/B2C marketplace, or an offline consultancy, we build custom campaign architectures matched to your actual sales cycle.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-white/[0.08]">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600 hover:text-white transition-colors"
-              >
-                <span>Discuss Your Economics</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <PosterButton href="/contact" variant="primary" className="w-full justify-center whitespace-nowrap">
+                Discuss Your Economics &rarr;
+              </PosterButton>
             </div>
           </div>
         </div>

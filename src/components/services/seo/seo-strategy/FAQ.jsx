@@ -1,9 +1,6 @@
 'use client'
 
-import React from 'react'
-import { ChevronDown } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
-import { resolveFaqs } from '../../../../lib/seo/faq'
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const strategyFaqs = [
   {
@@ -69,78 +66,12 @@ const strategyFaqs = [
 ]
 
 export default function FAQ({ service }) {
-  const faqs = resolveFaqs(service, strategyFaqs)
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  }
-
+  const resolvedFaqs = service?.faqs?.length ? service.faqs : strategyFaqs
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
-      {/* Schema.org FAQPage JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replaceAll('<', '\\u003c') }}
-      />
-
-      <div className="mx-auto max-w-4xl">
-        {/* Canonical Center-Aligned Header Block */}
-        <div className="text-center space-y-4">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white">
-            Frequently Asked Questions.
-          </h2>
-
-          <p className="mx-auto max-w-2xl text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
-            Clear, transparent answers about standalone strategy roadmaps, fractional leadership, internal team enablement, implementation timelines, and regional market coverage.
-          </p>
-        </div>
-
-        {/* Center-Aligned Accordion List */}
-        <div className="mt-12 sm:mt-16 space-y-4">
-          {faqs.map((faq, index) => (
-            <details
-              key={index}
-              className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] open:border-purple-500/40 open:bg-[#151518]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between p-6 sm:p-7 font-heading text-lg sm:text-xl font-medium tracking-tight text-white marker:content-none">
-                <h3 className="font-heading text-base sm:text-lg font-medium tracking-tight text-white pr-4">{faq.question}</h3>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-transform duration-200 group-open:rotate-180 group-open:text-purple-600 group-open:border-purple-500/30">
-                  <ChevronDown className="h-4 w-4" />
-                </span>
-              </summary>
-              <div className="border-t border-white/[0.06] p-6 sm:p-7 text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-
-        {/* Bottom Contact Helper Banner */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 md:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent">
-          <div>
-            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">
-              Still deciding what your team needs?
-            </h3>
-            <p className="mt-1.5 text-sm font-normal text-zinc-400">
-              Tell us about your internal capacity and goals, and we will recommend the engagement model that genuinely fits.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <PosterButton href="/contact">
-              Talk to Our SEO Team &rarr;
-            </PosterButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions."
+      subtitle="Clear, transparent answers about standalone strategy roadmaps, fractional leadership, internal team enablement, implementation timelines, and regional market coverage."
+      faqs={resolvedFaqs}
+    />
   )
 }

@@ -11,13 +11,14 @@ import {
   Activity,
   ArrowRightLeft,
   Check,
-  ChevronRight,
 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const services = [
   {
     id: 'strategy',
     icon: Settings,
+    shortName: 'Strategy & Setup',
     name: 'Campaign Strategy & Setup',
     subtitle: 'Account Architecture & Planning',
     desc: 'Effective Microsoft Ads management starts with understanding the business, market, offer, conversion path, and available search demand rather than blindly importing a Google Ads setup.',
@@ -35,6 +36,7 @@ const services = [
   {
     id: 'search',
     icon: Search,
+    shortName: 'Search Ads',
     name: 'Search Ads Management',
     subtitle: 'Bing & Syndicated Network Reach',
     desc: 'Search is the commercial core of Microsoft Ads. We engineer Search campaigns around high-intent queries, responsive text variations, and aggressive negative keyword filtering.',
@@ -52,6 +54,7 @@ const services = [
   {
     id: 'shopping',
     icon: ShoppingBag,
+    shortName: 'Shopping Ads',
     name: 'Shopping & Ecommerce Ads',
     subtitle: 'Microsoft Merchant Center Integration',
     desc: 'Microsoft Shopping connects product catalogs with visual product listing ads across Bing search results, Edge browser shopping hubs, and retail placements.',
@@ -69,6 +72,7 @@ const services = [
   {
     id: 'linkedin',
     icon: Briefcase,
+    shortName: 'LinkedIn Targeting',
     name: 'LinkedIn Profile Targeting',
     subtitle: 'Native B2B Professional Signals',
     desc: 'Exclusively available through Microsoft Advertising, LinkedIn Profile Targeting overlays professional attributes—company, industry, job function, and seniority—directly onto search queries.',
@@ -86,6 +90,7 @@ const services = [
   {
     id: 'audience',
     icon: Users,
+    shortName: 'Audience & Remarketing',
     name: 'Audience Ads & Remarketing',
     subtitle: 'MSN, Edge & Outlook Inventory',
     desc: 'Audience campaigns extend reach beyond active search into native display placements across MSN, Microsoft Edge, Outlook, and syndicated partner media.',
@@ -103,6 +108,7 @@ const services = [
   {
     id: 'automation',
     icon: Sparkles,
+    shortName: 'PMax & AI Max',
     name: 'Performance Max & AI Max',
     subtitle: 'Machine-Learned Search Expansion',
     desc: 'Microsoft Performance Max and AI Max for Search bring automated machine learning into standard campaigns—expanding query reach while respecting strict business thresholds.',
@@ -120,6 +126,7 @@ const services = [
   {
     id: 'tracking',
     icon: Activity,
+    shortName: 'UET & Tracking',
     name: 'Conversion Tracking & UET',
     subtitle: 'Accurate Revenue & Lead Attribution',
     desc: 'Universal Event Tracking (UET) is the measurement backbone of Microsoft Advertising. We ensure events, purchases, and leads are accurately captured and attributed.',
@@ -137,6 +144,7 @@ const services = [
   {
     id: 'migration',
     icon: ArrowRightLeft,
+    shortName: 'Google Ads Migration',
     name: 'Google Ads Migration',
     subtitle: 'Deliberate Platform Adaptation',
     desc: 'Microsoft provides an official Google Ads import workflow, but an unmonitored import creates severe budget waste. We review, clean, and adapt imported campaigns for Microsoft.',
@@ -155,14 +163,16 @@ const services = [
 
 export default function Includes() {
   const [activeTab, setActiveTab] = useState(services[0].id)
-  const currentService = services.find((s) => s.id === activeTab) || services[0]
+  const activeIndex = services.findIndex((s) => s.id === activeTab)
+  const currentService = services[activeIndex] || services[0]
+  const ActiveIcon = currentService.icon
 
   return (
     <section id="services" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28 text-white">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="mb-14 max-w-3xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+        <div className="mb-10 max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Microsoft Ads Management Services.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
@@ -170,81 +180,93 @@ export default function Includes() {
           </p>
         </div>
 
-        {/* Interactive Vertical Y-Axis Tabs Layout */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* Left Column: Interactive Vertical Y-Axis Tab Buttons (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col space-y-2">
-            {services.map((service) => {
-              const Icon = service.icon
-              const isActive = service.id === activeTab
-              return (
-                <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => setActiveTab(service.id)}
-                  className={`group flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-colors duration-200 ${isActive
+        {/* Single-Row Segmented Pill Tabs */}
+        <div
+          role="tablist"
+          aria-label="Microsoft Ads management services"
+          className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+        >
+          {services.map((service, idx) => {
+            const Icon = service.icon
+            const isActive = service.id === activeTab
+            return (
+              <button
+                key={service.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(service.id)}
+                className={`inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full border px-3.5 xl:px-4 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${isActive
                     ? 'border-purple-600/60 bg-[#18181B] text-white'
-                    : 'border-white/[0.06] bg-[#121214] hover:border-white/[0.14] hover:bg-[#18181B]/70 text-zinc-400'
-                    }`}
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-mono transition-colors ${isActive
-                        ? 'border-purple-600/40 bg-purple-600/10 text-purple-600'
-                        : 'border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:text-white'
-                        }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className={`font-heading text-sm font-medium uppercase tracking-wide truncate ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                          }`}
-                      >
-                        {service.name}
-                      </p>
-                      <p className="font-mono text-[10px] uppercase text-zinc-400 truncate">
-                        {service.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isActive
-                      ? 'translate-x-1 text-purple-600'
-                      : 'text-zinc-600 group-hover:translate-x-0.5 group-hover:text-zinc-400'
-                      }`}
-                  />
-                </button>
-              )
-            })}
-          </div>
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:bg-[#18181B] hover:text-white'
+                  }`}
+              >
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-purple-600' : 'text-zinc-500'}`}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{service.shortName}</span>
+              </button>
+            )
+          })}
+        </div>
 
-          {/* Right Column: Active Tab Detailed Deliverables Panel (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 transition-colors duration-300">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-purple-600/30 bg-purple-600/10 text-purple-600">
-                {React.createElement(currentService.icon, { className: 'h-5 w-5' })}
-              </div>
+        {/* Peer 2-Column Modality B Stage */}
+        <div
+          role="tabpanel"
+          className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:p-10 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+        >
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Service Overview */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
+                <div className="mb-5 flex items-center justify-between">
+                  <ActiveIcon
+                    className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums whitespace-nowrap">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-2xl sm:text-3xl font-medium leading-tight text-white">
                   {currentService.name}
                 </h3>
+                <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                  {currentService.subtitle}
+                </p>
+                <p className="mt-4 text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+                  {currentService.desc}
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <PosterButton href="/contact" variant="outline" className="whitespace-nowrap">
+                  Discuss {currentService.shortName} &rarr;
+                </PosterButton>
               </div>
             </div>
 
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed mb-6">
-              {currentService.desc}
-            </p>
-
-            <div className="border-t border-white/[0.08] pt-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-4">
+            {/* Right Column: Deliverables Checklist */}
+            <div className="lg:col-span-7 border-t border-white/[0.08] pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
                 What We Deliver:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                 {currentService.deliverables.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
-                    <span className="text-xs sm:text-sm text-zinc-300 leading-snug">
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       {item}
                     </span>
                   </div>

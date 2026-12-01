@@ -165,7 +165,7 @@ export default function Pricing() {
         </div>
 
         {/* High-Level Comparison Table */}
-        <div className="mt-16 overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214]">
+        <div className="mt-16 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
           <div className="border-b border-white/[0.08] px-6 py-4 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
               Project Scope &amp; Starting Cost Matrix
@@ -226,7 +226,7 @@ export default function Pricing() {
         </div>
 
         {/* 4 Package Tiers Grid with Symmetrical 52px Buttons */}
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 pt-4">
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 pt-4">
           {pricingTiers.map((tier, idx) => (
             <div
               key={idx}
@@ -290,7 +290,7 @@ export default function Pricing() {
         </div>
 
         {/* TIMELINE SECTION */}
-        <div className="mt-24 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
+        <div className="mt-24 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
           <div className="max-w-3xl space-y-3">
             <h3 className="font-heading text-2xl sm:text-4xl font-medium tracking-tight text-white">
               Android App Development Timeline
@@ -300,7 +300,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-y-0 sm:divide-x sm:divide-white/[0.08] lg:grid-cols-4 border border-white/[0.08] rounded-xl overflow-hidden bg-black/40">
+          <div className="mt-8 grid grid-cols-1 divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-y-0 sm:divide-x sm:divide-white/[0.08] xl:grid-cols-4 border border-white/[0.08] rounded-xl overflow-hidden bg-black/40">
             {comparisonRows.map((item, idx) => (
               <div key={idx} className="p-6 space-y-2">
                 <span className="font-mono text-[10px] uppercase text-zinc-500">
@@ -332,7 +332,7 @@ export default function Pricing() {
             {approvalCheckpoints.map((cp, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.14]"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 transition-colors duration-200 hover:border-white/[0.14]"
               >
                 <span className="font-mono text-xs uppercase tracking-widest text-purple-600">
                   0{idx + 1}
@@ -349,7 +349,7 @@ export default function Pricing() {
         </div>
 
         {/* POST-LAUNCH ANDROID SUPPORT */}
-        <div className="mt-24 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
+        <div className="mt-24 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-12">
           <div className="max-w-3xl space-y-3">
             <h3 className="font-heading text-2xl sm:text-4xl font-medium tracking-tight text-white">
               Post-Launch Android Support

@@ -1,4 +1,6 @@
-import { SectionIntro } from '../../Kinetic'
+'use client'
+
+import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
 const faqs = [
   {
@@ -44,45 +46,11 @@ const faqs = [
 ]
 
 export default function FAQ() {
+  const resolvedFaqs = faqs
   return (
-    <section className="relative isolate px-4 py-20 md:px-8 md:py-28 bg-[#09090B] text-white border-b border-white/[0.08]">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro title="Frequently Asked Questions About 360 Marketing.">
-          Everything you need to know about our approach, pricing, ad budgets, video production,
-          and performance accountability.
-        </SectionIntro>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {faqs.map((faq, index) => (
-            <details
-              key={faq.q}
-              className="group rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-300 hover:border-white/[0.18] hover:bg-[#18181B] open:border-white/[0.18] open:bg-[#151518] overflow-hidden"
-            >
-              <summary className="flex cursor-pointer list-none items-start justify-between p-6 sm:p-7 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-purple-500 [&::-webkit-details-marker]:hidden">
-                <div className="flex items-start gap-4 pr-4">
-                  <span className="font-mono text-xs text-zinc-400 mt-0.5 tabular-nums font-semibold">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-heading text-base sm:text-lg font-semibold leading-snug tracking-tight text-white transition-colors">
-                    {faq.q}
-                  </h3>
-                </div>
-                <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#18181B] text-zinc-300 font-mono text-sm font-medium transition-transform duration-300 group-open:rotate-45 group-open:bg-purple-600 group-open:text-white"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="border-t border-white/[0.08] px-6 pb-6 pt-4 sm:px-7 sm:pb-7 text-zinc-300">
-                <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
-                  {faq.a}
-                </p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <UnifiedFAQSection
+      title="Frequently Asked Questions"
+      faqs={resolvedFaqs}
+    />
   )
 }

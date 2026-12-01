@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check, Globe, MapPin, ArrowRight } from 'lucide-react'
+import { Check, Globe, MapPin } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const areas = [
@@ -50,11 +50,11 @@ const areas = [
 
 export default function Markets() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Eyebrow & Headline */}
+        {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Meta Ads for Bangladesh &amp; International Markets.
           </h2>
           <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
@@ -62,23 +62,24 @@ export default function Markets() {
           </p>
         </div>
 
-        {/* Modality 2 Symmetrical Two-Column Split */}
+        {/* Modality B Two-Column Market Split */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {areas.map((area) => {
             const Icon = area.icon
             return (
               <div
                 key={area.eyebrow}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151518]"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
                 <div className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-600">
-                      <Icon className="h-4 w-4 text-purple-600" />
-                      <span>{area.eyebrow}</span>
-                    </div>
-                    <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-3 py-0.5 font-mono text-[11px] text-zinc-400">
-                      {area.badge}
+                  <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-400 whitespace-nowrap">
+                      {area.eyebrow} · {area.badge}
                     </span>
                   </div>
 
@@ -93,25 +94,18 @@ export default function Markets() {
                   </div>
 
                   <div className="pt-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-purple-600 block mb-3 font-semibold">
-                      Target Capabilities &amp; Localization:
+                    <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block mb-3">
+                      Target Capabilities &amp; Localization
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-300">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm font-normal text-zinc-300">
                       {area.bullets.map((bullet, bIdx) => (
-                        <div key={bIdx} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
+                        <li key={bIdx} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                           <span className="leading-snug">{bullet}</span>
-                        </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-white/[0.08] bg-[#09090B]/50 -mx-8 sm:-mx-10 -mb-8 sm:-mb-10 p-6 sm:p-8 rounded-b-2xl">
-                  <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-                    <span className="font-semibold text-zinc-200">Execution Standard: </span>
-                    {area.tail}
-                  </p>
                 </div>
               </div>
             )
@@ -124,7 +118,7 @@ export default function Markets() {
             Tell us your target audience and monthly growth goals, and we will model the ad spend, creative volume, and conversion flow needed to acquire customers profitably.
           </p>
           <div className="shrink-0">
-            <PosterButton href="/contact" variant="primary">
+            <PosterButton href="/contact" variant="primary" className="whitespace-nowrap">
               Get a Free Consultation &rarr;
             </PosterButton>
           </div>

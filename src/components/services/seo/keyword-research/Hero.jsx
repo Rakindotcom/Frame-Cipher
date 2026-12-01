@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, CheckCircle2, Zap } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import KeywordMatrixVisual from './KeywordMatrixVisual'
 
@@ -44,16 +44,6 @@ export default function Hero({ service }) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Modality A CLI Command Pill */}
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1 text-xs font-mono text-zinc-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-purple-600 animate-pulse" />
-                  <span className="text-purple-600 font-semibold">fc</span>
-                  <span className="text-zinc-500">//</span>
-                  <span>keyword --engine=intent-cluster --geo=dhaka-global</span>
-                </div>
-              </div>
-
               {/* Display H1 */}
               <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
                 Best Keyword Research Service{' '}
@@ -64,23 +54,6 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Search Intent Mapping</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Cannibalization Prevention</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600 shrink-0" />
-                  <span>Commercial Topic Silos</span>
-                </div>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
                 <PosterButton href="/contact">

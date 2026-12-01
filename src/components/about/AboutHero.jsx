@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import PosterButton from '../home/PosterButton'
-import { Terminal } from 'lucide-react'
 import { RouteGlobe } from '../ui/route-globe'
 
 const ABOUT_GLOBE_THEME = {
@@ -76,18 +75,6 @@ export default function AboutHero() {
                 <PosterButton href="/services" variant="outline">
                   Explore 74+ Services
                 </PosterButton>
-              </div>
-
-              {/* Quick CLI Command Box */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1.5 font-mono text-xs text-zinc-300">
-                  <Terminal className="h-3.5 w-3.5 text-purple-600" />
-                  <span className="text-zinc-500">$</span>
-                  <span>npx frame-cipher audit</span>
-                </div>
-                <span className="font-mono text-xs text-zinc-500">
-                  Free 20-min growth architecture session
-                </span>
               </div>
             </div>
 

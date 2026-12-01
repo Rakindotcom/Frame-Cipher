@@ -102,15 +102,6 @@ export default function Process() {
                   {phase.description}
                 </p>
               </div>
-
-              <div className="relative z-10 mt-6 border-t border-white/[0.06] pt-4">
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                  Deliverable
-                </span>
-                <span className="text-xs font-semibold text-[#FAFAFA]">
-                  {phase.deliverable}
-                </span>
-              </div>
             </div>
           ))}
         </div>

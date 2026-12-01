@@ -116,16 +116,6 @@ export default function Hero() {
                   View Pricing &amp; Plans
                 </PosterButton>
               </div>
-
-              {/* Technical Trust Meta Indicators */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-                <span className="h-1 w-1 rounded-full bg-purple-600" aria-hidden="true" />
-                <span>Client-First Class Naming</span>
-                <span className="text-zinc-700" aria-hidden="true">|</span>
-                <span>Fastly Global Edge Hosting</span>
-                <span className="text-zinc-700" aria-hidden="true">|</span>
-                <span>Zero Plugin Dependency</span>
-              </div>
             </div>
 
             {/* Right Column: 3D Ambient Visual */}
