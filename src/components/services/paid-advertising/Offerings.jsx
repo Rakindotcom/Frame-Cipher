@@ -24,7 +24,6 @@ const services = [
       'The strategy determines which platforms deserve investment, which audiences to prioritize, what funnel stages need support, and how the budget should be distributed. We do not recommend every platform simply because it is available.',
       'For some businesses, that may mean capturing existing search demand. For others, it may require social discovery, lead generation, remarketing, marketplace advertising, or a combination of channels.',
     ],
-    telemetry: { speed: '14-Day', tag: 'Strategy', score: 'P01' },
   },
   {
     icon: Users,
@@ -44,7 +43,6 @@ const services = [
       'Funnel stage',
       'Lead and customer quality',
     ],
-    telemetry: { speed: 'Audience', tag: 'Intent', score: 'P01' },
   },
   {
     icon: Layers,
@@ -64,7 +62,6 @@ const services = [
       'Campaign testing',
       'Ongoing optimization',
     ],
-    telemetry: { speed: 'Bi-Weekly', tag: 'Hygiene', score: 'P02' },
   },
   {
     icon: Sparkles,
@@ -85,7 +82,6 @@ const services = [
       'Different creative angles',
       'Audience-to-message matching',
     ],
-    telemetry: { speed: 'Creative', tag: 'Split-Test', score: 'P01' },
   },
   {
     icon: Activity,
@@ -107,7 +103,6 @@ const services = [
       'Platform and analytics reporting',
       'Offline or CRM-based conversion feedback where supported',
     ],
-    telemetry: { speed: 'Tracking', tag: 'CAPI', score: 'P01' },
   },
   {
     icon: Layout,
@@ -127,7 +122,6 @@ const services = [
       'Trust and credibility elements',
       'Page speed and technical barriers',
     ],
-    telemetry: { speed: 'CRO Flow', tag: 'Friction', score: 'P02' },
   },
   {
     icon: RefreshCw,
@@ -145,7 +139,6 @@ const services = [
       'Engaged social audiences',
       'High-intent site visitors',
     ],
-    telemetry: { speed: 'Audiences', tag: 'Retention', score: 'P02' },
   },
   {
     icon: BarChart3,
@@ -169,7 +162,6 @@ const services = [
       'Return on ad spend',
       'Campaign and audience performance',
     ],
-    telemetry: { speed: 'Reporting', tag: 'Decisions', score: 'P01' },
   },
 ]
 

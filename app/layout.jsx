@@ -1,5 +1,21 @@
 import Script from 'next/script'
+import { Montserrat, Electrolize } from 'next/font/google'
 import { ConditionalLayout } from '../src/components/layout/ConditionalLayout'
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-montserrat',
+})
+
+const electrolize = Electrolize({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-electrolize',
+})
 import RouteScrollToTop from '../src/components/RouteScrollToTop'
 import { AnalyticsTracker } from '../src/components/analytics/AnalyticsTracker'
 import { siteUrl } from '../src/data/agency'
@@ -71,14 +87,8 @@ const pillarNavServices = getPillarServices().map((pillar) => ({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${montserrat.variable} ${electrolize.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&family=Geist+Mono:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: siteGraph.replace(/</g, '\\u003c') }}

@@ -8,6 +8,8 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { withBrandSuffix, clampMetaDescription } from '@/lib/seo/metadata'
 import { siteUrl } from '@/data/agency'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return ALL_ADS_CALCULATORS.map((calc) => ({
     service: calc.slug,

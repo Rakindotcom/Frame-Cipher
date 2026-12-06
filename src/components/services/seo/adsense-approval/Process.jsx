@@ -16,18 +16,12 @@ const steps = [
     icon: Search,
     body: 'We start by understanding your site, its publishing model, its audience, its current AdSense status, and the reason you are seeking approval.',
     closing: 'Then we review the eligibility factors and technical access needed for the application.',
-    speed: 'Days 1-2',
-    tag: 'Phase 01',
-    score: 'Discovery',
   },
   {
     title: 'Content & Policy Assessment',
     icon: FileText,
     body: 'We examine your important pages for originality, usefulness, content depth, prohibited or restricted topics, and other policy risks.',
     closing: 'We also review the broader publishing experience rather than judging one isolated article.',
-    speed: 'Days 3-5',
-    tag: 'Phase 02',
-    score: 'Policy Check',
   },
   {
     title: 'Technical & Structural Fixes',
@@ -35,9 +29,6 @@ const steps = [
     body: 'We address the site-level issues that can make the website difficult to navigate, review, or maintain.',
     closing:
       'This may include broken links, redirects, accessibility problems, structural issues, page errors, and unfinished sections.',
-    speed: 'Week 2',
-    tag: 'Phase 03',
-    score: 'Structure QA',
   },
   {
     title: 'Content and Page Improvements',
@@ -45,9 +36,6 @@ const steps = [
     body: 'Where necessary, we improve weak pages, strengthen important site sections, create or refine trust and transparency pages, and improve content organization.',
     closing:
       'The goal is not to inflate your page count. The goal is to make the existing site more useful and complete.',
-    speed: 'Week 2-3',
-    tag: 'Phase 04',
-    score: 'Content QA',
   },
   {
     title: 'Pre-Submission Review',
@@ -55,9 +43,6 @@ const steps = [
     body: 'After the agreed fixes are completed, we conduct a final review against the issues identified during the initial assessment.',
     closing:
       'We only recommend submission when the agreed readiness work has been completed to a reasonable standard.',
-    speed: 'Final QA',
-    tag: 'Phase 05',
-    score: 'Pre-Flight',
   },
   {
     title: 'Post-Decision Support',
@@ -65,9 +50,6 @@ const steps = [
     body: 'Once Google makes its decision, we can help you interpret the outcome.',
     closing:
       'If the site is approved, we can support compliant setup and ad implementation. If it is not approved, we use the new information to determine what should be reviewed or corrected before the next submission.',
-    speed: 'Ongoing',
-    tag: 'Phase 06',
-    score: 'Ad Layout',
   },
 ]
 

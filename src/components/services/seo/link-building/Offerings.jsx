@@ -32,7 +32,6 @@ const offerings = [
     ],
     footerNote:
       'We separate realistic opportunities from low-value sources so outreach effort stays focused.',
-    telemetry: { speed: 'Gap Matrix', tag: 'Prospecting', score: 'P0' },
   },
   {
     icon: Users,
@@ -50,7 +49,6 @@ const offerings = [
     ],
     footerNote:
       'We do not rely on generic templates sent to hundreds of unrelated sites. The objective is to make outreach relevant enough that publishers have a genuine reason to consider it.',
-    telemetry: { speed: '1-on-1 Pitch', tag: 'Outreach', score: 'P0' },
   },
   {
     icon: FileText,
@@ -69,7 +67,6 @@ const offerings = [
     ],
     footerNote:
       'Google’s spam policies specifically address paid or manipulative guest-post links. Our approach prioritizes genuine editorial value and appropriate qualification where required.',
-    telemetry: { speed: 'Editorial', tag: 'Placements', score: 'P0' },
   },
   {
     icon: Megaphone,
@@ -89,7 +86,6 @@ const offerings = [
     ],
     footerNote:
       'The campaign is built around the asset first. Outreach comes after we identify why that asset deserves attention, creating brand exposure beyond direct SEO value.',
-    telemetry: { speed: 'Digital PR', tag: 'Syndication', score: 'P0' },
   },
   {
     icon: Link2,
@@ -107,7 +103,6 @@ const offerings = [
     ],
     footerNote:
       'The opportunity is strongest when the replacement is genuinely useful to the publisher’s readers.',
-    telemetry: { speed: 'Reclamation', tag: 'Broken Link', score: 'P1' },
   },
   {
     icon: AtSign,
@@ -122,7 +117,6 @@ const offerings = [
     ],
     footerNote:
       'This turns existing brand visibility into a potential link opportunity without forcing an unrelated placement.',
-    telemetry: { speed: 'Brand Mentions', tag: 'Citation', score: 'P1' },
   },
   {
     icon: MapPin,
@@ -140,7 +134,6 @@ const offerings = [
     ],
     footerNote:
       'Citation work supports the foundation of a local presence, but is not treated as a replacement for broader authority-building work.',
-    telemetry: { speed: 'Directory', tag: 'Foundational', score: 'P1' },
   },
   {
     icon: ShieldAlert,
@@ -159,7 +152,6 @@ const offerings = [
     ],
     footerNote:
       'Google says most sites do not need the disavow tool. We only recommend disavow guidance where genuine artificial or spam patterns warrant it.',
-    telemetry: { speed: 'Sentry SLA', tag: 'Risk Audits', score: 'Active' },
   },
 ]
 

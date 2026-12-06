@@ -22,11 +22,6 @@ const timelineStages = [
       'Creative & landing-page alignment',
       'Campaign architecture & approval cycles',
     ],
-    telemetry: {
-      speed: '1–2 Weeks',
-      tag: 'Setup Sprint',
-      score: 'P0 Ready',
-    },
   },
   {
     step: '02',
@@ -40,11 +35,6 @@ const timelineStages = [
       'Search query & placement pruning',
       'Audience & bid strategy calibration',
     ],
-    telemetry: {
-      speed: 'Day 14+',
-      tag: 'Tuning Sprint',
-      score: 'Data Flow',
-    },
   },
   {
     step: '03',
@@ -58,11 +48,6 @@ const timelineStages = [
       'Budget scaling & efficiency decisions',
       'Transparent performance reporting',
     ],
-    telemetry: {
-      speed: 'Month 2+',
-      tag: 'Scaling Ops',
-      score: 'Active ROAS',
-    },
   },
 ]
 

@@ -85,7 +85,7 @@ export default function Hero() {
 
             <div className="space-y-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400 max-w-xl">
               <p>
-                <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/video-production"]}>
+                <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
                   Framecipher provides YouTube Management Service in Bangladesh for businesses, brands, experts, and organizations that want a structured approach to channel strategy, content production, YouTube SEO, thumbnails, publishing, Shorts, community management, and performance analysis.
                 </AutoLinks>
               </p>

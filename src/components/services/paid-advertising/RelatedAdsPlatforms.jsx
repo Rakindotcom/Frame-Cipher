@@ -3,8 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight, Layers } from 'lucide-react'
-import { getAdsComparisonLinks } from '../../../lib/seo/internalLinks'
-import { getServiceDisplayName } from '../../../data/servicePages'
+import { getAdsComparisonLinks, getServiceDisplayName } from '../../../data/serviceCatalog'
 
 /**
  * In-body platform navigation for the paid advertising service pages.

@@ -11,28 +11,24 @@ import {
 const reasons = [
   {
     code: 'SYS_01',
-    tag: 'In-House',
     icon: Users,
     title: 'One In-House Team',
     body: 'Strategy, outreach, content creation, SEO analysis, and reporting are handled entirely within one cohesive team. The people planning outreach understand your technical website structure, priority content assets, and wider SEO roadmap, eliminating outsourced agency disconnects.',
   },
   {
     code: 'SYS_02',
-    tag: 'Relevance',
     icon: Sparkles,
     title: 'Manual, Relevance-First Outreach',
     body: 'We never judge a prospect solely by third-party DA or DR metric scores. We rigorously evaluate the real publication context, editorial standards, readership relevance, and commercial fit before investing outreach effort.',
   },
   {
     code: 'SYS_03',
-    tag: 'Transparent',
     icon: ShieldCheck,
     title: 'Transparent Publisher & Placement Review',
     body: 'You maintain full visibility into campaign activity: target publisher lists, outreach communication status, approved opportunities, verified live placements, exact target destination URLs, and ongoing backlink health monitoring.',
   },
   {
     code: 'SYS_04',
-    tag: 'Global Reach',
     icon: Globe,
     title: 'Bangladesh & International Experience',
     body: 'Based in Dhaka, we run tailored campaigns across domestic Bangladeshi publications as well as competitive international media ecosystems in the US, UK, Australia, Canada, and UAE, avoiding single-market assumptions.',

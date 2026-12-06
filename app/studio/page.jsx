@@ -9,11 +9,11 @@ export const metadata = {
   description:
     'Book an acoustic podcast and 4K video studio at Matikata ECB Chattar, Dhaka. Studio hire from ৳2,000/hour, crew sessions from ৳8,000. Quote in 48 hours.',
   alternates: {
-    canonical: `${siteUrl}/studio/`,
+    canonical: `${siteUrl}/studio`,
   },
   openGraph: {
     type: 'website',
-    url: `${siteUrl}/studio/`,
+    url: `${siteUrl}/studio`,
     siteName: 'Frame Cipher Studio',
     title: 'Podcast & Video Production Studio in Dhaka | FrameCipher Studio',
     description:
@@ -35,10 +35,10 @@ export default function Page() {
     '@graph': [
       {
         '@type': ['LocalBusiness', 'ProfessionalService'],
-        '@id': `${siteUrl}/studio/#localbusiness`,
+        '@id': `${siteUrl}/studio#localbusiness`,
         name: 'Frame Cipher Studio',
         legalName: 'Frame Cipher Studio',
-        url: `${siteUrl}/studio/`,
+        url: `${siteUrl}/studio`,
         logo: `${siteUrl}/logo.png`,
         image: `${siteUrl}/logo.png`,
         description:

@@ -2,8 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPublicAuthorBySlug } from "@/lib/authors/serverAuthorStorage";
-import { getPublicBlogPosts } from "@/lib/blog/serverBlogStorage";
+import { getPublicAuthors, getPublicAuthorBySlug } from "@/lib/authors/serverAuthorStorage";
+import { getPublicBlogSummaries } from "@/lib/blog/publicBlogStorage";
 import { BASE_URL } from "@/lib/seo/site";
 import { withBrandSuffix, clampMetaDescription } from "@/lib/seo/metadata";
 import { getMergedPostsFromStorage, isLegacyDemoPost } from "@/lib/blog/getBlogPosts";
@@ -18,9 +18,19 @@ import {
 } from "lucide-react";
 import { SOCIAL_LABELS, SocialIcon } from "@/components/icons/SocialIcon";
 
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 0;
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const authors = await getPublicAuthors();
+    return authors
+      .filter((a) => typeof a.slug === "string" && a.slug.trim())
+      .map((a) => ({ slug: a.slug }));
+  } catch {
+    return [];
+  }
+}
 
 function initialsOf(name: string): string {
   return name
@@ -123,8 +133,8 @@ export default async function AuthorProfilePage({
     ([, value]) => value && value.trim().length > 0
   );
 
-  const rawPosts = await getPublicBlogPosts().catch(() => []);
-  const allPosts = getMergedPostsFromStorage(rawPosts);
+  const rawPosts = await getPublicBlogSummaries().catch(() => []);
+  const allPosts = getMergedPostsFromStorage(rawPosts as any);
   const targetAuthorName = (author.name || "").toLowerCase().trim();
   const targetAuthorSlug = (author.slug || "").toLowerCase().trim();
   const targetAuthorId = (author.id || "").toLowerCase().trim();

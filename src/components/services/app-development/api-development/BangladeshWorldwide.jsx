@@ -3,6 +3,7 @@
 import React from 'react'
 import { MapPin, Globe, Sliders } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
+import { countriesServed } from '../../../../data/siteMetrics'
 
 export default function BangladeshWorldwide() {
   return (
@@ -45,7 +46,7 @@ export default function BangladeshWorldwide() {
               International Clients
             </h3>
             <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-              We also work with clients in the United States, United Kingdom, Australia, Canada, and United Arab Emirates. Framecipher has worked with businesses across 20+ countries, supporting API and integration projects across different markets and technical environments.
+              We also work with clients in the United States, United Kingdom, Australia, Canada, and United Arab Emirates. Framecipher has worked with businesses across {countriesServed}+ countries, supporting API and integration projects across different markets and technical environments.
             </p>
           </div>
 

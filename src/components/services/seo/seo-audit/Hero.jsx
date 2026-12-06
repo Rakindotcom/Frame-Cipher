@@ -67,6 +67,7 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-sm sm:text-base font-normal leading-relaxed text-zinc-400">
                 Instead of a raw automated tool export, you receive an empirical action plan prioritized by impact, effort, and a realistic 30/60/90-day execution roadmap.
               </p>
+
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <PosterButton href="/contact">

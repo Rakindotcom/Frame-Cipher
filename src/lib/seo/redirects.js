@@ -7,6 +7,7 @@
 // the sitemap builders import this same module.
 
 export const legacyRedirects = [
+  { source: '/calculators/ads', destination: '/tools/ads-calculator', permanent: true },
   { source: '/insights', destination: '/blog', permanent: true },
   { source: '/insights/:slug*', destination: '/blog/:slug*', permanent: true },
   { source: '/dashboard', destination: '/admin', permanent: false },

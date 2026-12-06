@@ -21,37 +21,31 @@ const platforms = [
     title: 'WordPress SEO',
     body: 'We optimize WordPress websites across content structure, metadata, internal linking, indexation, performance, schema, redirects, and technical configuration.',
     note: 'Where plugins are involved, we also look for unnecessary duplication, conflicting settings, and technical configurations that can create unwanted SEO signals.',
-    telemetry: { speed: 'PHP/CMS', tag: 'Headless/Core', score: 'P0' },
   },
   {
     icon: ShoppingBag,
     title: 'Shopify SEO',
     body: 'Shopify SEO requires attention to products, collections, navigation, canonicalization, filters, structured data, content, and indexation. We optimize ecommerce search visibility while keeping the store practical for your team to manage.',
-    telemetry: { speed: 'Liquid/Store', tag: 'Ecom', score: 'P0' },
   },
   {
     icon: Layers,
     title: 'Webflow SEO',
     body: 'Webflow provides strong control over design and content, but SEO still depends on proper architecture and implementation. We can optimize metadata, CMS structures, redirects, sitemap settings, canonical signals, page performance, structured data, and content organization.',
-    telemetry: { speed: 'No-Code/CMS', tag: 'Static/CDN', score: 'P1' },
   },
   {
     icon: Globe,
     title: 'Wix SEO',
     body: 'Wix websites can achieve strong organic visibility when their structure, content, metadata, internal links, indexing settings, and technical configuration are handled correctly. We optimize Wix websites around search intent and the SEO factors relevant to their structure.',
-    telemetry: { speed: 'Studio', tag: 'Hosted', score: 'P1' },
   },
   {
     icon: Database,
     title: 'Magento SEO',
     body: 'Large Magento stores can face complex challenges involving product catalogs, layered navigation, filters, duplicate URLs, and indexation. Our SEO work can address product and category structure, crawl efficiency, canonicalization, structured data, and ecommerce-specific technical issues.',
-    telemetry: { speed: 'Adobe/PHP', tag: 'Enterprise', score: 'P0' },
   },
   {
     icon: Cpu,
     title: 'Custom Website & Next.js SEO',
     body: 'Custom websites need SEO considerations at the development level. We can work with developers on metadata, rendering, canonical URLs, structured data, XML sitemaps, redirects, URL architecture, indexation, and other technical requirements.',
-    telemetry: { speed: 'React/SSR', tag: 'Node/Edge', score: 'P0' },
   },
 ]
 
@@ -60,31 +54,26 @@ const migrationSteps = [
     icon: Compass,
     title: 'Website Migration SEO',
     body: 'We review existing URLs, important landing pages, rankings, traffic, metadata, internal links, and indexation before a migration.',
-    telemetry: { speed: 'Discovery', tag: 'Audit', score: 'P0' },
   },
   {
     icon: Network,
     title: 'URL & Redirect Mapping',
     body: 'Old URLs need to point to appropriate new destinations where the content has moved. We can plan redirect mappings and identify URLs that should not simply redirect to unrelated pages.',
-    telemetry: { speed: '301 Map', tag: 'Equity', score: 'P0' },
   },
   {
     icon: CheckCircle2,
     title: 'Pre-Launch SEO Checks',
     body: 'Before launch, we can review indexation controls, metadata, canonical tags, internal links, XML sitemaps, robots directives, structured data, and other important SEO elements.',
-    telemetry: { speed: 'Staging', tag: 'Quality', score: 'P0' },
   },
   {
     icon: ShieldCheck,
     title: 'Staging & Indexation Checks',
     body: 'Development and staging environments should not accidentally become indexed as production content. We check the relevant indexation controls during the launch process.',
-    telemetry: { speed: 'noindex', tag: 'Security', score: 'P0' },
   },
   {
     icon: Activity,
     title: 'Post-Launch Monitoring',
     body: 'After launch, we monitor important URLs, redirects, indexation, crawl signals, traffic, rankings, and other available data to identify problems early.',
-    telemetry: { speed: 'Realtime', tag: 'Telemetry', score: 'Active' },
   },
 ]
 

@@ -5,49 +5,6 @@ import Link from 'next/link'
 import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
-
-// Ambient typing snippet shows Magento layout XML engineering.
-const MAGENTO_LINES = [
-  [
-    ['<referenceContainer ', T.kw],
-    ['name', T.fn],
-    ['=', T.punct],
-    [`"content"`, T.str],
-    ['>', T.kw],
-  ],
-  [
-    ['  <block ', T.kw],
-    ['name', T.fn],
-    ['=', T.punct],
-    [`"category.products"`, T.str],
-  ],
-  [
-    ['         template', T.fn],
-    ['=', T.punct],
-    [`"Magento_Catalog::list.phtml"`, T.str],
-    ['/>', T.kw],
-  ],
-  [['</referenceContainer>', T.kw]],
-  [],
-  [
-    ['<type ', T.kw],
-    ['name', T.fn],
-    ['=', T.punct],
-    [`"Magento\\Framework\\App"`, T.str],
-    ['>', T.kw],
-  ],
-  [
-    ['  <plugin ', T.kw],
-    ['name', T.fn],
-    ['=', T.punct],
-    [`"fcRouteWarming"`, T.str],
-    ['/>', T.kw],
-  ],
-  [['</type>', T.kw]],
-  [],
-  [['// multi-store, B2B pricing - layout XML driven', T.comment]],
-]
 
 export default function Hero() {
   return (
@@ -56,11 +13,6 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-purple-600/[0.08] blur-[140px]" />
         <div className="fc-grid-pattern absolute inset-0 opacity-15" />
-
-        {/* Ambient Magento Layout Terminal */}
-        <div className="hidden lg:block absolute -right-20 top-28 h-[400px] w-[420px] opacity-40 pointer-events-none select-none [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,#000_30%,transparent_100%)]">
-          <CodeTypingBg lines={MAGENTO_LINES} />
-        </div>
       </div>
 
       {/* Top Header & Breadcrumbs Clearance */}

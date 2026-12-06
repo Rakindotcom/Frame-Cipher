@@ -25,7 +25,6 @@ const steps = [
       'Current SEO challenges & historical changes',
     ],
     summary: 'Prevents the audit from becoming a generic checklist disconnected from your business.',
-    telemetry: { speed: 'Day 1–2', tag: 'Goals & Scope', score: 'P01' },
   },
   {
     step: '02',
@@ -41,7 +40,6 @@ const steps = [
       'Platform & hosting architecture details',
     ],
     summary: 'Ensures the diagnostic relies on verified historical data.',
-    telemetry: { speed: 'Day 2–3', tag: 'GA4 / GSC / APIs', score: 'P01' },
   },
   {
     step: '03',
@@ -56,7 +54,6 @@ const steps = [
       'Specific remediation requirements',
     ],
     summary: 'Eliminates false alarms and focuses engineering hours on real barriers.',
-    telemetry: { speed: 'Day 4–6', tag: 'Frog + Log Crawl', score: 'P01' },
   },
   {
     step: '04',
@@ -72,7 +69,6 @@ const steps = [
       'Missing topical supporting content',
     ],
     summary: 'Focuses on improving the pages that can contribute most to revenue growth.',
-    telemetry: { speed: 'Day 6–8', tag: 'Intent & SERP Maps', score: 'P01' },
   },
   {
     step: '05',
@@ -87,7 +83,6 @@ const steps = [
       'SERP features & ranking page models',
     ],
     summary: 'Places your website within the competitive environment rather than in isolation.',
-    telemetry: { speed: 'Day 8–10', tag: 'Authority & Gaps', score: 'P02' },
   },
   {
     step: '06',
@@ -102,7 +97,6 @@ const steps = [
       'Actionable handover for execution',
     ],
     summary: 'Turns audit data into a structured action plan understood before work begins.',
-    telemetry: { speed: 'Day 10–12', tag: '30/60/90 Delivery', score: 'P00' },
   },
 ]
 
@@ -154,6 +148,12 @@ export default function Process() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
+                  </p>
                 </div>
               </div>
             )

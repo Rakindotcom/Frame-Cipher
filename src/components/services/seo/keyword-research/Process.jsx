@@ -16,9 +16,6 @@ const steps = [
   {
     step: '01',
     icon: Compass,
-    speed: 'Days 1–2',
-    tag: 'Discovery',
-    score: 'Goal Alignment',
     title: 'Business & Goal Discovery',
     description:
       'Before opening tools, we deeply align with your product lines, target buyers, commercial margins, primary markets, and existing technical site structure.',
@@ -33,9 +30,6 @@ const steps = [
   {
     step: '02',
     icon: Database,
-    speed: 'Days 3–4',
-    tag: 'Harvest',
-    score: 'Multi-Source',
     title: 'Seed Expansion & Multi-Source Data Collection',
     description:
       'We construct a comprehensive seed repository and expand it using multiple enterprise search platforms, search logs, and live SERP data.',
@@ -50,9 +44,6 @@ const steps = [
   {
     step: '03',
     icon: BarChart2,
-    speed: 'Days 5–6',
-    tag: 'SERP Analysis',
-    score: 'Live Reality',
     title: 'SERP, Volume & Competition Analysis',
     description:
       'Each promising keyword is evaluated within its live search environment to distinguish theoretical search demand from realistic ranking opportunity.',
@@ -67,9 +58,6 @@ const steps = [
   {
     step: '04',
     icon: CheckCircle,
-    speed: 'Days 7–8',
-    tag: 'Scoring',
-    score: 'RICE Prioritized',
     title: 'Intent & Opportunity Scoring',
     description:
       'We classify terms by explicit search intent and score opportunities by their revenue potential and realistic ranking feasibility.',
@@ -84,9 +72,6 @@ const steps = [
   {
     step: '05',
     icon: Crosshair,
-    speed: 'Days 9–10',
-    tag: 'Gap Analysis',
-    score: 'Competitor Voids',
     title: 'Competitor & Gap Analysis',
     description:
       'We cross-reference your candidate pool against active industry rivals to identify high-value search demand your site currently ignores.',
@@ -101,9 +86,6 @@ const steps = [
   {
     step: '06',
     icon: Layers,
-    speed: 'Days 11–12',
-    tag: 'Silo Map',
-    score: '1-to-1 Map',
     title: 'Clustering & Architectural Page Mapping',
     description:
       'Related queries are grouped into topical silos and mapped to designated home URLs to create an unambiguous site hierarchy.',
@@ -118,9 +100,6 @@ const steps = [
   {
     step: '07',
     icon: FileCheck2,
-    speed: 'Days 13–14',
-    tag: 'Delivery',
-    score: 'Walkthrough',
     title: 'Final Quality Review & Delivery Walkthrough',
     description:
       'Before handoff, our senior SEO strategists manually verify the entire dataset for intent accuracy, deduplication, and immediate actionable clarity.',

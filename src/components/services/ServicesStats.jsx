@@ -1,12 +1,13 @@
 'use client'
 
 import AnimatedCounter from '../home/AnimatedCounter'
+import { brandsServed, countriesServed } from '../../data/siteMetrics'
 
 const stats = [
   { target: 74, suffix: '+', label: 'Focused Services', note: 'Full-stack delivery' },
   { target: 7, suffix: '', label: 'Macro Pillars', note: 'Strategy to execution' },
-  { target: 50, suffix: '+', label: 'Brands Served', note: 'Documented growth' },
-  { target: 20, suffix: '+', label: 'Countries Served', note: 'Dhaka & global scope' },
+  { target: brandsServed, suffix: '+', label: 'Brands Served', note: 'Documented growth' },
+  { target: countriesServed, suffix: '+', label: 'Countries Served', note: 'Dhaka & global scope' },
   { target: 100, suffix: '%', label: 'In-House Team', note: 'Direct accountability' },
 ]
 

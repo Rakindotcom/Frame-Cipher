@@ -24,7 +24,6 @@ const offerings = [
       'Depending on the website, an audit can cover crawlability, indexation, redirects, canonicals, site architecture, performance, Core Web Vitals, structured data, JavaScript rendering, mobile usability, XML sitemaps, robots.txt, and other relevant areas.',
       'The result is a prioritized report that explains the issue, its potential impact, and the recommended action.',
     ],
-    telemetry: { speed: 'Full Crawl', tag: 'Discovery', score: '100%' },
   },
   {
     num: '02',
@@ -35,7 +34,6 @@ const offerings = [
       'Our work can include XML sitemap optimization, robots.txt review, crawl-budget analysis, orphan-page discovery, broken-link fixes, status-code analysis, indexing directives, and Search Console investigation.',
       'Where server log access is available and useful, we can also analyze crawler activity to identify crawl patterns and wasted crawling.',
     ],
-    telemetry: { speed: 'Logs/GSC', tag: 'Coverage', score: '100%' },
   },
   {
     num: '03',
@@ -46,7 +44,6 @@ const offerings = [
       'This can include URL hierarchy, navigation, internal linking, category structures, crawl depth, orphan pages, and relationships between important pages.',
       'A stronger architecture can make important content easier for both users and search engines to discover.',
     ],
-    telemetry: { speed: 'Topology', tag: 'PageRank', score: '99%' },
   },
   {
     num: '04',
@@ -57,7 +54,6 @@ const offerings = [
       'Our work can include Core Web Vitals analysis, image optimization, resource loading, JavaScript and CSS issues, caching, server response time, mobile performance, and other technical factors.',
       'Where appropriate, we coordinate with developers to implement and validate performance improvements.',
     ],
-    telemetry: { speed: '< 0.8s LCP', tag: 'CrUX', score: '100%' },
   },
   {
     num: '05',
@@ -67,7 +63,6 @@ const offerings = [
       'JavaScript-heavy websites require additional technical checks because important content, links, or page elements may depend on rendering.',
       'We can review rendered content, JavaScript-generated links, client-side rendering, server-side rendering, dynamic pages, and indexability across React, Next.js, and other modern frameworks.',
     ],
-    telemetry: { speed: 'SSR/SSG', tag: 'Hydration', score: '100%' },
   },
   {
     num: '06',
@@ -79,7 +74,6 @@ const offerings = [
       'We also validate the implementation and check for errors, conflicts, or markup that does not accurately represent the visible page content.',
       'Structured data can support eligibility for certain enhanced search features, but it does not guarantee a rich result.',
     ],
-    telemetry: { speed: 'JSON-LD', tag: 'Entities', score: '100%' },
   },
   {
     num: '07',
@@ -90,7 +84,6 @@ const offerings = [
       'This can include canonical tags, 301 redirects, redirect chains, redirect loops, HTTP-to-HTTPS redirects, duplicate URLs, URL parameters, and other URL variations.',
       'We aim to preserve existing search equity while keeping the URL structure clear and maintainable.',
     ],
-    telemetry: { speed: '301/Rel', tag: 'Signals', score: '100%' },
   },
   {
     num: '08',
@@ -100,7 +93,6 @@ const offerings = [
       'Search engines need to access and evaluate websites effectively across mobile devices.',
       'We review mobile rendering, responsive behavior, page performance, navigation, content accessibility, layout issues, and other technical problems that can affect mobile users and search visibility.',
     ],
-    telemetry: { speed: 'Mobile-1st', tag: 'Viewport', score: '99%' },
   },
   {
     num: '09',
@@ -110,7 +102,6 @@ const offerings = [
       'Website redesigns, domain changes, CMS migrations, and major URL changes can create SEO risks if technical signals are not transferred correctly.',
       'We can support migrations with URL mapping, redirect planning, canonical updates, internal-link reviews, XML sitemaps, staging checks, pre-launch audits, and post-launch monitoring.',
     ],
-    telemetry: { speed: 'Staging', tag: 'Mapping', score: '100%' },
   },
   {
     num: '10',
@@ -121,7 +112,6 @@ const offerings = [
       'Ongoing monitoring can include crawl health, indexation, Core Web Vitals, Search Console issues, broken links, redirects, structured data, and technical regressions.',
       'This helps identify new problems before they become larger search visibility issues.',
     ],
-    telemetry: { speed: 'Realtime', tag: 'Alerts', score: '99.9%' },
   },
 ]
 
@@ -139,7 +129,7 @@ export default function Offerings() {
           </p>
         </div>
 
-        {/* 10 Services Grid (Modality B Nuxt Module Cards with Telemetry Footers) */}
+        {/* 10 Services Grid (Modality B Nuxt Module Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {offerings.map((item) => {
             const Icon = item.icon

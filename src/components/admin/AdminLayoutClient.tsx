@@ -45,7 +45,7 @@ export function AdminLayoutClient({ children }: { children: React.ReactNode }) {
       cancelled = true;
       unsubscribe();
     };
-  }, [pathname, isLoginPage]);
+  }, [isLoginPage]);
 
   if (isLoginPage) {
     return (

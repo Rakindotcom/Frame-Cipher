@@ -62,6 +62,7 @@ export default function HomePillars() {
                   <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight">
                     <Link
                       href={href}
+                      prefetch={false}
                       className="after:absolute after:inset-0 after:content-[''] focus:outline-none"
                     >
                       {pillar.title}

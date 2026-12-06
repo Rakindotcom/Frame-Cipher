@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { countriesServed } from '../../data/siteMetrics'
 
 const inlineLinkClass = "text-white underline underline-offset-4 decoration-purple-600/50 hover:text-purple-600 transition-colors font-medium"
 
@@ -35,7 +36,7 @@ const storyBlocks = [
     title: 'Compounding Value Worldwide',
     description: (
       <>
-        What began as an elite visual studio in Dhaka has evolved into a multinational growth infrastructure company. Today, Frame Cipher powers digital systems for brands across 20+ countries, proving that sovereign engineering and world-class creative leadership can thrive from the heart of Bangladesh.
+        What began as an elite visual studio in Dhaka has evolved into a multinational growth infrastructure company. Today, Frame Cipher powers digital systems for brands across {countriesServed}+ countries, proving that sovereign engineering and world-class creative leadership can thrive from the heart of Bangladesh.
       </>
     ),
   },

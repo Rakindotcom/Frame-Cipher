@@ -5,7 +5,14 @@ import { getAllCanonicalPosts, getPostBySlug, getMergedPostsFromStorage } from "
 import { BlogPostClientView } from "@/components/blog/BlogPostClientView";
 import { buildBlogMetadata } from "@/lib/seo/metadata";
 import { getPublicAuthors } from "@/lib/authors/serverAuthorStorage";
-import { getPublicBlogPosts, getPublicCategories } from "@/lib/blog/serverBlogStorage";
+import {
+  getPublicBlogPostBySlug,
+  getPublicBlogSummaries,
+  getPublicCategories,
+  normalizeSlugKey,
+  type BlogPostSummary,
+} from "@/lib/blog/publicBlogStorage";
+import type { DetailedBlogPost } from "@/lib/blog/canonicalPosts";
 
 async function authorProfileFor(authorName: string) {
   if (!authorName) return undefined;
@@ -32,27 +39,38 @@ async function authorProfileFor(authorName: string) {
   );
 }
 
-export const dynamic = "force-dynamic";
+// ISR: individual articles are cached per slug and revalidated on publish/edit/delete
+// without invoking serverless functions on every visitor or crawler hit.
 export const dynamicParams = true;
-export const revalidate = 0;
+export const revalidate = 3600;
 
-function normalizeSlug(s: string): string {
+export async function generateStaticParams() {
   try {
-    return decodeURIComponent(s).trim().toLowerCase();
+    const summaries = await getPublicBlogSummaries();
+    // Prerender the 20 most recent articles at build time; older & newly published
+    // articles generate on-demand via ISR and cache at the CDN edge.
+    return summaries
+      .filter((p) => typeof p.slug === "string" && p.slug.trim())
+      .slice(0, 20)
+      .map((p) => ({ slug: p.slug }));
   } catch {
-    return s.trim().toLowerCase();
+    return [];
   }
 }
 
-const getPostPageData = cache(async (slug: string) => {
-  const targetSlug = normalizeSlug(slug);
-  const posts = getMergedPostsFromStorage(await getPublicBlogPosts().catch(() => []));
-  const post = posts.find(
-    (item) => normalizeSlug(item.slug) === targetSlug || normalizeSlug(item.id || "") === targetSlug
-  ) || getPostBySlug(slug) || getAllCanonicalPosts().find(
-    (item) => normalizeSlug(item.slug) === targetSlug
+const getSinglePostData = cache(async (slug: string): Promise<DetailedBlogPost | null> => {
+  const targetSlug = normalizeSlugKey(slug);
+  const remotePost = await getPublicBlogPostBySlug(slug).catch(() => null);
+  if (remotePost) {
+    const [merged] = getMergedPostsFromStorage([remotePost]);
+    if (merged) return merged;
+  }
+
+  return (
+    getPostBySlug(slug) ||
+    getAllCanonicalPosts().find((item) => normalizeSlugKey(item.slug) === targetSlug) ||
+    null
   );
-  return { post, posts };
 });
 
 export async function generateMetadata({
@@ -61,7 +79,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { post } = await getPostPageData(slug);
+  const post = await getSinglePostData(slug);
 
   if (!post) {
     return {
@@ -79,18 +97,24 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [{ post, posts }, dbCategories] = await Promise.all([
-    getPostPageData(slug),
-    getPublicCategories().catch(() => []),
+  const [post, summaries, dbCategories] = await Promise.all([
+    getSinglePostData(slug),
+    getPublicBlogSummaries().catch((): BlogPostSummary[] => []),
+    getPublicCategories().catch((): string[] => []),
   ]);
 
   if (!post) notFound();
 
   const authorProfile = await authorProfileFor(post.author);
-  const postPreviews = posts.map(({
-    slug, title, category, categories, excerpt, featuredImage, publishDate, readTime,
-  }) => ({
-    slug, title, category, categories, excerpt, featuredImage, publishDate, readTime,
+  const postPreviews = summaries.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    category: item.category,
+    categories: item.categories,
+    excerpt: item.excerpt,
+    featuredImage: item.featuredImage,
+    publishDate: item.publishDate,
+    readTime: item.readTime || "5 min read",
   }));
 
   return (

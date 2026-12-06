@@ -1,6 +1,7 @@
 'use client'
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
+import { countriesServed } from '../../data/siteMetrics'
 
 const faqs = [
   {
@@ -16,7 +17,7 @@ const faqs = [
   {
     question: 'Do you work with clients outside Bangladesh?',
     answer:
-      'Yes. Frame Cipher has worked with brands in 20+ countries, fully remote, through video calls, shared project boards, and async reporting.',
+      `Yes. Frame Cipher has worked with brands in ${countriesServed}+ countries, fully remote, through video calls, shared project boards, and async reporting.`,
   },
   {
     question: 'Will you keep helping after the project is live?',

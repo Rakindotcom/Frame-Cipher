@@ -15,31 +15,26 @@ const measureAreas = [
     icon: Network,
     title: 'Links & Referring Domains',
     body: 'We track the links that were actually earned and the domains providing them (new links, lost links, unique referring domains, repeated links, and links to different areas). The goal is quality and distribution, not simply increasing total backlink count.',
-    telemetry: { speed: 'GSC/Domain', tag: 'Referring', score: 'P0' },
   },
   {
     icon: Target,
     title: 'Target Pages & Placement Coverage',
     body: 'We track where external links are pointing: Are important service pages receiving relevant references? Are research assets attracting citations? Is authority over-concentrated on the homepage? This ensures balanced priority page support.',
-    telemetry: { speed: 'Topology', tag: 'Coverage', score: 'P0' },
   },
   {
     icon: ExternalLink,
     title: 'Referral Traffic & Brand Visibility',
     body: 'A relevant publication introduces your brand to a new audience and generates referral visits. Where analytics data is available, we review referral visits, engagement quality, and qualitative exposure such as industry mentions.',
-    telemetry: { speed: 'Referral GA4', tag: 'Audience', score: 'P1' },
   },
   {
     icon: TrendingUp,
     title: 'Organic Search Performance',
     body: 'Evaluated alongside Google Search Console data: organic impressions, organic clicks, search visibility, ranking trends, and queries surfacing target pages. We do not falsely attribute every traffic change to link building alone.',
-    telemetry: { speed: 'Rank/Clicks', tag: 'Visibility', score: 'P0' },
   },
   {
     icon: Briefcase,
     title: 'Business Outcomes',
     body: 'The most useful outcome is commercial growth: qualified leads, contact enquiries, demo requests, product sales, and referral conversions that connect authority-building directly to your business objectives.',
-    telemetry: { speed: 'Conversions', tag: 'Pipeline', score: 'P0' },
   },
 ]
 

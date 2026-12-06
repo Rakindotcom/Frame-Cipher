@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { type MediaItem } from "@/components/admin/cms/MediaLibraryModal";
 import {
@@ -33,6 +33,7 @@ export default function AdminMediaPage() {
   const [search, setSearch] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
+  const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isAddingImage, setIsAddingImage] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -83,16 +84,17 @@ export default function AdminMediaPage() {
     setSaveStatus("Image uploaded to ImageKit and saved to the library.");
   };
 
-  const handleUpdateSelected = async (field: keyof MediaItem, value: string) => {
+  const handleUpdateSelected = (field: keyof MediaItem, value: string) => {
     if (!selectedItem) return;
     const updated = { ...selectedItem, [field]: value };
-    const result = await saveMediaMetadata(updated);
-    if (result.success) {
-      setSelectedItem(updated);
-      persistItems(items.map((item) => item.id === selectedItem.id ? updated : item));
-    }
-    setSaveStatus(result.success ? "Saved to Firestore" : result.error || "Save failed");
-    setTimeout(() => setSaveStatus(null), 2500);
+    setSelectedItem(updated);
+    persistItems(items.map((item) => (item.id === selectedItem.id ? updated : item)));
+    if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current);
+    saveDebounceRef.current = setTimeout(async () => {
+      const result = await saveMediaMetadata(updated);
+      setSaveStatus(result.success ? "Saved to Firestore" : result.error || "Save failed");
+      setTimeout(() => setSaveStatus(null), 2500);
+    }, 600);
   };
 
   const handleDelete = async (id: string) => {

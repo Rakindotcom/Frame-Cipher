@@ -52,7 +52,7 @@ export default function CTA() {
               </p>
 
               <div className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400 max-w-2xl">
-                <AutoLinks currentPath="/services/social-media-management/tiktok-management" allowed={["/services/content-creation", "/services/video-production"]}>
+                <AutoLinks currentPath="/services/social-media-management/tiktok-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
                   Framecipher can manage the strategy, content, publishing, community, TikTok SEO, testing, and reporting through one in-house team. Whether you are building a TikTok presence in Bangladesh or targeting international audiences, we can shape the scope around your business, products, market, and goals.
                 </AutoLinks>
               </div>

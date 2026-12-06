@@ -10,9 +10,6 @@ const offerings = [
     body: 'We assess your site before you apply or reapply. The review covers content quality, site structure, navigation, policy risks, technical readiness, traffic sources, eligibility factors, and other issues that may affect the review.',
     closing:
       'You receive clear findings instead of a generic “your site is not ready” answer.',
-    speed: '3-5d turnaround',
-    tag: 'Full Audit',
-    score: 'Pre-flight SLA',
   },
   {
     title: 'Content Quality & Originality Review',
@@ -29,18 +26,12 @@ const offerings = [
     ],
     closing:
       'Google specifically identifies insufficient content and content quality issues as common reasons an application may not be approved.',
-    speed: '1-2w delivery',
-    tag: 'Originality',
-    score: 'Topical Quality',
   },
   {
     title: 'Policy & Restricted Content Review',
     body: 'We check your published content and site elements for AdSense policy risks. This includes reviewing potentially prohibited or restricted topics, misleading practices, problematic promotional elements, and other content or implementation issues that may require attention.',
     closing:
       'Google’s publisher policies apply to participating publishers, and Google can update those policies over time.',
-    speed: 'Policy Audit',
-    tag: 'Policy Scan',
-    score: 'Zero Violations',
   },
   {
     title: 'Site Structure & Navigation Review',
@@ -58,9 +49,6 @@ const offerings = [
       'Excessive pop-ups or disruptive elements',
     ],
     closing: 'The goal is a website that is clear, accessible, and ready for review.',
-    speed: 'Structure QA',
-    tag: 'Crawl/UX',
-    score: 'Clean Hierarchy',
   },
   {
     title: 'Essential Trust & Transparency Pages',
@@ -75,34 +63,22 @@ const offerings = [
     ],
     closing:
       'Google specifically requires publishers to provide certain privacy-policy disclosures relating to advertising cookies and third-party vendors when applicable. We do not treat every legal or informational page as a universal AdSense checklist. Instead, we assess what your particular site needs and identify missing or inadequate information.',
-    speed: 'Mandatory',
-    tag: 'Legal/Trust',
-    score: 'Full Transparency',
   },
   {
     title: 'AdSense Site Connection & Application Support',
     body: 'Once your website is ready, we can guide you through the AdSense connection and submission process. This includes checking that the site is live, the required code can be placed correctly, and the application is submitted with the right technical setup.',
     closing:
       'Google instructs publishers to connect their site, confirm AdSense code placement, and request a review through the AdSense Sites area.',
-    speed: 'Setup & Tag',
-    tag: 'AdSense Tag',
-    score: 'Live Connection',
   },
   {
     title: 'Rejection Diagnosis & Re-Application Support',
     body: 'Already rejected? We review the rejection information available in your AdSense account together with the actual condition of your website. Then we identify the most relevant issues, prioritize the necessary fixes, and perform a pre-submission review before you apply again. This approach is especially useful when the rejection notice is broad and your site has several possible problem areas.',
-    speed: 'Targeted Fixes',
-    tag: 'Remediation',
-    score: 'Re-submit Ready',
   },
   {
     title: 'AdSense Setup & Ad Placement Guidance',
     body: 'After approval, your site still needs compliant implementation. We can help review planned ad placements, page layouts, ad density, and user experience so ads do not interfere with navigation or create misleading click opportunities.',
     closing:
       'Google’s policies prohibit implementations that encourage clicks or cause users to mistake ads for other elements of the page.',
-    speed: 'Post-Approval',
-    tag: 'Layout QA',
-    score: 'Compliant Ads',
   },
 ]
 

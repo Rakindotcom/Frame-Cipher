@@ -62,6 +62,7 @@ export default function Hero({ service }) {
               <p className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
                 {subtitle}
               </p>
+
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <PosterButton href="/contact">

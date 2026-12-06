@@ -4,43 +4,27 @@ import React from 'react'
 import {
   AutoLinks } from '../../../seo/AutoLinks'
 import PosterButton from '../../../home/PosterButton'
-import { Layers,
-  UserCheck,
-  Sliders,
-  RefreshCw,
-} from 'lucide-react'
+import { Layers, UserCheck, Sliders, RefreshCw } from 'lucide-react'
 
 const reasons = [
   {
     title: 'Tactics Without a Plan Rarely Compound',
     icon: Layers,
-    speed: 'Systemic',
-    tag: 'Compounding',
-    score: 'High Impact',
     body: 'Random technical fixes, occasional content pieces, and sporadic link building each do a little, but without sequencing and prioritization, the sum is smaller than it should be.',
   },
   {
     title: 'Internal Teams Often Lack Senior SEO Judgment',
     icon: UserCheck,
-    speed: 'Advisory',
-    tag: 'Judgment',
-    score: 'Senior-Led',
     body: 'A capable marketing team can execute well but still lack the strategic experience to know what actually matters most right now.',
   },
   {
     title: "Templates Don't Account for Your Actual Situation",
     icon: Sliders,
-    speed: 'Customized',
-    tag: 'Tailored',
-    score: '100% Fit',
     body: 'A generic best-practices checklist ignores your specific competitive landscape, resource constraints, and business priorities.',
   },
   {
     title: 'Strategy Needs Revisiting, Not Just Writing',
     icon: RefreshCw,
-    speed: 'Dynamic',
-    tag: 'Quarterly',
-    score: 'Evergreen',
     body: 'A roadmap built once and never reviewed again quietly goes stale as algorithms, competitors, and your own business priorities shift.',
   },
 ]

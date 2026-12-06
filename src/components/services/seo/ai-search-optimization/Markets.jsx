@@ -2,13 +2,11 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
+import { countriesServed } from '../../../../data/siteMetrics'
 
 const marketBlocks = [
   {
     title: 'AI Search Optimization for Bangladeshi Businesses',
-    speed: 'Local LLM Intent',
-    tag: 'Dhaka HQ',
-    score: 'Native Context',
     body: 'Bangladeshi businesses may need to establish stronger visibility around:',
     points: [
       'Local businesses',
@@ -24,9 +22,6 @@ const marketBlocks = [
   },
   {
     title: 'International AI Search Optimization',
-    speed: 'Multi-Country',
-    tag: 'Tier-1 Markets',
-    score: 'Global Citations',
     body: 'For businesses targeting markets outside Bangladesh, we research how AI search visibility varies by:',
     points: [
       'Country',
@@ -42,9 +37,6 @@ const marketBlocks = [
   },
   {
     title: 'Multi-Market AI Visibility',
-    speed: 'Cross-Border',
-    tag: 'Hreflang & GEO',
-    score: 'Regional Coverage',
     body: 'International businesses may need separate visibility testing for different countries and languages.',
     lead: 'We can compare:',
     points: [
@@ -67,7 +59,7 @@ const marketTokens = [
   'United Kingdom',
   'Australia & Canada',
   'United Arab Emirates',
-  '20+ Global Markets',
+  `${countriesServed}+ Global Markets`,
 ]
 
 export default function Markets() {

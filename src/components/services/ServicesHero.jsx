@@ -8,7 +8,7 @@ import ServicesGlobeVisual from './ServicesGlobeVisual'
 const inlineLink =
   'text-white underline underline-offset-4 decoration-white/30 hover:decoration-purple-500 hover:text-purple-400 transition-colors font-medium'
 
-export default function ServicesHero({ totalServices = 74, pillarNames = [] }) {
+export default function ServicesHero({ pillarNames = [] }) {
   const baseItems = pillarNames.length > 0 ? pillarNames : [
     'Strategy',
     'Paid Advertising',

@@ -5,56 +5,6 @@ import Link from 'next/link'
 import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
-
-// Ambient typing snippet mirrors this page's actual engineering (custom types, enqueue pipeline)
-const WP_LINES = [
-  [['<?php', T.punct]],
-  [
-    ['add_action', T.fn],
-    ['(', T.punct],
-    [`'wp_enqueue_scripts'`, T.str],
-    [', ', T.punct],
-    ['function () {', T.kw],
-  ],
-  [
-    ['  wp_enqueue_style', T.fn],
-    ['(', T.punct],
-    [`'fc-theme'`, T.str],
-    [');', T.punct],
-  ],
-  [
-    ['  wp_enqueue_script', T.fn],
-    ['(', T.punct],
-    [`'fc-core'`, T.str],
-    [');', T.punct],
-  ],
-  [['});', T.punct]],
-  [],
-  [
-    ['register_post_type', T.fn],
-    ['(', T.punct],
-    [`'projects'`, T.str],
-    [', [', T.punct],
-  ],
-  [
-    [`  'public'`, T.fn],
-    ['  => ', T.punct],
-    ['true', T.kw],
-    [',', T.punct],
-  ],
-  [
-    [`  'rewrite'`, T.fn],
-    ['  => [', T.punct],
-    [`'slug'`, T.fn],
-    [' => ', T.punct],
-    [`'work'`, T.str],
-    ['],', T.punct],
-  ],
-  [[']);', T.punct]],
-  [],
-  [['// v6.7+ engine — hardened, SEO-ready, editor-friendly', T.comment]],
-]
 
 export default function Hero() {
   return (
@@ -63,11 +13,6 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-purple-600/[0.08] blur-[140px]" />
         <div className="fc-grid-pattern absolute inset-0 opacity-15" />
-
-        {/* Ambient WordPress Code Terminal (types itself out, loops) */}
-        <div className="hidden md:block absolute -right-24 top-1/4 h-[380px] w-[360px] lg:h-[420px] lg:w-[440px] opacity-40 lg:opacity-60 pointer-events-none select-none [mask-image:radial-gradient(ellipse_70%_65%_at_45%_50%,#000_35%,transparent_100%)]">
-          <CodeTypingBg lines={WP_LINES} />
-        </div>
       </div>
 
       {/* HERO SECTION */}

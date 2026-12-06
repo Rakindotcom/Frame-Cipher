@@ -121,7 +121,7 @@ export default function HomeBuild() {
 
                 {/* White Crisp Title */}
                 <h3 className="mt-4 font-heading text-base sm:text-lg font-semibold text-highlighted tracking-tight transition-colors duration-200">
-                  <Link href={item.href} className="focus:outline-none">
+                  <Link href={item.href} prefetch={false} className="focus:outline-none">
                     {item.title}
                   </Link>
                 </h3>

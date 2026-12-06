@@ -18,7 +18,6 @@ const steps = [
     title: 'Backlink Audit & Baseline',
     description:
       'We review your current backlink profile (referring domains, top linked pages, linking site relevance, anchor text, lost backlinks, and existing relationships). We cross-reference Google Search Console reports to map competitor gaps and risk areas before any outreach begins.',
-    telemetry: { speed: 'Week 1', tag: 'Audit', score: 'P0' },
   },
   {
     number: '02',
@@ -26,7 +25,6 @@ const steps = [
     title: 'Strategy & Target Selection',
     description:
       'We turn the audit into a campaign strategy: deciding which link opportunities matter most, which pages deserve authority, which outreach methods fit the industry, and which content assets need development, tailored to your actual business.',
-    telemetry: { speed: 'Week 2', tag: 'Strategy', score: 'P0' },
   },
   {
     number: '03',
@@ -34,7 +32,6 @@ const steps = [
     title: 'Target Page & Link Destination Strategy',
     description:
       'Not every backlink should point to the homepage. We map links to suitable destinations (service page, research asset, guide, product or category page) based on topic, content strength, and commercial importance.',
-    telemetry: { speed: 'Week 2', tag: 'Mapping', score: 'P0' },
   },
   {
     number: '04',
@@ -42,7 +39,6 @@ const steps = [
     title: 'Prospecting & Publisher Vetting',
     description:
       'We build and vet a prospect list against strict criteria: topic relevance, publication quality, audience fit, organic visibility, geographic alignment, content standards, and outbound-link behavior to avoid unsuitable websites.',
-    telemetry: { speed: 'Week 3', tag: 'Prospecting', score: 'P0' },
   },
   {
     number: '05',
@@ -50,7 +46,6 @@ const steps = [
     title: 'Outreach & Content Development',
     description:
       'Direct human outreach begins: editorial pitches, guest-content proposals, resource outreach, broken-link replacement, brand-mention requests, and digital PR. Content is written around the publisher and audience, not forced templates.',
-    telemetry: { speed: 'Sprint 1', tag: 'Outreach', score: 'P0' },
   },
   {
     number: '06',
@@ -58,7 +53,6 @@ const steps = [
     title: 'Placement Verification',
     description:
       'A successful conversation is not a placement. We verify that the intended page is live, the link points to the correct destination with accurate context, the article is accessible, and the placement has not been altered.',
-    telemetry: { speed: 'Live Check', tag: 'Verification', score: 'P0' },
   },
   {
     number: '07',
@@ -66,7 +60,6 @@ const steps = [
     title: 'Reporting & Refinement',
     description:
       'We review campaign performance and adjust prospecting: expanding publisher categories, refining messaging, prioritizing different target pages, and reallocating effort toward stronger markets based on empirical campaign evidence.',
-    telemetry: { speed: 'Monthly SLA', tag: 'Telemetry', score: 'Active' },
   },
 ]
 

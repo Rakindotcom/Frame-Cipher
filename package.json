@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "dev:turbo": "next dev",
-    "prebuild": "node scripts/generate-content-dates.mjs",
+    "prebuild": "node scripts/generate-link-index.mjs && node scripts/generate-content-dates.mjs",
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit --incremental false",
@@ -20,6 +20,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "firebase": "^12.19.0",
     "firebase-admin": "^14.5.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.47.0",
@@ -39,7 +40,6 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "firebase": "^12.19.0",
     "firebase-tools": "^15.31.0",
     "globals": "^16.5.0",
     "typescript": "^5.9.3"

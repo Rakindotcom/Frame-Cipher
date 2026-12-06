@@ -1,4 +1,3 @@
-import { createElement } from 'react'
 import { notFound } from 'next/navigation'
 import { getStudioServiceBySlug, getAllStudioServiceSlugs, studioServices } from '../../../src/data/studioServices'
 import { siteUrl, contact } from '../../../src/data/agency'
@@ -12,8 +11,11 @@ import {
   StudioSubFaq,
   StudioSubClusterNav,
   StudioBookingForm,
-  getStudioComponent,
 } from '../../../src/components/studio'
+import StudioComponentRenderer from '../../../src/components/studio/registry'
+import { STUDIO_COMPONENT_SLUGS } from '../../../src/lib/registry/dynamicSlugs'
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return getAllStudioServiceSlugs().map((slug) => ({ slug }))
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }) {
   const service = getStudioServiceBySlug(slug)
   if (!service) return {}
 
-  const canonicalUrl = `${siteUrl}/studio/${service.slug}/`
+  const canonicalUrl = `${siteUrl}/studio/${service.slug}`
 
   return {
     title: service.seoTitle,
@@ -62,9 +64,9 @@ export default async function Page({ params }) {
     '@graph': [
       {
         '@type': ['LocalBusiness', 'ProfessionalService'],
-        '@id': `${siteUrl}/studio/#localbusiness`,
+        '@id': `${siteUrl}/studio#localbusiness`,
         name: 'Frame Cipher Studio',
-        url: `${siteUrl}/studio/`,
+        url: `${siteUrl}/studio`,
         telephone: contact.phoneHref || '+8801768146650',
         address: {
           '@type': 'PostalAddress',
@@ -81,17 +83,17 @@ export default async function Page({ params }) {
       },
       {
         '@type': 'Service',
-        '@id': `${siteUrl}/studio/${service.slug}/#service`,
+        '@id': `${siteUrl}/studio/${service.slug}#service`,
         name: service.name,
         description: service.metaDescription,
         provider: {
-          '@id': `${siteUrl}/studio/#localbusiness`,
+          '@id': `${siteUrl}/studio#localbusiness`,
         },
         areaServed: {
           '@type': 'AdministrativeArea',
           name: 'Dhaka, Bangladesh',
         },
-        url: `${siteUrl}/studio/${service.slug}/`,
+        url: `${siteUrl}/studio/${service.slug}`,
         ...(service.slug === 'video-production'
           ? {
               offers: [
@@ -149,14 +151,13 @@ export default async function Page({ params }) {
     ],
   }
 
-  const SpecificService = getStudioComponent(service.slug)
+  const hasSpecific = STUDIO_COMPONENT_SLUGS.has(service.slug)
 
   return (
     <>
       <JsonLd data={serviceSchema} />
-
-      {SpecificService ? (
-        createElement(SpecificService, { service })
+      {hasSpecific ? (
+        <StudioComponentRenderer slug={service.slug} service={service} />
       ) : (
         <main className="bg-frame-bg text-frame-fg">
           {/* 1. Sub-Hero Section with Breadcrumb, H1, Eyebrow & Badges */}

@@ -52,7 +52,7 @@ export default function Overview() {
           </p>
 
           <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-            <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/video-production"]}>
+            <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
               Our YouTube management approach brings strategy, content, optimization, publishing, and reporting into one unified workflow.
             </AutoLinks>
           </p>

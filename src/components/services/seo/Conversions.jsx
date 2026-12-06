@@ -38,31 +38,26 @@ const chooseUs = [
     icon: Layers,
     title: 'SEO + Development Under One Team',
     body: 'SEO recommendations are more useful when the team can also understand and implement the underlying website changes. Framecipher combines SEO strategy with website design, development, content, and technical execution under one in-house team. This reduces the gap between identifying an issue and implementing the solution.',
-    telemetry: { speed: 'Integrated', tag: 'Full-Stack', score: 'P0' },
   },
   {
     icon: Workflow,
     title: 'SEO + Content in One Workflow',
     body: 'Content should not operate separately from SEO strategy. We connect keyword research, search intent, page structure, content planning, optimization, and technical implementation so the website follows a consistent search strategy.',
-    telemetry: { speed: 'Briefs/Copy', tag: 'Editorial', score: 'P0' },
   },
   {
     icon: ShieldCheck,
     title: 'Transparent Client Approval',
     body: 'You stay informed about what is being recommended and why. Depending on the project workflow, major content work and significant implementation changes can be reviewed and approved before going live.',
-    telemetry: { speed: 'Staging/PR', tag: 'Governance', score: 'P0' },
   },
   {
     icon: Globe,
     title: 'Bangladesh & International SEO',
     body: 'We support businesses targeting customers in Bangladesh and international markets including the US, UK, Australia, Canada, and UAE. The strategy is adapted to the target market instead of applying the same keyword, content, and local SEO approach everywhere.',
-    telemetry: { speed: 'Dual-Market', tag: 'Regional', score: 'P1' },
   },
   {
     icon: BarChart3,
     title: 'Data-Driven Reporting',
     body: 'SEO decisions should be based on evidence rather than ranking screenshots alone. We track relevant visibility, traffic, conversions, technical issues, completed work, and emerging opportunities so priorities can change when the data changes.',
-    telemetry: { speed: 'GSC/GA4', tag: 'Telemetry', score: 'P0' },
   },
 ]
 

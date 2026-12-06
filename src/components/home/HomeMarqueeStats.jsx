@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Zap, Layers, ShieldCheck, Clock, MapPin, Users, GitBranch, CheckCircle2 } from 'lucide-react'
 import AnimatedCounter from './AnimatedCounter'
+import { brandsServed } from '../../data/siteMetrics'
 
 const stats = [
   { target: 360, prefix: '', suffix: '°', pad: 0, label: 'Growth System', icon: Zap },
@@ -10,7 +11,7 @@ const stats = [
   { target: 1, prefix: '', suffix: '', pad: 2, label: 'Integrated Team', icon: ShieldCheck },
   { target: 24, prefix: '', suffix: '/7', pad: 0, label: 'Always On', icon: Clock },
   { target: 7, prefix: '', suffix: '', pad: 2, label: 'Service Areas', icon: MapPin },
-  { target: 50, prefix: '', suffix: '+', pad: 0, label: 'Brands Served', icon: Users },
+  { target: brandsServed, prefix: '', suffix: '+', pad: 0, label: 'Brands Served', icon: Users },
   { target: 6, prefix: '', suffix: '', pad: 2, label: 'Step Process', icon: GitBranch },
   { target: 100, prefix: '', suffix: '%', pad: 0, label: 'In-House', icon: CheckCircle2 },
 ]

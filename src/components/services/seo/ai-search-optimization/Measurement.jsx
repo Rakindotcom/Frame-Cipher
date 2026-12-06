@@ -15,9 +15,6 @@ const measurements = [
   {
     title: 'AI Citation & Mention Coverage',
     icon: Activity,
-    speed: 'Weekly',
-    tag: 'Attribution',
-    score: 'Citations',
     body: 'We monitor how often your brand or content appears in relevant AI-generated answers.',
     lead: 'We can examine:',
     points: [
@@ -33,9 +30,6 @@ const measurements = [
   {
     title: 'Prompt-Level Visibility',
     icon: FileText,
-    speed: 'Prompts',
-    tag: 'Query Silo',
-    score: 'Multi-Model',
     body: 'We track visibility across a defined prompt set rather than relying on a handful of anecdotal searches.',
     lead: 'This can reveal:',
     points: [
@@ -50,9 +44,6 @@ const measurements = [
   {
     title: 'Competitor AI Visibility',
     icon: BarChart2,
-    speed: 'Benchmark',
-    tag: 'Rivals',
-    score: 'Gap Matrix',
     body: 'Your AI visibility is easier to evaluate when compared with the businesses competing for the same audience.',
     lead: 'We compare:',
     points: [
@@ -68,9 +59,6 @@ const measurements = [
   {
     title: 'Google Generative Search Performance',
     icon: Search,
-    speed: 'Search Console',
-    tag: 'Overviews',
-    score: 'Generative',
     body: "Where relevant data is available, we review Google's reporting for generative search experiences alongside traditional Search Console performance.",
     lead: 'This can help connect AI-related search visibility with:',
     points: ['Impressions', 'Clicks', 'Queries', 'Landing pages', 'Search trends'],
@@ -79,9 +67,6 @@ const measurements = [
   {
     title: 'Brand Accuracy & Source Consistency',
     icon: CheckCircle,
-    speed: 'Fact-Check',
-    tag: 'Entities',
-    score: 'Accuracy',
     body: 'Visibility alone is not enough. We also evaluate whether AI systems and external sources describe the business accurately and consistently.',
     lead: 'We look for:',
     points: [
@@ -96,9 +81,6 @@ const measurements = [
   {
     title: 'Traffic, Leads & Business Outcomes',
     icon: TrendingUp,
-    speed: 'Attribution',
-    tag: 'ROI',
-    score: 'Revenue',
     body: 'AI visibility should eventually connect to business performance where measurable.',
     lead: 'Depending on the tracking setup, we can evaluate:',
     points: [

@@ -17,9 +17,6 @@ const causes = [
     body: 'A manual action means a human reviewer at Google determined that some or all of the site does not comply with Google’s spam policies.',
     closing:
       'The issue appears in the Manual Actions report, and the standard recovery path is to fix the violation, document the remediation, and submit a reconsideration request when the site is genuinely ready.',
-    speed: 'Review Required',
-    tag: 'Manual Action',
-    score: 'Direct Notice',
   },
   {
     icon: Cpu,
@@ -27,9 +24,6 @@ const causes = [
     body: 'A ranking decline following a Google update does not automatically mean Google issued a penalty.',
     closing:
       'For these cases, we analyze timing, affected pages, queries, content patterns, search intent, technical signals, and competitive changes to understand what may have contributed to the loss.',
-    speed: 'Multi-Week',
-    tag: 'Core System',
-    score: 'Broad Re-index',
   },
   {
     icon: ServerCrash,
@@ -48,9 +42,6 @@ const causes = [
     ],
     closing:
       'Google’s traffic-drop guidance specifically recommends checking recent site changes, indexing, crawl-related issues, manual actions, security issues, and other non-penalty causes.',
-    speed: 'Immediate',
-    tag: 'Technical',
-    score: 'Index / 404',
   },
   {
     icon: ShieldAlert,
@@ -58,9 +49,6 @@ const causes = [
     body: 'A hacked site can contain injected pages, malicious files, phishing content, or unwanted software.',
     closing:
       'Google provides a separate Security Issues report for these problems, and security reviews follow a different process from standard manual-action reviews.',
-    speed: 'Immediate',
-    tag: 'Security',
-    score: 'Cleaned',
   },
   {
     icon: BarChart2,
@@ -68,9 +56,6 @@ const causes = [
     body: 'Not every ranking decline is caused by something “wrong” with the website. Search demand can change. Competitors can improve. Search results can change. User behavior can shift.',
     closing:
       'We compare your performance with the broader SERP and search landscape before attributing a loss to a Google penalty or update.',
-    speed: 'Competitive',
-    tag: 'Market SERP',
-    score: 'Intent Shift',
   },
 ]
 

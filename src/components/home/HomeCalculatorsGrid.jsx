@@ -233,7 +233,7 @@ export default function HomeCalculatorsGrid() {
 
                 {/* Title */}
                 <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight">
-                  <Link href={item.href} className="after:absolute after:inset-0 after:content-['']">
+                  <Link href={item.href} prefetch={false} className="after:absolute after:inset-0 after:content-['']">
                     {item.title}
                   </Link>
                 </h3>

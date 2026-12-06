@@ -2,7 +2,7 @@
 
 import React from 'react'
 import VideoPortfolioPreview from '../components/projects/VideoPortfolioPreview'
-import { HomeStudioShowcase } from '../components/home'
+import HomeStudioShowcase from '../components/home/HomeStudioShowcase'
 import {
   StudioHero,
   StudioOfferings,

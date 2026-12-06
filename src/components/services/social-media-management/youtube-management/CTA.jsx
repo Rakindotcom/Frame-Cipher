@@ -52,7 +52,7 @@ export default function CTA() {
               </p>
 
               <div className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400 max-w-2xl">
-                <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/video-production"]}>
+                <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
                   Whether you are launching a new channel, rebuilding an existing one, or looking for a team to manage your ongoing content, Framecipher can build a YouTube management plan around your business goals across Bangladesh and global markets.
                 </AutoLinks>
               </div>

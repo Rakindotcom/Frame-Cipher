@@ -4,11 +4,12 @@ import { Layers, Users, Globe2, CheckCircle2 } from 'lucide-react'
 import { founders } from '../../data/founders'
 import SectionButton from './SectionButton'
 import AnimatedCounter from './AnimatedCounter'
+import { brandsServed, countriesServed } from '../../data/siteMetrics'
 
 const stats = [
   { value: '74', suffix: '', label: 'Services across 7 core areas', icon: Layers },
-  { value: '50', suffix: '+', label: 'Brands served', icon: Users },
-  { value: '20', suffix: '+', label: 'Countries served', icon: Globe2 },
+  { value: brandsServed, suffix: '+', label: 'Brands served', icon: Users },
+  { value: countriesServed, suffix: '+', label: 'Countries served', icon: Globe2 },
   { value: '100', suffix: '%', label: 'In-house team', icon: CheckCircle2 },
 ]
 
@@ -27,7 +28,7 @@ export default function HomeAbout() {
               Frame Cipher is building a sovereign, multinational technology, media, and growth powerhouse headquartered in Ecb Chattar, Matikata, Dhaka. We combine full-stack custom software engineering, cinematic media production, and mathematical performance marketing under one unified operating system.
             </p>
             <p className="text-sm font-normal leading-relaxed text-white">
-              Serving fast-growing startups and global enterprises across 20+ countries worldwide with an entirely in-house team across <Link href="/services/website-design-development" className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Web &amp; Software Development</Link>, <Link href="/services/seo" className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">SEO</Link>, <Link href="/services/paid-advertising" className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Paid Ads</Link>, <Link href="/services/content-creation" className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Cinematic Media</Link>, and our dedicated <Link href="/studio" className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">creative video &amp; podcast studio in Dhaka</Link>.
+              Serving fast-growing startups and global enterprises across {countriesServed}+ countries worldwide with an entirely in-house team across <Link href="/services/website-design-development" prefetch={false} className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Web &amp; Software Development</Link>, <Link href="/services/seo" prefetch={false} className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">SEO</Link>, <Link href="/services/paid-advertising" prefetch={false} className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Paid Ads</Link>, <Link href="/services/content-creation" prefetch={false} className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">Cinematic Media</Link>, and our dedicated <Link href="/studio" prefetch={false} className="text-white underline decoration-frame-accent/50 hover:text-frame-accent transition-colors">creative video &amp; podcast studio in Dhaka</Link>.
             </p>
           </div>
         </div>

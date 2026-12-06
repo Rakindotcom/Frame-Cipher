@@ -1,18 +1,42 @@
 import fs from "fs";
 import path from "path";
-import { promisify } from "node:util";
-import { gzip, gunzip } from "node:zlib";
 import { cache } from "react";
-import { unstable_cache } from "next/cache";
 import { BlogPostItem } from "@/types/blog";
-import {
-  getAdminFirestore,
-  stripUndefined,
-  describeMissingAdminConfig,
-} from "@/lib/server/firebaseAdmin";
 import { isLegacyDemoPost } from "./getBlogPosts";
-import { collection, getDocs, query, where } from "firebase/firestore/lite";
-import { publicFirestore } from "@/lib/server/publicFirestore";
+import {
+  PUBLIC_BLOG_POSTS_TAG,
+  PUBLIC_BLOG_CATEGORIES_TAG,
+  blogPostTag,
+  getPublicBlogSummaries,
+  getLatestPublicBlogSummaries,
+  getPublicBlogSummariesPage,
+  getPublicBlogPostBySlug,
+  getPublicBlogSitemapEntries,
+  getPublicCategories,
+  getPublicPostCategories,
+  toBlogPostSummary,
+  isPubliclyVisiblePost,
+} from "./publicBlogStorage";
+import type { BlogPostSummary, BlogSitemapRecord, PaginatedBlogSummaries } from "./publicBlogStorage";
+
+export {
+  PUBLIC_BLOG_POSTS_TAG,
+  PUBLIC_BLOG_CATEGORIES_TAG,
+  blogPostTag,
+  getPublicBlogSummaries,
+  getLatestPublicBlogSummaries,
+  getPublicBlogSummariesPage,
+  getPublicBlogPostBySlug,
+  getPublicBlogSitemapEntries,
+  getPublicCategories,
+  getPublicPostCategories,
+  toBlogPostSummary,
+};
+export type { BlogPostSummary, BlogSitemapRecord, PaginatedBlogSummaries };
+
+async function loadFirebaseAdmin() {
+  return await import("@/lib/server/firebaseAdmin");
+}
 
 /**
  * Public blog reads use the anonymous, rule-limited Firebase web SDK. The
@@ -38,11 +62,6 @@ const ALIAS_FILE = path.join(
 );
 
 const COLLECTION = "blog_posts";
-const PUBLIC_CONTENT_TTL = 30 * 60;
-export const PUBLIC_BLOG_POSTS_TAG = "public-blog-posts";
-export const PUBLIC_BLOG_CATEGORIES_TAG = "public-blog-categories";
-const compress = promisify(gzip);
-const decompress = promisify(gunzip);
 
 function normalizeBlogPost(post: BlogPostItem): BlogPostItem {
   return {
@@ -146,6 +165,7 @@ function sortByLatest(a: BlogPostItem, b: BlogPostItem): number {
 }
 
 export async function getServerBlogPosts(): Promise<BlogPostItem[]> {
+  const { getAdminFirestore } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
   if (!firestore) {
     return readLocalFile().sort(sortByLatest);
@@ -175,89 +195,35 @@ export async function getServerBlogPosts(): Promise<BlogPostItem[]> {
  * stays private until it is re-saved through the CMS, which always writes it.
  */
 export function isPubliclyVisible(post: BlogPostItem | null | undefined): boolean {
-  if (!post) return false;
-  if (isLegacyDemoPost(post)) return false;
-  return post.status === "published" && post.visibility === "public";
+  return isPubliclyVisiblePost(post);
 }
 
 /**
- * Drops the password before a post crosses the network. A private post is
- * filtered out entirely, but a published post can still carry a stale
- * `postPassword` field and that value must never reach a browser.
+ * Backward-compatible public post listing: returns lightweight summaries (no full
+ * HTML content/blocks) from bounded sharded caches instead of a single compressed
+ * multi-megabyte blob. Use `getPublicBlogPostBySlug(slug)` for full article bodies.
  */
-function toPublicPost(post: BlogPostItem): BlogPostItem {
-  const { postPassword: _postPassword, ...rest } = post;
-  return rest as BlogPostItem;
-}
-
-async function readPublicBlogPosts(): Promise<BlogPostItem[]> {
-  const snapshot = await getDocs(query(
-    collection(publicFirestore, COLLECTION),
-    where("status", "==", "published"),
-    where("visibility", "==", "public")
-  ));
-  return snapshot.docs
-    .map((entry) => normalizeFromFirestore(entry.data(), entry.id))
-    .filter(isPubliclyVisible)
-    .map(toPublicPost)
-    .sort(sortByLatest);
-}
-
-function categoriesUsedByPosts(posts: BlogPostItem[]): string[] {
-  const categories = new Set<string>();
-  for (const post of posts) {
-    for (const category of [post.category, ...(post.categories || [])]) {
-      if (typeof category !== "string") continue;
-      const name = category.trim();
-      if (name) categories.add(name);
-    }
-  }
-  return [...categories];
-}
-
-const readCachedPublicBlogCatalog = unstable_cache(
-  async () => {
-    // The full article collection exceeds Next.js' 2 MB data cache entry limit.
-    const posts = await readPublicBlogPosts();
-    return {
-      compressedPosts: (await compress(JSON.stringify(posts))).toString("base64"),
-      categories: categoriesUsedByPosts(posts),
-    };
-  },
-  ["public-blog-catalog", publicFirestore.app.options.projectId || ""],
-  { tags: [PUBLIC_BLOG_POSTS_TAG], revalidate: PUBLIC_CONTENT_TTL },
-);
-
-/** Posts safe to render on a public page or return from an unauthenticated API. */
 export const getPublicBlogPosts = cache(async (): Promise<BlogPostItem[]> => {
-  if (!canUseLocalFiles()) {
-    // A failed refresh leaves the last successful result in the data cache.
-    const { compressedPosts } = await readCachedPublicBlogCatalog();
-    return JSON.parse((await decompress(Buffer.from(compressedPosts, "base64"))).toString("utf8"));
-  }
-
   try {
-    const posts = await readPublicBlogPosts();
-    if (posts.length > 0) return posts;
+    const summaries = await getPublicBlogSummaries();
+    if (summaries.length > 0 || !canUseLocalFiles()) {
+      return summaries as unknown as BlogPostItem[];
+    }
   } catch (error) {
-    console.warn("Public Firestore blog read failed, using local posts:", error);
+    if (!canUseLocalFiles()) throw error;
+    console.warn("Public Firestore blog summaries read failed, using local posts:", error);
   }
   return readLocalFile()
     .filter(isPubliclyVisible)
-    .map(toPublicPost)
+    .map((p) => toBlogPostSummary(p) as unknown as BlogPostItem)
     .sort(sortByLatest);
 });
-
-export async function getPublicPostCategories(): Promise<string[]> {
-  if (canUseLocalFiles()) return categoriesUsedByPosts(await getPublicBlogPosts());
-  const { categories } = await readCachedPublicBlogCatalog();
-  return categories;
-}
 
 export async function saveAllServerBlogPosts(
   posts: BlogPostItem[]
 ): Promise<{ success: boolean; error?: string }> {
   const clean = posts.filter((p) => !isLegacyDemoPost(p)).map(normalizeBlogPost);
+  const { getAdminFirestore, stripUndefined, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
 
   if (!firestore) {
@@ -294,6 +260,7 @@ export async function saveServerBlogPost(
   }
 
   const normalized = normalizeBlogPost(post);
+  const { getAdminFirestore, stripUndefined, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
 
   if (!firestore) {
@@ -341,6 +308,7 @@ export async function saveServerBlogPost(
 export async function deleteServerBlogPost(
   id: string
 ): Promise<{ success: boolean; error?: string }> {
+  const { getAdminFirestore, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
 
   if (!firestore) {
@@ -375,23 +343,6 @@ export async function deleteServerBlogPost(
   }
 }
 
-async function readPublicCategories(): Promise<string[]> {
-  const snapshot = await getDocs(collection(publicFirestore, "categories"));
-  return snapshot.docs
-    .map((entry) => entry.data().name)
-    .filter((name): name is string => typeof name === "string" && Boolean(name));
-}
-
-const readCachedPublicCategories = unstable_cache(
-  readPublicCategories,
-  [PUBLIC_BLOG_CATEGORIES_TAG, publicFirestore.app.options.projectId || ""],
-  { tags: [PUBLIC_BLOG_CATEGORIES_TAG], revalidate: PUBLIC_CONTENT_TTL },
-);
-
-export const getPublicCategories = cache(async (): Promise<string[]> => (
-  canUseLocalFiles() ? readPublicCategories() : readCachedPublicCategories()
-));
-
 export async function saveCategoryToServer(
   name: string
 ): Promise<{ success: boolean; error?: string }> {
@@ -405,6 +356,7 @@ export async function saveCategoryToServer(
     .replace(/^-|-$/g, "");
 
   try {
+    const { getAdminFirestore } = await loadFirebaseAdmin();
     const adminFs = getAdminFirestore();
     if (adminFs) {
       await adminFs.collection("categories").doc(slug).set(

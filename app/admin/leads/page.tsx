@@ -152,19 +152,21 @@ export default function AdminLeadsPage() {
         console.warn("Direct Firestore fetch error:", err);
       }
 
-      // 2. Fetch from server API endpoint as supplement
-      try {
-        const res = await fetch("/api/inquiries", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (Array.isArray(json.leads)) {
-            json.leads.forEach((l: InquiryLead) => {
-              if (l.id && !leadsMap.has(l.id)) leadsMap.set(l.id, l);
-            });
+      // 2. Only fall back to server API endpoint if direct Firestore returned 0 leads
+      if (leadsMap.size === 0) {
+        try {
+          const res = await fetch("/api/inquiries", { cache: "no-store" });
+          if (res.ok) {
+            const json = await res.json();
+            if (Array.isArray(json.leads)) {
+              json.leads.forEach((l: InquiryLead) => {
+                if (l.id && !leadsMap.has(l.id)) leadsMap.set(l.id, l);
+              });
+            }
           }
+        } catch (apiErr) {
+          console.warn("API inquiries fetch error:", apiErr);
         }
-      } catch (apiErr) {
-        console.warn("API inquiries fetch error:", apiErr);
       }
 
       // Deduplicate leads across collections (e.g. contact_leads vs contact_messages duplicates)

@@ -29,7 +29,6 @@ const platforms = [
       'Display & YouTube',
       'First-party remarketing',
     ],
-    telemetry: { speed: 'High Intent', tag: 'PMax', score: 'P01' },
   },
   {
     title: 'Meta Ads',
@@ -44,7 +43,6 @@ const platforms = [
       'High-intent lead generation',
       'Dynamic catalog retargeting',
     ],
-    telemetry: { speed: 'Creative', tag: 'CAPI', score: 'P01' },
   },
   {
     title: 'Microsoft Ads',
@@ -59,7 +57,6 @@ const platforms = [
       'Google Ads campaign import',
       'UET conversion tracking',
     ],
-    telemetry: { speed: 'Desktop', tag: 'Copilot', score: 'P02' },
   },
   {
     title: 'LinkedIn Ads',
@@ -74,7 +71,6 @@ const platforms = [
       'Account-based audience strategies',
       'Native Lead Gen Forms',
     ],
-    telemetry: { speed: 'ABM B2B', tag: 'Leads', score: 'P01' },
   },
   {
     title: 'TikTok Ads',
@@ -89,7 +85,6 @@ const platforms = [
       'Events API tracking',
       'Native short-form video hooks',
     ],
-    telemetry: { speed: 'Viral Hooks', tag: 'TikTok Shop', score: 'P02' },
   },
   {
     title: 'Pinterest Ads',
@@ -104,7 +99,6 @@ const platforms = [
       'Keyword intent targeting',
       '30-day attribution window',
     ],
-    telemetry: { speed: 'Visual Search', tag: 'Catalog', score: 'P02' },
   },
   {
     title: 'Amazon Ads',
@@ -119,7 +113,6 @@ const platforms = [
       'Search-term & budget optimization',
       'ACoS & TACoS profitability',
     ],
-    telemetry: { speed: 'ACoS Engine', tag: 'ASIN', score: 'P01' },
   },
   {
     title: 'ChatGPT Ads - Where Available',
@@ -134,7 +127,6 @@ const platforms = [
       'Pixel & Conversions API',
       'International market access',
     ],
-    telemetry: { speed: 'AI Intent', tag: 'Context', score: 'P01' },
   },
 ]
 
@@ -188,6 +180,16 @@ export default function Platforms() {
                       ))}
                     </ul>
                   )}
+                </div>
+
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <Link
+                    href={platform.slug}
+                    className="inline-flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-zinc-300 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white transition-all"
+                  >
+                    <span>Explore Channel</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-purple-600 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
               </div>
             )

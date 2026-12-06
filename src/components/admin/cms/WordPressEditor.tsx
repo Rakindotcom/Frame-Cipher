@@ -246,10 +246,10 @@ export const FONT_SIZE_PRESETS = [
 ];
 
 export const FONT_FAMILY_PRESETS = [
-  { id: "default", label: "Default Font", value: "" },
-  { id: "heading", label: "Geist (Heading)", value: "'Geist', sans-serif" },
-  { id: "serif", label: "Merriweather (Serif)", value: "Merriweather, Georgia, serif" },
-  { id: "mono", label: "Monospace (Code)", value: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" },
+  { id: "default", label: "Default", value: "" },
+  { id: "heading", label: "Montserrat", value: "Montserrat, sans-serif" },
+  { id: "accent", label: "Electrolize", value: "Electrolize, sans-serif" },
+  { id: "mono", label: "Monospace", value: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" },
 ];
 
 interface WordPressEditorProps {
@@ -657,18 +657,6 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
   });
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState("");
-
-  useEffect(() => {
-    fetch("/api/categories")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((cats) => {
-        if (Array.isArray(cats) && cats.length > 0) {
-          const withoutAll = cats.filter((c: string) => c !== "All Articles");
-          setCategoriesList((prev) => Array.from(new Set([...prev, ...withoutAll])));
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   // Tags State
   const [tagInput, setTagInput] = useState("");
@@ -2981,10 +2969,9 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
                       className="h-6 px-1.5 py-0.5 text-xs font-semibold bg-white border border-[#CBD5E1] rounded text-[#0F172A] cursor-pointer focus:outline-none shadow-xs shrink-0"
                       title="Font Family"
                     >
-                      <option value="default">Font: Default</option>
-                      <option value="heading">Font: Geist</option>
-                      <option value="serif">Font: Merriweather</option>
-                      <option value="mono">Font: Monospace</option>
+                      {FONT_FAMILY_PRESETS.map((preset) => (
+                        <option key={preset.id} value={preset.id}>Font: {preset.label}</option>
+                      ))}
                     </select>
 
                     <span className="text-slate-300 mx-0.5">|</span>

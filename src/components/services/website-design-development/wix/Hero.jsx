@@ -5,58 +5,6 @@ import Link from 'next/link'
 import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
-
-// Ambient typing snippet shows real Velo (Wix's JS runtime) code.
-const WIX_LINES = [
-  [
-    ['$w', T.fn],
-    ['.onReady', T.fn],
-    ['(', T.punct],
-    ['function ', T.kw],
-    ['() {', T.punct],
-  ],
-  [
-    ['  $w', T.fn],
-    ['(', T.punct],
-    [`'#ctaButton'`, T.str],
-    [')', T.punct],
-    ['.onClick', T.fn],
-    ['(', T.punct],
-    ['() => {', T.kw],
-  ],
-  [
-    ['    wixLocation', T.id],
-    ['.to', T.fn],
-    ['(', T.punct],
-    [`'/contact'`, T.str],
-    [');', T.punct],
-  ],
-  [['  });', T.punct]],
-  [['});', T.punct]],
-  [],
-  [
-    ['wixData', T.id],
-    ['.query', T.fn],
-    ['(', T.punct],
-    [`'Leads'`, T.str],
-    [')', T.punct],
-  ],
-  [
-    ['  .eq', T.fn],
-    ['(', T.punct],
-    [`'source'`, T.str],
-    [', ', T.punct],
-    [`'homepage'`, T.str],
-    [')', T.punct],
-  ],
-  [
-    ['  .find', T.fn],
-    ['();', T.punct],
-  ],
-  [],
-  [['// editor-speed builds with native CMS', T.comment]],
-]
 
 const wixAdvantages = [
   {
@@ -98,11 +46,6 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-purple-600/[0.08] blur-[140px]" />
         <div className="fc-grid-pattern absolute inset-0 opacity-15" />
-
-        {/* Ambient Wix Velo Terminal */}
-        <div className="hidden lg:block absolute -right-20 top-28 h-[400px] w-[420px] opacity-40 pointer-events-none select-none [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,#000_30%,transparent_100%)]">
-          <CodeTypingBg lines={WIX_LINES} />
-        </div>
       </div>
 
       {/* Top Header & Breadcrumbs Clearance */}

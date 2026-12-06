@@ -24,7 +24,6 @@ const deliverables = [
       'Urgency of remediation',
     ],
     summary: 'Helps your team focus on high-yield fixes that move the needle first.',
-    telemetry: { speed: 'Severity Tier', tag: 'Impact First', score: 'P01' },
   },
   {
     title: 'Evidence & Impact Analysis',
@@ -38,7 +37,6 @@ const deliverables = [
       'Potential SEO and revenue impact',
     ],
     summary: 'Makes findings actionable for marketers, developers, and founders alike.',
-    telemetry: { speed: 'Raw Telemetry', tag: 'URL Scoped', score: 'P01' },
   },
   {
     title: 'Effort & Implementation Guidance',
@@ -53,7 +51,6 @@ const deliverables = [
       'Ongoing authority opportunities',
     ],
     summary: 'Written clearly enough for any in-house developer or partner to execute.',
-    telemetry: { speed: 'Dev Tasks', tag: 'Quick Wins', score: 'P02' },
   },
   {
     title: '30/60/90-Day Action Roadmap',
@@ -65,7 +62,6 @@ const deliverables = [
       'Next 90 Days: Authority growth, topical expansion & AI search scaling',
     ],
     summary: "Roadmap is customized to your site's actual condition, not a rigid template.",
-    telemetry: { speed: 'Roadmap', tag: 'Quarterly', score: 'P01' },
   },
   {
     title: 'Findings Walkthrough',
@@ -79,7 +75,6 @@ const deliverables = [
       'Clear, definitive next steps',
     ],
     summary: 'Ensures total alignment before implementation begins.',
-    telemetry: { speed: 'Live Video', tag: 'Handover', score: 'P01' },
   },
 ]
 
@@ -131,6 +126,12 @@ export default function Deliverables() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
+                  </p>
                 </div>
               </div>
             )

@@ -13,7 +13,6 @@ const problems = [
       'Search engines need to discover and access your important URLs before they can consider them for search results. Incorrect robots.txt rules, XML sitemaps, internal linking, status codes, orphan pages, and indexing directives can interfere with that process.',
     para2:
       'We identify crawl waste, blocked resources, broken links, orphan pages, indexing conflicts, and other issues that may prevent important pages from being discovered or indexed.',
-    telemetry: { speed: 'HTTP/2', tag: 'Crawl', score: 'P0' },
   },
   {
     num: '02',
@@ -23,7 +22,6 @@ const problems = [
       'Website performance affects both the search experience and how users interact with your pages.',
     para2:
       'We investigate Core Web Vitals, page loading, server response time, image weight, JavaScript execution, CSS, caching, and other performance factors. Where appropriate, we work with your development team to address the underlying causes instead of relying only on superficial speed improvements.',
-    telemetry: { speed: '< 0.8s', tag: 'CWV', score: 'P0' },
   },
   {
     num: '03',
@@ -33,7 +31,6 @@ const problems = [
       'Search engines can encounter multiple URLs containing the same or very similar content.',
     para2:
       'We review canonical tags, URL variations, redirects, duplicate pages, parameter URLs, and other signals to help search engines identify the preferred version of important content.',
-    telemetry: { speed: '301/Rel', tag: 'Equity', score: 'P1' },
   },
   {
     num: '04',
@@ -43,7 +40,6 @@ const problems = [
       'JavaScript can affect how search engines access and understand dynamically generated content.',
     para2:
       'We investigate rendering issues, JavaScript-generated content and links, client-side applications, and other implementation problems that may affect crawlability or indexation. This is particularly relevant for React, Next.js, and other JavaScript-heavy websites.',
-    telemetry: { speed: 'SSR/SSG', tag: 'Hydrate', score: 'P0' },
   },
   {
     num: '05',
@@ -53,7 +49,6 @@ const problems = [
       'A clear website structure helps search engines discover important pages and understand relationships between URLs.',
     para2:
       'We review URL hierarchy, navigation, internal links, category structures, crawl paths, and other architectural elements to identify unnecessary complexity or weak connections between important pages.',
-    telemetry: { speed: '< 3 Clicks', tag: 'Topology', score: 'P1' },
   },
 ]
 
@@ -71,7 +66,7 @@ export default function Problems() {
           </p>
         </div>
 
-        {/* 6 Cards Grid (Modality B Nuxt Module Cards with Telemetry Footers) */}
+        {/* 6 Cards Grid (Modality B Nuxt Module Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {problems.map((prob) => {
             const Icon = prob.icon
@@ -105,7 +100,7 @@ export default function Problems() {
             )
           })}
 
-          {/* 6th Callout Block with Telemetry Footer */}
+          {/* 6th Callout Block */}
           <div className="group relative flex flex-col justify-between rounded-2xl border border-purple-600/30 bg-[#121214] p-6 sm:p-7 transition-[border-color,background-color] duration-200 hover:border-purple-600/50 hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <div>
               <div className="flex items-center justify-between pb-4">

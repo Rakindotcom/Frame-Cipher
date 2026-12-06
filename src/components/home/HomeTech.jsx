@@ -6,44 +6,24 @@ const capabilityGroups = [
     description: 'High-performance web applications, headless commerce, and conversion-focused architectures.',
     items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Shopify', 'Headless CMS'],
     icon: Monitor,
-    stats: {
-      downloads: '100% SSR',
-      stars: 'v15.2',
-      health: '99',
-    },
   },
   {
     title: 'Backend, Cloud & Systems',
     description: 'Custom APIs, database architecture, CRM workflows, and business automation software.',
     items: ['Node.js', 'FastAPI', 'PostgreSQL', 'Supabase', 'Vercel Edge', 'Webhooks'],
     icon: Server,
-    stats: {
-      downloads: '<45ms',
-      stars: 'Edge',
-      health: '99.9',
-    },
   },
   {
     title: 'MarTech & Attribution',
     description: 'Server-side tracking, algorithmic ad platforms, search intelligence, and conversion analytics.',
     items: ['Meta CAPI', 'GTM Server', 'Google Ads', 'Meta Ads', 'Looker Studio', 'AEO/GEO'],
     icon: BarChart3,
-    stats: {
-      downloads: '9.4/10',
-      stars: 'CAPI',
-      health: '100',
-    },
   },
   {
     title: 'Studio & Cinema Engine',
     description: 'Studio commercial filming, cinematic color grading, motion graphics, and audio mastering.',
     items: ['Sony FX Rigs', 'DaVinci Resolve', 'Premiere Pro', 'After Effects', 'Studio Audio'],
     icon: Clapperboard,
-    stats: {
-      downloads: '4K 10-Bit',
-      stars: 'Cinema',
-      health: '98',
-    },
   },
 ]
 

@@ -15,37 +15,31 @@ const reasons = [
     icon: AlertTriangle,
     title: 'Technical & Indexing Problems',
     body: 'Search engines need to access, render, understand, and index your important pages. Crawl issues, incorrect canonical tags, broken redirects, blocked resources, duplicate URLs, rendering problems, or poor site architecture can limit visibility.',
-    telemetry: { speed: 'HTTP/2', tag: 'Crawl', score: 'P0' },
   },
   {
     icon: Search,
     title: 'Search Intent Mismatch',
     body: 'A page can target the right keyword but still fail to satisfy the reason behind the search. For example, an informational query may require an educational resource while a commercial query may require a detailed service or product page.',
-    telemetry: { speed: 'Query/SERP', tag: 'Intent', score: 'P0' },
   },
   {
     icon: FileX,
     title: 'Weak or Thin Content',
     body: 'Pages with limited useful information may struggle when competing against resources that address the topic more completely. The solution is not simply adding more words. The content needs to answer the query clearly, cover relevant subtopics, and provide a useful experience.',
-    telemetry: { speed: 'Topical', tag: 'Depth', score: 'P1' },
   },
   {
     icon: Network,
     title: 'Poor Internal Linking',
     body: 'Important pages need to be discoverable and connected within the website. A weak internal-link structure can make it harder for search engines and users to understand which pages are important and how different topics relate to one another.',
-    telemetry: { speed: '< 3 Clicks', tag: 'Topology', score: 'P1' },
   },
   {
     icon: ShieldAlert,
     title: 'Weak Authority & Relevant Links',
     body: 'Competitive searches often require stronger authority signals. Relevant, trustworthy references from other websites can help establish the credibility and importance of a page. Quality matters more than simply increasing backlink volume.',
-    telemetry: { speed: 'Contextual', tag: 'Entity', score: 'P0' },
   },
   {
     icon: TrendingDown,
     title: 'Stronger Competition in the SERPs',
     body: 'Your competitors may have stronger content, better site architecture, greater authority, stronger brand signals, or years of accumulated search visibility. A useful SEO strategy identifies those differences instead of assuming that changing a few keywords will solve the problem.',
-    telemetry: { speed: 'Domain Gap', tag: 'Market', score: 'P1' },
   },
 ]
 

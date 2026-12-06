@@ -93,6 +93,7 @@ export default function HomeCTA() {
                     <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold text-highlighted tracking-tight">
                       {step.title}
                     </h3>
+                    <p className="mt-1 text-xs text-zinc-400">{step.timeline}</p>
 
                     {/* Description */}
                     <p className="mt-2 text-sm font-normal leading-relaxed text-white transition-colors duration-200 group-hover:text-default">

@@ -46,11 +46,12 @@
   --color-zinc-900: #18181B;
   --color-zinc-950: #09090B;
 
-  --font-sans: "Public Sans", sans-serif;
-  --font-heading: "Public Sans", sans-serif;
-  --font-body: "Public Sans", sans-serif;
-  --font-quote: "Public Sans", sans-serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+  --font-sans: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-heading: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-body: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-quote: var(--font-montserrat), "Montserrat", sans-serif;
+  /* The existing font-mono utility styles labels, badges, and other UI accents. */
+  --font-mono: var(--font-electrolize), "Electrolize", sans-serif;
 
   --container-7xl: 80rem;
   --container-8xl: 90rem;
@@ -378,7 +379,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   background-color: rgba(255, 255, 255, 0.04);
   padding: 0.25rem 0.75rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -502,7 +503,7 @@ body {
   background: var(--frame-bg);
   color: var(--frame-fg);
   /* SoftWeb type scale: default body/nav register = 16px / lh 1.65 ({body-lg}/{nav}) */
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -510,14 +511,18 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Geist', 'Inter', sans-serif;
+  font-family: var(--font-heading);
   /* SoftWeb headings max out at weight 500; per-size tracking is set by the
      scale rules below (unlayered CSS wins over utility layers by design). */
   font-weight: 500;
   letter-spacing: -0.02em; /* heading-xs default (-0.48px @ 24px) */
 }
 
-.font-quote { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.font-quote { font-family: var(--font-quote); }
+
+code, kbd, samp, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 
 /* Grid items must be able to shrink below their text's intrinsic width. */
 main .grid > *,
@@ -534,7 +539,7 @@ main .grid > *,
    display sizes cap at 96px (44px @ 375px), weight 500, lh 0.96, -3.84px @ 96px. */
 .service-experience h2,
 .service-page h2 {
-  font-family: 'Geist', 'Inter', sans-serif;
+  font-family: var(--font-heading);
   font-size: var(--fc-display-lg, clamp(2.25rem, 4.2vw + 0.75rem, 4rem));
   font-weight: 500;
   line-height: 0.96;
@@ -555,7 +560,7 @@ main .grid > *,
 
 .service-experience h3,
 .service-page h3 {
-  font-family: 'Geist', 'Inter', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: -0.025em; /* heading-md register: -0.90px @ 36px */
 }
@@ -1051,7 +1056,7 @@ main.service-experience table tbody tr,
 /* Poster type: rectangular, tightly tracked, never clipped.
    SoftWeb display register: weight 500, lh 0.96, -3.84px @ 96px (-0.04em). */
 .fc-display {
-  font-family: var(--font-heading), 'Geist', 'Inter', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.04em;
@@ -1180,7 +1185,7 @@ img.fc-editorial-media {
 .fc-reading-panel {
   background-color: var(--frame-bg);
   color: var(--frame-fg);
-  font-family: var(--font-body), 'Geist', sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 1rem;
   line-height: 1.6;
@@ -1332,7 +1337,7 @@ img.fc-editorial-media {
    ========================================================================== */
 .blog-article-content {
   color: var(--color-frame-muted-fg, #A1A1AA);
-  font-family: var(--font-body), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: var(--font-body) !important;
   font-size: 1.0625rem;
   line-height: 1.8;
   font-weight: 500;
@@ -1340,12 +1345,12 @@ img.fc-editorial-media {
 }
 
 .blog-article-content :is(p, div, span, li, ol, ul) {
-  font-family: var(--font-body), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: var(--font-body) !important;
   color: var(--color-frame-muted-fg, #A1A1AA);
   font-weight: 500;
 }
 
-/* Headings: match the site-wide SoftWeb register (Geist, 500, Uppercase, spec tracking) */
+/* Headings: match the site-wide SoftWeb register (Montserrat, 500, Uppercase, spec tracking) */
 .blog-article-content h1,
 .blog-article-content h2,
 .blog-article-content h3,
@@ -1353,7 +1358,7 @@ img.fc-editorial-media {
 .blog-article-content h5,
 .blog-article-content h6,
 .blog-article-content :is(h1, h2, h3, h4, h5, h6) * {
-  font-family: var(--font-heading), "Geist", "Inter", sans-serif !important;
+  font-family: var(--font-heading) !important;
   color: var(--color-frame-fg, #FAFAFA) !important;
   font-weight: 500 !important;
   text-transform: uppercase !important;
@@ -1409,9 +1414,9 @@ img.fc-editorial-media {
   display: block;
 }
 
-/* Paragraphs & text matching website font-body Geist font-medium (500) text-frame-muted-fg */
+/* Paragraphs & text matching website font-body Montserrat font-medium (500) text-frame-muted-fg */
 .blog-article-content p {
-  font-family: var(--font-body), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: var(--font-body) !important;
   font-size: 1.0625rem !important;
   font-weight: 500 !important;
   line-height: 1.8 !important;
@@ -1444,7 +1449,7 @@ img.fc-editorial-media {
 .blog-article-content b,
 .blog-article-content strong *,
 .blog-article-content b * {
-  font-family: var(--font-body), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: var(--font-body) !important;
   color: #FAFAFA !important;
   font-weight: 700 !important;
 }
@@ -1640,7 +1645,7 @@ div[contenteditable="true"] a:hover *,
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-heading), "Geist", sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-weight: 500 !important;
   text-decoration: none !important;
   text-transform: uppercase !important;
@@ -1769,7 +1774,7 @@ div[contenteditable="true"] a:hover *,
   background: #18181B;
   border-top: 1px solid var(--frame-border, #27272A);
   text-align: right;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
   color: #A1A1AA;
@@ -1817,7 +1822,7 @@ div[contenteditable="true"] a:hover *,
 .blog-article-content th {
   color: #FAFAFA !important;
   font-weight: 700 !important;
-  font-family: var(--font-heading), "Geist", sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-size: 0.75rem !important;
   text-transform: uppercase !important;
   letter-spacing: 0.08em !important;
@@ -1902,13 +1907,13 @@ div[contenteditable="true"] a:hover *,
 .admin-editor-canvas,
 div[contenteditable="true"] {
   color: #0F172A;
-  font-family: var(--font-body), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.75;
 }
 
 div[contenteditable="true"] h1 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #0F172A;
   font-size: 2.25rem;
   font-weight: 700;
@@ -1919,7 +1924,7 @@ div[contenteditable="true"] h1 {
 }
 
 div[contenteditable="true"] h2 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #0F172A;
   font-size: 1.75rem;
   font-weight: 700;
@@ -1930,7 +1935,7 @@ div[contenteditable="true"] h2 {
 }
 
 div[contenteditable="true"] h3 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #0F172A;
   font-size: 1.4rem;
   font-weight: 700;
@@ -1941,7 +1946,7 @@ div[contenteditable="true"] h3 {
 }
 
 div[contenteditable="true"] h4 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #0F172A;
   font-size: 1.2rem;
   font-weight: 700;
@@ -1952,7 +1957,7 @@ div[contenteditable="true"] h4 {
 }
 
 div[contenteditable="true"] h5 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #1E293B;
   font-size: 1.05rem;
   font-weight: 700;
@@ -1963,7 +1968,7 @@ div[contenteditable="true"] h5 {
 }
 
 div[contenteditable="true"] h6 {
-  font-family: var(--font-heading), "Geist", sans-serif;
+  font-family: var(--font-heading);
   color: #334155;
   font-size: 0.95rem;
   font-weight: 700;
@@ -2338,7 +2343,7 @@ div[contenteditable="true"] .wp-block-button-wrapper {
 
 /* Blueprint wireframe label (blueprint-bg.tsx) */
 .fc-blueprint-label {
-  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.24em;

@@ -19,35 +19,30 @@ const decisionAreas = [
     num: '01',
     title: 'Search & High-Intent Demand',
     body: 'Search advertising is useful when potential customers already express demand through relevant queries. The key question is whether those searches have enough commercial intent to justify the cost of acquiring the customer.',
-    telemetry: { speed: 'High Intent', tag: 'Search', score: 'P01' },
   },
   {
     icon: Share2,
     num: '02',
     title: 'Social & Discovery',
     body: 'Social platforms can reach audiences before they actively search for a solution. We consider social advertising when the product, offer, visual assets, audience behavior, and customer economics support demand generation or conversion through social environments.',
-    telemetry: { speed: 'Discovery', tag: 'Creative', score: 'P01' },
   },
   {
     icon: Briefcase,
     num: '03',
     title: 'B2B & Professional Audiences',
     body: 'B2B acquisition involves multiple decision-makers, longer sales cycles, and higher customer values. LinkedIn and other channels are combined with search, remarketing, and landing pages to account for the real buying journey.',
-    telemetry: { speed: 'Enterprise', tag: 'ABM', score: 'P02' },
   },
   {
     icon: ShoppingBag,
     num: '04',
     title: 'Ecommerce & Marketplace Demand',
     body: 'Ecommerce campaigns connect advertising with product margin, average order value, purchase frequency, catalog size, and feed quality. A campaign must work with the underlying unit economics, not merely drive volume.',
-    telemetry: { speed: 'Unit Margin', tag: 'ROAS', score: 'P01' },
   },
   {
     icon: Bot,
     num: '05',
     title: 'Emerging AI Advertising Channels',
     body: 'New advertising environments create opportunities before they become crowded. We evaluate emerging AI advertising options based on availability, audience relevance, campaign maturity, and commercial fit.',
-    telemetry: { speed: 'AI Intent', tag: 'Context', score: 'P02' },
   },
 ]
 

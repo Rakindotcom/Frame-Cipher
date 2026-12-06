@@ -8,7 +8,6 @@ const services = [
   {
     title: 'Account Audit & Campaign Strategy',
     icon: ShieldCheck,
-    badge: 'Diagnostic',
     body: [
       'We begin by understanding the business before changing the account.',
       'For existing campaigns, we review business and ad account structure, campaign objectives, conversion events, Pixel configuration, Conversions API setup, audience strategy, creative performance, frequency, cost per result, budget distribution, landing-page experience, and historical campaign data.',
@@ -28,7 +27,6 @@ const services = [
   {
     title: 'Creative Strategy & Production',
     icon: Sparkles,
-    badge: 'Creative',
     body: [
       'Creative is one of the most important inputs in Meta advertising, particularly when campaigns are reaching people who are not actively searching for the product.',
       'We develop creative around customer problems, product benefits, offers, proof, objections, demonstrations, before-and-after narratives where appropriate, product use cases, testimonials, social proof, and brand differentiation.',
@@ -47,7 +45,6 @@ const services = [
   {
     title: 'Audience Strategy & Advantage+ Targeting',
     icon: Target,
-    badge: 'Targeting',
     body: [
       'Meta\'s targeting system has evolved beyond simply selecting interests and demographics. We combine appropriate first-party signals and audience inputs with Meta\'s automated delivery systems.',
       'Meta\'s current Advantage+ audience system allows advertisers to provide audience information and signals while using Meta\'s delivery system to find people more likely to respond.',
@@ -66,7 +63,6 @@ const services = [
   {
     title: 'Pixel, Conversions API & Tracking',
     icon: Activity,
-    badge: 'Telemetry',
     body: [
       'Meta optimization depends on useful conversion signals. Where appropriate, we use Meta Pixel together with Conversions API to improve the quality and resilience of event data.',
       'Conversions API creates a direct connection between business data and Meta technologies to bypass browser ad-blockers and iOS privacy restrictions.',
@@ -85,7 +81,6 @@ const services = [
   {
     title: 'Campaign, Budget & Delivery Optimization',
     icon: Sliders,
-    badge: 'Bidding',
     body: [
       'Once campaigns are collecting reliable data, we monitor how spend is distributed and how campaigns are responding.',
       'We do not make major changes simply to keep an account "active." The objective is to identify what the data is telling us, determine whether enough evidence exists, and implement changes with a clear reason.',
@@ -104,7 +99,6 @@ const services = [
   {
     title: 'Landing Page & Funnel Alignment',
     icon: Layout,
-    badge: 'CRO',
     body: [
       'The ad is only one part of the acquisition system. We review whether the post-click or post-message experience supports the same promise that the creative makes.',
     ],
@@ -122,7 +116,6 @@ const services = [
   {
     title: 'Creative Testing & Fatigue Management',
     icon: RefreshCw,
-    badge: 'Fatigue Cycle',
     body: [
       'Meta performance can change as audiences, competition, offers, and creative exposure change. We monitor signals such as frequency, CTR, CPA, and audience size to refresh creative before fatigue sets in.',
     ],
@@ -140,7 +133,6 @@ const services = [
   {
     title: 'Reporting & Attribution',
     icon: BarChart3,
-    badge: 'Reporting',
     body: [
       'Reporting should explain what happened and what should happen next. We distinguish platform-reported performance from broader business results wherever the measurement setup allows us to do so.',
     ],

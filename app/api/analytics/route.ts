@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
-import { db } from "@/lib/firebase";
-import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 
-const MAX_FIRESTORE_HITS = 2000;
-const LIVE_WINDOW_MS = 5 * 60 * 1000;
+const MAX_FIRESTORE_HITS = 500;
+const LIVE_WINDOW_MS = 15 * 60 * 1000;
 
 export interface AnalyticsHit {
   id: string;
@@ -83,11 +81,16 @@ export async function GET(req: NextRequest) {
     let firestoreConnected = false;
     let firestoreError: string | null = null;
 
-    if (db) {
+    const { getAdminFirestore } = await import("@/lib/server/firebaseAdmin");
+    const adminFs = getAdminFirestore();
+
+    if (adminFs) {
       try {
-        const snap = await getDocs(
-          query(collection(db, "analytics_hits"), orderBy("timestamp", "desc"), limit(MAX_FIRESTORE_HITS))
-        );
+        const snap = await adminFs
+          .collection("analytics_hits")
+          .orderBy("timestamp", "desc")
+          .limit(MAX_FIRESTORE_HITS)
+          .get();
         firestoreConnected = true;
         snap.forEach((doc) => {
           const data = doc.data() as any;
@@ -112,7 +115,7 @@ export async function GET(req: NextRequest) {
         firestoreError = error?.message || "Firestore query failed.";
       }
     } else {
-      firestoreError = "Firebase is not configured on the server.";
+      firestoreError = "Firebase Admin SDK is not configured on the server.";
     }
 
     const allHits = firestoreHits.sort((a, b) => b.timestamp - a.timestamp);
@@ -120,7 +123,7 @@ export async function GET(req: NextRequest) {
     const totalHits = pageHits.length;
 
     const liveVisitors = new Set(
-      allHits.filter((h) => h.timestamp >= now - LIVE_WINDOW_MS).map((h) => h.sessionId)
+      pageHits.filter((h) => h.timestamp >= now - LIVE_WINDOW_MS).map((h) => h.sessionId)
     ).size;
 
     const todayStart = startOfTodayMs();
@@ -224,7 +227,7 @@ export async function GET(req: NextRequest) {
         ).toISOString(),
         lastUpdated: new Date().toISOString(),
       },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (error: any) {
     console.error("Analytics GET API error:", error);

@@ -38,17 +38,24 @@ export async function GET(req: Request) {
       if (!guard.ok) return guard.response;
       const authors = await getServerAuthors();
       return NextResponse.json(authors, {
-        headers: { "Cache-Control": "no-store" },
+        headers: {
+          "Cache-Control": "private, no-store",
+          "CDN-Cache-Control": "private, no-store",
+          Vary: "Cookie, Authorization",
+        },
       });
     }
 
     const authors = await getPublicAuthors();
     return NextResponse.json(authors, {
-      headers: { "Cache-Control": "no-store" },
+      headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=1800" },
     });
   } catch (error: any) {
     console.error("API GET /api/authors error:", error);
-    return NextResponse.json([], { status: 200 });
+    return NextResponse.json([], {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
   }
 }
 
@@ -70,20 +77,26 @@ export async function POST(req: Request) {
     if (Array.isArray(body?.authors)) {
       const res = await saveAllServerAuthors(body.authors);
       if (res.success) revalidateAuthors();
-      return NextResponse.json(res, { status: res.success ? 200 : 500 });
+      return NextResponse.json(res, {
+        status: res.success ? 200 : 500,
+        headers: { "Cache-Control": "private, no-store" },
+      });
     }
 
     const author = body?.author || body;
     if (!author || !author.name || !author.slug) {
       return NextResponse.json(
         { success: false, error: "Author name and slug are required." },
-        { status: 400 }
+        { status: 400, headers: { "Cache-Control": "private, no-store" } }
       );
     }
 
     const res = await saveServerAuthor(author);
     if (res.success) revalidateAuthors();
-    return NextResponse.json(res, { status: res.success ? 200 : 500 });
+    return NextResponse.json(res, {
+      status: res.success ? 200 : 500,
+      headers: { "Cache-Control": "private, no-store" },
+    });
 
   } catch (error: any) {
     console.error("API POST /api/authors error:", error);
@@ -117,7 +130,10 @@ export async function DELETE(req: Request) {
 
     const res = await deleteServerAuthor(id);
     if (res.success) revalidateAuthors();
-    return NextResponse.json(res, { status: res.success ? 200 : 500 });
+    return NextResponse.json(res, {
+      status: res.success ? 200 : 500,
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (error: any) {
     console.error("API DELETE /api/authors error:", error);
     return NextResponse.json(

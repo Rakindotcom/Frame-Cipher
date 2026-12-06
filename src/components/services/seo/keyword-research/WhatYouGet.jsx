@@ -15,9 +15,6 @@ const deliverables = [
   {
     number: '01',
     icon: FileSpreadsheet,
-    speed: 'Master Dataset',
-    tag: 'Raw Data',
-    score: '100% Transparent',
     title: 'Keyword Master Sheet',
     description:
       'A structured, multi-tabbed master dataset organized for practical execution across your marketing and search teams.',
@@ -33,9 +30,6 @@ const deliverables = [
   {
     number: '02',
     icon: MapPin,
-    speed: 'Architectural Map',
-    tag: 'Site Structure',
-    score: '1-to-1 Target URL',
     title: 'Keyword-to-URL Map',
     description:
       'We establish a definitive 1-to-1 connection between validated keyword clusters and the exact web pages that target them.',
@@ -51,9 +45,6 @@ const deliverables = [
   {
     number: '03',
     icon: Network,
-    speed: 'Silo Graph',
-    tag: 'Entities',
-    score: 'Contextual Hierarchy',
     title: 'Topic Cluster Map',
     description:
       'Related queries and semantic entities are mapped into hierarchical topic silos to establish undeniable topical authority.',
@@ -68,9 +59,6 @@ const deliverables = [
   {
     number: '04',
     icon: Crosshair,
-    speed: 'Competitor Matrix',
-    tag: 'Gap Analysis',
-    score: 'Rival Visibility',
     title: 'Competitor Keyword Gap Matrix',
     description:
       'Identifies proven organic keywords driving conversions for direct rivals that your website currently ignores.',
@@ -85,9 +73,6 @@ const deliverables = [
   {
     number: '05',
     icon: ListFilter,
-    speed: 'RICE Scored',
-    tag: 'Prioritization',
-    score: 'Execution Queue',
     title: 'Priority Keyword List',
     description:
       'Not every discovered keyword belongs on your immediate roadmap. We prioritize terms by an empirical RICE impact matrix.',
@@ -102,9 +87,6 @@ const deliverables = [
   {
     number: '06',
     icon: FileText,
-    speed: 'Ready to Write',
-    tag: 'Brief Pack',
-    score: 'H2/H3 Outlines',
     title: 'Content Planning Inputs & Briefs',
     description:
       'Where included in scope, research feeds directly into structured content briefs and editorial production blueprints.',

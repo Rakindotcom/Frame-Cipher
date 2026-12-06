@@ -8,9 +8,6 @@ const timelines = [
     phase: '01',
     icon: Clock,
     timeframe: 'Within 2 Weeks',
-    speed: 'Days 1–14',
-    tag: 'Sprint',
-    score: 'Roadmap Ready',
     title: 'Single Strategy Sprint',
     description:
       'A standalone strategy session or Audit-to-Roadmap package typically wraps within 2 weeks of kick-off—spanning stakeholder discovery, competitive deep-dive, roadmap drafting, and the live executive walkthrough session.',
@@ -19,9 +16,6 @@ const timelines = [
     phase: '02',
     icon: Calendar,
     timeframe: 'Month-to-Month or Quarterly',
-    speed: 'Ongoing SLA',
-    tag: 'Fractional',
-    score: 'Executive Sync',
     title: 'Fractional Advisory & Leadership',
     description:
       'Ongoing advisory engagements run on a flexible month-to-month or quarterly cadence with regular check-ins, sprint calibrations, and algorithm update guidance rather than an arbitrary locked end date.',
@@ -30,9 +24,6 @@ const timelines = [
     phase: '03',
     icon: Users,
     timeframe: 'Custom Scoped (2–6 Weeks)',
-    speed: '2–6 Weeks',
-    tag: 'Enablement',
-    score: 'SOP Certified',
     title: 'Team Training & Enablement',
     description:
       'Training timelines vary based on how much internal capability needs to be established and how many department members are participating. Scoped individually based on your team’s verified baseline.',

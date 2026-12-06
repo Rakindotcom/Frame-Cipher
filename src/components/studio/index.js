@@ -21,6 +21,3 @@ export { default as StudioSubPricingFactors } from './StudioSubPricingFactors'
 export { default as StudioSubProcess } from './StudioSubProcess'
 export { default as StudioSubClusterNav } from './StudioSubClusterNav'
 export { default as StudioSubFaq } from './StudioSubFaq'
-
-// Studio Registry & Dedicated Components
-export * from './registry'

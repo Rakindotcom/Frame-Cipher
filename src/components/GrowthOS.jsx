@@ -96,7 +96,7 @@ export function GrowthOSHome() {
 
         {/* Nuxt-Grade Module Cards Grid (6 Modules in 3-Column Layout) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {growthModules.map((module, index) => {
+          {growthModules.map((module) => {
             const IconComponent = module.icon
             return (
               <article

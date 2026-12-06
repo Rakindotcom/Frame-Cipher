@@ -4,13 +4,12 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { AuthorProfile } from "../../types/author";
 import { CANONICAL_AUTHORS } from "./canonicalAuthors";
-import {
-  getAdminFirestore,
-  stripUndefined,
-  describeMissingAdminConfig,
-} from "@/lib/server/firebaseAdmin";
 import { collection, getDocs, query, where } from "firebase/firestore/lite";
 import { publicFirestore } from "@/lib/server/publicFirestore";
+
+async function loadFirebaseAdmin() {
+  return await import("@/lib/server/firebaseAdmin");
+}
 
 /**
  * Public author reads use the anonymous, rule-limited Firebase web SDK. The
@@ -101,11 +100,21 @@ function normalizeFromFirestore(
 ): AuthorProfile {
   const {
     id: _ignored,
-    updatedAt: _updatedAt,
+    updatedAt,
     createdAt: _createdAt,
     ...rest
   } = data;
-  return { ...rest, id: rest.id || id } as AuthorProfile;
+  const isoUpdated =
+    typeof updatedAt === "string"
+      ? updatedAt
+      : typeof updatedAt?.toDate === "function"
+      ? updatedAt.toDate().toISOString()
+      : undefined;
+  return {
+    ...rest,
+    id: rest.id || id,
+    ...(isoUpdated ? { updatedAt: isoUpdated } : {}),
+  } as AuthorProfile;
 }
 
 function mergeAuthor(
@@ -128,6 +137,7 @@ function mergeAuthor(
 
 export async function getServerAuthors(): Promise<AuthorProfile[]> {
   try {
+    const { getAdminFirestore } = await loadFirebaseAdmin();
     const adminFs = getAdminFirestore();
     if (adminFs) {
       const snapshot = await adminFs.collection(COLLECTION).get();
@@ -158,6 +168,7 @@ export async function saveServerAuthor(
     return { success: false, error: "Author name and slug are required." };
   }
 
+  const { getAdminFirestore, stripUndefined, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
 
   if (!firestore) {
@@ -256,6 +267,7 @@ export async function getPublicAuthorBySlug(
 export async function deleteServerAuthor(
   idOrSlug: string
 ): Promise<{ success: boolean; error?: string }> {
+  const { getAdminFirestore, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
   const target = idOrSlug.toLowerCase().trim();
   const slugTarget = target.replace(/^author-/, "");
@@ -329,6 +341,7 @@ export async function saveAllServerAuthors(
     return { success: false, error: "Authors must be an array." };
   }
 
+  const { getAdminFirestore, stripUndefined, describeMissingAdminConfig } = await loadFirebaseAdmin();
   const firestore = getAdminFirestore();
 
   if (!firestore) {

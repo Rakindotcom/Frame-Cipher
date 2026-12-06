@@ -1,4 +1,4 @@
-import React from "react";
+import React, { cache } from "react";
 import Link from "next/link";
 import { ChevronRight, Clock, BookOpen } from "lucide-react";
 import {
@@ -11,10 +11,10 @@ import {
 import { buildCategoryMetadata } from "@/lib/seo/metadata";
 import { WordPressSidebar } from "@/components/blog/WordPressSidebar";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { getPublicBlogPosts, getPublicCategories } from "@/lib/blog/serverBlogStorage";
+import { getPublicBlogSummaries, getPublicCategories } from "@/lib/blog/publicBlogStorage";
 
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
+export const revalidate = 1800;
 
 export async function generateStaticParams() {
   const dbCategories = await getPublicCategories().catch(() => []);
@@ -29,15 +29,15 @@ export async function generateStaticParams() {
 // Resolves everything both generateMetadata and the page body need, so the
 // <title> and the on-page <h1> can never disagree about a category's casing
 // (previously the metadata fell back to the raw slug: "app development").
-async function resolveCategoryContext(catSlug) {
+const resolveCategoryContext = cache(async (catSlug) => {
   let allPosts = getAllCanonicalPosts();
   let dbCategories = [];
   try {
     const [remotePosts, categories] = await Promise.all([
-      getPublicBlogPosts().catch(() => []),
+      getPublicBlogSummaries().catch(() => []),
       getPublicCategories().catch(() => []),
     ]);
-    allPosts = getMergedPostsFromStorage(JSON.stringify(remotePosts));
+    allPosts = getMergedPostsFromStorage(remotePosts);
     dbCategories = categories || [];
   } catch (error) {
     console.error("Category page could not load server blog posts:", error);
@@ -61,8 +61,14 @@ async function resolveCategoryContext(catSlug) {
     blogCategoryFromSlug(catSlug, dynamicCategories) ||
     catSlug.replace(/-/g, " ");
 
-  return { allPosts, dynamicCategories, categoryName };
-}
+  const sidebarPreviews = allPosts.map(({
+    slug, title, category, categories, featuredImage, publishDate, readTime,
+  }) => ({
+    slug, title, category, categories, featuredImage, publishDate, readTime,
+  }));
+
+  return { allPosts, sidebarPreviews, dynamicCategories, categoryName };
+});
 
 export async function generateMetadata({ params }) {
   const { category: catSlug } = await params;
@@ -77,7 +83,7 @@ export async function generateMetadata({ params }) {
 export default async function CategoryPage({ params }) {
   const { category: catSlug } = await params;
 
-  const { allPosts, dynamicCategories, categoryName } = await resolveCategoryContext(catSlug);
+  const { allPosts, sidebarPreviews, dynamicCategories, categoryName } = await resolveCategoryContext(catSlug);
 
   const categoryPosts = allPosts.filter(
     (p) =>
@@ -144,11 +150,14 @@ export default async function CategoryPage({ params }) {
                     {/* Card Featured Image */}
                     <Link
                       href={`/blog/${post.slug}`}
+                      prefetch={false}
                       className="block w-full h-48 rounded-lg overflow-hidden bg-[#09090B] border border-white/[0.08] relative aspect-video"
                     >
                       <img
                         src={post.featuredImage?.url || "/logo.png"}
                         alt={post.featuredImage?.alt || post.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-2.5 left-2.5">
@@ -169,7 +178,7 @@ export default async function CategoryPage({ params }) {
                         </div>
                       </div>
 
-                      <Link href={`/blog/${post.slug}`}>
+                      <Link href={`/blog/${post.slug}`} prefetch={false}>
                         <h2 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-300 transition-colors line-clamp-2 leading-snug">
                           {post.title}
                         </h2>
@@ -186,6 +195,7 @@ export default async function CategoryPage({ params }) {
                       </span>
                       <Link
                         href={`/blog/${post.slug}`}
+                        prefetch={false}
                         className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200 group-hover:text-frame-accent"
                       >
                         <span>Read Blueprint</span>
@@ -216,7 +226,7 @@ export default async function CategoryPage({ params }) {
             <WordPressSidebar
               categories={dynamicCategories}
               activeCategory={categoryName}
-              recentPosts={allPosts}
+              recentPosts={sidebarPreviews}
             />
           </div>
         </div>

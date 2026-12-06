@@ -150,25 +150,15 @@ export default function AuthorsPage() {
     const slug = targetAuthor?.slug || id;
 
     if (confirm("Are you sure you want to permanently delete this author profile? Person schema will be removed with it.")) {
-      // 1. Delete from Server API / local files
-      try {
-        await fetch(`/api/authors?id=${encodeURIComponent(identifier)}`, {
-          method: "DELETE",
-        });
-        if (slug !== identifier) {
-          await fetch(`/api/authors?id=${encodeURIComponent(slug)}`, {
-            method: "DELETE",
-          });
-        }
-      } catch {}
-
-      // 2. Delete from Firestore
-      try {
-        await deleteAuthorProfileFromFirestore(identifier);
-        if (slug !== identifier) {
-          await deleteAuthorProfileFromFirestore(slug).catch(() => {});
-        }
-      } catch {}
+      // Delete directly from Firestore using authenticated admin session
+      const result = await deleteAuthorProfileFromFirestore(identifier);
+      if (!result.success) {
+        setSaveError(result.error || "Could not delete author from Firestore.");
+        return;
+      }
+      if (slug !== identifier) {
+        await deleteAuthorProfileFromFirestore(slug).catch(() => {});
+      }
 
       setAuthors((current) =>
         current.filter(
@@ -186,16 +176,7 @@ export default function AuthorsPage() {
   };
 
   const handleSaveFromEditor = async (savedAuthor: AuthorProfile) => {
-    // 1. Save to Server API / local storage
-    try {
-      await fetch("/api/authors", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(savedAuthor),
-      });
-    } catch {}
-
-    // 2. Save to Firestore
+    // Save directly to Firestore using authenticated admin session
     const result = await saveAuthorProfileToFirestore(savedAuthor);
     if (!result.success) {
       setSaveError(result.error || "Could not save author to Firestore.");

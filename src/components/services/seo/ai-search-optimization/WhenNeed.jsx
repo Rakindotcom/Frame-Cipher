@@ -8,9 +8,6 @@ const scenarioIcons = [Bot, AlertCircle, Users, FileText, Network, Sparkles]
 const scenarios = [
   {
     title: 'Your Brand Rarely Appears in Relevant AI Answers',
-    speed: 'Query Triage',
-    tag: 'Answer Gap',
-    score: 'Opportunity',
     body: 'Your website may rank for important Google searches while your brand is rarely mentioned when users ask AI systems for recommendations, explanations, or comparisons.',
     points: [
       'We can identify the queries where your business should be relevant and assess whether your content and brand signals provide enough support for visibility.',
@@ -19,9 +16,6 @@ const scenarios = [
   },
   {
     title: 'AI Tools Describe Your Business Inaccurately',
-    speed: 'Alignment',
-    tag: 'Discrepancy',
-    score: 'Accuracy',
     body: 'AI systems may sometimes surface incomplete, outdated, or inconsistent information about a company.',
     lead: 'We review how your:',
     points: [
@@ -38,9 +32,6 @@ const scenarios = [
   },
   {
     title: 'Competitors Appear in AI Recommendations Instead of You',
-    speed: 'Rival Matrix',
-    tag: 'GEO Matrix',
-    score: 'Competitive',
     body: 'AI-generated answers may mention competitors even when your business offers a similar product or service.',
     lead: 'We analyze relevant prompts and compare:',
     points: [
@@ -55,9 +46,6 @@ const scenarios = [
   },
   {
     title: 'Your Content Ranks but Rarely Gets Referenced',
-    speed: 'Recast',
-    tag: 'Synthesis',
-    score: 'Citations',
     body: 'Strong organic rankings do not automatically mean your content will appear in every AI-generated response.',
     lead: 'We review whether important content provides:',
     points: [
@@ -73,9 +61,6 @@ const scenarios = [
   },
   {
     title: 'Your Brand Has Weak or Inconsistent Entity Signals',
-    speed: 'Graph Audit',
-    tag: 'Knowledge Graph',
-    score: 'Schema Mapped',
     body: 'AI systems need to connect information about your organization across multiple sources.',
     lead: 'We review whether your brand, people, services, locations, and expertise are represented consistently across your website and relevant third-party sources. This can reveal gaps in:',
     points: [
@@ -91,9 +76,6 @@ const scenarios = [
   },
   {
     title: "You're Expanding Into AI-Driven Search",
-    speed: 'Future-Proof',
-    tag: 'Answer Strategy',
-    score: 'Scalable Baseline',
     body: 'AI search is becoming another discovery layer alongside traditional search, social platforms, marketplaces, and direct traffic.',
     lead: 'Businesses planning for this shift can benefit from establishing:',
     points: [

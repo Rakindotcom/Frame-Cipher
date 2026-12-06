@@ -57,42 +57,36 @@ const auditSteps = [
     title: 'Submit Your Account & Goals',
     body: 'Send us the relevant access and a brief description of what paid advertising should produce for your business.',
     icon: Send,
-    telemetry: { speed: 'Day 1 Intake', tag: 'Credentials', score: 'P0 Intake' },
   },
   {
     step: '02',
     title: 'Receive the Account Review',
     body: 'We review campaign structure, conversion setup, targeting, creative, landing-page journey, and budget allocation.',
     icon: Search,
-    telemetry: { speed: 'Days 2–3', tag: 'Diagnostic', score: 'Deep Audit' },
   },
   {
     step: '03',
     title: 'Get Your Findings',
     body: 'You will see where budget is going, what campaigns are producing, what should be fixed first, and which opportunities deserve investment.',
     icon: FileText,
-    telemetry: { speed: 'Day 4 Brief', tag: 'Roadmap', score: 'Executive' },
   },
   {
     step: '04',
     title: 'Review the Proposal',
     body: 'You receive a custom quotation and can review the recommended scope and budget before making a commitment.',
     icon: Sliders,
-    telemetry: { speed: 'Day 5 Scope', tag: 'Commercials', score: 'Fixed SLA' },
   },
   {
     step: '05',
     title: 'Approve the Plan',
     body: 'No campaigns or budget changes begin without your approval.',
     icon: ShieldCheck,
-    telemetry: { speed: 'Client Gate', tag: 'Sign-off', score: '100% Owned' },
   },
   {
     step: '06',
     title: 'Execution Begins',
     body: 'Our in-house team manages, tests, and optimizes the agreed campaign plan.',
     icon: TrendingUp,
-    telemetry: { speed: 'Sprint 01', tag: 'Live Media', score: 'In-House' },
   },
 ]
 

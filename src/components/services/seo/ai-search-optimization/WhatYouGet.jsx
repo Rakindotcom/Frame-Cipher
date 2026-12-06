@@ -17,18 +17,12 @@ const deliverables = [
   {
     title: 'AI Visibility Baseline',
     icon: Search,
-    speed: '1-Week',
-    tag: 'Baseline',
-    score: 'Audit Ready',
     body: 'A starting report showing where your brand appears, where competitors appear, what sources are cited, and which important queries currently show limited visibility.',
     points: [],
   },
   {
     title: 'Target Prompt & Query Set',
     icon: FileText,
-    speed: 'Prompts',
-    tag: 'Query Silo',
-    score: '8 Vectors',
     body: 'A structured set of relevant prompts and queries covering:',
     points: [
       'Brand',
@@ -45,9 +39,6 @@ const deliverables = [
   {
     title: 'Citation & Mention Report',
     icon: Activity,
-    speed: 'LLM Radar',
-    tag: 'Citations',
-    score: 'Attribution',
     body: 'A structured view of:',
     points: [
       'Brand mentions',
@@ -61,9 +52,6 @@ const deliverables = [
   {
     title: 'Content & Entity Gap Analysis',
     icon: Layers,
-    speed: 'Gaps',
-    tag: 'Entity Graph',
-    score: 'Topical',
     body: 'We identify gaps involving:',
     points: [
       'Missing answers',
@@ -77,9 +65,6 @@ const deliverables = [
   {
     title: 'AI-Ready Content Strategy',
     icon: Compass,
-    speed: 'Blueprints',
-    tag: 'Content',
-    score: 'Passages',
     body: 'Recommendations can cover:',
     points: [
       'Direct-answer sections',
@@ -96,9 +81,6 @@ const deliverables = [
   {
     title: 'Brand & Source Authority Plan',
     icon: Globe,
-    speed: 'Authority',
-    tag: 'Third-Party',
-    score: 'Digital PR',
     body: 'We identify credible opportunities to strengthen the information ecosystem around your business through:',
     points: [
       'Expert profiles',
@@ -112,9 +94,6 @@ const deliverables = [
   {
     title: 'Technical Recommendations',
     icon: Cpu,
-    speed: 'Tech Audit',
-    tag: 'Tech SEO',
-    score: 'Index Safe',
     body: 'Depending on the audit scope, we can provide recommendations around:',
     points: [
       'Crawlability',
@@ -130,9 +109,6 @@ const deliverables = [
   {
     title: 'Ongoing Visibility Tracking',
     icon: TrendingUp,
-    speed: 'Monthly',
-    tag: 'Tracking',
-    score: 'Longitudinal',
     body: 'For ongoing engagements, we can monitor:',
     points: [
       'Prompt coverage',

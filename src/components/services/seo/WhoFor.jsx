@@ -21,43 +21,36 @@ const audiences = [
     icon: TrendingDown,
     title: 'Businesses With Low Organic Traffic',
     body: 'If your website receives little search traffic, we can identify whether the issue comes from technical limitations, keyword targeting, content coverage, authority, or search demand.',
-    telemetry: { speed: 'Audit First', tag: 'Discovery', score: 'P0' },
   },
   {
     icon: Filter,
     title: 'Businesses With Traffic but Few Leads',
     body: 'Traffic alone does not guarantee business growth. We can review search intent, landing pages, content relevance, user experience, and conversion paths to identify where organic visitors may be dropping out.',
-    telemetry: { speed: 'CRO Intent', tag: 'Conversion', score: 'P0' },
   },
   {
     icon: Sparkles,
     title: 'New Websites & New Businesses',
     body: 'New websites need a search strategy from the beginning. We can help establish keyword targeting, site architecture, technical foundations, content priorities, and indexing requirements before organic visibility becomes harder to build.',
-    telemetry: { speed: 'Architecture', tag: 'Foundational', score: 'P0' },
   },
   {
     icon: AlertCircle,
     title: 'Websites That Have Lost Rankings',
     body: 'A ranking decline can have multiple causes. We investigate the available evidence before recommending recovery work.',
-    telemetry: { speed: 'Diagnostic', tag: 'Recovery', score: 'P0' },
   },
   {
     icon: Compass,
     title: 'Businesses Entering New Markets',
     body: 'Businesses expanding into new countries, cities, or customer segments need search strategies built around the new market rather than simply duplicating existing pages.',
-    telemetry: { speed: 'Localization', tag: 'Expansion', score: 'P1' },
   },
   {
     icon: ShoppingBag,
     title: 'Businesses Scaling Ecommerce',
     body: 'Growing stores often face more complex problems around product architecture, filters, indexation, category pages, internal linking, and content.',
-    telemetry: { speed: 'Catalogs', tag: 'Faceted', score: 'P0' },
   },
   {
     icon: Users,
     title: 'Teams That Need SEO Strategy & Execution',
     body: 'If you have an internal marketing or development team, we can provide strategy, audits, recommendations, implementation support, or ongoing SEO execution based on your needs.',
-    telemetry: { speed: 'Co-Pilot', tag: 'Advisory', score: 'P1' },
   },
 ]
 
@@ -66,31 +59,26 @@ const businessTypes = [
     icon: MapPin,
     title: 'Local & Small Businesses',
     body: 'We focus on service-area searches, local landing pages, Google Business Profile optimization, Google Maps visibility, reviews, citations, service pages, and conversion paths such as calls, forms, and messaging.',
-    telemetry: { speed: 'Local Maps', tag: 'Regional', score: 'Active' },
   },
   {
     icon: ShoppingCart,
     title: 'Ecommerce Businesses',
     body: 'Ecommerce SEO focuses on products, categories, commercial search terms, technical architecture, buyer-focused content, internal linking, and product discovery.',
-    telemetry: { speed: 'SKU Matrix', tag: 'Transaction', score: 'Active' },
   },
   {
     icon: Building2,
     title: 'B2B & Corporate Websites',
     body: 'B2B searches often involve longer research journeys. We can build visibility around services, solutions, industries, use cases, technical questions, comparison searches, and other topics that support buyers before a sales conversation.',
-    telemetry: { speed: 'Lifecycle', tag: 'Long-Tail', score: 'Active' },
   },
   {
     icon: Cpu,
     title: 'SaaS & Startups',
     body: 'SaaS businesses often compete with established websites for valuable searches. We can focus on realistic keyword opportunities, product-led content, comparison pages, solution pages, technical SEO, and scalable content structures.',
-    telemetry: { speed: 'Product-Led', tag: 'Comparison', score: 'Active' },
   },
   {
     icon: Globe,
     title: 'International Businesses',
     body: 'International businesses need more than translated pages. We align keyword research, localization, architecture, technical signals, and market-specific content with each target market.',
-    telemetry: { speed: 'Hreflang', tag: 'Multi-Region', score: 'Active' },
   },
 ]
 

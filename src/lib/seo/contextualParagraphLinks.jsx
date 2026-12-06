@@ -626,6 +626,7 @@ export function renderContextualParagraph(text, options = {}) {
       <Link
         key={`ctx-link-${match.href}-${match.start}-${index}`}
         href={match.href}
+        prefetch={false}
         className={linkClassName}
       >
         {match.matchedText}

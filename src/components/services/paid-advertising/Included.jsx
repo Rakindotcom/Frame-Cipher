@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Check, Compass, Sliders, Sparkles, Activity, Layout, TrendingUp } from 'lucide-react'
+import { Compass, Sliders, Sparkles, Activity, Layout, TrendingUp } from 'lucide-react'
 
 const includedItems = [
   {

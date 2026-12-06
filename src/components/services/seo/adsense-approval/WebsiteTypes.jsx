@@ -15,18 +15,12 @@ const websiteTypes = [
     icon: BookOpen,
     body: 'We help bloggers and independent publishers prepare content-focused websites for AdSense by reviewing content depth, originality, navigation, policy compliance, and overall site readiness.',
     closing: null,
-    speed: 'Editorial',
-    tag: 'Publishers',
-    score: 'Deep Posts',
   },
   {
     title: 'Niche & Informational Websites',
     icon: Layers,
     body: 'Informational websites need more than a collection of short pages. We review topic coverage, content usefulness, internal structure, originality, and whether the site provides enough value beyond basic or repetitive information.',
     closing: null,
-    speed: 'Topic Map',
-    tag: 'Niche Info',
-    score: 'Contextual',
   },
   {
     title: 'Affiliate & Review Websites',
@@ -34,18 +28,12 @@ const websiteTypes = [
     body: 'Affiliate sites can face additional quality challenges when much of their content provides little value beyond product listings or third-party information. We review whether your pages add genuine original value and whether affiliate content forms an appropriate part of the overall site.',
     closing:
       'Google’s own guidance specifically warns against affiliate content that does not provide sufficient additional value.',
-    speed: 'Value-Add',
-    tag: 'Affiliate',
-    score: 'Original',
   },
   {
     title: 'News & Magazine Websites',
     icon: Newspaper,
     body: 'We review category structure, article organization, publishing quality, navigation, author or publication information where relevant, and the broader policy-readiness of the site.',
     closing: null,
-    speed: 'News QA',
-    tag: 'Media',
-    score: 'Authority',
   },
   {
     title: 'Multilingual Publishing Websites',
@@ -53,9 +41,6 @@ const websiteTypes = [
     body: 'Multilingual websites need careful attention to language support, navigation, page organization, and content quality across different versions.',
     closing:
       'Google currently supports several publisher languages, including Bengali and English, but unsupported primary-language content can create AdSense eligibility issues.',
-    speed: 'Multi-Locale',
-    tag: 'Bilingual',
-    score: 'Bangla / EN',
   },
 ]
 

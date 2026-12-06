@@ -29,7 +29,7 @@ export default function HomeHero() {
       <div className="mx-auto w-full max-w-7xl">
         {/* Symmetrical Two-Column Hero Grid */}
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          {/* Left Column: H1 + Paragraph + CTAs + Command Pill */}
+          {/* Left Column: H1 + Paragraph + CTAs */}
           <div>
             {/* H1 Headline inside Left Column */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-tight leading-[1.04]">
@@ -39,7 +39,7 @@ export default function HomeHero() {
 
             {/* Description Paragraph */}
             <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-white md:text-lg">
-              Frame Cipher brings brand positioning, <Link href="/studio" className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">commercial video</Link>, <Link href="/services/website-design-development" className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">high-converting websites</Link>, <Link href="/services/paid-advertising" className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">paid media</Link>, and automation into one disciplined growth machine. No fragmented agencies. One accountable partner.
+              Frame Cipher brings brand positioning, <Link href="/studio" prefetch={false} className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">commercial video</Link>, <Link href="/services/website-design-development" prefetch={false} className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">high-converting websites</Link>, <Link href="/services/paid-advertising" prefetch={false} className="text-white underline decoration-purple-600/50 underline-offset-4 transition-colors hover:text-purple-600">paid media</Link>, and automation into one disciplined growth machine. No fragmented agencies. One accountable partner.
             </p>
 
             {/* CTA Buttons */}

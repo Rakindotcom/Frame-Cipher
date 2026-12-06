@@ -5,56 +5,6 @@ import Link from 'next/link'
 import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
-
-// Ambient typing snippet shows Webflow's clean emitted CSS system.
-const WEBFLOW_LINES = [
-  [
-    ['.hero-section', T.fn],
-    [' {', T.punct],
-  ],
-  [
-    ['  display', T.fn],
-    [': ', T.punct],
-    ['grid', T.kw],
-    [';', T.punct],
-  ],
-  [
-    ['  grid-template-columns', T.fn],
-    [': ', T.punct],
-    ['1fr 1fr', T.num],
-    [';', T.punct],
-  ],
-  [
-    ['  gap', T.fn],
-    [': ', T.punct],
-    ['var(--spacing-lg)', T.str],
-    [';', T.punct],
-  ],
-  [['}', T.punct]],
-  [],
-  [
-    ['.fc-cms-card', T.id],
-    [':hover', T.fn],
-    [' {', T.punct],
-  ],
-  [
-    ['  transform', T.fn],
-    [': ', T.punct],
-    ['translateY(-4px)', T.str],
-    [';', T.punct],
-  ],
-  [['}', T.punct]],
-  [],
-  [
-    ['@media', T.kw],
-    [' (max-width: 47.9em) {', T.punct],
-  ],
-  [['  .hero-section { columns: 1fr; }', T.id]],
-  [['}', T.punct]],
-  [],
-  [['// clean class system - dev-ready handoff', T.comment]],
-]
 
 export default function Hero() {
   return (
@@ -63,11 +13,6 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-purple-600/[0.08] blur-[140px]" />
         <div className="fc-grid-pattern absolute inset-0 opacity-15" />
-
-        {/* Ambient Webflow CSS Terminal */}
-        <div className="hidden lg:block absolute -right-20 top-28 h-[400px] w-[420px] opacity-40 pointer-events-none select-none [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,#000_30%,transparent_100%)]">
-          <CodeTypingBg lines={WEBFLOW_LINES} />
-        </div>
       </div>
 
       {/* Top Header & Breadcrumbs Clearance */}

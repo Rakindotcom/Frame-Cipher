@@ -83,6 +83,7 @@ export function WordPressSidebar({
               <Link
                 key={cat}
                 href={href}
+                prefetch={false}
                 className={className}
               >
                 {content}
@@ -113,11 +114,14 @@ export function WordPressSidebar({
                   {/* Featured Thumbnail */}
                   <Link
                     href={`/blog/${p.slug}`}
+                    prefetch={false}
                     className="w-14 h-14 rounded-lg overflow-hidden bg-[#09090B] border border-white/[0.08] shrink-0 block relative group-hover:border-white/[0.16] transition-colors"
                   >
                     <img
                       src={imgUrl}
                       alt={p.featuredImage?.alt || p.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
                         e.currentTarget.src = "/logo.png";
@@ -131,6 +135,7 @@ export function WordPressSidebar({
                     </span>
                     <Link
                       href={`/blog/${p.slug}`}
+                      prefetch={false}
                       className="font-heading font-medium text-xs sm:text-sm text-white group-hover:text-purple-300 transition-colors line-clamp-2 leading-snug block"
                     >
                       {p.title}

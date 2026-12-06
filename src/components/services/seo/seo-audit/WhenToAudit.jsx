@@ -26,7 +26,6 @@ const triggers = [
       'Priority areas for future SEO work',
     ],
     summary: 'This gives you a stronger baseline for evaluating any agency strategy.',
-    telemetry: { speed: 'Pre-Hire', tag: 'Baseline', score: 'P01' },
   },
   {
     title: 'After a Traffic or Ranking Drop',
@@ -43,7 +42,6 @@ const triggers = [
       'Internal linking & cannibalization',
     ],
     summary: 'Identifies the root cause rather than assuming every ranking drop is a penalty.',
-    telemetry: { speed: 'Drop Forensic', tag: 'Urgent', score: 'P00' },
   },
   {
     title: 'Before a Website Redesign or Migration',
@@ -59,7 +57,6 @@ const triggers = [
       'High-value content preservation',
     ],
     summary: 'Gives your development team a clear SEO baseline before major changes go live.',
-    telemetry: { speed: 'Pre-Migration', tag: 'Risk Zero', score: 'P01' },
   },
   {
     title: "When Traffic Isn't Turning Into Leads",
@@ -75,7 +72,6 @@ const triggers = [
       'Traffic comes from the right target markets',
     ],
     summary: 'Connects search visibility directly with business outcomes, not just impressions.',
-    telemetry: { speed: 'CRO Audit', tag: 'Funnel Leak', score: 'P02' },
   },
   {
     title: "When Content Isn't Producing Rankings",
@@ -91,7 +87,6 @@ const triggers = [
       'Competitor content & entity gaps',
     ],
     summary: 'Determines whether content needs consolidation, rewriting, or structural linking.',
-    telemetry: { speed: 'Content Gap', tag: 'Pruning', score: 'P02' },
   },
   {
     title: 'Before Launching a New Website',
@@ -107,7 +102,6 @@ const triggers = [
       'Analytics & Search Console setup',
     ],
     summary: 'Fixing issues before launch is far cheaper than repairing lost visibility later.',
-    telemetry: { speed: 'Pre-Launch', tag: 'Zero Debt', score: 'P01' },
   },
   {
     title: 'When Expanding Into New Markets',
@@ -123,7 +117,6 @@ const triggers = [
       'Market-level search visibility',
     ],
     summary: 'Prevents structural duplication before international expansion creates technical debt.',
-    telemetry: { speed: 'Global Scale', tag: 'Hreflang', score: 'P01' },
   },
 ]
 
@@ -175,6 +168,12 @@ export default function WhenToAudit() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
+                  </p>
                 </div>
               </div>
             )

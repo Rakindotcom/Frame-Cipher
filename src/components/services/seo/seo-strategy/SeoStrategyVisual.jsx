@@ -159,7 +159,7 @@ export default function SeoStrategyVisual() {
       ctx.restore()
 
       // Baseline Label
-      ctx.font = '500 10px ui-monospace, monospace'
+      ctx.font = '10px "Electrolize", sans-serif'
       ctx.fillStyle = 'rgba(255, 255, 255, 0.28)'
       ctx.fillText('Static Competitor Baseline (Plateau)', padLeft, height - padBottom + 26)
 
@@ -255,7 +255,7 @@ export default function SeoStrategyVisual() {
         ctx.fill()
 
         // Quarter label on curve
-        ctx.font = `bold ${isCurrent ? 12 : 10}px ui-monospace, monospace`
+        ctx.font = `bold ${isCurrent ? 12 : 10}px "Electrolize", sans-serif`
         ctx.fillStyle = isCurrent ? '#FFFFFF' : 'rgba(255, 255, 255, 0.45)'
         ctx.textAlign = 'center'
         ctx.fillText(m.quarter, pt.x, pt.y + (pt.y < 80 ? 22 : -14))
@@ -298,13 +298,13 @@ export default function SeoStrategyVisual() {
           ctx.restore()
 
           // HUD Title
-          ctx.font = '600 11px "Geist", -apple-system, sans-serif'
+          ctx.font = '600 11px "Montserrat", sans-serif'
           ctx.fillStyle = '#FFFFFF'
           ctx.textAlign = 'left'
           ctx.fillText(m.title, badgeX + 12, badgeY + 20)
 
           // HUD Metric Chip
-          ctx.font = 'bold 11px ui-monospace, monospace'
+          ctx.font = 'bold 11px "Electrolize", sans-serif'
           ctx.fillStyle = m.color
           ctx.fillText(`● ${m.metric}`, badgeX + 12, badgeY + 38)
         }

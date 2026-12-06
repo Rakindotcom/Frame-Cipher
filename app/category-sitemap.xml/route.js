@@ -4,11 +4,23 @@ import { buildUrlset, categoryEntries } from "../../src/lib/seo/sitemapData";
 export const revalidate = 3600;
 
 export async function GET() {
-  const xml = buildUrlset(await categoryEntries());
-  return new NextResponse(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-    },
-  });
+  try {
+    const entries = await categoryEntries({ throwOnError: true });
+    const xml = buildUrlset(entries);
+    return new NextResponse(xml, {
+      headers: {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    });
+  } catch (error) {
+    console.error("Failed to generate category-sitemap.xml:", error);
+    return new NextResponse("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
 }

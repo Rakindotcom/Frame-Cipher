@@ -8,9 +8,6 @@ const typeIcons = [ShoppingBag, Building2, MapPin, Award, Globe2]
 const businessTypes = [
   {
     title: 'Ecommerce & Product Brands',
-    speed: 'SKU Synthesis',
-    tag: 'Ecommerce',
-    score: 'Product GEO',
     body: 'AI-driven product discovery can involve:',
     points: [
       'Product recommendations',
@@ -26,9 +23,6 @@ const businessTypes = [
   },
   {
     title: 'B2B & SaaS Companies',
-    speed: 'RFP Pipeline',
-    tag: 'B2B & SaaS',
-    score: 'High-ACV Intent',
     body: 'B2B buyers often use AI tools to research solutions before contacting a vendor.',
     lead: 'We can support visibility across:',
     points: [
@@ -47,9 +41,6 @@ const businessTypes = [
   },
   {
     title: 'Local & Service Businesses',
-    speed: 'Geo-Proximity',
-    tag: 'Local AEO',
-    score: 'Service Citations',
     body: 'Local and service businesses can appear in AI-assisted recommendations, comparisons, and problem-solving searches.',
     lead: 'We assess:',
     points: [
@@ -67,9 +58,6 @@ const businessTypes = [
   },
   {
     title: 'Professional & Expert Brands',
-    speed: 'Entity Link',
-    tag: 'Author Signals',
-    score: 'Knowledge Graph',
     body: 'Professionals and expert-led businesses can benefit from stronger connections between their name, expertise, work, publications, and business.',
     lead: 'We can improve:',
     points: [
@@ -87,9 +75,6 @@ const businessTypes = [
   },
   {
     title: 'International & Multi-Market Businesses',
-    speed: 'Multi-Region',
-    tag: 'Global AEO',
-    score: 'Native Context',
     body: 'Businesses operating across countries need AI-search visibility that accounts for regional differences.',
     lead: 'We can evaluate:',
     points: [

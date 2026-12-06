@@ -8,7 +8,6 @@ const services = [
   {
     title: 'Account Audit & Campaign Strategy',
     icon: ShieldCheck,
-    badge: 'Foundation',
     body: [
       'We begin by understanding the account before making changes.',
       'For an existing account, we review the campaign and account structure, conversion goals, tracking configuration, keyword targeting, search terms, bidding strategies, budget allocation, ad quality and relevance, landing-page alignment, Shopping and Merchant Center setup where relevant, and existing performance trends. For a new account, we build the strategy around your offer, audience, market, buying journey, and commercial goals.',
@@ -31,7 +30,6 @@ const services = [
   {
     title: 'Keyword Research & Search Intent',
     icon: Search,
-    badge: 'Precision',
     body: [
       'Keyword volume alone does not tell us whether a search is valuable. We examine the intent behind the search and separate commercially meaningful queries from traffic that is unlikely to produce a useful business outcome.',
     ],
@@ -50,7 +48,6 @@ const services = [
   {
     title: 'Campaign Structure & Targeting',
     icon: Target,
-    badge: 'Architecture',
     body: [
       'Campaign structure determines how clearly we can control budgets, messaging, targeting, bidding, and performance analysis. We organize campaigns around meaningful business and search themes instead of creating unnecessary complexity.',
     ],
@@ -70,7 +67,6 @@ const services = [
   {
     title: 'Ad Copy & Asset Optimization',
     icon: Sparkles,
-    badge: 'Conversion Copy',
     body: [
       'Your ad is part of the conversion journey, not simply a vehicle for gaining the click. We create and refine ad messaging around search intent, customer problems, product or service benefits, differentiators, offers, calls to action, geographic relevance, and landing-page alignment.',
       'For Search campaigns, this includes Responsive Search Ads and relevant ad assets such as sitelinks, callouts, structured snippets, calls, and other applicable assets.',
@@ -90,7 +86,6 @@ const services = [
   {
     title: 'Conversion Tracking & Measurement',
     icon: Activity,
-    badge: 'Telemetry',
     body: [
       'Good optimization depends on reliable measurement. We configure and review conversion tracking for the actions that matter to your business, including purchases, lead forms, phone calls, appointment requests, quote requests, downloads, and ecommerce events.',
       'Where appropriate, we connect Google Ads with Google Analytics, Google Tag Manager, and other measurement systems used in your setup. We can also review Enhanced Conversions where supported. For businesses with a suitable CRM or sales pipeline, we can also support qualified-lead measurement and offline conversion imports so campaigns can be evaluated beyond the initial form submission.',
@@ -110,7 +105,6 @@ const services = [
   {
     title: 'Bid, Budget & Performance Optimization',
     icon: Sliders,
-    badge: 'Algorithm Management',
     body: [
       'Once campaigns are collecting reliable data, we manage the factors that influence how the budget is allocated and how campaigns respond to performance.',
     ],
@@ -133,7 +127,6 @@ const services = [
   {
     title: 'Landing Page & CRO Alignment',
     icon: Layout,
-    badge: 'Post-Click Experience',
     body: [
       'A strong ad cannot compensate for a poor post-click experience. We review whether the landing page matches the ad’s promise, makes the offer immediately clear, supports the intended conversion, loads effectively, works well on mobile, uses a relevant call to action, reduces unnecessary friction, and supports trust before the conversion.',
     ],
@@ -152,7 +145,6 @@ const services = [
   {
     title: 'Shopping & Merchant Center Management',
     icon: ShoppingBag,
-    badge: 'Ecommerce Catalog',
     body: [
       'For ecommerce accounts, Google Ads performance depends heavily on the quality of the underlying product information.',
       'Google states that Merchant Center product data is used to help match products to relevant searches and support product advertising across Google’s channels. This means Shopping optimization cannot be treated as an isolated ad-setting exercise. Product data, campaign structure, product pages, and the overall buying experience need to work together.',

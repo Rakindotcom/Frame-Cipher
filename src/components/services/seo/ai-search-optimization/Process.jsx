@@ -15,9 +15,6 @@ const steps = [
   {
     title: 'Business & AI Search Discovery',
     icon: Search,
-    speed: 'Days 1–3',
-    tag: 'Discovery',
-    score: 'Aligned',
     body: 'We start by understanding your business, products, priority markets, competitors, and commercial search goals.',
     points: [
       'Your business & offerings',
@@ -33,9 +30,6 @@ const steps = [
   {
     title: 'Prompt & Visibility Assessment',
     icon: FileText,
-    speed: 'Days 4–7',
-    tag: 'Prompt Matrix',
-    score: 'Baseline',
     body: 'We build a relevant prompt and query set around your business to evaluate baseline LLM visibility.',
     lead: 'We assess:',
     points: [
@@ -51,9 +45,6 @@ const steps = [
   {
     title: 'Content, Entity & Source Analysis',
     icon: Layers,
-    speed: 'Days 8–11',
-    tag: 'Graph Audit',
-    score: 'Knowledge',
     body: 'Next, we review the structured and unstructured information available about your brand.',
     lead: 'This can include:',
     points: [
@@ -70,9 +61,6 @@ const steps = [
   {
     title: 'AEO & Content Implementation',
     icon: Compass,
-    speed: 'Days 12–16',
-    tag: 'AEO Build',
-    score: 'Passages',
     body: 'We improve priority content based on actual query and SERP requirements.',
     lead: 'This can include:',
     points: [
@@ -89,9 +77,6 @@ const steps = [
   {
     title: 'GEO & Authority Development',
     icon: Globe,
-    speed: 'Days 17–22',
-    tag: 'GEO Authority',
-    score: 'Citations',
     body: 'We strengthen broader topical and entity signals through authority building.',
     points: [
       'Comprehensive topic coverage',
@@ -107,9 +92,6 @@ const steps = [
   {
     title: 'Measurement & Iteration',
     icon: Activity,
-    speed: 'Day 23+',
-    tag: 'Monitoring',
-    score: 'Active SLA',
     body: 'AI search is evolving, so the strategy needs to evolve with it.',
     points: [
       'Continuous prompt testing',

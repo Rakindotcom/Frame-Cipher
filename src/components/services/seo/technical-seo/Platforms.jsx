@@ -12,7 +12,6 @@ const platforms = [
       'We work with WordPress websites on crawlability, indexation, redirects, canonicalization, XML sitemaps, performance, structured data, internal linking, and technical configuration.',
     para2:
       'We can also investigate plugin conflicts, duplicate metadata, unnecessary URL variations, and other issues created by complex WordPress setups.',
-    telemetry: { speed: 'PHP/CMS', tag: 'Core', score: '100%' },
   },
   {
     num: '02',
@@ -22,7 +21,6 @@ const platforms = [
       'Shopify technical SEO requires attention to products, collections, navigation, canonical signals, filters, indexation, structured data, and store architecture.',
     para2:
       'We focus on improving search visibility while keeping the ecommerce setup practical for your team to manage.',
-    telemetry: { speed: 'Liquid/CDN', tag: 'Catalog', score: '99%' },
   },
   {
     num: '03',
@@ -30,7 +28,6 @@ const platforms = [
     title: 'Webflow',
     para1:
       'We can optimize Webflow websites across technical architecture, metadata, redirects, sitemaps, canonical signals, performance, CMS structures, and structured data.',
-    telemetry: { speed: 'Cloud/Edge', tag: 'CMS', score: '100%' },
   },
   {
     num: '04',
@@ -38,7 +35,6 @@ const platforms = [
     title: 'Wix',
     para1:
       'We review Wix websites for crawlability, indexation, internal linking, metadata, site structure, redirects, performance, and other technical SEO factors supported by the platform.',
-    telemetry: { speed: 'Hosted', tag: 'Config', score: '98%' },
   },
   {
     num: '05',
@@ -48,7 +44,6 @@ const platforms = [
       'Large Magento stores can create complex crawl and indexation challenges through catalogs, filters, layered navigation, parameter URLs, duplicate pages, and large numbers of product variations.',
     para2:
       'We can address these issues through better architecture, canonicalization, indexation controls, crawl management, structured data, and product/category optimization.',
-    telemetry: { speed: 'Enterprise', tag: 'Filters', score: '100%' },
   },
   {
     num: '06',
@@ -58,7 +53,6 @@ const platforms = [
       'Custom websites allow greater technical control but also require SEO considerations during development.',
     para2:
       'We can work with custom and Next.js websites on rendering, metadata, canonical URLs, structured data, XML sitemaps, redirects, URL architecture, indexation, JavaScript SEO, and other technical requirements.',
-    telemetry: { speed: 'React/SSR', tag: 'App Router', score: '100%' },
   },
 ]
 
@@ -76,7 +70,7 @@ export default function Platforms() {
           </p>
         </div>
 
-        {/* 6 Platforms Grid (Modality B Nuxt Module Cards with Telemetry Footers) */}
+        {/* 6 Platforms Grid (Modality B Nuxt Module Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {platforms.map((p) => {
             const Icon = p.icon

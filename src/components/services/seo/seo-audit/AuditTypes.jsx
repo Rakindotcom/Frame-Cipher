@@ -25,7 +25,6 @@ const auditTypes = [
       'Ecommerce conversion tracking in GA4',
     ],
     note: 'Tailored to platforms such as Shopify, WooCommerce, Magento, or custom ecommerce systems.',
-    telemetry: { speed: 'Catalog Crawl', tag: 'Shopify/Woo', score: 'P01' },
   },
   {
     title: 'Local SEO Audit',
@@ -42,7 +41,6 @@ const auditTypes = [
       'Local internal linking signals',
     ],
     note: 'Can be used as a standalone diagnostic or alongside an ongoing Local SEO strategy.',
-    telemetry: { speed: 'Geo Grid', tag: 'GBP + Citations', score: 'P01' },
   },
   {
     title: 'International SEO Audit',
@@ -59,7 +57,6 @@ const auditTypes = [
       'Market-level competitors (USA, UK, UAE, AU)',
     ],
     note: 'Essential for businesses expanding into the USA, UK, UAE, Australia, and Canada.',
-    telemetry: { speed: 'Multi-Region', tag: 'Hreflang', score: 'P01' },
   },
   {
     title: 'Enterprise & Large Website Audit',
@@ -76,7 +73,6 @@ const auditTypes = [
       'Multi-market technical configurations',
     ],
     note: "Scope is adjusted to the site's size, platform, business goals, and technical environment.",
-    telemetry: { speed: 'Log & Hydration', tag: '100k+ URLs', score: 'P01' },
   },
 ]
 

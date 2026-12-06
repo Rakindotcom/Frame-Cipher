@@ -7,9 +7,6 @@ const differences = [
   {
     step: '01',
     icon: Users2,
-    speed: 'In-House',
-    tag: 'Practitioners',
-    score: 'Zero Subcontract',
     title: 'One In-House Team',
     description:
       'Strategy advice comes directly from practitioners who also execute the work themselves—not junior account managers or abstract slide deck consultants disconnected from what implementation actually takes in code and content.',
@@ -17,9 +14,6 @@ const differences = [
   {
     step: '02',
     icon: ShieldCheck,
-    speed: 'Realistic',
-    tag: 'Pragmatic',
-    score: 'Resource-Fit',
     title: "Honest About What's Realistic",
     description:
       "We never hand over a theoretical playbook that assumes resources you've told us you don't have. Every roadmap is calibrated around your verified internal capacity, developer backlog, and realistic business timelines.",
@@ -27,9 +21,6 @@ const differences = [
   {
     step: '03',
     icon: Globe,
-    speed: 'Dual-Market',
-    tag: 'Global/Local',
-    score: '20+ Countries',
     title: 'Local & International Strategic Experience',
     description:
       'Headquartered in Dhaka with active client advisory footprints across Bangladesh, the US, UK, Australia, Canada, and the UAE. We understand both local Bangladeshi market economics and Tier-1 international competition.',
@@ -37,9 +28,6 @@ const differences = [
   {
     step: '04',
     icon: Sparkles,
-    speed: 'Objective',
-    tag: 'Consultative',
-    score: 'Zero Pressure',
     title: 'No Pressure Toward Full Execution',
     description:
       "Strategy is a genuine, standalone service here—never an aggressive top-of-funnel sales pitch designed to force you into an oversized execution retainer that your team never asked for or needed.",

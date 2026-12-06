@@ -67,6 +67,8 @@ export default function StudioHero() {
                 See Packages and Prices
               </PosterButton>
             </div>
+
+            <p className="text-sm text-zinc-400">Itemised quote in 48 hours.</p>
           </div>
 
           {/* Right Column: Pure 3D Constellation Visual */}

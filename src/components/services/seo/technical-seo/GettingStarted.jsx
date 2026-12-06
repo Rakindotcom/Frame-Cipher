@@ -19,28 +19,24 @@ const startRequirements = [
     icon: FileText,
     title: 'Website & Business Information',
     body: 'Your website, platform, target market, and what you want technical SEO to help you achieve.',
-    telemetry: { speed: 'Spec', tag: 'Domain', score: 'Req' },
   },
   {
     num: '02',
     icon: KeyRound,
     title: 'Search & Hosting Access',
     body: 'Google Search Console, analytics, hosting, and CMS access where available for accurate diagnosis.',
-    telemetry: { speed: 'OAuth/GSC', tag: 'Access', score: 'Req' },
   },
   {
     num: '03',
     icon: Server,
     title: 'Site Size & Scope Details',
     body: 'Number of URLs, CMS or framework, and any recent design, migration, or development work.',
-    telemetry: { speed: 'Topology', tag: 'Catalog', score: 'Req' },
   },
   {
     num: '04',
     icon: Target,
     title: 'Business Goals',
     body: 'Tell us which markets matter, whether that is Bangladesh, international markets, or both.',
-    telemetry: { speed: 'Geo', tag: 'KPIs', score: 'Req' },
   },
 ]
 
@@ -50,42 +46,36 @@ const auditSteps = [
     icon: Send,
     title: 'Submit Your Website',
     body: 'Send us your website, target market, and a brief description of what you want technical SEO to achieve.',
-    telemetry: { speed: 'Day 01', tag: 'Intake', score: '100%' },
   },
   {
     num: '02',
     icon: KeyRound,
     title: 'Share Required Access',
     body: 'Search Console, hosting, analytics, and CMS access help us diagnose the actual technical condition of your website.',
-    telemetry: { speed: 'Day 02', tag: 'Security', score: '100%' },
   },
   {
     num: '03',
     icon: FileSearch,
     title: 'Receive a Prioritized Audit',
     body: 'We identify the technical issues that matter most and explain what should be fixed first and why.',
-    telemetry: { speed: 'Week 01', tag: 'Diagnostic', score: '100%' },
   },
   {
     num: '04',
     icon: CheckSquare,
     title: 'Review the Fix Plan',
     body: 'You receive prioritized recommendations and a transparent proposal for the approved implementation scope.',
-    telemetry: { speed: 'Roadmap', tag: 'Scope', score: '100%' },
   },
   {
     num: '05',
     icon: Wrench,
     title: 'Implementation & Validation',
     body: 'Approved fixes are implemented and verified against the identified problems using available evidence.',
-    telemetry: { speed: 'PR/Deploy', tag: 'Code', score: '100%' },
   },
   {
     num: '06',
     icon: Activity,
     title: 'Monitor & Maintain',
     body: 'We track technical health so regressions, new issues, and additional opportunities are caught early.',
-    telemetry: { speed: 'SLA', tag: 'Health', score: '99.9%' },
   },
 ]
 

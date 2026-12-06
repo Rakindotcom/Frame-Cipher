@@ -13,18 +13,12 @@ const reasons = [
   {
     title: 'Evidence-Based AI Visibility Strategy',
     icon: Search,
-    speed: 'Empirical',
-    tag: 'No Gimmicks',
-    score: 'Factual Lift',
     body: 'We do not rely on claims that a specific formatting trick will make an AI platform cite your page. We test relevant queries, examine sources and competitors, review your existing content and entities, then recommend changes based on the evidence available.',
     points: [],
   },
   {
     title: 'SEO + Content + Development in One Team',
     icon: Users2,
-    speed: 'Full-Stack',
-    tag: 'SEO + Dev',
-    score: 'Unified',
     body: 'AI Search Optimization touches more than content.',
     lead: 'It may require:',
     points: [
@@ -40,9 +34,6 @@ const reasons = [
   {
     title: 'Entity + Content + Source Strategy',
     icon: Layers,
-    speed: 'Tri-Pillar',
-    tag: 'Holistic',
-    score: 'Graph Model',
     body: 'A strong AI-search strategy cannot rely on one page alone.',
     lead: 'We connect:',
     points: [
@@ -58,9 +49,6 @@ const reasons = [
   {
     title: 'Bangladesh & International Experience',
     icon: Globe,
-    speed: 'Global Exp',
-    tag: 'Multi-Market',
-    score: 'BD & Global',
     body: 'Framecipher is based in Dhaka and supports businesses in Bangladesh and international markets. We can adapt AI-search research to local, multilingual, international, ecommerce, B2B, professional, and service-business contexts.',
     points: [],
   },

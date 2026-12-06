@@ -2,10 +2,11 @@ import Link from 'next/link'
 import { renderContextualParagraph } from '../../lib/seo/contextualParagraphLinks'
 import AnimatedCounter from '../home/AnimatedCounter'
 import { Globe, Users, ShieldCheck, Layers } from 'lucide-react'
+import { brandsServed, countriesServed } from '../../data/siteMetrics'
 
 const visionMetrics = [
-  { value: 20, suffix: '+', label: 'Countries Served', sub: 'USA, UK, Canada, UAE, Germany, Australia, Bangladesh', icon: Globe },
-  { value: 50, suffix: '+', label: 'Enterprise & Scaling Brands', sub: 'From high-ticket B2B to global direct-to-consumer', icon: Users },
+  { value: countriesServed, suffix: '+', label: 'Countries Served', sub: 'USA, UK, Canada, UAE, Germany, Australia, Bangladesh', icon: Globe },
+  { value: brandsServed, suffix: '+', label: 'Enterprise & Scaling Brands', sub: 'From high-ticket B2B to global direct-to-consumer', icon: Users },
   { value: 100, suffix: '%', label: 'In-House Talent Engine', sub: 'Zero outsourcing. Sovereign control over every line of code & asset', icon: ShieldCheck },
   { value: 74, suffix: '+', label: 'Specialized Capabilities', sub: 'Covering software, branding, media production, and performance ads', icon: Layers },
 ]

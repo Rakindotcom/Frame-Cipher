@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { MapPin, Globe2 } from 'lucide-react'
+import { countriesServed } from '../../../../data/siteMetrics'
 
 const regions = [
   { name: 'Bangladesh (HQ & Domestic)', note: 'Dhaka, Chittagong, Sylhet, and national enterprise brands' },
@@ -9,7 +10,7 @@ const regions = [
   { name: 'United Kingdom', note: 'London & regional scale-ups, cross-border European expansion' },
   { name: 'United Arab Emirates', note: 'Dubai & Abu Dhabi commercial enterprises, bilingual Arabic/English' },
   { name: 'Australia & Canada', note: 'National B2B, tech scale-ups, and localized services' },
-  { name: '20+ Global Markets', note: 'Advising cross-border brands navigating multi-country organic scale' },
+  { name: `${countriesServed}+ Global Markets`, note: 'Advising cross-border brands navigating multi-country organic scale' },
 ]
 
 export default function ServiceAreas() {
@@ -25,7 +26,7 @@ export default function ServiceAreas() {
 
             <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-400">
               <p>
-                Framecipher is headquartered in Dhaka, providing SEO strategy and fractional leadership for businesses across Bangladesh and clients across the UAE, US, UK, Australia, and Canada—spanning 20+ countries to date.
+                Framecipher is headquartered in Dhaka, providing SEO strategy and fractional leadership for businesses across Bangladesh and clients across the UAE, US, UK, Australia, and Canada—spanning {countriesServed}+ countries to date.
               </p>
               <p>
                 Team structures, market maturity, and competitive dynamics vary dramatically by region. Our strategic recommendations actively account for these realities instead of naively applying one market’s assumptions everywhere.
@@ -44,7 +45,7 @@ export default function ServiceAreas() {
                   <Globe2 className="h-4 w-4" />
                   <span>Active Advisory Footprint</span>
                 </div>
-                <span className="font-mono text-[10px] text-zinc-500">20+ Countries</span>
+                <span className="font-mono text-[10px] text-zinc-500">{countriesServed}+ Countries</span>
               </div>
 
               <div className="space-y-3">

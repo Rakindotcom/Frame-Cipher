@@ -17,9 +17,6 @@ const manualActions = [
     body: 'Google can issue a manual action when it detects a pattern of unnatural, artificial, deceptive, or manipulative links pointing to or from a site.',
     closing:
       'We investigate the link profile, identify relevant violations, support removal efforts, and disavow only where the situation meets Google’s guidance for that tool.',
-    speed: 'P0 Urgent',
-    tag: 'Spam Policy',
-    score: 'Links Clean',
   },
   {
     title: 'Thin or Low-Value Content',
@@ -27,9 +24,6 @@ const manualActions = [
     body: 'Content-focused manual actions can require significant remediation across affected pages.',
     closing:
       'We identify pages that provide little useful value, improve or remove them where appropriate, and strengthen important sections so the site provides a more useful experience.',
-    speed: 'P0 Urgent',
-    tag: 'Thin Pages',
-    score: 'High Value',
   },
   {
     title: 'User-Generated & Third-Party Spam',
@@ -37,9 +31,6 @@ const manualActions = [
     body: 'Spam appearing in comments, forums, profiles, or other user-generated areas can create site-level problems when it is not properly controlled.',
     closing:
       'We investigate affected sections, remove or restrict problematic content, and improve preventive controls where appropriate.',
-    speed: 'P1 Priority',
-    tag: 'UGC Spam',
-    score: 'Moderation',
   },
   {
     title: 'Scaled Content & Spam Abuse',
@@ -47,9 +38,6 @@ const manualActions = [
     body: 'Large volumes of low-value or automatically produced pages can create broader quality and spam concerns.',
     closing:
       'We review page patterns, content generation practices, indexing exposure, and the overall value of affected sections before planning remediation.',
-    speed: 'P0 Urgent',
-    tag: 'Scaled Abuse',
-    score: 'Editorial',
   },
   {
     title: 'Cloaking & Sneaky Redirects',
@@ -57,9 +45,6 @@ const manualActions = [
     body: 'Serving substantially different content to search engines and users, or using deceptive redirects, can create serious search-policy problems.',
     closing:
       'We investigate the implementation, identify affected URLs, correct the underlying behavior, and document the changes required for review.',
-    speed: 'P0 Critical',
-    tag: 'Cloaking',
-    score: 'Transparent',
   },
   {
     title: 'Structured Data & Policy Violations',
@@ -67,9 +52,6 @@ const manualActions = [
     body: 'Structured data can also create issues when markup does not accurately represent the visible page or otherwise violates Google’s guidelines.',
     closing:
       'We review affected markup and other identified policy violations, correct the implementation, and document the remediation before any reconsideration request.',
-    speed: 'Tech QA',
-    tag: 'Schema',
-    score: 'Valid Syntax',
   },
 ]
 

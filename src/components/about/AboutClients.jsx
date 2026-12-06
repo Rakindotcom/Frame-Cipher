@@ -1,3 +1,5 @@
+import { brandsServed, countriesServed } from '../../data/siteMetrics'
+
 const clientLogos = [
   { name: 'Sonali Bioplastics', logo: '/client01.webp', industry: 'Bioplastics' },
   { name: 'Spenta', logo: '/client02.webp', industry: 'Immersive Tech' },
@@ -26,7 +28,7 @@ export default function AboutClients() {
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
-              Trusted by Brands Across 20+ Countries.
+              Trusted by Brands Across {countriesServed}+ Countries.
             </h2>
           </div>
           <div className="max-w-md space-y-3">
@@ -34,8 +36,8 @@ export default function AboutClients() {
               From category-defining Bangladeshi startups to multinational enterprises in the US, UK, and UAE, we engineer digital systems that scale revenue and market equity.
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-mono uppercase text-zinc-400">
-              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-white font-medium">50+ Brands</span>
-              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-zinc-300 font-medium">20+ Countries</span>
+              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-white font-medium">{brandsServed}+ Brands</span>
+              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-zinc-300 font-medium">{countriesServed}+ Countries</span>
               <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-white font-medium">Zero Outsourcing</span>
             </div>
           </div>

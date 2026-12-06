@@ -7,9 +7,6 @@ const services = [
   {
     title: 'SEO Strategy Development',
     icon: Compass,
-    speed: '14-Day',
-    tag: 'Roadmap',
-    score: '100%',
     body: 'Building the overall roadmap that everything else gets prioritized against.',
     points: [
       {
@@ -33,9 +30,6 @@ const services = [
   {
     title: 'Fractional SEO Leadership',
     icon: Users,
-    speed: 'Bi-Weekly',
-    tag: 'Leadership',
-    score: 'SLA',
     body: 'Ongoing strategic direction for businesses that need senior-level guidance without a full-time hire.',
     points: [
       {
@@ -59,9 +53,6 @@ const services = [
   {
     title: 'Audit-to-Roadmap Translation',
     icon: FileSpreadsheet,
-    speed: '7-Day',
-    tag: 'Diagnostic',
-    score: 'RICE',
     body: "Turning a completed audit, ours or anyone else's into an actual execution plan.",
     points: [
       {
@@ -85,9 +76,6 @@ const services = [
   {
     title: 'Team Training & Enablement',
     icon: GraduationCap,
-    speed: 'Workshop',
-    tag: 'SOP Built',
-    score: 'Ready',
     body: 'Building internal SEO capability, not just handing over answers.',
     points: [
       {
@@ -111,9 +99,6 @@ const services = [
   {
     title: 'Ongoing Strategic Advisory',
     icon: TrendingUp,
-    speed: 'Quarterly',
-    tag: 'Advisory',
-    score: 'ROI',
     body: "Strategy isn't a one-time document: markets, algorithms, and business priorities all keep shifting.",
     points: [
       {

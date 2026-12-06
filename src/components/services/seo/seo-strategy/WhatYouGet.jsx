@@ -14,9 +14,6 @@ const deliverables = [
   {
     number: '01',
     icon: Compass,
-    speed: '14-Day',
-    tag: 'Roadmap',
-    score: '100%',
     title: 'SEO Strategy Development',
     description:
       'A custom, sequenced roadmap built around your verified business targets, internal bandwidth, and commercial focus—never an abstract best-practices template.',
@@ -24,9 +21,6 @@ const deliverables = [
   {
     number: '02',
     icon: UserCheck,
-    speed: 'Bi-Weekly',
-    tag: 'Fractional',
-    score: 'SLA',
     title: 'Fractional SEO Leadership',
     description:
       'Ongoing high-level strategic oversight and team direction without the excessive overhead, equity, or commitment of a full-time in-house executive hire.',
@@ -34,9 +28,6 @@ const deliverables = [
   {
     number: '03',
     icon: FileCheck2,
-    speed: '7-Day',
-    tag: 'Audit Plan',
-    score: 'RICE',
     title: 'Audit-to-Roadmap Translation',
     description:
       'Raw diagnostic findings and crawl errors transformed into a prioritized, resourced, and practically executable 30/60/90-day action plan.',
@@ -44,9 +35,6 @@ const deliverables = [
   {
     number: '04',
     icon: GraduationCap,
-    speed: 'Workshop',
-    tag: 'Enablement',
-    score: 'Ready',
     title: 'Team Training & Enablement',
     description:
       'Hands-on workshops, custom SOP documentation, and workflow guardrails that build enduring internal competence rather than indefinite agency dependence.',
@@ -54,9 +42,6 @@ const deliverables = [
   {
     number: '05',
     icon: RefreshCw,
-    speed: 'Quarterly',
-    tag: 'Advisory',
-    score: 'SLA',
     title: 'Ongoing Strategic Advisory',
     description:
       'Structured quarterly reviews and ad-hoc strategy consulting to ensure your roadmap continually adapts as algorithms evolve and business goals expand.',
@@ -64,9 +49,6 @@ const deliverables = [
   {
     number: '06',
     icon: Sliders,
-    speed: 'Custom',
-    tag: 'Fit',
-    score: 'Full',
     title: 'Flexible Engagement Models',
     description:
       'Project-based roadmap creation, fractional monthly advisory, hybrid collaborative sprints, or full transition to execution—shaped to your exact needs.',

@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#121214] p-1 shadow-sm">
-                <img src="/logo.webp" alt="Frame Cipher" className="h-full w-full object-contain" />
+                <img src="/logo.webp" alt="Frame Cipher" loading="lazy" decoding="async" className="h-full w-full object-contain" />
               </div>
               <span className="font-heading text-lg font-medium uppercase tracking-[0.08em] text-white">
                 FRAME CIPHER
@@ -87,6 +87,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                   >
                     <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
@@ -126,6 +127,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                   >
                     <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
@@ -151,6 +153,7 @@ export default function Footer() {
                 <li key={item.path}>
                   <Link
                     href={item.path}
+                    prefetch={false}
                     className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                   >
                     <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
@@ -163,6 +166,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/authors"
+                  prefetch={false}
                   className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                 >
                   <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
@@ -174,6 +178,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/privacy"
+                  prefetch={false}
                   className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                 >
                   <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
@@ -185,6 +190,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/terms"
+                  prefetch={false}
                   className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white"
                 >
                   <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">

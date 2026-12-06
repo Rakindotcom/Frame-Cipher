@@ -4,12 +4,6 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { ChevronLeft, ChevronRight, MessageSquareQuote } from 'lucide-react'
 import { testimonials } from '../data/agency'
 
-function getProofLabel(source) {
-  if (source === 'Facebook') return 'Public mention'
-  if (source === 'WhatsApp') return 'Client note'
-  return 'Client signal'
-}
-
 export default function Testimonials({
   eyebrow,
   title = 'What people are saying',
@@ -134,7 +128,7 @@ export default function Testimonials({
             {testimonials.map((testimonial, index) => {
               return (
                 <div key={`${testimonial.name}-${index}`} className="w-full shrink-0 px-1">
-                  <article className="group relative rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 flex flex-col justify-between hover:border-white/[0.2] hover:bg-[#151518] transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent min-h-[300px] shadow-2xl">
+                  <article className="group relative rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 hover:border-white/[0.2] hover:bg-[#151518] transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent min-h-[300px] shadow-2xl">
                     <div>
                       {/* Top Header: Author Avatar & Identity & Source */}
                       <div className="flex items-start justify-between gap-4">
@@ -168,16 +162,6 @@ export default function Testimonials({
                       <blockquote className="mt-7 sm:mt-9 font-sans text-base sm:text-lg md:text-xl font-normal leading-relaxed text-white">
                         “{testimonial.quote}”
                       </blockquote>
-                    </div>
-
-                    {/* Clean Bottom Accent */}
-                    <div className="mt-8 pt-5 border-t border-white/[0.06] flex items-center justify-between text-xs text-muted">
-                      <span className="font-mono text-xs text-zinc-500">
-                        {getProofLabel(testimonial.source)}
-                      </span>
-                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                        Signal 0{index + 1} of 0{total}
-                      </span>
                     </div>
                   </article>
                 </div>

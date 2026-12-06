@@ -14,9 +14,6 @@ const reasons = [
     icon: Search,
     body: 'We do not start by removing content, deleting backlinks, or making large-scale changes simply because traffic dropped.',
     closing: 'We first establish what happened and why.',
-    speed: 'Triage First',
-    tag: 'Root Cause',
-    score: 'Zero Guess',
   },
   {
     title: 'One In-House SEO, Content & Development Team',
@@ -24,9 +21,6 @@ const reasons = [
     body: 'Penalty and traffic-drop recovery can cross several disciplines.',
     closing:
       'Our in-house SEO, content, technical, and development capabilities allow us to investigate the website as a whole rather than treating every problem as a backlink or content issue.',
-    speed: 'In-House',
-    tag: 'Full Team',
-    score: 'Unified',
   },
   {
     title: 'Evidence-Based Remediation',
@@ -34,9 +28,6 @@ const reasons = [
     body: 'Every major recommendation should have a reason behind it.',
     closing:
       'We connect findings to affected pages, data, Search Console evidence, policy requirements, technical conditions, or SERP observations so you understand what is being changed and why.',
-    speed: 'Defensible',
-    tag: 'Data-Backed',
-    score: 'Documented',
   },
   {
     title: 'Bangladesh & International Experience',
@@ -44,9 +35,6 @@ const reasons = [
     body: 'Framecipher is based in Bangladesh and supports businesses serving both local and international markets.',
     closing:
       'That includes websites targeting Bangladesh, English-speaking markets, multilingual audiences, and multi-country search demand.',
-    speed: 'Global Exp',
-    tag: 'Multi-Market',
-    score: 'BD & Global',
   },
 ]
 

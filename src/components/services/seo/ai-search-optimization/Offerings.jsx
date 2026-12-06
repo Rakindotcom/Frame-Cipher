@@ -7,9 +7,6 @@ import PosterButton from '../../../home/PosterButton'
 const offerings = [
   {
     title: 'AI Visibility Baseline & Prompt Research',
-    speed: '1-Week Audit',
-    tag: 'Baseline',
-    score: 'Prompt Mapped',
     body: 'We begin by establishing where your brand stands today.',
     lead: 'We develop a relevant query and prompt set covering areas such as:',
     points: [
@@ -27,9 +24,6 @@ const offerings = [
   },
   {
     title: 'Answer Engine Optimization (AEO)',
-    speed: 'Passage SLA',
-    tag: 'AEO Direct',
-    score: 'Answer Engine',
     body: 'AEO focuses on making important information clearer and easier to surface in answer-driven search experiences.',
     lead: 'We optimize relevant pages for:',
     points: [
@@ -48,9 +42,6 @@ const offerings = [
   },
   {
     title: 'Generative Engine Optimization (GEO)',
-    speed: 'Topical Silo',
-    tag: 'GEO Matrix',
-    score: 'LLM Visibility',
     body: 'GEO focuses on broader visibility across generative search experiences.',
     lead: 'We strengthen:',
     points: [
@@ -68,9 +59,6 @@ const offerings = [
   },
   {
     title: 'AI-Ready Content & Answer Architecture',
-    speed: 'Schema + H2/H3',
-    tag: 'Architecture',
-    score: 'Clean Taxonomy',
     body: 'Content should remain useful to people first, while presenting important information clearly.',
     lead: 'We improve:',
     points: [
@@ -90,9 +78,6 @@ const offerings = [
   },
   {
     title: 'Entity & Knowledge Graph Optimization',
-    speed: 'Graph Linked',
-    tag: 'Entity Signals',
-    score: 'Knowledge Graph',
     body: 'AI systems need to understand what a business, product, service, person, or organization actually represents.',
     lead: 'We strengthen relationships between relevant entities such as:',
     points: [
@@ -112,9 +97,6 @@ const offerings = [
   },
   {
     title: 'Technical Foundations for AI Search',
-    speed: 'Crawl Hygiene',
-    tag: 'Tech SEO',
-    score: 'Accessibility',
     body: 'AI Search Optimization still depends on a technically accessible, indexable, and well-structured website.',
     lead: 'We review relevant foundations such as:',
     points: [
@@ -135,9 +117,6 @@ const offerings = [
   },
   {
     title: 'Third-Party Source & Brand Authority',
-    speed: 'Authority Footprint',
-    tag: 'Third-Party',
-    score: 'Digital PR',
     body: 'Your own website is not the only source that can shape how your business is understood.',
     lead: 'We review relevant external sources such as:',
     points: [
@@ -155,9 +134,6 @@ const offerings = [
   },
   {
     title: 'AI Citation & Visibility Monitoring',
-    speed: 'Monthly Retainer',
-    tag: 'Monitoring',
-    score: 'Continuous Lift',
     body: 'AI visibility needs to be measured rather than assumed.',
     lead: 'We can monitor:',
     points: [

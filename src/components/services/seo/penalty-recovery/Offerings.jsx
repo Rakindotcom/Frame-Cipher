@@ -32,9 +32,6 @@ const offerings = [
       'Relevant Google update timing',
     ],
     closing: 'The goal is a defensible diagnosis before remediation begins.',
-    speed: '3-5d Diagnostic',
-    tag: 'Forensics',
-    score: 'Defensible',
   },
   {
     title: 'Manual Action Remediation',
@@ -51,9 +48,6 @@ const offerings = [
     ],
     closing:
       'Google’s current manual-action guidance provides issue-specific remediation steps and requires the problem to be addressed before a review request.',
-    speed: '1-3w Fixes',
-    tag: 'Manual Action',
-    score: 'Policy Fixed',
   },
   {
     title: 'Unnatural Link Remediation & Disavow',
@@ -61,9 +55,6 @@ const offerings = [
     body: 'We investigate backlinks for patterns that may violate Google’s link spam policies, document problematic links, and pursue removal where appropriate.',
     closing:
       'Disavow is treated as an advanced tool, not a routine cleanup step. Google says most sites do not need to use it and recommends removal efforts first when dealing with a genuine unnatural-link issue.',
-    speed: 'Link Audit',
-    tag: 'Cleanup',
-    score: 'Disavow Safe',
   },
   {
     title: 'Content Quality & People-First Recovery',
@@ -71,9 +62,6 @@ const offerings = [
     body: 'For quality-related ranking declines, we review whether important pages provide original, useful, complete, and relevant information for the people searching for it. We assess content depth, topical coverage, intent alignment, originality, page usefulness, first-hand value where relevant, and the overall quality of the publishing experience.',
     closing:
       'We also consider E-E-A-T-related qualities without treating E-E-A-T as a single ranking score.',
-    speed: 'Overhaul',
-    tag: 'Content',
-    score: 'E-E-A-T Depth',
   },
   {
     title: 'Technical SEO & Migration Recovery',
@@ -95,9 +83,6 @@ const offerings = [
     ],
     closing:
       'The objective is to restore clear, consistent signals that allow search engines to discover, crawl, and understand the intended pages.',
-    speed: 'Tech Audit',
-    tag: 'Crawl/Index',
-    score: 'Clean Signals',
   },
   {
     title: 'Google Core & Spam Update Recovery',
@@ -105,9 +90,6 @@ const offerings = [
     body: 'When the evidence points toward an update-related ranking decline rather than a manual action, recovery requires broader improvement rather than reconsideration.',
     closing:
       'We analyze the pages and queries most affected, identify quality and relevance gaps, compare competing results, and prioritize changes that improve the site’s usefulness and search alignment.',
-    speed: 'Roadmap',
-    tag: 'Core Recovery',
-    score: 'Intent Aligned',
   },
   {
     title: 'Reconsideration Request Support',
@@ -115,9 +97,6 @@ const offerings = [
     body: 'For manual actions, we prepare the reconsideration process after the underlying issues have been addressed.',
     closing:
       'Google recommends that a reconsideration request explain the exact problem, the steps taken to fix it, and the outcome of the remediation. We help prepare the request, organize supporting documentation, and make sure it accurately reflects the work completed.',
-    speed: 'Documentation',
-    tag: 'Review Prep',
-    score: 'Ready GSC',
   },
   {
     title: 'Post-Recovery Monitoring & Prevention',
@@ -125,9 +104,6 @@ const offerings = [
     body: 'Recovery is not complete simply because rankings begin to improve.',
     closing:
       'We monitor important visibility indicators, track the pages and queries involved in the original loss, document changes, and look for signs that the original problem could return. Where appropriate, we also recommend preventive technical, content, and SEO controls.',
-    speed: 'Radar',
-    tag: 'Monitoring',
-    score: 'Protected',
   },
 ]
 

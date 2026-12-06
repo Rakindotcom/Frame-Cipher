@@ -1,4 +1,5 @@
 import AnimatedCounter from './home/AnimatedCounter'
+import { brandsServed } from '../data/siteMetrics'
 
 const clients = [
   { name: 'Sonali Bioplastics', logo: '/client01.webp' },
@@ -37,8 +38,8 @@ export default function Clients() {
           </p>
         </div>
 
-        {/* Auto-scrolling logo marquee with edge fading */}
-        <div className="relative -mx-4 overflow-hidden border-y border-white/[0.08] bg-[#121214] py-6 md:-mx-8 md:py-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+        {/* Auto-scrolling logo marquee */}
+        <div className="overflow-hidden rounded-2xl bg-white py-6 sm:rounded-3xl md:py-8">
           <p className="sr-only">A continuous auto-scrolling showcase of client logos that Frame Cipher has worked with.</p>
 
           <div
@@ -65,7 +66,7 @@ export default function Clients() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[1.1px] text-muted">
           <span className="flex items-center gap-2 text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-            <AnimatedCounter value={50} suffix="+" duration={1400} suffixClassName="text-purple-600" /> Brands
+            <AnimatedCounter value={brandsServed} suffix="+" duration={1400} suffixClassName="text-purple-600" /> Brands
           </span>
           <span className="hidden sm:inline-flex items-center gap-2 text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />

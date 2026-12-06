@@ -84,7 +84,7 @@ export default function WhoFor() {
                 </h3>
 
                 <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-                  <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/video-production"]}>
+                  <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
                     {audience.body}
                   </AutoLinks>
                 </p>

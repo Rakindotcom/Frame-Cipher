@@ -182,7 +182,15 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<IdTokenRes
     return { success: false, error: error?.message || "Could not verify ID token signature." };
   }
 
-  const cert = certs[header.kid];
+  let cert = certs[header.kid];
+  if (!cert) {
+    // Retry once with a fresh cert fetch in case Google rotated signing keys while warm.
+    certCache = null;
+    try {
+      certs = await getGoogleCerts();
+      cert = certs[header.kid];
+    } catch {}
+  }
   if (!cert) {
     certCache = null;
     return { success: false, error: "Unknown ID token signing key." };

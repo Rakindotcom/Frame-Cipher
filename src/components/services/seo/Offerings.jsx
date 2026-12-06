@@ -28,7 +28,6 @@ const seoServices = [
       'We also investigate issues that can restrict organic performance, such as broken links, incorrect redirects, indexing conflicts, duplicate URLs, rendering problems, and keyword cannibalization.',
     ],
     note: 'If a website experiences a significant traffic or ranking decline, we investigate possible technical, content, indexing, backlink, algorithmic, and other contributing factors instead of automatically assuming that a "Google penalty" is responsible.',
-    telemetry: { speed: 'Core SLA', tag: 'Architecture', score: 'P0' },
   },
   {
     icon: FileText,
@@ -38,7 +37,6 @@ const seoServices = [
       'We optimize titles, meta descriptions, headings, URLs, page content, image elements, internal links, topical relevance, and other relevant on-page signals.',
     ],
     note: 'Our approach is not to insert keywords wherever possible. We align the page with the searcher\'s intent and make the content useful enough to satisfy the reason behind the search.',
-    telemetry: { speed: 'Intent', tag: 'On-Page', score: 'P0' },
   },
   {
     icon: Layers,
@@ -48,7 +46,6 @@ const seoServices = [
       'Our content SEO work can include search-intent analysis, topic research, content briefs, service-page optimization, landing-page creation, blog strategy, content refreshes, topical coverage, internal linking, and content-gap analysis.',
     ],
     note: 'We prioritize topics based on relevance, search intent, competition, business value, and the ability of your website to provide a genuinely useful answer.',
-    telemetry: { speed: 'Briefs', tag: 'Editorial', score: 'P1' },
   },
   {
     icon: Share2,
@@ -58,7 +55,6 @@ const seoServices = [
       'Our link-building approach can include relevant outreach, editorial opportunities, digital PR, business citations, partnerships, and other appropriate authority-building activities.',
     ],
     note: 'We focus on relevance, quality, and long-term value rather than bulk links, automated placements, or tactics designed primarily to manipulate rankings.',
-    telemetry: { speed: 'PR/Outreach', tag: 'Authority', score: 'P1' },
   },
   {
     icon: MapPin,
@@ -68,7 +64,6 @@ const seoServices = [
       'Our local SEO work can include Google Business Profile optimization, local keyword research, service-area pages, location landing pages, citation consistency, review strategy, local content, competitor analysis, and Google Maps visibility.',
       'For businesses serving multiple locations, we can build location-focused search strategies around the areas that actually contribute to the business.',
     ],
-    telemetry: { speed: 'Maps/GBP', tag: 'Regional', score: 'P0' },
   },
   {
     icon: ShoppingCart,
@@ -78,7 +73,6 @@ const seoServices = [
       'We optimize product and category architecture, commercial keywords, product content, internal linking, structured data, indexation, filters, and other technical elements that influence ecommerce visibility.',
     ],
     note: 'Where needed, we also investigate duplicate product pages, faceted navigation, thin category pages, out-of-stock URLs, and how search engines discover important products and collections.',
-    telemetry: { speed: 'Catalogs', tag: 'Faceted', score: 'P0' },
   },
   {
     icon: Globe,
@@ -88,7 +82,6 @@ const seoServices = [
       'Our work can include country-specific keyword research, localization, international site architecture, hreflang implementation where appropriate, localized content, country targeting, and market-specific authority building.',
     ],
     note: 'We do not treat international SEO as simple translation. We adapt the search strategy to the market, language, customer behavior, and competitive landscape you want to enter.',
-    telemetry: { speed: 'Hreflang', tag: 'Global', score: 'P1' },
   },
   {
     icon: Bot,
@@ -99,7 +92,6 @@ const seoServices = [
       'This can include answer-focused content, entity clarity, structured information, FAQs, topical coverage, supporting authority, and content designed around conversational search behavior.',
     ],
     note: 'We do not guarantee citations, mentions, or visibility in a particular AI platform. Instead, we improve the underlying content, structure, and authority signals that can help your website be understood and considered across evolving search experiences.',
-    telemetry: { speed: 'AEO/GEO', tag: 'Answer Eng', score: 'P0' },
   },
   {
     icon: SearchCheck,
@@ -109,7 +101,6 @@ const seoServices = [
       'We review the areas relevant to your website and turn the findings into prioritized recommendations rather than handing you an unfiltered list of technical errors.',
     ],
     note: 'The objective is simple: identify what needs attention first, what can wait, and where the strongest opportunities exist.',
-    telemetry: { speed: 'Prioritized', tag: 'Diagnosis', score: 'P0' },
   },
   {
     icon: Compass,
@@ -118,7 +109,6 @@ const seoServices = [
     body: [
       'Our SEO consulting service can support keyword strategy, technical recommendations, content planning, competitor analysis, prioritization, implementation guidance, SEO audits, and ongoing decision-making.',
     ],
-    telemetry: { speed: 'Roadmap', tag: 'Advisory', score: 'P1' },
   },
 ]
 
@@ -128,7 +118,6 @@ const researchAreas = [
     title: 'Search Intent & Keyword Research',
     body: 'We research keywords based on relevance, intent, competition, search behavior, and business value. Depending on the market, we distinguish informational, commercial, transactional, navigational, and local search intent.',
     tail: 'We then map relevant keywords and topics to the pages that should target them. This helps prevent unnecessary keyword overlap and creates a clearer website structure.',
-    telemetry: { speed: 'Intent Map', tag: 'Keywords', score: 'Active' },
   },
   {
     icon: Target,
@@ -136,14 +125,12 @@ const researchAreas = [
     body: 'Your SEO competitors are not always the companies you compete with offline. They are often the websites and pages appearing for the searches you want to capture.',
     middle: 'We analyze relevant competitors to identify ranking terms, important landing pages, content coverage, backlink patterns, search intent, and opportunities your website has not addressed.',
     tail: 'The result is a clearer view of what competing websites are doing in search and where your website can build stronger coverage.',
-    telemetry: { speed: 'Gap Matrix', tag: 'SERP Comp', score: 'Active' },
   },
   {
     icon: LineChart,
     title: 'Content & SERP Gap Analysis',
     body: 'Search results provide useful signals about what users expect from a query. We examine important SERPs to understand ranking page types, common subtopics, questions, content formats, commercial elements, and areas where existing results may not fully satisfy the search.',
     tail: 'These findings can guide new service pages, landing pages, category pages, blog content, content updates, and internal-linking priorities.',
-    telemetry: { speed: 'SERP Signals', tag: 'Editorial', score: 'Active' },
   },
 ]
 

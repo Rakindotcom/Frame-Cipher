@@ -183,9 +183,10 @@ export default function BlogCmsPage() {
         setSaveError(result.error || "Could not delete post from Firestore.");
         return;
       }
+      const deletedPost = posts.find((p) => p.id === id);
       setPosts((current) => current.filter((p) => p.id !== id));
       setSaveError(null);
-      void revalidateSitemaps(["post", "category"]).catch(() => {});
+      void revalidateSitemaps(["post", "category"], { slug: deletedPost?.slug }).catch(() => {});
       setSelectedPostIds((prev) => {
         const next = new Set(prev);
         next.delete(id);
@@ -237,13 +238,17 @@ export default function BlogCmsPage() {
       setSaveError(result.error || "Could not save post to Firestore.");
       return false;
     }
+    const previousSlug = editingPost?.slug;
     setPosts((current) => mergeCanonicalWithCustom([
       savedPost,
       ...current.filter((post) => post.id !== savedPost.id && post.slug !== savedPost.slug),
     ]));
     setSaveError(null);
     setIsEditorOpen(false);
-    void revalidateSitemaps(["post", "category"]).catch(() => {});
+    void revalidateSitemaps(["post", "category"], {
+      slug: savedPost.slug,
+      previousSlug,
+    }).catch(() => {});
     return true;
   };
 
@@ -272,7 +277,7 @@ export default function BlogCmsPage() {
       }
     }
 
-    void revalidateSitemaps(["post", "category"]).catch(() => {});
+    void revalidateSitemaps(["post", "category"], { slug: post.slug }).catch(() => {});
   };
 
   const filteredPosts = posts.filter((p) => {

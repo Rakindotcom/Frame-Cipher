@@ -163,24 +163,49 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
-    // Studio bookings submissions
+    // Studio bookings submissions (bounded schema)
     match /studio_bookings/{bookingId} {
-      allow create: if request.resource.data.name is string
+      allow create: if request.resource.data.keys().size() <= 20
+        && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 120;
+        && request.resource.data.name.size() <= 120
+        && (!('email' in request.resource.data)
+          || (request.resource.data.email is string && request.resource.data.email.size() <= 254))
+        && (!('phone' in request.resource.data)
+          || (request.resource.data.phone is string && request.resource.data.phone.size() <= 40))
+        && (!('service' in request.resource.data)
+          || (request.resource.data['service'] is string && request.resource.data['service'].size() <= 200))
+        && (!('brief' in request.resource.data)
+          || (request.resource.data.brief is string && request.resource.data.brief.size() <= 5000));
       allow read, update, delete: if isAdmin();
     }
 
-    // Contact leads submissions
+    // Contact leads submissions (bounded schema)
     match /contact_leads/{leadId} {
-      allow create: if request.resource.data.name is string
+      allow create: if request.resource.data.keys().size() <= 20
+        && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 120;
+        && request.resource.data.name.size() <= 120
+        && (!('email' in request.resource.data)
+          || (request.resource.data.email is string && request.resource.data.email.size() <= 254))
+        && (!('phone' in request.resource.data)
+          || (request.resource.data.phone is string && request.resource.data.phone.size() <= 40))
+        && (!('brief' in request.resource.data)
+          || (request.resource.data.brief is string && request.resource.data.brief.size() <= 5000))
+        && (!('details' in request.resource.data)
+          || (request.resource.data.details is string && request.resource.data.details.size() <= 5000));
       allow read, update, delete: if isAdmin();
     }
 
     match /contacts/{contactId} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().size() <= 20
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && (!('email' in request.resource.data)
+          || (request.resource.data.email is string && request.resource.data.email.size() <= 254))
+        && (!('details' in request.resource.data)
+          || (request.resource.data.details is string && request.resource.data.details.size() <= 5000));
       allow read, update, delete: if isAdmin();
     }
 

@@ -379,7 +379,7 @@ export default function AdsenseApprovalVisual() {
 
         // Badge pill label for front-facing satellites
         if (p.z > -0.2) {
-          ctx.font = '600 10px "Geist", -apple-system, sans-serif'
+          ctx.font = '600 10px "Montserrat", sans-serif'
           const textWidth = ctx.measureText(sat.label).width
           const padX = 6
           const boxW = textWidth + padX * 2

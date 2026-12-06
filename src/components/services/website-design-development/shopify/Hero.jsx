@@ -5,55 +5,12 @@ import Link from 'next/link'
 import { ChevronRight, Users, Layers, Workflow } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 import { Ambient3DCanvas } from '../../../ui/ambient-3d-canvas'
-import { CodeTypingBg, CODE_TOKENS as T } from '../../../ui/code-typing-bg'
-
-// Ambient typing snippet shows real Liquid storefront templating.
-const SHOPIFY_LINES = [
-  [
-    ['{% for ', T.kw],
-    ['product ', T.id],
-    ['in ', T.kw],
-    ['collection.products ', T.id],
-    ['%}', T.kw],
-  ],
-  [
-    ['  <article ', T.id],
-    ['class', T.fn],
-    ['=', T.punct],
-    [`"fc-product-card"`, T.str],
-    ['>', T.id],
-  ],
-  [
-    ['    {{ ', T.id],
-    ['product.title', T.fn],
-    [' }} - {{ ', T.id],
-    ['product.price | money', T.fn],
-    [' }}', T.id],
-  ],
-  [
-    ['  </article>', T.id],
-  ],
-  [['{% endfor %}', T.kw]],
-  [],
-  [
-    [`{% render `, T.kw],
-    [`'fc-upsell'`, T.str],
-    [', cart: cart %}', T.id],
-  ],
-  [],
-  [['// bKash & Nagad checkout integrated', T.comment]],
-]
 
 export default function Hero() {
   return (
     <div className="relative isolate bg-[#09090B] text-white">
       {/* Top Header & Breadcrumbs Clearance */}
       <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] pt-28 pb-16 px-4 sm:px-6 md:px-8">
-        {/* Background Ambient Code Snippet */}
-        <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-[480px] w-[500px] opacity-25 select-none [mask-image:radial-gradient(ellipse_70%_65%_at_65%_50%,#000_30%,transparent_100%)] hidden xl:block">
-          <CodeTypingBg lines={SHOPIFY_LINES} />
-        </div>
-
         <div className="mx-auto max-w-7xl">
           {/* Breadcrumb Navigation */}
           <nav

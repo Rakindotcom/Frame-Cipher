@@ -17,7 +17,6 @@ const steps = [
     title: 'Technical Audit',
     para1:
       'We examine the website’s technical infrastructure, crawlability, indexation, performance, architecture, and other relevant areas to identify issues affecting organic visibility.',
-    telemetry: { speed: 'Week 01', tag: 'Discovery', score: '100%' },
   },
   {
     num: '02',
@@ -25,7 +24,6 @@ const steps = [
     title: 'Prioritization',
     para1:
       'Not every technical issue deserves the same level of attention. We prioritize recommendations based on potential impact, urgency, business importance, implementation requirements, and available resources.',
-    telemetry: { speed: 'Impact Matrix', tag: 'Backlog', score: '100%' },
   },
   {
     num: '03',
@@ -35,7 +33,6 @@ const steps = [
       'Approved technical changes are implemented directly by our team or coordinated with your existing developers, depending on the project.',
     para2:
       'Changes can include technical configuration, redirects, structured data, internal linking, performance improvements, indexing controls, and other approved fixes.',
-    telemetry: { speed: 'Git PR / Direct', tag: 'Code', score: '100%' },
   },
   {
     num: '04',
@@ -45,7 +42,6 @@ const steps = [
       'We verify whether the implemented changes actually resolved the identified problem.',
     para2:
       'Depending on the issue, validation may involve technical testing, crawling, Search Console checks, structured-data validation, performance testing, or other available evidence.',
-    telemetry: { speed: 'Staging Verify', tag: 'Testing', score: '100%' },
   },
   {
     num: '05',
@@ -53,7 +49,6 @@ const steps = [
     title: 'Monitoring',
     para1:
       'After implementation, we monitor the relevant technical signals to identify regressions, new issues, or additional opportunities.',
-    telemetry: { speed: 'Telemetry', tag: 'Alerts', score: '99.9%' },
   },
 ]
 
@@ -71,7 +66,7 @@ export default function Process() {
           </p>
         </div>
 
-        {/* 6 Steps Grid (Modality B Nuxt Module Cards with Telemetry Footers) */}
+        {/* 6 Steps Grid (Modality B Nuxt Module Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {steps.map((step) => {
             const Icon = step.icon
@@ -109,7 +104,7 @@ export default function Process() {
             )
           })}
 
-          {/* 6th Transparency Block with Telemetry Footer */}
+          {/* 6th Transparency Block */}
           <div className="group relative flex flex-col justify-between rounded-2xl border border-purple-600/30 bg-[#121214] p-6 sm:p-7 transition-[border-color,background-color] duration-200 hover:border-purple-600/50 hover:bg-[#18181B] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
             <div>
               <div className="flex items-center justify-between pb-4">

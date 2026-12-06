@@ -1,68 +1,175 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin/requireAdmin";
-import { getAdminFirestore } from "@/lib/server/firebaseAdmin";
 import { publicFirestore } from "@/lib/server/publicFirestore";
 import { collection, addDoc } from "firebase/firestore/lite";
 
 export const dynamic = "force-dynamic";
 
+const MAX_INQUIRY_BODY_BYTES = 16 * 1024;
+const ALLOWED_INQUIRY_COLLECTIONS = new Set([
+  "studio_bookings",
+  "contact_leads",
+  "contacts",
+  "contact_messages",
+]);
+const ALLOWED_STATUSES = new Set([
+  "new",
+  "contacted",
+  "qualified",
+  "in_progress",
+  "converted",
+  "closed",
+  "archived",
+]);
+
+function clampField(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLength);
+}
+
+function isValidDocId(id: unknown): id is string {
+  return (
+    typeof id === "string" &&
+    id.trim().length > 0 &&
+    id.trim().length <= 128 &&
+    !id.includes("/") &&
+    !id.includes("..")
+  );
+}
+
+function isAllowedOrigin(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin);
+    const host = parsed.hostname.toLowerCase();
+    if (host === "framecipher.info" || host === "www.framecipher.info") return true;
+    if (host.endsWith(".netlify.app") || host === "localhost" || host === "127.0.0.1") return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+async function getOptionalAdminFirestore() {
+  const { getAdminFirestore } = await import("@/lib/server/firebaseAdmin");
+  return getAdminFirestore();
+}
+
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { type, name, email, phone, company, service, budget, timeline, details, brief, date, duration } = body;
-
-    if (!name || typeof name !== "string" || name.trim().length === 0) {
-      return NextResponse.json({ error: "Name is required" }, { status: 400 });
+    if (!isAllowedOrigin(req)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden origin." },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
     }
+
+    const contentLength = Number(req.headers.get("content-length") || "0");
+    if (contentLength > MAX_INQUIRY_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: "Inquiry payload is too large." },
+        { status: 413, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const rawBody = await req.text().catch(() => "");
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_INQUIRY_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: "Inquiry payload is too large." },
+        { status: 413, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      const parsed = JSON.parse(rawBody);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Invalid body");
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON payload." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // Silent honeypot spam trap: bots filling hidden honeypot fields get a 202 without writing DB
+    if (typeof body._hp === "string" && body._hp.trim().length > 0) {
+      return NextResponse.json(
+        { success: true, id: `inq_accepted_${Date.now()}` },
+        { status: 202, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const cleanName = clampField(body.name, 120);
+    if (!cleanName) {
+      return NextResponse.json(
+        { success: false, error: "Name is required." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const isStudio = body.type === "studio_booking";
+    const rawEmail = clampField(body.email, 254);
+    if (rawEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+      return NextResponse.json(
+        { success: false, error: "Please provide a valid email address." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const cleanEmail = rawEmail || (isStudio ? "studio-booking@framecipher.com" : "contact-lead@framecipher.com");
+    const cleanPhone = clampField(body.phone, 40);
+    const cleanCompany = clampField(body.company, 160);
+    const cleanService = clampField(body.service, 200) || (isStudio ? "Studio Session" : "360 Marketing");
+    const cleanBudget = clampField(body.budget, 120);
+    const cleanTimeline = clampField(body.timeline, 120);
+    const cleanDate = clampField(body.date, 64);
+    const cleanDuration = clampField(body.duration, 80);
+    const cleanDetails = clampField(body.details, 5000);
+    const cleanBrief = clampField(body.brief, 5000);
 
     const now = new Date();
-    const isStudio = type === "studio_booking";
-    const cleanName = name.trim();
-    const cleanEmail = email ? String(email).trim() : (isStudio ? "studio-booking@framecipher.com" : "contact-lead@framecipher.com");
-    const cleanPhone = phone ? String(phone).trim() : "";
-
-    // Build structured message body for Firestore contact_messages
-    let formattedMessage = "";
-    if (isStudio) {
-      formattedMessage = [
-        "[STUDIO BOOKING]",
-        `Service: ${service || "Studio Session"}`,
-        `Phone: ${cleanPhone || "Not provided"}`,
-        `Target Date: ${date || "Flexible"}`,
-        `Duration: ${duration || "Half-Day (4 Hours)"}`,
-        `Brief: ${brief || details || "No written brief"}`,
-      ].join("\n");
-    } else {
-      formattedMessage = [
-        "[CONTACT BRIEF]",
-        `Company: ${company || "N/A"}`,
-        `Phone: ${cleanPhone || "Not provided"}`,
-        `Service: ${service || "360 Marketing"}`,
-        `Budget: ${budget || "Not sure yet"}`,
-        `Timeline: ${timeline || "Not sure yet"}`,
-        `Details: ${details || brief || "No written details"}`,
-      ].join("\n");
-    }
+    const formattedMessage = isStudio
+      ? [
+          "[STUDIO BOOKING]",
+          `Service: ${cleanService}`,
+          `Phone: ${cleanPhone || "Not provided"}`,
+          `Target Date: ${cleanDate || "Flexible"}`,
+          `Duration: ${cleanDuration || "Half-Day (4 Hours)"}`,
+          `Brief: ${cleanBrief || cleanDetails || "No written brief"}`,
+        ].join("\n").slice(0, 9500)
+      : [
+          "[CONTACT BRIEF]",
+          `Company: ${cleanCompany || "N/A"}`,
+          `Phone: ${cleanPhone || "Not provided"}`,
+          `Service: ${cleanService}`,
+          `Budget: ${cleanBudget || "Not sure yet"}`,
+          `Timeline: ${cleanTimeline || "Not sure yet"}`,
+          `Details: ${cleanDetails || cleanBrief || "No written details"}`,
+        ].join("\n").slice(0, 9500);
 
     let savedId: string | null = null;
 
-    // 1. Primary write: Admin Firestore (writes to structured collection: studio_bookings or contact_leads)
-    const adminFs = getAdminFirestore();
+    // 1. Primary write: Admin Firestore (structured collection: studio_bookings or contact_leads)
+    const adminFs = await getOptionalAdminFirestore();
     if (adminFs) {
       try {
         const collectionName = isStudio ? "studio_bookings" : "contact_leads";
         const adminDoc = await adminFs.collection(collectionName).add({
-          type: type || "contact",
+          type: isStudio ? "studio_booking" : "contact",
           name: cleanName,
           email: cleanEmail,
           phone: cleanPhone,
-          company: company || "",
-          service: service || (isStudio ? "Studio Session" : "360 Marketing"),
-          budget: budget || "",
-          timeline: timeline || "",
-          date: date || "",
-          duration: duration || "",
-          brief: brief || details || "",
+          company: cleanCompany,
+          service: cleanService,
+          budget: cleanBudget,
+          timeline: cleanTimeline,
+          date: cleanDate,
+          duration: cleanDuration,
+          brief: cleanBrief || cleanDetails,
           status: "new",
           createdAt: now.toISOString(),
           timestamp: now.getTime(),
@@ -73,7 +180,7 @@ export async function POST(req: Request) {
       }
     }
 
-    // 2. Fallback write: Only if Admin Firestore was unavailable or failed to prevent double-writing
+    // 2. Fallback write: Only if Admin Firestore was unavailable or failed
     if (!savedId) {
       try {
         const docRef = await addDoc(collection(publicFirestore, "contact_messages"), {
@@ -86,18 +193,35 @@ export async function POST(req: Request) {
         });
         savedId = docRef.id;
       } catch (fsErr) {
-        console.warn("Firestore public write error:", fsErr);
+        console.error("Firestore public inquiry write error:", fsErr);
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      id: savedId || "inq_" + now.getTime(),
-      database: "firebase_firestore",
-    }, { status: 201 });
+    // Never return a false 201 success when database persistence failed
+    if (!savedId) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Could not record your inquiry right now. Please try again or reach out via WhatsApp.",
+        },
+        { status: 503, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        id: savedId,
+        database: "firebase_firestore",
+      },
+      { status: 201, headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error: any) {
     console.error("API POST /api/inquiries error:", error);
-    return NextResponse.json({ error: error.message || "Failed to process inquiry" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Failed to process inquiry." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
+    );
   }
 }
 
@@ -106,10 +230,12 @@ export async function GET(req: Request) {
   if (!guard.ok) return guard.response;
 
   try {
-    const firestore = getAdminFirestore();
+    const firestore = await getOptionalAdminFirestore();
     if (!firestore) {
-      // In browser client, leads are read directly via Client SDK using Admin Auth UID
-      return NextResponse.json({ leads: [], note: "Client SDK reads Firestore directly" }, { status: 200 });
+      return NextResponse.json(
+        { leads: [], note: "Client SDK reads Firestore directly" },
+        { status: 200, headers: { "Cache-Control": "private, no-store" } }
+      );
     }
 
     const [bookingsSnap, contactLeadsSnap, contactsSnap, messagesSnap] = await Promise.all([
@@ -144,7 +270,9 @@ export async function GET(req: Request) {
         timeline: d.timeline || "",
         details: d.details || "",
         status: d.status || "new",
-        createdAt: d.timestamp ? new Date(d.timestamp.toMillis ? d.timestamp.toMillis() : d.timestamp).toISOString() : new Date().toISOString(),
+        createdAt: d.timestamp
+          ? new Date(d.timestamp.toMillis ? d.timestamp.toMillis() : d.timestamp).toISOString()
+          : new Date().toISOString(),
       });
     });
 
@@ -195,7 +323,6 @@ export async function GET(req: Request) {
       });
     });
 
-    // Deduplicate leads across collections (e.g. contact_leads vs contact_messages duplicates)
     const collectionPriority: Record<string, number> = {
       studio_bookings: 1,
       contact_leads: 2,
@@ -220,24 +347,24 @@ export async function GET(req: Request) {
       const cleanPhone = (item.phone || "").replace(/\D/g, "");
       const timeBucket = Math.floor(new Date(item.createdAt || 0).getTime() / (5 * 60 * 1000));
 
-      const contactIdentifier = cleanEmail && !cleanEmail.includes("framecipher.com")
-        ? cleanEmail
-        : cleanPhone || cleanName;
+      const contactIdentifier =
+        cleanEmail && !cleanEmail.includes("framecipher.com")
+          ? cleanEmail
+          : cleanPhone || cleanName;
 
       const signature = `${cleanName}|${contactIdentifier}|${timeBucket}`;
-      if (contactIdentifier && seenSignatures.has(signature)) {
-        continue;
-      }
-      if (contactIdentifier) {
-        seenSignatures.add(signature);
-      }
+      if (contactIdentifier && seenSignatures.has(signature)) continue;
+      if (contactIdentifier) seenSignatures.add(signature);
       leads.push(item);
     }
 
-    return NextResponse.json({ leads }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ leads }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error: any) {
     console.error("API GET /api/inquiries error:", error);
-    return NextResponse.json({ leads: [], error: error.message }, { status: 200 });
+    return NextResponse.json(
+      { leads: [], error: "Failed to load inquiries." },
+      { status: 503, headers: { "Cache-Control": "private, no-store" } }
+    );
   }
 }
 
@@ -247,21 +374,39 @@ export async function PATCH(req: Request) {
 
   try {
     const body = await req.json();
-    const { id, collection: colName, status, notes } = body;
+    const { id, collection: colName, status, notes } = body || {};
 
-    const firestore = getAdminFirestore();
-    if (firestore && id && colName) {
-      const updateData: Record<string, any> = {};
-      if (status) updateData.status = status;
-      if (notes !== undefined) updateData.adminNotes = notes;
-      updateData.updatedAt = new Date().toISOString();
-      await firestore.collection(colName).doc(id).update(updateData);
+    if (!isValidDocId(id) || typeof colName !== "string" || !ALLOWED_INQUIRY_COLLECTIONS.has(colName)) {
+      return NextResponse.json(
+        { success: false, error: "Valid inquiry ID and collection are required." },
+        { status: 400, headers: { "Cache-Control": "private, no-store" } }
+      );
+    }
+    if (status !== undefined && (typeof status !== "string" || !ALLOWED_STATUSES.has(status))) {
+      return NextResponse.json(
+        { success: false, error: "Invalid inquiry status." },
+        { status: 400, headers: { "Cache-Control": "private, no-store" } }
+      );
     }
 
-    return NextResponse.json({ success: true, id });
+    const firestore = await getOptionalAdminFirestore();
+    if (firestore) {
+      const updateData: Record<string, any> = { updatedAt: new Date().toISOString() };
+      if (status) updateData.status = status;
+      if (notes !== undefined) updateData.adminNotes = clampField(notes, 4000);
+      await firestore.collection(colName).doc(id.trim()).update(updateData);
+    }
+
+    return NextResponse.json(
+      { success: true, id: id.trim() },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
   } catch (error: any) {
     console.error("API PATCH /api/inquiries error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error?.message || "Failed to update inquiry." },
+      { status: 500, headers: { "Cache-Control": "private, no-store" } }
+    );
   }
 }
 
@@ -274,14 +419,27 @@ export async function DELETE(req: Request) {
     const id = searchParams.get("id");
     const colName = searchParams.get("collection");
 
-    const firestore = getAdminFirestore();
-    if (firestore && id && colName) {
-      await firestore.collection(colName).doc(id).delete();
+    if (!isValidDocId(id) || typeof colName !== "string" || !ALLOWED_INQUIRY_COLLECTIONS.has(colName)) {
+      return NextResponse.json(
+        { success: false, error: "Valid inquiry ID and collection are required." },
+        { status: 400, headers: { "Cache-Control": "private, no-store" } }
+      );
     }
 
-    return NextResponse.json({ success: true, deletedId: id });
+    const firestore = await getOptionalAdminFirestore();
+    if (firestore) {
+      await firestore.collection(colName).doc(id.trim()).delete();
+    }
+
+    return NextResponse.json(
+      { success: true, deletedId: id.trim() },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
   } catch (error: any) {
     console.error("API DELETE /api/inquiries error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error?.message || "Failed to delete inquiry." },
+      { status: 500, headers: { "Cache-Control": "private, no-store" } }
+    );
   }
 }

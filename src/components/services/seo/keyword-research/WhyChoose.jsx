@@ -7,9 +7,6 @@ const reasons = [
   {
     number: '01',
     icon: Target,
-    speed: 'Feasibility First',
-    tag: 'Honest Ranking',
-    score: 'High Win-Rate',
     title: 'Realistic Ranking Potential',
     description:
       'We do not build strategies around thousands of high-volume terms simply because a tool says they have demand. We evaluate the competitive environment, your domain authority, and the actual effort required to compete. The result is a practical, defensible keyword strategy for established and growing websites alike.',
@@ -17,9 +14,6 @@ const reasons = [
   {
     number: '02',
     icon: Compass,
-    speed: 'Intent First',
-    tag: 'SERP Analysis',
-    score: 'Zero Waste',
     title: 'Search Intent Before Search Volume',
     description:
       'Search volume tells you how often a term is queried; it never tells you what the searcher expects. We evaluate live SERP layouts and user intent before assigning page targets, preventing costly situations where world-class content is written for the wrong intent.',
@@ -27,9 +21,6 @@ const reasons = [
   {
     number: '03',
     icon: Code2,
-    speed: 'Full-Stack',
-    tag: 'SEO + Dev',
-    score: 'Zero Friction',
     title: 'SEO + Content + Development in One Team',
     description:
       'Keyword decisions directly govern URL architecture, faceted navigation, internal linking graphs, and technical template schemas. Framecipher integrates SEO, content writing, and web engineering under one roof so research seamlessly converts into code and copy.',
@@ -37,9 +28,6 @@ const reasons = [
   {
     number: '04',
     icon: Globe2,
-    speed: 'Dual Context',
-    tag: 'Global / Local',
-    score: '20+ Countries',
     title: 'Bangladesh & International Research Experience',
     description:
       'Headquartered in Dhaka and active across global markets (US, UK, Australia, Canada, UAE), we adapt research to local, national, multilingual, and international search landscapes instead of blindly projecting Western search assumptions onto every market.',

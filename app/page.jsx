@@ -2,7 +2,9 @@ import Home from '../src/views/Home'
 import { JsonLd } from '../src/components/seo/JsonLd'
 import { generatePageSchema } from '../src/lib/seo/schema'
 import { siteUrl } from '../src/data/agency'
-import { getPublicBlogPosts } from '../src/lib/blog/serverBlogStorage'
+import { getLatestPublicBlogSummaries } from '../src/lib/blog/publicBlogStorage'
+
+export const revalidate = 1800
 
 export const metadata = {
   title: 'Frame Cipher | 360 Marketing, Media & Technology Agency',
@@ -41,7 +43,7 @@ export const metadata = {
 
 
 export default async function Page() {
-  const latestPosts = await getPublicBlogPosts().catch(() => [])
+  const latestPosts = await getLatestPublicBlogSummaries(3).catch(() => [])
 
   const schema = generatePageSchema({
     pageType: 'homepage',

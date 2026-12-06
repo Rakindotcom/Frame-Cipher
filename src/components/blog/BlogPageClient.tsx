@@ -7,6 +7,7 @@ import {
   isLegacyDemoPost,
 } from "@/lib/blog/getBlogPosts";
 import { DetailedBlogPost } from "@/lib/blog/canonicalPosts";
+import type { BlogPostSummary } from "@/lib/blog/publicBlogStorage";
 import { WordPressSidebar } from "@/components/blog/WordPressSidebar";
 import {
   Search,
@@ -20,8 +21,11 @@ import {
 
 import { resolveAuthorImage } from "@/lib/authors/getAuthors";
 
+type BlogListingPost = Partial<DetailedBlogPost> &
+  Pick<BlogPostSummary, "id" | "slug" | "title" | "excerpt" | "category" | "author" | "featuredImage" | "publishDate" | "views" | "isFeatured" | "status">;
+
 interface BlogPageClientProps {
-  initialPosts: DetailedBlogPost[];
+  initialPosts: BlogListingPost[];
   initialCategories: string[];
   postsUnavailable?: boolean;
 }
@@ -46,7 +50,7 @@ function stripMarkup(raw: string): string {
  * Grid card excerpt: prefer the post's real first paragraph (~`wordLimit` words)
  * instead of a title/summary echo. Falls back to excerpt, then a generic line.
  */
-function getCardExcerpt(post: DetailedBlogPost, wordLimit = 20): string {
+function getCardExcerpt(post: BlogListingPost, wordLimit = 20): string {
   let firstParagraph = "";
 
   const raw = (post.content || "").trim();
@@ -84,6 +88,8 @@ export function BlogPageClient({
   const [localViews, setLocalViews] = useState<Record<string, number>>({});
   const [selectedCategory, setSelectedCategory] = useState<string>("All Articles");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const POSTS_PER_PAGE = 12;
 
   const categoriesList = useMemo(() => {
     const fromPosts = initialPosts.flatMap((post) => [post.category, ...(post.categories || [])]).filter(Boolean);
@@ -100,14 +106,14 @@ export function BlogPageClient({
   }, [initialPosts]);
 
   const posts = useMemo(() => initialPosts
-    .filter((post) => !isLegacyDemoPost(post))
+    .filter((post) => !isLegacyDemoPost(post as any))
     .map((post) => ({ ...post, views: localViews[post.slug] ?? post.views })),
   [initialPosts, localViews]);
 
   // Filter posts based on category and search query
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
-      if (isLegacyDemoPost(post)) return false;
+      if (isLegacyDemoPost(post as any)) return false;
       if (post.status && post.status !== "published") return false;
 
       const matchesCat =
@@ -127,9 +133,20 @@ export function BlogPageClient({
     });
   }, [posts, selectedCategory, searchQuery]);
 
+  // Reset pagination whenever filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery]);
+
   // Featured post: explicitly marked featured post, or fallback to first post
   const featuredPost = filteredPosts.find((p) => p.isFeatured) || filteredPosts[0] || null;
   const regularPosts = filteredPosts.filter((p) => p.id !== featuredPost?.id);
+  const totalPages = Math.max(1, Math.ceil(regularPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedRegularPosts = regularPosts.slice(
+    (safePage - 1) * POSTS_PER_PAGE,
+    safePage * POSTS_PER_PAGE
+  );
 
   return (
     <div className="blog-page min-h-screen bg-[#09090B] text-white font-sans relative overflow-x-hidden">
@@ -258,7 +275,7 @@ export function BlogPageClient({
                       </div>
 
                       {/* Title */}
-                      <Link href={`/blog/${featuredPost.slug}`} className="block">
+                      <Link href={`/blog/${featuredPost.slug}`} prefetch={false} className="block">
                         <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.06] tracking-tight text-white group-hover:text-purple-300 transition-colors">
                           {featuredPost.title}
                         </h2>
@@ -276,6 +293,8 @@ export function BlogPageClient({
                             <img
                               src={resolveAuthorImage(featuredPost.author, featuredPost.authorImage)}
                               alt={featuredPost.author}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover"
                               onError={(e) => {
                                 e.currentTarget.style.display = "none";
@@ -302,6 +321,7 @@ export function BlogPageClient({
 
                         <Link
                           href={`/blog/${featuredPost.slug}`}
+                          prefetch={false}
                           className="sw-btn sw-btn-primary self-start sm:self-auto"
                         >
                           <span>Read Article</span>
@@ -322,7 +342,7 @@ export function BlogPageClient({
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {regularPosts.map((post) => (
+                      {paginatedRegularPosts.map((post) => (
                         <article
                           key={post.id}
                           className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14] space-y-4"
@@ -330,11 +350,14 @@ export function BlogPageClient({
                           {/* Card Featured Image */}
                           <Link
                             href={`/blog/${post.slug}`}
+                            prefetch={false}
                             className="block w-full h-48 rounded-lg overflow-hidden bg-[#09090B] border border-white/[0.08] relative aspect-video"
                           >
                             <img
                               src={post.featuredImage?.url || "/logo.png"}
                               alt={post.featuredImage?.alt || post.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                               onError={(e) => {
                                 e.currentTarget.src = "/logo.png";
@@ -354,7 +377,7 @@ export function BlogPageClient({
                             </div>
 
                             {/* Title */}
-                            <Link href={`/blog/${post.slug}`}>
+                            <Link href={`/blog/${post.slug}`} prefetch={false}>
                               <h4 className="font-heading text-xl font-medium tracking-tight text-white group-hover:text-purple-300 transition-colors line-clamp-2">
                                 {post.title}
                               </h4>
@@ -372,6 +395,8 @@ export function BlogPageClient({
                               <img
                                 src={resolveAuthorImage(post.author, post.authorImage)}
                                 alt={post.author}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-5 h-5 rounded-full object-cover border border-white/[0.08] shrink-0"
                                 onError={(e) => {
                                   e.currentTarget.style.display = "none";
@@ -383,6 +408,7 @@ export function BlogPageClient({
                             </div>
                             <Link
                               href={`/blog/${post.slug}`}
+                              prefetch={false}
                               className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200 group-hover:text-frame-accent shrink-0"
                             >
                               <span>Read Article</span>
@@ -392,6 +418,66 @@ export function BlogPageClient({
                         </article>
                       ))}
                     </div>
+
+                    {/* Pagination Controls */}
+                    {totalPages > 1 && (
+                      <nav
+                        aria-label="Blog pagination"
+                        className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/[0.08]"
+                      >
+                        <span className="font-mono text-xs text-zinc-400">
+                          Page {safePage} of {totalPages} ({regularPosts.length} dispatches)
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={safePage <= 1}
+                            onClick={() => {
+                              setCurrentPage((p) => Math.max(1, p - 1));
+                              window.scrollTo({ top: 320, behavior: "smooth" });
+                            }}
+                            className="px-3.5 py-2 rounded-lg border border-white/[0.1] bg-[#121214] font-mono text-xs text-zinc-200 transition-colors hover:border-purple-500/40 hover:text-white disabled:opacity-40 disabled:pointer-events-none"
+                          >
+                            &larr; Prev
+                          </button>
+                          {Array.from({ length: totalPages }, (_, idx) => idx + 1)
+                            .filter((p) => p === 1 || p === totalPages || Math.abs(p - safePage) <= 1)
+                            .map((pageNum, idx, arr) => (
+                              <React.Fragment key={pageNum}>
+                                {idx > 0 && pageNum - arr[idx - 1] > 1 && (
+                                  <span className="px-1 font-mono text-xs text-zinc-500">&hellip;</span>
+                                )}
+                                <button
+                                  type="button"
+                                  aria-current={pageNum === safePage ? "page" : undefined}
+                                  onClick={() => {
+                                    setCurrentPage(pageNum);
+                                    window.scrollTo({ top: 320, behavior: "smooth" });
+                                  }}
+                                  className={`min-w-[36px] px-3 py-2 rounded-lg border font-mono text-xs transition-colors ${
+                                    pageNum === safePage
+                                      ? "border-purple-500/50 bg-purple-600/20 text-white font-semibold"
+                                      : "border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-white/[0.16] hover:text-white"
+                                  }`}
+                                >
+                                  {pageNum}
+                                </button>
+                              </React.Fragment>
+                            ))}
+                          <button
+                            type="button"
+                            disabled={safePage >= totalPages}
+                            onClick={() => {
+                              setCurrentPage((p) => Math.min(totalPages, p + 1));
+                              window.scrollTo({ top: 320, behavior: "smooth" });
+                            }}
+                            className="px-3.5 py-2 rounded-lg border border-white/[0.1] bg-[#121214] font-mono text-xs text-zinc-200 transition-colors hover:border-purple-500/40 hover:text-white disabled:opacity-40 disabled:pointer-events-none"
+                          >
+                            Next &rarr;
+                          </button>
+                        </div>
+                      </nav>
+                    )}
                   </div>
                 )}
               </>

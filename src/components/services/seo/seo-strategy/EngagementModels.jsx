@@ -7,33 +7,21 @@ const models = [
   {
     title: 'Project-Based Strategy',
     icon: Briefcase,
-    speed: '2–4 Wks',
-    tag: 'Fixed',
-    score: 'Roadmap',
     body: 'A defined engagement audit, roadmap, and a specific deliverable — with a clear start and end point. Suited to businesses that need direction once and can execute independently after.',
   },
   {
     title: 'Fractional Ongoing Advisory',
     icon: Clock,
-    speed: 'Ongoing',
-    tag: 'Fractional',
-    score: 'SLA',
     body: 'Regular, retainer-based strategic guidance without full execution work — closer to having a part-time SEO lead than hiring an agency for hands-on tasks.',
   },
   {
     title: 'Hybrid: Strategy Plus Selective Execution',
     icon: Shuffle,
-    speed: 'Sprints',
-    tag: 'Hybrid',
-    score: 'Sync',
     body: "Strategic direction from us, paired with execution on the specific pieces your internal team can't handle, technical work, for example, while your team owns content.",
   },
   {
     title: 'Full Consulting-to-Execution Transition',
     icon: ArrowUpRight,
-    speed: 'Quarterly',
-    tag: 'Full-Scope',
-    score: 'End-to-End',
     body: 'Starting with strategy and consulting, then transitioning into full execution with us once the roadmap is validated and trust is established.',
   },
 ]

@@ -13,7 +13,7 @@ import React, { useEffect, useRef } from 'react'
  *                cross-fades into a crisp purple layout labeled AFTER —
  *                a literal rebuild story for the redesign page.
  *
- * Performance model matches CodeTypingBg: SVG primitives are created once,
+ * SVG primitives are created once,
  * a single low-frequency timer advances stroke offsets, the loop pauses
  * when off-screen or the tab is hidden, and `prefers-reduced-motion`
  * renders the final frame statically with no loop.

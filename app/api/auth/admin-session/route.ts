@@ -19,16 +19,24 @@ function cookieOptions(maxAge: number) {
 
 export async function POST(req: Request) {
   try {
+    const contentLength = Number(req.headers.get("content-length") || "0");
+    if (contentLength > 16 * 1024) {
+      return NextResponse.json(
+        { success: false, error: "Payload too large." },
+        { status: 413, headers: { "Cache-Control": "private, no-store" } }
+      );
+    }
+
     let idToken = "";
     try {
       const body = await req.json();
-      idToken = typeof body?.idToken === "string" ? body.idToken : "";
+      idToken = typeof body?.idToken === "string" ? body.idToken.trim() : "";
     } catch {}
 
-    if (!idToken) {
+    if (!idToken || idToken.length > 8192 || idToken.split(".").length !== 3) {
       return NextResponse.json(
-        { success: false, error: "An ID token is required." },
-        { status: 400, headers: { "Cache-Control": "no-store" } }
+        { success: false, error: "A valid ID token is required." },
+        { status: 400, headers: { "Cache-Control": "private, no-store" } }
       );
     }
 
@@ -42,7 +50,7 @@ export async function POST(req: Request) {
 
     const response = NextResponse.json(
       { success: true, uid: verified.identity.uid, email: verified.identity.email, name: verified.identity.name, role: verified.identity.role },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
     // Firebase signs this short-lived token. The proxy verifies it on every
     // protected request, so no custom session secret or Admin SDK is needed.
@@ -76,7 +84,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json(
       { success: true, uid: identity.uid, email: identity.email, name: identity.name, role: identity.role },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (error: any) {
     console.error("Admin session GET error:", error);
@@ -91,7 +99,7 @@ export async function DELETE() {
   try {
     const response = NextResponse.json(
       { success: true },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
     response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
     return response;

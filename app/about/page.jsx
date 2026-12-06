@@ -2,11 +2,12 @@ import AboutPage from '../../src/views/AboutPage'
 import { JsonLd } from '../../src/components/seo/JsonLd'
 import { generatePageSchema } from '../../src/lib/seo/schema'
 import { contact, siteUrl } from '../../src/data/agency'
+import { countriesServed } from '../../src/data/siteMetrics'
 
 export const metadata = {
   title: 'About Frame Cipher | Multinational Tech & Growth Company',
   description:
-    'Frame Cipher is a multinational technology, media, and growth company based in Dhaka, Bangladesh, building software and acquisition systems for 20+ countries.',
+    `Frame Cipher is a multinational technology, media, and growth company based in Dhaka, Bangladesh, building software and acquisition systems for ${countriesServed}+ countries.`,
   alternates: {
     canonical: '/about',
   },
@@ -30,7 +31,7 @@ export const metadata = {
     siteName: 'Frame Cipher',
     title: 'About Frame Cipher | Multinational Tech & Growth Company',
     description:
-      'Discover Frame Cipher: A global technology, media, and growth engineering institution born in Bangladesh, serving brands across 20+ countries.',
+      `Discover Frame Cipher: A global technology, media, and growth engineering institution born in Bangladesh, serving brands across ${countriesServed}+ countries.`,
     images: [
       {
         url: '/og-image.png',
@@ -44,7 +45,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'About Frame Cipher | Multinational Tech & Growth Company',
     description:
-      'Frame Cipher is a multinational technology, media, and growth company based in Dhaka, Bangladesh, building software and acquisition systems for 20+ countries.',
+      `Frame Cipher is a multinational technology, media, and growth company based in Dhaka, Bangladesh, building software and acquisition systems for ${countriesServed}+ countries.`,
     images: ['/og-image.png'],
   },
 }
@@ -56,7 +57,7 @@ export default function Page() {
       canonicalUrl: `${siteUrl}/about`,
       title: 'About Frame Cipher | Multinational Tech, Media & Growth Powerhouse',
       description:
-        'Frame Cipher is a multinational technology, media, and performance growth company headquartered in Dhaka, Bangladesh. We build enterprise software, brand systems, and algorithmic ad campaigns for brands across 20+ countries.',
+        `Frame Cipher is a multinational technology, media, and performance growth company headquartered in Dhaka, Bangladesh. We build enterprise software, brand systems, and algorithmic ad campaigns for brands across ${countriesServed}+ countries.`,
     },
   })
 
@@ -73,7 +74,7 @@ export default function Page() {
     image: `${siteUrl}/logo.png`,
     foundingDate: '2022',
     description:
-      'A multinational technology, media, and growth engineering company headquartered in Dhaka, Bangladesh, building enterprise software, headless commerce, brand systems, and performance marketing infrastructure for clients across 20+ countries.',
+      `A multinational technology, media, and growth engineering company headquartered in Dhaka, Bangladesh, building enterprise software, headless commerce, brand systems, and performance marketing infrastructure for clients across ${countriesServed}+ countries.`,
     slogan: 'Brand. Content. Tech. Growth.',
     email: contact.email,
     telephone: contact.phone,
@@ -103,7 +104,7 @@ export default function Page() {
       {
         '@type': 'Person',
         name: 'Rakin Al Shahriar',
-        jobTitle: 'Co-Founder & CEO',
+        jobTitle: 'Co-Founder & Chief Executive Officer',
         sameAs: [
           'https://rakin.framecipher.info/',
           'https://www.linkedin.com/in/rakinalshahriar/',
@@ -113,7 +114,7 @@ export default function Page() {
       {
         '@type': 'Person',
         name: 'Mahedi Hasan',
-        jobTitle: 'Co-Founder & COO',
+        jobTitle: 'Co-Founder & Chief Operating Officer',
         sameAs: [
           'https://mahedi.framecipher.info/',
           'https://www.linkedin.com/in/mahedi-hasan003/',
@@ -123,7 +124,7 @@ export default function Page() {
       {
         '@type': 'Person',
         name: 'Nahid Bin Zaman',
-        jobTitle: 'Co-Founder & Head of Operations',
+        jobTitle: 'Co-Founder & Chief Marketing Officer',
         sameAs: [
           'https://www.linkedin.com/in/nahid-bin-zaman-680386339/',
           'https://www.facebook.com/nahid.bin.zaman11',

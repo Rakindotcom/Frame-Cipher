@@ -30,37 +30,31 @@ const dataSources = [
     icon: Search,
     title: 'Google Search Console',
     body: 'For search visibility, indexing, queries, and page performance.',
-    telemetry: { speed: 'API Sync', tag: 'First-Party', score: 'P0' },
   },
   {
     icon: BarChart3,
     title: 'Google Analytics 4',
     body: 'For website behavior and conversion measurement.',
-    telemetry: { speed: 'Event Stream', tag: 'Attribution', score: 'P0' },
   },
   {
     icon: MapPin,
     title: 'Google Business Profile',
     body: 'For local search and business-profile insights.',
-    telemetry: { speed: 'Local Maps', tag: 'Regional', score: 'P0' },
   },
   {
     icon: TrendingUp,
     title: 'Google Trends',
     body: 'For search-interest patterns and topic research.',
-    telemetry: { speed: 'Query Pulse', tag: 'Demand', score: 'P1' },
   },
   {
     icon: Bot,
     title: 'Crawling Tools',
     body: 'For technical SEO and website architecture analysis.',
-    telemetry: { speed: 'Log & DOM', tag: 'Architecture', score: 'P0' },
   },
   {
     icon: Database,
     title: 'Third-Party SEO Platforms',
     body: 'For keyword, competitor, backlink, and SERP research.',
-    telemetry: { speed: 'Index Crawl', tag: 'Market SERP', score: 'P1' },
   },
 ]
 

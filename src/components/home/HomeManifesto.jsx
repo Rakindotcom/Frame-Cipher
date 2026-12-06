@@ -6,33 +6,18 @@ const manifesto = [
     description:
       'A brand does not grow because one vendor made a logo, another edited reels, and a third shipped a landing page. Growth needs one connected operating rhythm.',
     icon: Boxes,
-    stats: {
-      speed: 'Unified',
-      tag: 'System',
-      score: '100',
-    },
   },
   {
     title: 'Make the system visible',
     description:
       'We map the offer, message, creative, web flow, campaigns, automations, and data so every moving part knows what the others are doing.',
     icon: Network,
-    stats: {
-      speed: 'Full Map',
-      tag: 'Signals',
-      score: '100',
-    },
   },
   {
     title: 'Ship with pressure',
     description:
       'Frame Cipher turns strategy into assets, assets into launches, launches into data, and data into the next sharper move.',
     icon: Zap,
-    stats: {
-      speed: 'Speed SLA',
-      tag: 'Velocity',
-      score: '100',
-    },
   },
 ]
 

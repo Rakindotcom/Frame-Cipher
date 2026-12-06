@@ -7,9 +7,6 @@ const types = [
   {
     number: '01',
     icon: ShoppingBag,
-    speed: 'Funnel Map',
-    tag: 'Ecommerce',
-    score: 'PLP Fit',
     title: 'Ecommerce Keyword Research',
     description:
       'We research keywords across the entire product discovery and transactional buying funnel, building a scalable taxonomy for modern online stores.',
@@ -25,9 +22,6 @@ const types = [
   {
     number: '02',
     icon: MapPin,
-    speed: 'Geo-Targeted',
-    tag: 'Local SEO',
-    score: 'Proximity',
     title: 'Local Keyword Research',
     description:
       'Local service and retail businesses depend on geo-targeted queries that combine service, locality, urgent intent, and physical proximity.',
@@ -43,9 +37,6 @@ const types = [
   {
     number: '03',
     icon: Building2,
-    speed: 'High-ACV',
-    tag: 'B2B & SaaS',
-    score: 'Pipeline',
     title: 'B2B & SaaS Keyword Research',
     description:
       'B2B enterprise and software buyers conduct extensive problem and comparison research long before searching directly for a specific software brand.',
@@ -61,9 +52,6 @@ const types = [
   {
     number: '04',
     icon: Briefcase,
-    speed: 'High-Intent',
-    tag: 'Services',
-    score: 'Leads',
     title: 'Service Business Keyword Research',
     description:
       'Professional service firms need keywords that connect verified search intent directly with profitable client service engagements.',

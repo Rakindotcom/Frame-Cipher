@@ -12,9 +12,9 @@ brand:
   surface-3: "#222226"
   white: "#FFFFFF"
 theme:
-  font-sans: "'Public Sans', sans-serif"
-  font-heading: "'Public Sans', sans-serif"
-  font-mono: "'Geist Mono', 'JetBrains Mono', monospace"
+  font-sans: "'Montserrat', sans-serif"
+  font-heading: "'Montserrat', sans-serif"
+  font-mono: "'Electrolize', sans-serif"
   color-purple-50: "#FAF5FF"
   color-purple-100: "#F3E8FF"
   color-purple-200: "#E9D5FF"
@@ -192,10 +192,10 @@ components:
      - `04 0 Lock-In Full Asset & Code Ownership`
      - Or sub-strip footers such as: `Stack: Next.js / TailwindCSS / Headless CMS / HubSpot & Salesforce APIs` and `Tested across 3G/4G/5G Networks & Retina Viewports`
    - Such mockups read like artificial fluff, create cognitive noise, and distract from the actual value proposition. The Hero section must transition directly into the subsequent content section without intervening metric mockup strips.
-20. **Strictly Forbidden: Hero CLI Command Pills, Trust Meta Indicator Strips & Faux Card Telemetry Footers (`>_` Badges):**
-   - **No Hero CLI / Terminal Command Pills:** Never render fake terminal command pills or CLI prompt boxes in Hero sections (e.g., `$ npx frame-cipher audit`, `Free 20-min growth architecture session`, `fc services --cluster=all`, `fc audit --scope=...`, or `<Terminal />` command capsules).
+20. **Strictly Forbidden: Hero CLI Command Pills, Trust Meta Indicator Strips, Code Backgrounds & Faux Card Telemetry Footers (`>_` Badges):**
+   - **No Hero CLI / Terminal Command Pills or Code Backgrounds:** Never render fake terminal command pills, CLI prompt boxes, or decorative code backgrounds in Hero sections (e.g., `$ npx frame-cipher audit`, `Free 20-min growth architecture session`, `fc services --cluster=all`, `fc audit --scope=...`, or `<Terminal />` command capsules). Use hero copy and actions to describe the service and guide visitors.
    - **No Hero or CTA Inline Trust Meta Indicator Strips:** Never render horizontal 3-item `font-mono` icon+text trust indicator strips in Hero or CTA sections (e.g., `Advantage+ AI Optimization · Conversions API (CAPI) · Direct Account Ownership`, `Zero Long-Term Lock-in | Direct Client Account Ownership | Server-Side Tracking Validated`, `Conversion-first strategy · Transparent account access · Continuous optimization`). Hero and CTA left columns must remain pure: H1/H2, narrative paragraphs, and `PosterButton`s only.
-   - **No Card Telemetry Footers or `>_` Badges:** Never append Nuxt-style decorative telemetry footer bars to cards displaying fake status tokens (`Download`, `Star`, `Activity` icons with labels like `Audit & Angle`, `Growth OS`, `100%`, `14-Day`, `SLA`, etc.) or `>_` terminal prompt badges. Cards must end cleanly after their description, deliverable checklist, or real interactive action link.
+   - **No Card Telemetry Footers or `>_` Badges:** Never append Nuxt-style decorative telemetry footer bars to cards displaying fake status tokens (`Download`, `Star`, `Activity` icons with labels like `Audit & Angle`, `Growth OS`, `100%`, `14-Day`, `SLA`, etc.) or `>_` terminal prompt badges. Cards must end cleanly after their description, deliverable checklist, or real interactive action link; use card footers only for a real action or decision-making information, and label verified metrics with what was measured.
 21. **Pricing Packages Architecture Clean Standard (Zero Bottom Clutter & Direct Section Termination):**
    - Pricing sections must present tier cards cleanly and terminate **IMMEDIATELY** after the package grid.
    - **Strictly Banned Below Pricing Tables:**
@@ -245,7 +245,7 @@ Depth is expressed through a four-step surface ladder and razor-sharp 1px hairli
 | :--- | :--- | :--- | :--- |
 | **`primary`** | `purple-500` (`#A855F7`) | `text-frame-accent`, `bg-frame-accent` | Primary CTAs, active badges, signature highlights |
 | **`neutral`** | `zinc` (`#71717A`–`#09090B`) | `text-zinc-300`, `bg-[#121214]` | Body copy, card surfaces, structural borders |
-| **`important`** | `purple-400` (`#C084FC`) | `text-frame-accent-light` | Priority tags, telemetry badges, key milestones |
+| **`important`** | `purple-400` (`#C084FC`) | `text-frame-accent-light` | Priority tags and key milestones |
 | **`secondary`** | `zinc-100` / `white` | `text-white`, `border-white/[0.14]` | Secondary outlined actions, ghost pills |
 | **`success`** | `emerald-400` (`#34D399`) | `text-emerald-400`, `bg-emerald-500/10` | Live operational status ("Dhaka & Global · Operational") |
 | **`info`** | `sky-400` (`#38BDF8`) | `text-sky-400` | Informational callouts, documentation links |
@@ -256,7 +256,7 @@ Depth is expressed through a four-step surface ladder and razor-sharp 1px hairli
 
 ## 3. Complete Typography Scale (H1 through H6 + Body)
 
-All headings use `font-heading` (`Geist`, `Inter`), solid pure white (`text-white`), natural sentence/title case, and medium weight (`font-medium`).
+All headings use `font-heading` (`Montserrat`), solid pure white (`text-white`), natural sentence/title case, and medium weight (`font-medium`).
 
 | Level | Size (Mobile $\rightarrow$ Desktop) | Tracking | Line-Height | Complete Tailwind Spec | Usage Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -265,7 +265,7 @@ All headings use `font-heading` (`Geist`, `Inter`), solid pure white (`text-whit
 | **H3** | `20px` $\rightarrow$ `24px` | `-0.025em`| `1.15` | `font-heading text-xl sm:text-2xl font-medium leading-snug tracking-tight text-white group-hover:text-frame-accent transition-colors` | Feature Card Title, Matrix Cell Heading |
 | **H4** | `16px` $\rightarrow$ `18px` | `-0.02em` | `1.25` | `font-heading text-base sm:text-lg font-medium tracking-tight text-white` | Sub-service title, Comparative Ledger Item |
 | **H5** | `14px` | `-0.01em` | `1.3` | `font-heading text-sm font-medium text-zinc-200` | Table Column Headers, Deliverable sub-title |
-| **H6 / Meta** | `11px` $\rightarrow$ `12px` | `0.08em` | `1.4` | `font-mono text-xs uppercase tracking-wider text-frame-accent` | Category Badge, Monospace Step Counter (`01`) |
+| **H6 / Meta** | `11px` $\rightarrow$ `12px` | `0.08em` | `1.4` | `font-mono text-xs uppercase tracking-wider text-frame-accent` | Category Badge, Electrolize Step Counter (`01`) |
 | **Lead Body** | `18px` | `normal` | `1.65` | `text-base sm:text-lg font-normal leading-relaxed text-zinc-200 max-w-3xl` | Hero description, Section Intro Paragraph |
 | **Editorial Body** | `15px` $\rightarrow$ `16px` | `normal` | `1.6` | `text-sm sm:text-base font-normal leading-relaxed text-zinc-300` | Card body copy, process details, FAQ answers |
 | **Small Notes** | `12px` $\rightarrow$ `13px` | `normal` | `1.5` | `text-xs font-normal leading-relaxed text-zinc-400` | Disclaimer notes, pricing footnotes, table meta |
@@ -757,7 +757,7 @@ Presents domestic and international coverage in a clean 2-column continuum:
 
 ## 14. Services & Offerings Section Architecture (`Offerings.jsx` / `Platforms.jsx`)
 
-Services sections present sub-services, capabilities, and platform offerings using the **Modality B Nuxt Module Card Grid Pattern**. This structure guarantees zero content loss, high-contrast readability, bare deep purple Lucide icons, vertical emerald checklists, anti-breakdown telemetry footers, and direct section termination:
+Services sections present sub-services, capabilities, and platform offerings using the **Modality B Nuxt Module Card Grid Pattern**. This structure guarantees zero content loss, high-contrast readability, bare deep purple Lucide icons, vertical emerald checklists, and direct section termination:
 
 ```jsx
 import React from 'react'
@@ -994,7 +994,7 @@ Before marking any service page or component refactor complete, verify every ite
 - [ ] **8. Standardized Pill Buttons:** Dual 52px symmetrical `PosterButton`s in heroes; full-width `rounded-full` pill buttons in card footers.
 - [ ] **9. Touch Targets & Tabular Metrics:** Touch targets $\ge 44\text{px}$ (`min-h-[44px]`). All prices, dates, and numbers use `tabular-nums`.
 - [ ] **10. Zero Horizontal Overflow:** Layout fits within `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` without horizontal scrollbars across all screen widths.
-- [ ] **11. Card Footers & Telemetry Anti-Breakdown:** All card footers use `overflow-hidden` container and every telemetry span declares `inline-flex items-center gap-1 whitespace-nowrap shrink-0`. Tokens are concise 1–2 words (max 10–12 chars).
+- [ ] **11. Card footers:** Every footer provides a real action or relevant information.
 - [ ] **12. Pricing Table Clean Termination:** Section ends immediately after packages grid. Zero bottom guarantee callout containers, zero included across plans boxes, zero custom scope bars, zero asterisk footnote disclaimers.
 - [ ] **13. Mandatory Bare Deep Purple Lucide Icons:** Every Modality B card features a top saturated Lucide icon (`h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110`) sitting bare on dark canvas, paired with its monospace index. No text-only cards.
 - [ ] **14. Zero Trailing Takeaway / Justification Notes:** No defensive trailing summaries or caveat callout boxes below grids or cards (e.g., `"This gives your editorial team an empirical roadmap instead of an unstructured, guesswork list of article ideas."`, `{item.note && ...}`). Sections and cards end directly with their structured grid or vertical checklist.
@@ -1100,7 +1100,7 @@ The Home Hero is engineered as a **Symmetrical Two-Column Layout** (`grid lg:gri
 
 1. **Section Heading (H2):** Standardized to 100% solid white `text-highlighted` (`#FFFFFF`) with `font-heading text-3xl sm:text-5xl font-semibold`. Colored words, italic accents, or light purple highlights are strictly forbidden.
 2. **Infinite Logo Loop:** Grayscale monochrome client logos gliding continuously in a GPU-accelerated CSS marquee.
-3. **Live Meta Proof Bar:** Bottom telemetry strip displaying verified scale metrics (`50+ Brands`, `100% Satisfied Clients`) with deep purple accent dots (`bg-purple-600`) and tabular numbers.
+3. **Live Meta Proof Bar:** Bottom telemetry strip displaying verified scale metrics (`15+ Brands`, `100% Satisfied Clients`) with deep purple accent dots (`bg-purple-600`) and tabular numbers.
 
 ---
 
@@ -1134,7 +1134,7 @@ All performance metrics and numeric proof points must count upward dynamically a
 | `1` | None | `2` (`01`) | Integrated Team | `ShieldCheck` |
 | `24` | `/7` | `0` | Always On | `Clock` |
 | `7` | None | `2` (`07`) | Service Areas | `MapPin` |
-| `50` | `+` | `0` | Brands Served | `Users` |
+| `15` | `+` | `0` | Brands Served | `Users` |
 | `6` | None | `2` (`06`) | Step Process | `GitBranch` |
 | `100` | `%` | `0` | In-House | `CheckCircle2` |
 
@@ -1297,7 +1297,6 @@ Below is the complete sequence of all 26 portions comprising the Frame Cipher Ho
 - **Typography & Rules:**
   - Solid white executive client names and verified company roles in monospace.
   - Deep purple quote mark icons (`text-purple-600 h-8 w-8`).
-  - Five-star telemetry ratings and verified procurement badges.
 
 ---
 
@@ -1539,7 +1538,7 @@ To maintain 100% design consistency across the entire website, every sub-page mu
 | Target Page Route | Section Function | Assigned Design Modality | Applied Visual Specification |
 | :--- | :--- | :--- | :--- |
 | **`/about` (About Page)** | Hero & Ambition | **Modality A** | Symmetrical 2-column layout, two-tone H1, PosterButtons, editorial text marquee ticker. |
-| **`/about`** | Key Metrics Ledger | **Modality C** | 4-column divided band with `<AnimatedCounter />` (`20+`, `50+`, `100%`, `74+`). |
+| **`/about`** | Key Metrics Ledger | **Modality C** | 4-column divided band with `<AnimatedCounter />` (`4+`, `15+`, `100%`, `74+`). |
 | **`/about`** | Origin & Problem | **Modality E** | 4-row divided editorial ledger with purple sequence indicators (`01`–`04`). |
 | **`/about`** | Global Delivery Nodes | **Modality B** | 4-column matrix, deep purple timezone tags, `rounded-2xl` enterprise governance block. |
 | **`/about`** | Tech Architecture | **Modality B** | 2x2 blueprint matrix, code chip stack, `rounded-xl` action buttons with purple hover glow. |
@@ -1599,12 +1598,8 @@ When creating or modifying ANY component across ANY page, the following automate
    - Capability stacks, toolings, and system feature lists (e.g. `Meta Ads Manager`, `Messenger Conversations`, `Broad Targeting`, `Creative Testing`, `Advantage+`) must **NEVER** be wrapped in individual bordered pill boxes (`rounded-md border bg-[#18181B]`).
    - Instead, render them as a clean inline or grid checklist using signature deep purple tickmarks (`<Check className="h-3.5 w-3.5 text-purple-600 shrink-0" />`) with monospace text (`font-mono text-[11px] text-zinc-300`).
    - "Icon gular pashe kono ajaira texts jeno na thake" — eliminate all auxiliary junk tags, redundant labels, and badges glued next to icons.
-9. **Card Footers & Telemetry Token Anti-Breakdown Guardrail:**
-   - Multi-column grid cards must prevent metadata tokens from wrapping into broken multi-line vertical fragments (e.g. `14-Day` wrapping onto one line and `Delivery` onto another).
-   - Container must use `mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between overflow-hidden gap-2`.
-   - Telemetry tokens container: `flex items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-400 min-w-0 overflow-hidden`.
-   - Every token must declare `inline-flex items-center gap-1 whitespace-nowrap shrink-0`.
-   - Token labels must be concise 1–2 word technical terms (max 10–12 characters, e.g. `14-Day`, `Bi-Weekly`, `Tech Fix`, `Redirects`, `Disavow`, `RICE Matrix`, `SLA`, `Roadmap`, `100% Executable` or `100% In-House`).
+9. **Card footer content:**
+   - Keep links, deliverables, timelines, or other information visitors need to decide what to do next.
 10. **Pricing Table Architecture & Zero Bottom Clutter Guardrail:**
    - Pricing sections must present tier cards cleanly and terminate **IMMEDIATELY** after the package card grid.
    - Strictly prohibited below the table:

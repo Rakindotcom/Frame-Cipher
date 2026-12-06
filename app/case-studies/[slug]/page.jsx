@@ -4,6 +4,8 @@ import { getGrowthCaseStudyBySlug, getGrowthCaseStudySlugs } from '../../../src/
 import { buildCaseStudySchema } from '../../../src/lib/seo/schema'
 import { withBrandSuffix, clampMetaDescription } from '../../../src/lib/seo/metadata'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return getGrowthCaseStudySlugs().map((slug) => ({ slug }))
 }

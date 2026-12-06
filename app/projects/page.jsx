@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import ProjectsPage from '../../src/views/ProjectsPage'
 import { BreadcrumbJsonLd } from '../../src/components/seo/JsonLd'
 
@@ -26,10 +27,7 @@ export const metadata = {
   },
 }
 
-export default async function Page({ searchParams }) {
-  const params = await searchParams
-  const view = params?.view || params?.category || null
-
+export default function Page() {
   return (
     <>
       <BreadcrumbJsonLd
@@ -38,7 +36,9 @@ export default async function Page({ searchParams }) {
           { name: 'Work', url: '/projects' },
         ]}
       />
-      <ProjectsPage key={view || 'portfolio-all'} initialView={view} />
+      <Suspense fallback={<div className="min-h-screen bg-[#09090B]" />}>
+        <ProjectsPage />
+      </Suspense>
     </>
   )
 }

@@ -1,8 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { collection, addDoc } from 'firebase/firestore'
-import { db } from '../../firebase'
 import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
 
 const budgetRanges = [
@@ -215,43 +213,23 @@ export default function ContactBriefForm() {
     setSubmitStatus(null)
 
     try {
-      // 1. Send to server inquiries endpoint
-      let savedViaApi = false
-      try {
-        const res = await fetch('/api/inquiries', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'contact',
-            name: formData.name,
-            email: formData.email,
-            phone: formData.phone,
-            company: formData.company,
-            service: formData.serviceNeeded,
-            budget: formData.budgetRange,
-            timeline: formData.timeline,
-            details: formData.details,
-          }),
-        })
-        if (res.ok) savedViaApi = true
-      } catch (e) {
-        console.warn('API save error, fallback to firestore', e)
-      }
-
-      // 2. Direct Firestore backup ONLY if server API failed
-      if (!savedViaApi && db) {
-        try {
-          await addDoc(collection(db, 'contact_messages'), {
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            message: `[CONTACT BRIEF]\nCompany: ${formData.company || 'N/A'}\nPhone: ${formData.phone}\nService: ${formData.serviceNeeded}\nBudget: ${formData.budgetRange}\nTimeline: ${formData.timeline}\nDetails: ${formData.details || 'N/A'}`,
-            createdAt: new Date().toISOString(),
-            status: 'new',
-            read: false,
-          })
-        } catch (err) {
-          console.warn('contact_messages write error:', err)
-        }
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          service: formData.serviceNeeded,
+          budget: formData.budgetRange,
+          timeline: formData.timeline,
+          details: formData.details,
+        }),
+      })
+      if (!res.ok) {
+        throw new Error('Could not record your brief.')
       }
 
       setSubmitStatus('success')

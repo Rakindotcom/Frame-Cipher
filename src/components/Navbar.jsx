@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation'
 import { contact, navItems } from '../data/agency'
 import { studioClusters, getServicesInCluster } from '../data/studioServices'
 
+const whatsappButtonClass = 'inline-flex items-center justify-center rounded-full bg-[#25D366] font-medium leading-none text-[#09090B] transition duration-200 hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] active:scale-[0.98]'
+
 const studioNavClusters = studioClusters.map((cluster) => ({
   name: cluster.name,
   path: `/studio/${cluster.parentSlug}`,
@@ -214,7 +216,7 @@ export default function Navbar({ pillarNavServices = [] }) {
       className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.08] bg-[#09090B]/90 backdrop-blur-md"
     >
       <nav className="mx-auto flex h-20 max-w-7xl flex-nowrap items-center justify-between px-4 sm:px-6 md:px-8" aria-label="Primary navigation">
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5 xl:gap-3" aria-label="Frame Cipher home">
+        <Link href="/" prefetch={false} className="group flex shrink-0 items-center gap-2.5 xl:gap-3" aria-label="Frame Cipher home">
           <div className="relative flex h-9 w-9 xl:h-10 xl:w-10 items-center justify-center overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.04] p-1 transition-colors duration-200 group-hover:border-white/[0.16]">
             <Image src="/logo.webp" alt="Frame Cipher" width={40} height={40} className="h-full w-full object-contain" priority />
           </div>
@@ -239,6 +241,7 @@ export default function Navbar({ pillarNavServices = [] }) {
             >
               <Link
                 href={item.path}
+                prefetch={false}
                 className={`block whitespace-nowrap rounded-full px-3 py-2 text-sm xl:text-[15px] font-normal transition-colors duration-200 ${
                   isActive(item.path) || activeDropdown === item.name
                     ? 'bg-white/[0.06] text-white'
@@ -248,14 +251,10 @@ export default function Navbar({ pillarNavServices = [] }) {
                 {item.name}
               </Link>
 
-              {/* SERVICES DROPDOWN (Clean: No scrollbars on main pillar list) */}
-              {item.name === 'Services' && (
+              {/* SERVICES DROPDOWN (Conditionally mounted so closed links never prefetch) */}
+              {item.name === 'Services' && activeDropdown === 'Services' && (
                 <div
-                  className={`absolute left-0 top-full w-96 translate-y-0 rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
-                    activeDropdown === 'Services'
-                      ? 'visible opacity-100 pointer-events-auto'
-                      : 'invisible opacity-0 pointer-events-none'
-                  }`}
+                  className="absolute left-0 top-full w-96 translate-y-0 rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent visible opacity-100 pointer-events-auto"
                   onMouseEnter={handleDropdownContainerEnter}
                   onMouseLeave={handleNavLeave}
                 >
@@ -266,6 +265,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                     </span>
                     <Link
                       href="/services#all-services"
+                      prefetch={false}
                       className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-purple-300 hover:underline"
                     >
                       All 74 Services &rarr;
@@ -282,6 +282,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                         <div className="flex items-stretch overflow-hidden rounded-xl transition-colors">
                           <Link
                             href={service.path}
+                            prefetch={false}
                             className={`flex min-w-0 flex-1 items-center justify-between px-3 py-2.5 text-sm transition-colors ${
                               activePillar === service.path
                                 ? 'bg-[#FAFAFA] text-[#09090B]'
@@ -318,17 +319,13 @@ export default function Navbar({ pillarNavServices = [] }) {
                           )}
                         </div>
 
-                        {/* Services Flyout Submenu with Invisible Hover Bridge - Only this scrolls if content exceeds viewport */}
-                        {service.subServices?.length > 0 && (
+                        {/* Services Flyout Submenu with Invisible Hover Bridge */}
+                        {service.subServices?.length > 0 && activePillar === service.path && (
                           <div
-                            className={`absolute left-[calc(100%+6px)] z-[70] flex w-88 -translate-x-1 flex-col overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:-left-3 before:inset-y-0 before:w-3 before:content-[''] ${
-                              activePillar === service.path
-                                ? 'visible opacity-100 pointer-events-auto translate-x-0'
-                                : 'invisible opacity-0 pointer-events-none'
-                            }`}
+                            className="absolute left-[calc(100%+6px)] z-[70] flex w-88 translate-x-0 flex-col overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:-left-3 before:inset-y-0 before:w-3 before:content-[''] visible opacity-100 pointer-events-auto"
                             onMouseEnter={handleSubmenuEnter}
                             onMouseLeave={handlePillarLeave}
-                            style={activePillar === service.path ? desktopSubmenuStyle : undefined}
+                            style={desktopSubmenuStyle}
                           >
                             <div className="mb-2 border-b border-white/10 px-3 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-purple-400 whitespace-nowrap">
                               {service.name} services
@@ -338,6 +335,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                                 <Link
                                   key={subService.path}
                                   href={subService.path}
+                                  prefetch={false}
                                   className="flex items-center justify-between rounded-lg px-3 py-1.5 text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
                                 >
                                   <span className="whitespace-nowrap">{subService.name}</span>
@@ -353,14 +351,10 @@ export default function Navbar({ pillarNavServices = [] }) {
                 </div>
               )}
 
-              {/* STUDIO DROPDOWN (Clean: No scrollbars on main pillar list) */}
-              {item.name === 'Studio' && (
+              {/* STUDIO DROPDOWN (Conditionally mounted so closed links never prefetch) */}
+              {item.name === 'Studio' && activeDropdown === 'Studio' && (
                 <div
-                  className={`absolute left-0 top-full w-96 translate-y-0 rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
-                    activeDropdown === 'Studio'
-                      ? 'visible opacity-100 pointer-events-auto'
-                      : 'invisible opacity-0 pointer-events-none'
-                  }`}
+                  className="absolute left-0 top-full w-96 translate-y-0 rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent visible opacity-100 pointer-events-auto"
                   onMouseEnter={handleDropdownContainerEnter}
                   onMouseLeave={handleNavLeave}
                 >
@@ -371,6 +365,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                     </span>
                     <Link
                       href="/studio"
+                      prefetch={false}
                       className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-purple-300 hover:underline"
                     >
                       Studio Overview &rarr;
@@ -387,6 +382,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                         <div className="flex items-stretch overflow-hidden rounded-lg transition-colors">
                           <Link
                             href={cluster.path}
+                            prefetch={false}
                             className={`flex min-w-0 flex-1 items-center justify-between px-3 py-2 text-sm transition-colors ${
                               activePillar === cluster.path
                                 ? 'bg-white text-[#09090B] font-medium'
@@ -423,17 +419,13 @@ export default function Navbar({ pillarNavServices = [] }) {
                           )}
                         </div>
 
-                        {/* Studio Flyout Submenu with Invisible Hover Bridge - Only this scrolls if content exceeds viewport */}
-                        {cluster.subServices?.length > 0 && (
+                        {/* Studio Flyout Submenu with Invisible Hover Bridge */}
+                        {cluster.subServices?.length > 0 && activePillar === cluster.path && (
                           <div
-                            className={`absolute left-[calc(100%+6px)] z-[70] flex w-88 -translate-x-1 flex-col overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:-left-3 before:inset-y-0 before:w-3 before:content-[''] ${
-                              activePillar === cluster.path
-                                ? 'visible opacity-100 pointer-events-auto translate-x-0'
-                                : 'invisible opacity-0 pointer-events-none'
-                            }`}
+                            className="absolute left-[calc(100%+6px)] z-[70] flex w-88 translate-x-0 flex-col overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:-left-3 before:inset-y-0 before:w-3 before:content-[''] visible opacity-100 pointer-events-auto"
                             onMouseEnter={handleSubmenuEnter}
                             onMouseLeave={handlePillarLeave}
-                            style={activePillar === cluster.path ? desktopSubmenuStyle : undefined}
+                            style={desktopSubmenuStyle}
                           >
                             <div className="mb-2 border-b border-white/10 px-3 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-purple-400 whitespace-nowrap">
                               {cluster.name} services
@@ -443,6 +435,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                                 <Link
                                   key={subService.path}
                                   href={subService.path}
+                                  prefetch={false}
                                   className="flex items-center justify-between rounded-lg px-3 py-1.5 text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
                                 >
                                   <span className="whitespace-nowrap">{subService.name}</span>
@@ -458,14 +451,10 @@ export default function Navbar({ pillarNavServices = [] }) {
                 </div>
               )}
 
-              {/* WORK DROPDOWN */}
-              {item.name === 'Work' && (
+              {/* WORK DROPDOWN (Conditionally mounted so closed links never prefetch) */}
+              {item.name === 'Work' && activeDropdown === 'Work' && (
                 <div
-                  className={`absolute left-0 top-full max-h-[calc(100dvh-7rem)] w-88 translate-y-0 overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
-                    activeDropdown === 'Work'
-                      ? 'visible opacity-100 pointer-events-auto'
-                      : 'invisible opacity-0 pointer-events-none'
-                  }`}
+                  className="absolute left-0 top-full max-h-[calc(100dvh-7rem)] w-88 translate-y-0 overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#121214]/98 p-3 shadow-2xl backdrop-blur-xl transition-all duration-150 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent visible opacity-100 pointer-events-auto"
                   onMouseEnter={handleDropdownContainerEnter}
                   onMouseLeave={handleNavLeave}
                 >
@@ -476,6 +465,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                     </span>
                     <Link
                       href="/projects"
+                      prefetch={false}
                       className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-purple-300 hover:underline"
                     >
                       View all &rarr;
@@ -490,7 +480,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                           className="group/lane relative grid gap-0.5 rounded-lg border border-transparent px-3 py-2 transition-all duration-150 hover:border-white/[0.1] hover:bg-white/[0.06]"
                         >
                           <div className="flex items-center justify-between">
-                            <Link href={cat.path} className="after:absolute after:inset-0 after:content-['']">
+                            <Link href={cat.path} prefetch={false} className="after:absolute after:inset-0 after:content-['']">
                               <span className="whitespace-nowrap text-sm text-white transition-colors group-hover/lane:text-purple-300">
                                 {cat.name}
                               </span>
@@ -518,10 +508,9 @@ export default function Navbar({ pillarNavServices = [] }) {
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
           <a
             href={contact.whatsapp}
-            className="group relative inline-flex min-h-[38px] h-[38px] items-center justify-center rounded-full bg-[#FAFAFA] px-4 text-[13px] font-medium leading-none text-[#09090B] transition-all duration-200 hover:bg-white hover:scale-[1.02] active:scale-[0.98] shadow-sm"
+            className={`${whatsappButtonClass} h-[38px] min-h-[38px] px-4 text-[13px] shadow-sm hover:scale-[1.02]`}
           >
-            <span>Talk on WhatsApp</span>
-            <span className="ml-1.5 text-xs transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
+            WhatsApp
           </a>
         </div>
 
@@ -539,12 +528,11 @@ export default function Navbar({ pillarNavServices = [] }) {
         </button>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer (Conditionally mounted when open) */}
+      {isMenuOpen && (
       <div
         id="mobile-navigation"
-        className={`max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-white/[0.08] bg-[#09090B]/98 backdrop-blur-xl lg:hidden ${
-          isMenuOpen ? 'block' : 'hidden'
-        }`}
+        className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-white/[0.08] bg-[#09090B]/98 backdrop-blur-xl lg:hidden block"
       >
         <div className="px-4 py-4 sm:px-6">
           <div className="grid gap-2">
@@ -552,6 +540,7 @@ export default function Navbar({ pillarNavServices = [] }) {
               <div key={item.path} className="grid gap-1.5">
                 <Link
                   href={item.path}
+                  prefetch={false}
                   onClick={() => setIsMenuOpen(false)}
                   className={`rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${
                     isActive(item.path)
@@ -573,6 +562,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                           <div className="flex items-stretch">
                             <Link
                               href={pillar.path}
+                              prefetch={false}
                               onClick={() => setIsMenuOpen(false)}
                               className="flex min-w-0 flex-1 items-center justify-between px-3.5 py-2.5 text-xs font-bold uppercase tracking-tight text-zinc-200 transition-colors hover:text-purple-300"
                             >
@@ -597,6 +587,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                                 <Link
                                   key={subService.path}
                                   href={subService.path}
+                                  prefetch={false}
                                   onClick={() => setIsMenuOpen(false)}
                                   className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-tight text-zinc-400 transition-colors hover:bg-purple-600 hover:text-white"
                                 >
@@ -611,6 +602,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                     })}
                     <Link
                       href="/services#all-services"
+                      prefetch={false}
                       onClick={() => setIsMenuOpen(false)}
                       className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-purple-400 transition-colors hover:text-purple-300"
                     >
@@ -630,6 +622,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                           <div className="flex items-stretch">
                             <Link
                               href={cluster.path}
+                              prefetch={false}
                               onClick={() => setIsMenuOpen(false)}
                               className="flex min-w-0 flex-1 items-center justify-between px-3.5 py-2.5 text-xs font-bold uppercase tracking-tight text-zinc-200 transition-colors hover:text-purple-300"
                             >
@@ -654,6 +647,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                                 <Link
                                   key={subService.path}
                                   href={subService.path}
+                                  prefetch={false}
                                   onClick={() => setIsMenuOpen(false)}
                                   className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-tight text-zinc-400 transition-colors hover:bg-purple-600 hover:text-white"
                                 >
@@ -668,6 +662,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                     })}
                     <Link
                       href="/studio"
+                      prefetch={false}
                       onClick={() => setIsMenuOpen(false)}
                       className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-purple-400 transition-colors hover:text-purple-300"
                     >
@@ -685,6 +680,7 @@ export default function Navbar({ pillarNavServices = [] }) {
                         <Link
                           key={cat.path}
                           href={cat.path}
+                          prefetch={false}
                           onClick={() => setIsMenuOpen(false)}
                           className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs font-bold uppercase tracking-tight text-zinc-300 transition-all hover:border-purple-500/40 hover:bg-purple-600/20 hover:text-white"
                         >
@@ -699,14 +695,14 @@ export default function Navbar({ pillarNavServices = [] }) {
             <a
               href={contact.whatsapp}
               onClick={() => setIsMenuOpen(false)}
-              className="group mt-3 sw-btn sw-btn-primary min-h-[52px] h-[52px] w-full text-center text-[15px] font-medium leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 touch-manipulation"
+              className={`${whatsappButtonClass} mt-3 h-[52px] min-h-[52px] w-full text-center text-[15px] touch-manipulation`}
             >
-              <span>Talk on WhatsApp</span>
-              <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-1.5">&rarr;</span>
+              WhatsApp
             </a>
           </div>
         </div>
       </div>
+      )}
     </header>
   )
 }

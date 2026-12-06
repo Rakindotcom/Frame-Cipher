@@ -19,9 +19,6 @@ const services = [
   {
     number: '01',
     icon: Search,
-    speed: 'Days 1–2',
-    tag: 'Seed Discovery',
-    score: 'Core Taxonomy',
     title: 'Seed Keyword & Topic Discovery',
     description:
       'We start with your core business model, products, service lines, audience profile, and addressable market rather than immediately opening a generic tool and exporting an unvetted bulk list.',
@@ -36,9 +33,6 @@ const services = [
   {
     number: '02',
     icon: MessageSquare,
-    speed: 'Days 2–3',
-    tag: 'Pain Points',
-    score: 'Colloquial Fit',
     title: 'Customer Language & Query Research',
     description:
       'Real searchers do not always use internal industry jargon. We investigate the exact vernacular, phrasing, and pain points prospective buyers use when searching.',
@@ -53,9 +47,6 @@ const services = [
   {
     number: '03',
     icon: BarChart3,
-    speed: 'Days 3–5',
-    tag: 'Difficulty',
-    score: 'SERP Reality',
     title: 'Search Volume, Competition & Opportunity Analysis',
     description:
       'Search volume is useful context, but never the sole decision metric. We score keyword opportunities across a multi-dimensional matrix of demand, difficulty, and revenue potential.',
@@ -70,9 +61,6 @@ const services = [
   {
     number: '04',
     icon: Target,
-    speed: 'Days 4–6',
-    tag: 'Intent Class',
-    score: 'Format Fit',
     title: 'Search Intent & SERP Analysis',
     description:
       'A keyword cannot be properly evaluated without understanding the search engine results page (SERP) layout and exact searcher expectations.',
@@ -87,9 +75,6 @@ const services = [
   {
     number: '05',
     icon: Crosshair,
-    speed: 'Days 5–7',
-    tag: 'Gap Matrix',
-    score: 'High Opportunity',
     title: 'Competitor Keyword Gap Analysis',
     description:
       'Direct and indirect competitors reveal high-value search demand your domain currently misses. We identify exactly where rivals earn their primary organic visibility.',
@@ -104,9 +89,6 @@ const services = [
   {
     number: '06',
     icon: HelpCircle,
-    speed: 'Days 6–8',
-    tag: 'PAA Queries',
-    score: 'Quick-Win Rank',
     title: 'Long-Tail & Question Keyword Research',
     description:
       'Specific long-tail queries and question modifiers often reveal pre-purchase questions, specialized use cases, and lower-competition ranking targets.',
@@ -121,9 +103,6 @@ const services = [
   {
     number: '07',
     icon: Network,
-    speed: 'Days 7–9',
-    tag: 'Entities',
-    score: 'Graph Authority',
     title: 'Semantic Keyword & Entity Research',
     description:
       'Modern search engines evaluate topical completeness through semantic entities, concept relationships, and contextual vocabulary rather than keyword density.',
@@ -138,9 +117,6 @@ const services = [
   {
     number: '08',
     icon: Split,
-    speed: 'Days 8–10',
-    tag: '1-to-1 URL',
-    score: 'Zero Cannibalization',
     title: 'Keyword Mapping & Cannibalization Analysis',
     description:
       'Every priority search term must have one designated, authoritative home URL on your website to prevent conflicting ranking signals.',
@@ -155,9 +131,6 @@ const services = [
   {
     number: '09',
     icon: LineChart,
-    speed: 'Days 9–11',
-    tag: 'Striking Distance',
-    score: 'CTR Lift',
     title: 'Existing Ranking & Search Console Opportunity Research',
     description:
       'Historical search performance data often provides the fastest organic wins. We analyze Search Console impressions to identify quick-win keyword trajectories.',
@@ -172,9 +145,6 @@ const services = [
   {
     number: '10',
     icon: FileSpreadsheet,
-    speed: 'Days 10–12',
-    tag: 'Brief Pack',
-    score: 'Writer Ready',
     title: 'Content Brief & Page Planning',
     description:
       'Keyword research directly translates into actionable execution blueprints for internal writers, SEO specialists, and developer teams.',

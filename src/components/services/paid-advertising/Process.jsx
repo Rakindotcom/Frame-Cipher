@@ -22,7 +22,6 @@ const processSteps = [
       'For existing accounts: identify wasted spend, structural issues, missed opportunities, and tracking gaps.',
       'For new campaigns: establish the commercial foundation before launch.',
     ],
-    telemetry: { speed: 'Audit Sprint', tag: 'Discovery', score: 'P01' },
   },
   {
     icon: Target,
@@ -36,7 +35,6 @@ const processSteps = [
       'Competitor positioning review',
       'Post-click conversion path audit',
     ],
-    telemetry: { speed: 'Persona Map', tag: 'Intent', score: 'P01' },
   },
   {
     icon: Layers,
@@ -50,7 +48,6 @@ const processSteps = [
       'Funnel stages & geographic markets',
       'Testing priorities & conversion goals',
     ],
-    telemetry: { speed: 'Channel Plan', tag: 'Budgets', score: 'P01' },
   },
   {
     icon: Settings,
@@ -64,7 +61,6 @@ const processSteps = [
       'Ad creative & copy alignment',
       'Landing-page alignment & product feeds',
     ],
-    telemetry: { speed: 'Pixel + CAPI', tag: 'Build', score: 'P01' },
   },
   {
     icon: Activity,
@@ -78,7 +74,6 @@ const processSteps = [
       'Bid strategy adjustments & restructuring',
       'Landing-page improvements & exclusions',
     ],
-    telemetry: { speed: 'Daily Review', tag: 'Bid Tune', score: 'P02' },
   },
   {
     icon: TrendingUp,
@@ -92,7 +87,6 @@ const processSteps = [
       'ROAS & Target CPA scaling',
       'Quarterly growth roadmap planning',
     ],
-    telemetry: { speed: 'Scaling SLA', tag: 'ROAS', score: 'P01' },
   },
 ]
 

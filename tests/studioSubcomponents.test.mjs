@@ -83,9 +83,12 @@ test('Every studio service has modular subcomponents matching service page archi
     const processContent = fs.readFileSync(path.join(folderAbs, 'Process.jsx'), 'utf-8')
     assert.ok(processContent.includes('text-[6rem] md:text-[7rem]'), `Process.jsx in ${folderRel} must have watermark number typography`)
 
-    // Verify FAQ.jsx details accordion
+    // Verify FAQ.jsx uses UnifiedFAQSection (migrated in 220cfc8) or <details> accordion
     const faqContent = fs.readFileSync(path.join(folderAbs, 'FAQ.jsx'), 'utf-8')
-    assert.ok(faqContent.includes('<details'), `FAQ.jsx in ${folderRel} must use <details> accordion`)
+    assert.ok(
+      faqContent.includes('UnifiedFAQSection') || faqContent.includes('<details'),
+      `FAQ.jsx in ${folderRel} must use UnifiedFAQSection or <details> accordion`
+    )
   }
 })
 

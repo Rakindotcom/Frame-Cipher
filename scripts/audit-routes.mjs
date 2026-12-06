@@ -31,6 +31,16 @@ async function inspectPage(page) {
     const text = main?.textContent || ''
     const badCopy = /Notes? for you before publishing|\[PLACEHOLDER|৳\s*X[\dX,.]*|up to X pages|_{5,}|\uFFFD/gi
     const leaked = [...text.matchAll(badCopy)].map((match) => text.slice(Math.max(0, match.index - 50), match.index + 180))
+    if (main) {
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+      const decorativeCommand = /\bnpx\s+frame-cipher\b|\b(?:fc\s+[\w-]+|aeo|keyword|adsense)\s+--[\w-]+(?:=|\b)/i
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        const label = node.textContent.trim()
+        if (node.parentElement.closest('pre, code, script, style')) continue
+        if (label === '>_' || decorativeCommand.test(label)) issues.push('Decorative command or terminal prompt: ' + label)
+      }
+    }
     const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')]
     for (const script of schemas) {
       try { JSON.parse(script.textContent) } catch { issues.push('Invalid JSON-LD') }
@@ -170,7 +180,7 @@ await writeFile(path.join(output, 'summary.md'), [
   '| Route | Status | Content/layout/runtime checks |', '| --- | --- | --- |',
   ...report.results.map((record) => `| ${record.route} | ${record.status} | ${failed.includes(record) ? 'FAIL' : 'PASS'} |`), '',
   'Invalid routes: ' + notFound.map((item) => `${item.route}: ${item.status}`).join(', '), '',
-  'Checks include HTTP status, page title and H1, publishing-note/placeholder leakage, JSON-LD validity, content bounds including clipped containers, pricing column alignment, local image/link responses, and browser runtime errors.',
+  'Checks include HTTP status, page title and H1, publishing-note/placeholder leakage, decorative terminal text, JSON-LD validity, content bounds including clipped containers, pricing column alignment, local image/link responses, and browser runtime errors.',
   'External destinations and submitted contact forms are not tested. Screenshots cover selected reported problem areas; automated layout checks cover every listed route.',
 ].join('\n'))
 console.log(JSON.stringify({ routes: report.routeCount, views: report.renderedViews, failedRoutes: failed.map((r) => r.route), badTargets, notFound, report: path.join(output, 'report.json') }, null, 2))

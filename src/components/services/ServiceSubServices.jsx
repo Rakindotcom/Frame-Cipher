@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { getServiceDisplayName, getSubServicesForPillar } from '../../data/servicePages'
+import { getServiceDisplayName, getSubServicesForPillar } from '../../data/serviceCatalog'
 import { ArrowRight, Code2 } from 'lucide-react'
 
 export default function ServiceSubServices({ service }) {

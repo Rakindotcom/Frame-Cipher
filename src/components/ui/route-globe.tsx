@@ -168,9 +168,20 @@ export function RouteGlobe({
     window.addEventListener('touchmove', onTouchMove, { passive: true })
     window.addEventListener('touchend', onTouchEnd)
 
-    // Main 60fps render loop
+    let isVisible = true
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    let renderedStaticFrame = false
+
+    const scheduleNextFrame = () => {
+      if (prefersReducedMotion && renderedStaticFrame) return
+      if (!isVisible || document.hidden) return
+      animationFrameId = requestAnimationFrame(render)
+    }
+
     const render = () => {
-      if (!isDraggingRef.current) {
+      if (!isDraggingRef.current && !prefersReducedMotion) {
         rotationYRef.current += autoRotateSpeed
       }
 
@@ -308,7 +319,7 @@ export function RouteGlobe({
           ctx.globalAlpha = 0.9
           ctx.fill()
 
-          ctx.font = '10px "Public Sans", sans-serif'
+          ctx.font = '10px "Electrolize", sans-serif'
           ctx.fillStyle = activeTheme.muted
           ctx.globalAlpha = Math.min(1, projTarget.alpha * 1.2)
           ctx.fillText(route.name, projTarget.screenX + 6, projTarget.screenY + 3)
@@ -332,19 +343,51 @@ export function RouteGlobe({
         ctx.globalAlpha = 1.0
         ctx.fill()
 
-        ctx.font = 'bold 11px "Public Sans", sans-serif'
+        ctx.font = 'bold 11px "Montserrat", sans-serif'
         ctx.fillStyle = '#FFFFFF'
         ctx.globalAlpha = Math.min(1, projHub.alpha * 1.5)
         ctx.fillText('Dhaka HQ', projHub.screenX + 8, projHub.screenY + 4)
       }
 
       ctx.globalAlpha = 1.0
-      animationFrameId = requestAnimationFrame(render)
+      renderedStaticFrame = true
+      scheduleNextFrame()
     }
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const nextVisible = Boolean(entry?.isIntersecting)
+              if (nextVisible && !isVisible) {
+                isVisible = true
+                cancelAnimationFrame(animationFrameId)
+                scheduleNextFrame()
+              } else {
+                isVisible = nextVisible
+                if (!isVisible) cancelAnimationFrame(animationFrameId)
+              }
+            },
+            { threshold: 0.05 }
+          )
+        : null
+    observer?.observe(canvas)
+
+    const onVisibilityChange = () => {
+      if (!document.hidden && isVisible) {
+        cancelAnimationFrame(animationFrameId)
+        scheduleNextFrame()
+      } else if (document.hidden) {
+        cancelAnimationFrame(animationFrameId)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     render()
 
     return () => {
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('resize', handleResize)
       canvas.removeEventListener('mousedown', onMouseDown)
       window.removeEventListener('mousemove', onMouseMove)

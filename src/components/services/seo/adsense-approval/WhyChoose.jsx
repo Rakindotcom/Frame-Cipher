@@ -15,9 +15,6 @@ const reasons = [
     body: 'We do not sell “100% approval,” secret techniques, fixed article-count formulas, or artificial traffic strategies. Google makes the final decision, and its review remains outside any third-party provider’s control.',
     closing:
       'Our role is to prepare your site as thoroughly as possible and give you an honest assessment before you submit.',
-    speed: 'Ethical',
-    tag: 'White-Hat',
-    score: 'Compliant',
   },
   {
     title: 'One In-House SEO, Content & Development Team',
@@ -25,9 +22,6 @@ const reasons = [
     body: 'AdSense readiness often crosses several disciplines. Content quality, site structure, technical implementation, navigation, and SEO fundamentals can affect the overall condition of a website.',
     closing:
       'Our in-house team can address those areas together instead of treating approval as a single checklist item.',
-    speed: 'In-House',
-    tag: 'Full Team',
-    score: 'Unified',
   },
   {
     title: 'Site-Specific Diagnosis',
@@ -35,9 +29,6 @@ const reasons = [
     body: 'Your rejection may not have the same cause as another publisher’s rejection.',
     closing:
       'We review your actual website, available AdSense feedback, content, structure, and technical setup before recommending changes.',
-    speed: 'Tailored',
-    tag: 'Specific',
-    score: 'Diagnosis',
   },
   {
     title: 'Bangladesh & International Experience',
@@ -45,9 +36,6 @@ const reasons = [
     body: 'Framecipher is based in Bangladesh and works with businesses and publishers serving both local and international audiences.',
     closing:
       'That allows us to account for different languages, website models, audiences, and market requirements instead of applying one generic publishing template.',
-    speed: 'Global Exp',
-    tag: 'Multi-Market',
-    score: 'BD & Intl',
   },
 ]
 

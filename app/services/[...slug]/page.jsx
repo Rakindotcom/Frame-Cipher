@@ -1,8 +1,8 @@
-import { createElement } from 'react'
 import { notFound } from 'next/navigation'
 import ServiceExperience from '../../../src/views/ServiceExperience'
 import ServiceDetailPage from '../../../src/views/ServiceDetailPage'
-import { getServiceComponent } from '../../../src/components/services/registry'
+import ServiceComponentRenderer from '../../../src/components/services/registry'
+import { SERVICE_COMPONENT_SLUGS } from '../../../src/lib/registry/dynamicSlugs'
 import { getServicePageBySlug, getAllServicePages } from '../../../src/data/servicePages'
 import { siteUrl, getServiceBySlug } from '../../../src/data/agency'
 import { buildLegacyServiceSchema, buildServiceSchema } from '../../../src/lib/seo/schema'
@@ -16,6 +16,8 @@ function schemaScript(schema) {
     />
   )
 }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   const docRoutes = getAllServicePages().map((page) => ({
@@ -107,14 +109,15 @@ export default async function Page({ params }) {
   // Check 74 doc service pages first
   const docPage = getServicePageBySlug(slugArray)
   if (docPage) {
-    const SpecificService = getServiceComponent(docPage.slug)
-    const content = SpecificService
-      ? createElement(SpecificService, { service: docPage })
-      : <ServiceExperience service={docPage} />
+    const hasSpecific = SERVICE_COMPONENT_SLUGS.has(docPage.slug)
     return (
       <>
         {schemaScript(buildServiceSchema(docPage))}
-        {content}
+        {hasSpecific ? (
+          <ServiceComponentRenderer slug={docPage.slug} service={docPage} />
+        ) : (
+          <ServiceExperience service={docPage} />
+        )}
       </>
     )
   }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { growthPortfolio } from '../data/growthWork'
 import { longVideos, shortVideos } from '../data/videoProjects'
 import { barishalEventProjects } from '../data/eventProjects'
@@ -260,7 +261,13 @@ const websiteProjects = [
 ]
 
 export default function ProjectsPage({ initialView = null }) {
-  const [activeFilter, setActiveFilter] = useState(() => resolveInitialFilter(initialView))
+  const searchParams = useSearchParams()
+  const queryView = searchParams?.get('view') || searchParams?.get('category') || initialView
+  const [activeFilter, setActiveFilter] = useState(() => resolveInitialFilter(queryView))
+
+  useEffect(() => {
+    setActiveFilter(resolveInitialFilter(queryView))
+  }, [queryView])
   const [searchQuery, setSearchQuery] = useState('')
   const [activeWork, setActiveWork] = useState(null)
   const [activeVideo, setActiveVideo] = useState(null)

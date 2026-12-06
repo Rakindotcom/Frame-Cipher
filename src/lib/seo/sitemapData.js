@@ -4,7 +4,7 @@ import { growthCaseStudies } from "../../data/growthWork";
 import { CANONICAL_BLOG_POSTS } from "../blog/canonicalPosts";
 import { BLOG_CATEGORIES, blogCategorySlug, isLegacyDemoPost } from "../blog/getBlogPosts";
 import { CANONICAL_AUTHORS } from "../authors/canonicalAuthors";
-import { getPublicBlogPosts } from "../blog/serverBlogStorage";
+import { getPublicBlogSitemapEntries } from "../blog/publicBlogStorage";
 import { getPublicAuthors } from "../authors/serverAuthorStorage";
 import { ALL_ADS_CALCULATORS } from "../../data/calculators/allAdsCalculatorsConfig";
 import { getAllStudioServiceSlugs } from "../../data/studioServices";
@@ -117,11 +117,26 @@ export function servicePageEntries() {
   return [...docServiceRoutes, ...legacyServiceRoutes, ...caseStudyRoutes];
 }
 
-export async function categoryEntries() {
+async function withTimeout(promise, ms, label) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label)), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function categoryEntries({ throwOnError = false } = {}) {
   const categoryNames = new Set(BLOG_CATEGORIES.filter((category) => category !== "All Articles"));
 
   const addFromPost = (post) => {
-    if (!post || post.status !== "published") return;
+    if (!post || isLegacyDemoPost(post)) return;
+    if (post.status && post.status !== "published") return;
     if (post.category) categoryNames.add(post.category);
     (post.categories || []).forEach((category) => {
       if (category && category !== "All Articles") categoryNames.add(category);
@@ -131,12 +146,10 @@ export async function categoryEntries() {
   CANONICAL_BLOG_POSTS.forEach(addFromPost);
 
   try {
-    const posts = await Promise.race([
-      getPublicBlogPosts(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("CMS category sitemap timeout")), 1500)),
-    ]);
+    const posts = await withTimeout(getPublicBlogSitemapEntries(), 15000, "CMS category sitemap timeout");
     posts.forEach(addFromPost);
-  } catch {
+  } catch (error) {
+    if (throwOnError) throw error;
     // Fixed categories + canonical post categories remain if Firestore is unavailable.
   }
 
@@ -148,31 +161,27 @@ export async function categoryEntries() {
 
 // Published blog posts: canonical seeds + any dashboard-created posts from
 // Server storage / Firestore, with a short timeout so a slow CMS never blocks the sitemap.
-export async function publishedBlogEntries() {
+export async function publishedBlogEntries({ throwOnError = false } = {}) {
   const entries = CANONICAL_BLOG_POSTS.filter((post) => post.status === "published").map((post) => ({
     path: `/blog/${post.slug}`,
     lastModified: new Date(`${post.publishDate}T00:00:00.000Z`),
   }));
 
   try {
-    const posts = await Promise.race([
-      getPublicBlogPosts(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("CMS blog sitemap timeout")), 2000)),
-    ]);
+    const posts = await withTimeout(getPublicBlogSitemapEntries(), 15000, "CMS blog sitemap timeout");
     posts
-      .filter(
-        (post) =>
-          post?.status === "published" &&
-          typeof post?.slug === "string" &&
-          !isLegacyDemoPost(post)
-      )
+      .filter((post) => typeof post?.slug === "string" && post.slug && !isLegacyDemoPost(post))
       .forEach((post) => {
+        const lastMod =
+          (post.updatedAt ? new Date(post.updatedAt) : null) ||
+          (post.publishDate ? new Date(`${post.publishDate}T00:00:00.000Z`) : SITE_CONTENT_UPDATED);
         entries.push({
           path: `/blog/${post.slug}`,
-          lastModified: post.updatedAt?.toDate?.() || (post.publishDate ? new Date(`${post.publishDate}T00:00:00.000Z`) : SITE_CONTENT_UPDATED),
+          lastModified: Number.isNaN(lastMod.getTime()) ? SITE_CONTENT_UPDATED : lastMod,
         });
       });
-  } catch {
+  } catch (error) {
+    if (throwOnError) throw error;
     // Canonical posts remain available if Firestore/storage is temporarily unavailable.
   }
 
@@ -180,7 +189,7 @@ export async function publishedBlogEntries() {
 }
 
 // Published author profiles: canonical seeds + dashboard-created authors.
-export async function authorEntries() {
+export async function authorEntries({ throwOnError = false } = {}) {
   const canonical = CANONICAL_AUTHORS.filter((a) => a.status === "published" && a.name && a.slug);
   const entries = canonical.map((a) => ({
     path: `/authors/${a.slug}`,
@@ -188,19 +197,18 @@ export async function authorEntries() {
   }));
 
   try {
-    const authors = await Promise.race([
-      getPublicAuthors(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("CMS author sitemap timeout")), 1500)),
-    ]);
+    const authors = await withTimeout(getPublicAuthors(), 15000, "CMS author sitemap timeout");
     (authors || [])
       .filter((a) => a?.status === "published" && typeof a?.slug === "string" && a?.name)
       .forEach((a) => {
+        const lastMod = a.updatedAt ? new Date(a.updatedAt) : SITE_CONTENT_UPDATED;
         entries.push({
           path: `/authors/${a.slug}`,
-          lastModified: a.updatedAt?.toDate?.() || SITE_CONTENT_UPDATED,
+          lastModified: Number.isNaN(lastMod.getTime()) ? SITE_CONTENT_UPDATED : lastMod,
         });
       });
-  } catch {
+  } catch (error) {
+    if (throwOnError) throw error;
     // Canonical authors remain available if Firestore is temporarily unavailable.
   }
 

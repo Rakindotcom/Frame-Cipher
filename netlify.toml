@@ -1,6 +1,8 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  # Skip production builds when only documentation, audit reports, or tests changed.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- app/ src/ public/ next.config.mjs netlify.toml proxy.ts package.json package-lock.json"
 
 # Pin Node to v22 LTS for reproducible build environment.
 [build.environment]

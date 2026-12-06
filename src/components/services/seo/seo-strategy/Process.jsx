@@ -13,9 +13,6 @@ const steps = [
   {
     step: '01',
     icon: Compass,
-    speed: 'Days 1–3',
-    tag: 'Discovery',
-    score: 'Alignment',
     title: 'Initial Discovery',
     description:
       'We review your commercial business goals, current SEO performance benchmarks, internal developer/writer team capacity, and existing technical constraints before proposing any solutions.',
@@ -23,9 +20,6 @@ const steps = [
   {
     step: '02',
     icon: Search,
-    speed: 'Days 4–7',
-    tag: 'Diagnostics',
-    score: 'SERP Audit',
     title: 'Audit & Assessment',
     description:
       'An empirical technical, content architecture, and competitor SERP review to uncover where you genuinely stand right now and where high-intent ranking opportunities remain untapped.',
@@ -33,9 +27,6 @@ const steps = [
   {
     step: '03',
     icon: MapPin,
-    speed: 'Days 8–10',
-    tag: 'Roadmap',
-    score: 'RICE Scored',
     title: 'Roadmap Development',
     description:
       'A prioritized, resource-realistic growth blueprint built specifically around what your team can execute across a clear 30/60/90-day trajectory.',
@@ -43,9 +34,6 @@ const steps = [
   {
     step: '04',
     icon: Presentation,
-    speed: 'Days 11–12',
-    tag: 'Walkthrough',
-    score: 'Team Briefed',
     title: 'Strategy Walkthrough',
     description:
       'We present the roadmap directly to your marketing leads and engineering teams, resolving edge cases, clarifying prioritization logic, and tailoring items based on your feedback.',
@@ -53,9 +41,6 @@ const steps = [
   {
     step: '05',
     icon: CheckCircle2,
-    speed: 'Day 14+',
-    tag: 'Handoff',
-    score: 'Active SLA',
     title: 'Ongoing Advisory or Handoff',
     description:
       'Continued fractional strategic oversight and quarterly reviews if you want executive guidance, or a clean, documented handoff to your internal team if that fits your workflow better.',

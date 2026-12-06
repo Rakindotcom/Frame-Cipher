@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export default function PosterButton({ href = '', children, variant = 'primary', className = '', onClick = undefined, type = undefined }) {
+export default function PosterButton({ href = '', children, variant = 'primary', className = '', onClick = undefined, type = undefined, prefetch = false }) {
   const isPrimary = variant === 'accent' || variant === 'primary'
 
   const variantClasses = variant === 'white'
@@ -49,7 +49,7 @@ export default function PosterButton({ href = '', children, variant = 'primary',
       )
     }
     return (
-      <Link href={href} className={commonClasses}>
+      <Link href={href} prefetch={prefetch} className={commonClasses}>
         {content}
       </Link>
     )

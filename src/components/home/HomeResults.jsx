@@ -1,7 +1,8 @@
 import AnimatedCounter from './AnimatedCounter'
+import { brandsServed } from '../../data/siteMetrics'
 
 const metrics = [
-  { value: '50+', label: 'Businesses worked with', note: 'Startups to established brands' },
+  { value: `${brandsServed}+`, label: 'Businesses worked with', note: 'Startups to established brands' },
   { value: '74+', label: 'Marketing & technology capabilities', note: 'Across 7 core service areas' },
   { value: '360°', label: 'Integrated business approach', note: 'All execution under one team' },
   { value: 'Bangladesh + Worldwide', label: 'Client coverage', note: 'Remote-first delivery model' },

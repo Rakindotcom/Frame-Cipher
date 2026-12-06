@@ -30,7 +30,6 @@ const services = [
       'Structured data (Schema.org)',
     ],
     summary: 'We identify which issues affect important pages or templates and explain what should be fixed first.',
-    telemetry: { speed: 'Deep Crawl', tag: 'Core Vitals', score: 'P01' },
   },
   {
     title: 'On-Page SEO Audit',
@@ -48,7 +47,6 @@ const services = [
       'Structured data implementation',
     ],
     summary: 'We assess important pages in their competitive context rather than applying generic on-page checklists.',
-    telemetry: { speed: 'Semantic SERP', tag: 'Intent Map', score: 'P01' },
   },
   {
     title: 'Content & Keyword Audit',
@@ -66,7 +64,6 @@ const services = [
       'Competitor content gap analysis',
     ],
     summary: 'The goal is not simply to publish more—it is to make existing content strategically useful.',
-    telemetry: { speed: 'Cluster Map', tag: 'Topical Debt', score: 'P02' },
   },
   {
     title: 'Backlink Profile Audit',
@@ -83,7 +80,6 @@ const services = [
       'Authority gaps & acquisition paths',
     ],
     summary: 'We distinguish between links that deserve attention and links unlikely to have meaningful impact.',
-    telemetry: { speed: 'Anchor Forensic', tag: 'Toxic Filter', score: 'P01' },
   },
   {
     title: 'Competitor & SERP Analysis',
@@ -100,7 +96,6 @@ const services = [
       'Commercial monetization differences',
     ],
     summary: 'Answers what the pages outranking you are doing differently in organic search.',
-    telemetry: { speed: 'SERP Gaps', tag: 'Market Share', score: 'P02' },
   },
   {
     title: 'Analytics, Search Console & Conversion Audit',
@@ -117,7 +112,6 @@ const services = [
       'Tracking gaps & data inaccuracies',
     ],
     summary: 'Identifies cases where rankings look healthy but business actions are not tracked or generated.',
-    telemetry: { speed: 'GA4 + GSC', tag: 'Funnel Leak', score: 'P01' },
   },
   {
     title: 'AI Search & Visibility Audit',
@@ -134,7 +128,6 @@ const services = [
       'Competitor visibility in AI answers',
     ],
     summary: 'Identifies whether your content and site structure provide strong signals for modern AI search.',
-    telemetry: { speed: 'AEO / GEO', tag: 'Entity Graph', score: 'P01' },
   },
 ]
 
@@ -186,6 +179,12 @@ export default function Offerings() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-6 border-t border-white/[0.06] pt-4 space-y-3">
+                  <p className="font-mono text-[11px] text-zinc-400 leading-relaxed">
+                    <span className="text-purple-600 mr-1.5 font-bold">→</span>{item.summary}
+                  </p>
                 </div>
               </div>
             )

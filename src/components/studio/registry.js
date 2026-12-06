@@ -1,109 +1,52 @@
-// Studio Service Component Registry
-// Cluster A: Business Video
-import VideoProductionService from './business-video/video-production'
-import CorporateVideoProductionService from './business-video/corporate-video-production'
-import CommercialVideoProductionService from './business-video/commercial-video-production'
-import PromotionalVideoProductionService from './business-video/promotional-video-production'
-import VideoMarketingService from './business-video/video-marketing'
-import SocialMediaVideoProductionService from './business-video/social-media-video-production'
+'use client'
 
-// Cluster B: Live & Event
-import LiveStreamingService from './live-and-event/live-streaming'
-import EventVideoProductionService from './live-and-event/event-video-production'
+import { createElement } from 'react'
+import dynamic from 'next/dynamic'
 
-// Cluster C: Story-Led & Personal
-import DocumentaryProductionService from './story-and-personal/documentary-production'
-import PropertyVideographyService from './story-and-personal/property-videography'
-import WeddingVideographyService from './story-and-personal/wedding-videography'
-import FamilyVideoProductionsService from './story-and-personal/family-video-productions'
+// Client-boundary dynamic Studio Service Component Registry.
+// Placing next/dynamic inside a 'use client' boundary ensures Turbopack emits
+// only the single chunk for the active studio slug while preserving full SSR HTML.
+export const studioServiceComponents = {
+  // Cluster A: Business Video
+  'video-production': dynamic(() => import('./business-video/video-production')),
+  'corporate-video-production': dynamic(() => import('./business-video/corporate-video-production')),
+  'commercial-video-production': dynamic(() => import('./business-video/commercial-video-production')),
+  'promotional-video-production': dynamic(() => import('./business-video/promotional-video-production')),
+  'video-marketing': dynamic(() => import('./business-video/video-marketing')),
+  'social-media-video-production': dynamic(() => import('./business-video/social-media-video-production')),
 
-// Cluster D: Post-Production & Audio
-import PostProductionService from './post-production-audio/post-production'
-import VideoEditingService from './post-production-audio/video-editing'
-import VoiceOverService from './post-production-audio/voice-over'
-import GreenScreenVideoService from './post-production-audio/green-screen-video'
+  // Cluster B: Live & Event
+  'live-streaming': dynamic(() => import('./live-and-event/live-streaming')),
+  'event-video-production': dynamic(() => import('./live-and-event/event-video-production')),
 
-// Cluster E: Studio Access
-import PodcastService from './studio-access/podcast'
-import ProductPhotographyService from './studio-access/product-photography'
-import RentalService from './studio-access/rental'
+  // Cluster C: Story-Led & Personal
+  'documentary-production': dynamic(() => import('./story-and-personal/documentary-production')),
+  'property-videography': dynamic(() => import('./story-and-personal/property-videography')),
+  'wedding-videography': dynamic(() => import('./story-and-personal/wedding-videography')),
+  'family-video-productions': dynamic(() => import('./story-and-personal/family-video-productions')),
 
-// Trust and Local Layer
-import PortfolioService from './trust-and-local/portfolio'
-import ProcessService from './trust-and-local/process'
-import PricingService from './trust-and-local/pricing'
-import EquipmentAndFacilitiesService from './trust-and-local/equipment-and-facilities'
-import FaqService from './trust-and-local/faq'
-import ContactService from './trust-and-local/contact'
+  // Cluster D: Post-Production & Audio
+  'post-production': dynamic(() => import('./post-production-audio/post-production')),
+  'video-editing': dynamic(() => import('./post-production-audio/video-editing')),
+  'voice-over': dynamic(() => import('./post-production-audio/voice-over')),
+  'green-screen-video': dynamic(() => import('./post-production-audio/green-screen-video')),
 
-export const studioServiceRegistry = {
-  // Cluster A
-  'video-production': VideoProductionService,
-  'corporate-video-production': CorporateVideoProductionService,
-  'commercial-video-production': CommercialVideoProductionService,
-  'promotional-video-production': PromotionalVideoProductionService,
-  'video-marketing': VideoMarketingService,
-  'social-media-video-production': SocialMediaVideoProductionService,
-
-  // Cluster B
-  'live-streaming': LiveStreamingService,
-  'event-video-production': EventVideoProductionService,
-
-  // Cluster C
-  'documentary-production': DocumentaryProductionService,
-  'property-videography': PropertyVideographyService,
-  'wedding-videography': WeddingVideographyService,
-  'family-video-productions': FamilyVideoProductionsService,
-
-  // Cluster D
-  'post-production': PostProductionService,
-  'video-editing': VideoEditingService,
-  'voice-over': VoiceOverService,
-  'green-screen-video': GreenScreenVideoService,
-
-  // Cluster E
-  'podcast': PodcastService,
-  'product-photography': ProductPhotographyService,
-  'rental': RentalService,
+  // Cluster E: Studio Access
+  'podcast': dynamic(() => import('./studio-access/podcast')),
+  'product-photography': dynamic(() => import('./studio-access/product-photography')),
+  'rental': dynamic(() => import('./studio-access/rental')),
 
   // Trust & Local Layer
-  'portfolio': PortfolioService,
-  'process': ProcessService,
-  'pricing': PricingService,
-  'equipment-and-facilities': EquipmentAndFacilitiesService,
-  'faq': FaqService,
-  'contact': ContactService,
+  'portfolio': dynamic(() => import('./trust-and-local/portfolio')),
+  'process': dynamic(() => import('./trust-and-local/process')),
+  'pricing': dynamic(() => import('./trust-and-local/pricing')),
+  'equipment-and-facilities': dynamic(() => import('./trust-and-local/equipment-and-facilities')),
+  'faq': dynamic(() => import('./trust-and-local/faq')),
+  'contact': dynamic(() => import('./trust-and-local/contact')),
 }
 
-export function getStudioComponent(slug) {
-  if (!slug) return null
-  return studioServiceRegistry[slug] || null
-}
-
-export {
-  VideoProductionService,
-  CorporateVideoProductionService,
-  CommercialVideoProductionService,
-  PromotionalVideoProductionService,
-  VideoMarketingService,
-  SocialMediaVideoProductionService,
-  LiveStreamingService,
-  EventVideoProductionService,
-  DocumentaryProductionService,
-  PropertyVideographyService,
-  WeddingVideographyService,
-  FamilyVideoProductionsService,
-  PostProductionService,
-  VideoEditingService,
-  VoiceOverService,
-  GreenScreenVideoService,
-  PodcastService,
-  ProductPhotographyService,
-  RentalService,
-  PortfolioService,
-  ProcessService,
-  PricingService,
-  EquipmentAndFacilitiesService,
-  FaqService,
-  ContactService,
+export default function StudioComponentRenderer({ slug, service, fallback = null }) {
+  const SpecificService = slug ? studioServiceComponents[slug] : null
+  if (!SpecificService) return fallback
+  return createElement(SpecificService, { service })
 }

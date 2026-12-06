@@ -17,9 +17,6 @@ const analyses = [
     body: 'We compare the timing of your traffic and ranking changes with relevant Google updates and major site changes.',
     closing:
       'Timing alone does not prove causation, so we combine update correlation with page-level, query-level, technical, and competitive analysis.',
-    speed: 'Timing Matrix',
-    tag: 'Algorithm',
-    score: 'Correlation',
   },
   {
     title: 'Page & Query-Level Loss Analysis',
@@ -27,9 +24,6 @@ const analyses = [
     body: 'We identify which URLs and search queries experienced the largest changes.',
     closing:
       'This can include comparing clicks, impressions, average position, CTR, country, device, search intent, content type, and affected topic groups to determine where the decline is concentrated.',
-    speed: 'URL Matrix',
-    tag: 'Query Level',
-    score: 'Loss Mapped',
   },
   {
     title: 'Content Quality & People-First Assessment',
@@ -37,18 +31,12 @@ const analyses = [
     body: 'We review the pages that lost visibility for usefulness, originality, completeness, search intent alignment, first-hand value, and overall content quality.',
     closing:
       'The objective is not to add content simply because rankings dropped. It is to determine what users and search results now appear to value more clearly.',
-    speed: 'Quality Audit',
-    tag: 'People-First',
-    score: 'Intent Depth',
   },
   {
     title: 'Technical & UX Validation',
     icon: Cpu,
     body: 'We validate technical foundations that may have contributed to the decline, including indexing, crawlability, page accessibility, redirects, canonicalization, internal links, performance, mobile usability, and other relevant implementation issues.',
     closing: '',
-    speed: 'Tech Audit',
-    tag: 'Crawlability',
-    score: 'Valid Signals',
   },
   {
     title: 'Competitor & SERP Reassessment',
@@ -56,9 +44,6 @@ const analyses = [
     body: 'We compare affected queries against current search results to identify meaningful differences in content depth, topical coverage, intent satisfaction, structure, credibility signals, and SERP features.',
     closing:
       'This helps separate genuine site weaknesses from broader changes in the competitive search landscape.',
-    speed: 'SERP Audit',
-    tag: 'Competitors',
-    score: 'Gap Analysis',
   },
   {
     title: 'Recovery Monitoring & Reassessment',
@@ -66,9 +51,6 @@ const analyses = [
     body: 'Algorithmic recovery is not a one-time submission.',
     closing:
       'We monitor the changes made, measure affected pages and queries over time, and reassess the strategy as additional search data becomes available. Google notes that improvements after major ranking changes may take time to be reflected, so recovery should be measured through sustained trends rather than a single day’s ranking movement.',
-    speed: 'Trend Radar',
-    tag: 'Monitoring',
-    score: 'Sustained Lift',
   },
 ]
 

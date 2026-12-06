@@ -208,7 +208,7 @@ export function BlogPostClientView({
         "@type": "Person",
         "@id": authorId,
         name: post.author,
-        url: `${BASE_URL}/authors/${authorSlug}/`,
+        url: `${BASE_URL}/authors/${authorSlug}`,
         jobTitle: post.authorRole || "Founder & Lead Strategist",
         alumniOf: {
           "@type": "CollegeOrUniversity",
@@ -222,7 +222,7 @@ export function BlogPostClientView({
       {
         "@type": "WebPage",
         "@id": `${articleUrl}#webpage`,
-        url: `${articleUrl}/`,
+        url: articleUrl,
         name: `${cleanTitle} | Frame Cipher`,
         isPartOf: {
           "@id": `${BASE_URL}/#website`,
@@ -248,13 +248,13 @@ export function BlogPostClientView({
             "@type": "ListItem",
             position: 2,
             name: "Blog",
-            item: `${BASE_URL}/blog/`,
+            item: `${BASE_URL}/blog`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: cleanTitle,
-            item: `${articleUrl}/`,
+            item: articleUrl,
           },
         ],
       },

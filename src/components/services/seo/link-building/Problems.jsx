@@ -15,37 +15,31 @@ const criteria = [
     icon: Compass,
     title: 'Topical Relevance',
     body: 'The linking website should have a meaningful relationship with your industry, subject, audience, or a closely related topic. Relevance can come from the publication itself, the specific section, or the article where the link appears. The important question is whether the relationship makes sense to a real reader.',
-    telemetry: { speed: 'Context', tag: 'Niche', score: 'P0' },
   },
   {
     icon: FileText,
     title: 'Editorial Context',
     body: 'We look at how a website publishes and links to content. A useful editorial environment typically has clear content standards, recognizable authorship, meaningful articles, and a reason for linking to external sources. A placement should look like part of a real publication, not an artificial page created to host a backlink.',
-    telemetry: { speed: 'Editorial', tag: 'Journalism', score: 'P0' },
   },
   {
     icon: Eye,
     title: 'Real Audience & Organic Visibility',
     body: 'Third-party metrics can be useful for initial research, but they are not enough on their own. We consider organic visibility, search traffic patterns, content activity, audience relevance, geographic audience, existing editorial coverage, and referral potential to confirm a real audience exists.',
-    telemetry: { speed: 'Verified', tag: 'First-Party', score: 'P0' },
   },
   {
     icon: Globe,
     title: 'Geographic Relevance',
     body: 'A backlink from a relevant publication in your target market may be more useful than a random link from another country. For a Bangladeshi business, this includes local publications, associations, and directories. For an international campaign, publisher selection adapts to the specific target market.',
-    telemetry: { speed: 'Regional', tag: 'Market Fit', score: 'P1' },
   },
   {
     icon: Anchor,
     title: 'Natural Anchor & Destination Fit',
     body: 'The wording around a link should make sense in normal editorial language. We avoid forcing exact-match commercial keywords into every placement. We also map the link to the appropriate destination (homepage, service, product, research asset, or guide) that actually supports the subject.',
-    telemetry: { speed: 'Natural', tag: 'Anchor Fit', score: 'P0' },
   },
   {
     icon: ShieldAlert,
     title: 'Spam & Manipulation Screening',
     body: 'Before pursuing a site, we screen for patterns that make the opportunity unsuitable: obvious link farms, excessive unrelated guest-posts, cheap sponsored articles, automated publishing, keyword-stuffed outbound anchors, and manipulative cross-linking networks identified in Google’s spam policies.',
-    telemetry: { speed: 'Zero PBN', tag: 'Safety SLA', score: 'P0' },
   },
 ]
 

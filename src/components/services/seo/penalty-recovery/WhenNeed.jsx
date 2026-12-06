@@ -17,9 +17,6 @@ const scenarios = [
     body: 'If Search Console shows a manual action, Google has identified a violation of its spam policies and provides information about the affected issue. A manual action requires the underlying problem to be fixed before you request a review.',
     closing:
       'We analyze the notice, identify the affected areas, and create a remediation plan tied directly to what Google has flagged.',
-    speed: 'Urgent',
-    tag: 'GSC Flag',
-    score: 'Manual',
   },
   {
     title: 'Organic Traffic Drops After a Google Update',
@@ -27,9 +24,6 @@ const scenarios = [
     body: 'A major traffic decline around a Google core or spam update can require a deeper quality and search-performance investigation.',
     closing:
       'That does not automatically mean your site has been “penalized.” Google says core updates are broad changes to its ranking systems, and recovery work should focus on understanding what changed and improving the site’s quality rather than looking for a single technical trick.',
-    speed: '1-2w Triage',
-    tag: 'Core Update',
-    score: 'Algorithm',
   },
   {
     title: 'Rankings Fall Across Important Pages',
@@ -37,9 +31,6 @@ const scenarios = [
     body: 'A broad decline across commercial pages, informational content, or an entire topic cluster may indicate a change in search performance rather than one isolated page problem.',
     closing:
       'We compare affected URLs, queries, impressions, clicks, rankings, and historical patterns to identify where the loss is concentrated.',
-    speed: 'SERP Audit',
-    tag: 'Rank Loss',
-    score: 'Intent',
   },
   {
     title: 'Traffic Drops After a Website Migration',
@@ -47,9 +38,6 @@ const scenarios = [
     body: 'A migration can create ranking and traffic losses when URLs, redirects, canonicals, internal links, indexing signals, or other technical elements are not transferred correctly.',
     closing:
       'Google’s own traffic-drop guidance specifically recommends investigating recent site moves and related technical changes when visibility falls.',
-    speed: 'Tech Audit',
-    tag: 'Migration',
-    score: 'Redirects',
   },
   {
     title: 'Your Site Has Unnatural or Manipulative Links',
@@ -57,9 +45,6 @@ const scenarios = [
     body: 'If your site has participated in paid links or other link schemes designed to manipulate rankings, the issue may require a detailed backlink investigation.',
     closing:
       'For a links-related manual action, Google recommends trying to remove violating links first and using the disavow tool only when appropriate. It also warns that blindly disavowing backlinks can be harmful.',
-    speed: 'Link Audit',
-    tag: 'Schemes',
-    score: 'Backlinks',
   },
   {
     title: 'You Discover Spam, Hacked Pages or Unwanted Content',
@@ -67,9 +52,6 @@ const scenarios = [
     body: 'Unexpected pages, spam injections, malware, phishing content, or hacked sections can affect both users and search visibility.',
     closing:
       'Google treats security issues separately from manual actions, so we first identify whether the problem is security-related, search-policy-related, or both.',
-    speed: 'Security QA',
-    tag: 'Malware',
-    score: 'Clean',
   },
 ]
 

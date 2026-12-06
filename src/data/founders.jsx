@@ -1,7 +1,7 @@
 export const founders = [
   {
     name: 'Rakin Al Shahriar',
-    role: 'Co-Founder & CEO',
+    role: 'Co-Founder & Chief Executive Officer',
     focus: 'Product Architecture · Strategy · Operating Systems',
     bio: 'Directs agency vision, full-stack product building, and systems engineering. Specializing in turning complex business workflows into high-velocity digital assets and compounding growth engines.',
     image: '/Founders/Rakin Al Shahriar.webp',
@@ -51,7 +51,7 @@ export const founders = [
   },
   {
     name: 'Mahedi Hasan',
-    role: 'Co-Founder & COO',
+    role: 'Co-Founder & Chief Operating Officer',
     focus: 'Full-Stack Web · SEO Architecture · Performance',
     bio: 'Architects modern web platforms, digital systems, and data-driven organic growth engines that convert attention into compounding pipeline and measurable revenue.',
     image: '/Founders/Mahedi Hasan Perves.webp',
@@ -101,7 +101,7 @@ export const founders = [
   },
   {
     name: 'Nahid Bin Zaman',
-    role: 'Co-Founder & Head of Operations',
+    role: 'Co-Founder & Chief Marketing Officer',
     focus: 'Media Production · Campaign Delivery · Client Ops',
     bio: 'Spearheads media strategy, creative execution, and cross-functional operations ensuring every campaign ships with velocity, pristine creative fidelity, and rigorous operational control.',
     image: '/Founders/Nahid Bin Zaman.webp',

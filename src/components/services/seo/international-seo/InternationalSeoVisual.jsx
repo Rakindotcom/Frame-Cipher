@@ -418,12 +418,12 @@ export default function InternationalSeoVisual() {
           ctx.fill()
 
           // Country Label + Code
-          ctx.font = '600 11px "Geist", -apple-system, sans-serif'
+          ctx.font = '600 11px "Montserrat", sans-serif'
           ctx.fillStyle = '#FFFFFF'
           ctx.globalAlpha = Math.min(1, projTarget.alpha * 1.3)
           ctx.fillText(route.name, projTarget.screenX + 7, projTarget.screenY - 2)
 
-          ctx.font = '500 9px ui-monospace, monospace'
+          ctx.font = '9px "Electrolize", sans-serif'
           ctx.fillStyle = '#A1A1AA'
           ctx.fillText(route.code, projTarget.screenX + 7, projTarget.screenY + 8)
         }
@@ -453,7 +453,7 @@ export default function InternationalSeoVisual() {
         ctx.globalAlpha = 1.0
         ctx.fill()
 
-        ctx.font = 'bold 11.5px "Geist", -apple-system, sans-serif'
+        ctx.font = 'bold 11.5px "Montserrat", sans-serif'
         ctx.fillStyle = '#FFFFFF'
         ctx.globalAlpha = Math.min(1, projHub.alpha * 1.4)
         ctx.fillText('Dhaka HQ', projHub.screenX + 9, projHub.screenY + 3)

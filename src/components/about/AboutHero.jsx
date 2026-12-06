@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import PosterButton from '../home/PosterButton'
 import { RouteGlobe } from '../ui/route-globe'
+import { countriesServed } from '../../data/siteMetrics'
 
 const ABOUT_GLOBE_THEME = {
   ground: 'transparent',
@@ -16,7 +17,7 @@ const ABOUT_GLOBE_THEME = {
 const aboutMarqueeItems = [
   'Multinational Tech Architecture',
   'Dhaka Engineering Campus',
-  '20+ Countries Served',
+  `${countriesServed}+ Countries Served`,
   'Full-Stack Software',
   'Proprietary Growth OS',
   'Global Enterprise Standards',
@@ -54,7 +55,7 @@ export default function AboutHero() {
         <div className="mx-auto w-full max-w-7xl">
           {/* Symmetrical Two-Column Hero Grid (Modality A) */}
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            {/* Left Column: Two-Tone H1 + Narrative + CTAs + Terminal Pill */}
+            {/* Left Column: Two-Tone H1 + Narrative + CTAs */}
             <div>
               {/* Main H1 Headline: Crisp Pure White with Signature Deep Purple */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-tight leading-[1.04]">
@@ -64,7 +65,7 @@ export default function AboutHero() {
 
               {/* Description Paragraph with Deep Purple Link Accents */}
               <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-white md:text-lg">
-                Frame Cipher was founded on an unapologetic ambition: to build a tier-one multinational technology, media, and growth engineering company anchored in Bangladesh. We combine full-stack software development, brand architecture, cinematic media production, and mathematical performance marketing under one unified operating system, serving high-growth startups and global enterprises across 20+ countries.
+                Frame Cipher was founded on an unapologetic ambition: to build a tier-one multinational technology, media, and growth engineering company anchored in Bangladesh. We combine full-stack software development, brand architecture, cinematic media production, and mathematical performance marketing under one unified operating system, serving high-growth startups and global enterprises across {countriesServed}+ countries.
               </p>
 
               {/* CTA Button Pair */}

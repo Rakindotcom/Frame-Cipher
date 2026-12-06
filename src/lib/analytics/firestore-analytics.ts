@@ -154,40 +154,48 @@ function resolveClientFlag(countryOrCode: string): string {
   return COMMON_FLAGS[countryOrCode] || "🌍";
 }
 
+/**
+ * One-time bounded fetch of recent analytics hits (replaces persistent onSnapshot
+ * streaming of 2,000 docs so keeping /admin open does not burn continuous Firestore reads).
+ */
+export async function fetchFirestoreAnalyticsHits(maxDocs = 500): Promise<PageHit[]> {
+  const [{ auth, db }, { collection, getDocs, limit, orderBy, query }] = await Promise.all([
+    import("@/lib/firebase"),
+    import("firebase/firestore"),
+  ]);
+  if (!db || !auth?.currentUser) throw new Error("Administrator sign-in is required.");
+
+  const q = query(collection(db, "analytics_hits"), orderBy("timestamp", "desc"), limit(maxDocs));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      sessionId: data.sessionId || `anon-${doc.id}`,
+      path: data.path || "/",
+      timestamp: data.timestamp?.toMillis ? data.timestamp.toMillis() : (data.timestamp || 0),
+      device: data.device || "Unknown",
+      browser: data.browser || "Unknown",
+      os: data.os || "Unknown",
+      country: data.country || "Unknown",
+      countryCode: data.countryCode || "",
+      flag: data.flag || resolveClientFlag(data.country || ""),
+      referrer: data.referrer || "direct",
+      isCalculation: Boolean(data.isCalculation),
+      isHeartbeat: Boolean(data.isHeartbeat),
+    };
+  });
+}
+
 export function watchFirestoreAnalyticsHits(
   onHits: (hits: PageHit[]) => void,
   onError: (error: unknown) => void,
 ): () => void {
   let disposed = false;
-  let unsubscribe: (() => void) | undefined;
 
-  void Promise.all([import("@/lib/firebase"), import("firebase/firestore")])
-    .then(([{ auth, db }, { collection, limit, onSnapshot, orderBy, query }]) => {
-      if (disposed) return;
-      if (!db || !auth?.currentUser) throw new Error("Administrator sign-in is required.");
-
-      const hits = query(collection(db, "analytics_hits"), orderBy("timestamp", "desc"), limit(2000));
-      unsubscribe = onSnapshot(hits, { includeMetadataChanges: true }, (snapshot) => {
-        if (snapshot.metadata.fromCache) return;
-        onHits(snapshot.docs.map((doc) => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            sessionId: data.sessionId || `anon-${doc.id}`,
-            path: data.path || "/",
-            timestamp: data.timestamp?.toMillis ? data.timestamp.toMillis() : (data.timestamp || 0),
-            device: data.device || "Unknown",
-            browser: data.browser || "Unknown",
-            os: data.os || "Unknown",
-            country: data.country || "Unknown",
-            countryCode: data.countryCode || "",
-            flag: data.flag || resolveClientFlag(data.country || ""),
-            referrer: data.referrer || "direct",
-            isCalculation: Boolean(data.isCalculation),
-            isHeartbeat: Boolean(data.isHeartbeat),
-          };
-        }));
-      }, onError);
+  void fetchFirestoreAnalyticsHits(500)
+    .then((hits) => {
+      if (!disposed) onHits(hits);
     })
     .catch((error) => {
       if (!disposed) onError(error);
@@ -195,19 +203,19 @@ export function watchFirestoreAnalyticsHits(
 
   return () => {
     disposed = true;
-    unsubscribe?.();
   };
 }
 
 export function summarizeAnalyticsHits(allHits: PageHit[], days: number, now: number): AnalyticsSummary {
   const pageHits = allHits.filter((hit) => !hit.isHeartbeat);
-  const LIVE_WINDOW_MS = 5 * 60 * 1000;
+  // Active-session window based on deduplicated pageviews (no background heartbeats).
+  const LIVE_WINDOW_MS = 15 * 60 * 1000;
   const d = new Date(now);
   d.setHours(0, 0, 0, 0);
   const todayStart = d.getTime();
 
   const liveVisitors = new Set(
-    allHits.filter((h) => h.timestamp >= now - LIVE_WINDOW_MS).map((h) => h.sessionId)
+    pageHits.filter((h) => h.timestamp >= now - LIVE_WINDOW_MS).map((h) => h.sessionId)
   ).size;
   const todayVisitors = new Set(
     pageHits.filter((h) => h.timestamp >= todayStart).map((h) => h.sessionId)

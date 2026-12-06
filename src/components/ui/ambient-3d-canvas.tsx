@@ -402,7 +402,7 @@ const SNIPPET_DATA: Record<Ambient3DMode, CodeSnippetConfig> = {
         num: '03',
         tokens: [
           { text: '  typography: { ', color: 'text-sky-300' },
-          { text: "fontFamily: 'Geist', lineLead: 0.88", color: 'text-amber-400' },
+          { text: "fontFamily: 'Montserrat', lineLead: 0.88", color: 'text-amber-400' },
           { text: ' },', color: 'text-zinc-300' },
         ],
       },
@@ -949,8 +949,9 @@ export function Ambient3DCanvas({
       setTilt({ rx: 0, ry: 0 })
     }
 
-    // Interval to animate active code scanning cursor
+    // Interval to animate active code scanning cursor only while visible & foregrounded
     intervalId = setInterval(() => {
+      if (!isVisible || document.hidden) return
       setActiveLine((prev) => (prev + 1) % snippet.lines.length)
     }, 1800)
 

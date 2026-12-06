@@ -2,8 +2,6 @@
 
 import React, { useState } from 'react'
 import { Send, MessageSquare, CheckCircle2 } from 'lucide-react'
-import { db } from '../../firebase'
-import { collection, addDoc } from 'firebase/firestore'
 
 const servicesList = [
   'Podcast Recording Studio & Production',
@@ -184,23 +182,35 @@ export default function StudioBookingForm() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitError('')
     try {
-      if (db) {
-        await addDoc(collection(db, 'studio_bookings'), {
-          ...formData,
-          createdAt: new Date().toISOString(),
-          source: 'Studio Page Form',
-        })
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'studio_booking',
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          service: formData.service,
+          date: formData.date,
+          duration: formData.duration,
+          brief: formData.brief,
+        }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data?.error || 'Could not submit your booking request right now.')
       }
       setSubmitted(true)
     } catch (err) {
       console.error('Error submitting studio booking:', err)
-      // Fallback
-      setSubmitted(true)
+      setSubmitError(err?.message || 'Could not submit your booking request. Please try again or reach out on WhatsApp.')
     } finally {
       setIsSubmitting(false)
     }
@@ -257,13 +267,20 @@ export default function StudioBookingForm() {
               </div>
             </div>
           ) : (
-            <BookingFormFields
-              formData={formData}
-              setFormData={setFormData}
-              onSubmit={handleSubmit}
-              isSubmitting={isSubmitting}
-              whatsappUrl={whatsappUrl}
-            />
+            <>
+              {submitError && (
+                <div className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  {submitError}
+                </div>
+              )}
+              <BookingFormFields
+                formData={formData}
+                setFormData={setFormData}
+                onSubmit={handleSubmit}
+                isSubmitting={isSubmitting}
+                whatsappUrl={whatsappUrl}
+              />
+            </>
           )}
         </div>
       </div>

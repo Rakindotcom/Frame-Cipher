@@ -1,6 +1,7 @@
 'use client'
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
+import { countriesServed } from '../../../../data/siteMetrics'
 
 const strategyFaqs = [
   {
@@ -26,7 +27,7 @@ const strategyFaqs = [
   {
     question: 'Do you provide strategy consulting for businesses outside Bangladesh?',
     answer:
-      'Yes. Alongside Bangladeshi enterprises, we advise clients across the US, UK, Australia, Canada, and the UAE (spanning 20+ countries to date), adapting strategies to international competitive environments and regional search intent.',
+      `Yes. Alongside Bangladeshi enterprises, we advise clients across the US, UK, Australia, Canada, and the UAE (spanning ${countriesServed}+ countries to date), adapting strategies to international competitive environments and regional search intent.`,
   },
   {
     question: 'How long does it typically take to see measurable ROI from an SEO strategy?',

@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { insightPosts } from '../../data/agency'
 import SectionButton from './SectionButton'
@@ -60,27 +59,12 @@ function extract20WordExcerpt(post) {
 }
 
 export default function HomeRecentInsights({ initialPosts = [] }) {
-  const [posts, setPosts] = useState(() => {
-    if (Array.isArray(initialPosts) && initialPosts.length > 0) {
-      const published = initialPosts.filter((p) => !p.status || p.status === 'published')
-      return sortByLatestDate(published).slice(0, 3)
-    }
-    return []
-  })
-
-  useEffect(() => {
-    fetch('/api/blog', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          const published = data.filter((p) => !p.status || p.status === 'published')
-          if (published.length > 0) {
-            setPosts(sortByLatestDate(published).slice(0, 3))
-          }
-        }
-      })
-      .catch(() => {})
-  }, [])
+  const posts =
+    Array.isArray(initialPosts) && initialPosts.length > 0
+      ? sortByLatestDate(
+          initialPosts.filter((p) => !p.status || p.status === 'published')
+        ).slice(0, 3)
+      : []
 
   const displayItems =
     posts.length > 0
@@ -165,7 +149,7 @@ export default function HomeRecentInsights({ initialPosts = [] }) {
                     )}
                   </div>
                   <h3 className="font-heading text-xl font-semibold text-highlighted sm:text-2xl">
-                    <Link href={post.href} className="after:absolute after:inset-0 after:content-['']">
+                    <Link href={post.href} prefetch={false} className="after:absolute after:inset-0 after:content-['']">
                       {post.title}
                     </Link>
                   </h3>
@@ -181,6 +165,7 @@ export default function HomeRecentInsights({ initialPosts = [] }) {
               <div className="border-t border-white/[0.06] p-6 pt-4 sm:p-7 sm:pt-4">
                 <Link
                   href={post.href}
+                  prefetch={false}
                   className="group/btn relative z-10 inline-flex min-h-[44px] h-[44px] w-full items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.04] px-5 text-[13px] font-medium text-white transition-all duration-200 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
                 >
                   <span>{post.anchor}</span>
