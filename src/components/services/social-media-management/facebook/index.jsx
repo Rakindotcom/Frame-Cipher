@@ -1,4 +1,5 @@
 import Hero from './Hero'
+import FacebookPortfolioProof from './FacebookPortfolioProof'
 import Overview from './Overview'
 import Offerings from './Offerings'
 import Groups from './Groups'
@@ -13,31 +14,23 @@ import ServiceAreas from './ServiceAreas'
 import FAQ from './FAQ'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
-import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
 
 const marqueeItems = [
-  'Facebook Page Management',
-  'Page Optimization',
-  'Content & Reels',
+  'Facebook Page Optimization',
+  'Content Strategy & Creation',
+  'Reels, Stories & Feed',
   'Messenger Workflows',
   'Comment & Review Care',
-  'Moderation',
+  'Page Moderation',
   'Monthly Reporting',
 ]
 
 export default function SocialMediaManagementFacebookService({ service }) {
   return (
-    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA] selection:bg-frame-accent/30 selection:text-white">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA] selection:bg-purple-600/30 selection:text-white">
       <Hero />
       <TypeMarquee items={marqueeItems} slow />
-      <VideoPortfolioPreview
-        category="short"
-        eyebrow="Social Content Work"
-        title="Social Media Content Portfolio"
-        description="Vertical reels, shorts, and platform-native edits produced consistently for brands, creators, and campaigns."
-        buttonText="Explore Social Content →"
-        buttonHref="/projects#short-video-work"
-      />
+      <FacebookPortfolioProof />
       <Overview />
       <Offerings />
       <Groups />
@@ -55,4 +48,20 @@ export default function SocialMediaManagementFacebookService({ service }) {
   )
 }
 
-export { Hero, Overview, Offerings, Groups, WhyMatters, WhoFor, Process, WhyChoose, Pricing, Timeline, Guarantee, ServiceAreas, FAQ, CTA }
+export {
+  Hero,
+  FacebookPortfolioProof,
+  Overview,
+  Offerings,
+  Groups,
+  WhyMatters,
+  WhoFor,
+  Process,
+  WhyChoose,
+  Pricing,
+  Timeline,
+  Guarantee,
+  ServiceAreas,
+  FAQ,
+  CTA,
+}

@@ -1,6 +1,10 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const areas = [
+import React from 'react'
+import { Check, Target } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const evaluationAreas = [
   'Brand awareness',
   'Audience growth',
   'Engagement',
@@ -15,61 +19,67 @@ const areas = [
 
 export default function Overview() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="overview"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Reporting philosophy"
-          title="Social Media Reporting Built Around Business Goals, Not Vanity Metrics"
-        >
-          Every platform gives you numbers.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Social Media Reporting Built Around Business Goals, Not Vanity Metrics
+            </h2>
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
-            <p className="text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              The harder part is understanding which numbers actually matter.
-            </p>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p>Every platform gives you numbers.</p>
+              <p>The harder part is understanding which numbers actually matter.</p>
+              <p className="text-zinc-300">
+                A useful social media report should connect performance data to your business goals, identify meaningful trends, explain significant changes, and give you a clear direction for the next reporting period.
+              </p>
+              <p className="text-zinc-300">
+                The exact KPI set depends on your business, platforms, campaign objectives, tracking setup, and available data.
+              </p>
+              <p className="text-white font-medium">
+                Context comes before conclusions.
+              </p>
+            </div>
 
-            <div className="mt-8 border-2 border-[#A855F7]/40 bg-[#A855F7]/10 p-6 md:p-7">
-              <p className="text-sm font-semibold leading-relaxed text-[#FAFAFA] md:text-base">
-                A useful social media report should connect performance data to your business goals.
-              </p>
-              <p className="mt-4 text-sm font-medium leading-relaxed text-zinc-200 md:text-base">
-                It should identify meaningful trends, explain significant changes, and give you a clear
-                direction for the next reporting period.
-              </p>
+            <div className="pt-2">
+              <PosterButton href="/contact" variant="primary">
+                Discuss Your Reporting Needs
+              </PosterButton>
             </div>
           </div>
 
-          <div className="border border-white/[0.08] bg-[#121214] p-7 md:p-8">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Depending on your objectives, we can evaluate areas such as
-            </span>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {areas.map((area) => (
-                <li
-                  key={area}
-                  className="border border-white/[0.08] bg-[#09090B] px-2.5 py-1.5 text-[11px] font-semibold text-[#FAFAFA]"
-                >
-                  {area}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          {/* Right Column: Evaluation Areas Card */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <Target className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">10 Focus Areas</span>
+              </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              The exact KPI set depends on your business, platforms, campaign objectives, tracking setup,
-              and available data.
-            </p>
-            <p className="mt-3 font-heading text-base font-bold uppercase leading-snug tracking-tight text-[#FAFAFA] md:text-lg">
-              Context comes before conclusions.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Discuss Your Reporting Needs &rarr;</PosterButton>
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                Depending on your objectives, we can evaluate areas such as:
+              </h3>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 border-t border-white/[0.06] pt-6">
+                {evaluationAreas.map((area) => (
+                  <li
+                    key={area}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{area}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,8 @@
-import { PosterButton } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { MapPin, Globe, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const bangladeshFocus = [
   'Bangla communication',
@@ -12,138 +16,115 @@ const bangladeshFocus = [
   'Local audience considerations',
 ]
 
-const bdCities = ['Dhaka', 'Chattogram', 'Sylhet', 'Khulna', 'Rajshahi', 'Barishal', 'Rangpur', 'Mymensingh', 'Cumilla']
-
-const globalMarkets = [
-  { region: 'United States', cities: 'New York, Los Angeles, Chicago, Houston, Miami' },
-  { region: 'United Kingdom', cities: 'London, Manchester, Birmingham, Leeds' },
-  { region: 'Australia', cities: 'Sydney, Melbourne, Brisbane, Perth' },
-  { region: 'Canada', cities: 'Toronto, Vancouver, Montreal, Calgary' },
-  { region: 'United Arab Emirates', cities: 'Dubai, Abu Dhabi, Sharjah' },
+const internationalMarkets = [
+  'United States',
+  'United Kingdom',
+  'Australia',
+  'Canada',
+  'United Arab Emirates',
 ]
 
 export default function ServiceAreas() {
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="flex items-center gap-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            Service Areas
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header + CTA */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Facebook Management Service Areas
+            </h2>
           </div>
-          <h2 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Facebook Management Service Areas
-          </h2>
-          <p className="mt-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Facebook management adapts to the platform&rsquo;s rules, your audience, and your market. We
-            support businesses both locally in Bangladesh and internationally.
-          </p>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="primary">
+              Discuss Your Target Market
+            </PosterButton>
+          </div>
         </div>
 
-        {/* 2-Column Market Grid */}
-        <div className="mt-16 grid gap-8 lg:grid-cols-12">
-          {/* Bangladesh Focus */}
-          <div className=" rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
-            <span className="font-mono text-xs font-semibold text-frame-accent">
-              Local Presence
-            </span>
-            <h3 className="mt-3 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-              Facebook Management in Bangladesh
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-              We manage Facebook Pages for businesses across Bangladesh. We adapt the strategy to your
-              business rather than assuming every Bangladesh business needs the same content.
-            </p>
+        {/* 2-Column Geographic Footprint Matrix */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {/* Domestic: Bangladesh */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <MapPin
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+              </div>
 
-            <div className="mt-6 border-t border-white/[0.08] pt-5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                Bangladesh-Focused Approach
-              </span>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {bangladeshFocus.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-[#D4D4D8]">
-                    <svg
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                Facebook Management in Bangladesh
+              </h3>
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                We manage Facebook Pages for businesses across Bangladesh. Our Bangladesh-focused approach can include:
+              </p>
+
+              <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {bangladeshFocus.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
                       strokeWidth={2.5}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                      aria-hidden="true"
+                    />
                     <span className="leading-snug">{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
 
-            <div className="mt-6 border-t border-white/[0.08] pt-5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                Key Service Locations
-              </span>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {bdCities.map((city) => (
-                  <span
-                    key={city}
-                    className="rounded-lg rounded-xl border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-xs text-[#FAFAFA]"
-                  >
-                    {city}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* International Markets */}
-          <div className=" rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:col-span-6">
-            <span className="font-mono text-xs font-semibold text-frame-accent">
-              Global Support
-            </span>
-            <h3 className="mt-3 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-              International Facebook Management
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-              We also support businesses targeting customers outside Bangladesh. Content and communication
-              can be adapted to the target market while keeping your core brand standards consistent.
-            </p>
-
-            <div className="mt-6 space-y-3">
-              {globalMarkets.map((market) => (
-                <div
-                  key={market.region}
-                  className=" rounded-xl border border-white/[0.06] bg-white/[0.02] p-4"
-                >
-                  <h4 className="text-sm font-medium text-[#FAFAFA]">{market.region}</h4>
-                  <p className="mt-1 text-xs text-[#A1A1AA]">{market.cities}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 rounded-xl border border-white/[0.06] bg-[#09090B]/60 p-4">
-              <p className="text-xs leading-relaxed text-[#A1A1AA]">
-                We also support clients in other countries. If your business is outside the markets listed
-                above, contact us and we will confirm whether we can support your market and timezone
-                before any engagement begins.
+              <p className="mt-6 border-t border-white/[0.06] pt-5 text-sm font-normal leading-relaxed text-zinc-300">
+                We adapt the strategy to your business rather than assuming every Bangladesh business needs the same content.
               </p>
             </div>
-          </div>
-        </div>
+          </article>
 
-        {/* Bottom Banner */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-          <div className="mb-14 max-w-3xl space-y-4">
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
-              Market-Specific Strategy
-            </span>
-            <p className="mt-2 text-base leading-relaxed text-[#FAFAFA] sm:text-lg">
-              Whether you are engaging customers in Dhaka or targeting buyers in North America and
-              Europe, we tailor voice, timings, and messaging to match.
-            </p>
-          </div>
-          <div className="mt-6 shrink-0 lg:mt-0">
-            <PosterButton href="/contact">Discuss Your Target Market</PosterButton>
-          </div>
+          {/* International Markets */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <Globe
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                International Facebook Management
+              </h3>
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                We also support businesses targeting customers outside Bangladesh. Our international Facebook management service can support audiences in:
+              </p>
+
+              <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {internationalMarkets.map((market) => (
+                  <li
+                    key={market}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{market}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 border-t border-white/[0.06] pt-5 text-sm font-normal leading-relaxed text-zinc-300">
+                Content and communication can be adapted to the target market while keeping your core brand standards consistent.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

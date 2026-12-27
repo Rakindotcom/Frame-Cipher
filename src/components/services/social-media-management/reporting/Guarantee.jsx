@@ -1,81 +1,120 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const columns = [
-  {
-    title: 'What We Control',
-    items: [
-      'The agreed reporting structure',
-      'KPI framework',
-      'Data analysis',
-      'Interpretation',
-      'Report preparation',
-      'Recommendations',
-      'Communication of limitations',
-    ],
-  },
-  {
-    title: 'What We Don\u2019t Guarantee',
-    items: [
-      'Follower growth',
-      'Engagement growth',
-      'Leads',
-      'Sales',
-      'Revenue',
-      'Viral content',
-      'Algorithmic distribution',
-      'Specific ROI',
-      'Specific conversion rates',
-    ],
-  },
+import React from 'react'
+import { ShieldCheck, ShieldAlert, Check, X } from 'lucide-react'
+
+const controlledItems = [
+  'Agreed reporting structure',
+  'KPI framework',
+  'Data analysis',
+  'Interpretation',
+  'Report preparation',
+  'Recommendations',
+  'Communication of limitations',
+]
+
+const notGuaranteedItems = [
+  'Follower growth',
+  'Engagement growth',
+  'Leads',
+  'Sales',
+  'Revenue',
+  'Viral content',
+  'Algorithmic distribution',
+  'Specific ROI',
+  'Specific conversion rates',
 ]
 
 export default function Guarantee() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="guarantee"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Service standards"
-          title="Service Standards &amp; Reporting Scope"
-        >
-          Reporting and analytics alone cannot produce business results on their own, so the scope is defined
-          by what analysis can and cannot control.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Service Standards &amp; Reporting Scope
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {columns.map((column) => (
-            <article
-              key={column.title}
-              className={`p-7 md:p-8 ${column.title === 'What We Control' ? 'bg-[#A855F7]/10' : 'bg-[#09090B]'}`}
-            >
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {column.title}
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {/* What We Control */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <ShieldCheck
+                  className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+                What We Control
               </h3>
-              <ul className="mt-5 space-y-3">
-                {column.items.map((item) => (
+
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                We control the agreed reporting structure, KPI framework, data analysis, interpretation, report preparation, recommendations, and communication of limitations.
+              </p>
+
+              <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {controlledItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 border-b border-white/[0.06] pb-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] last:border-b-0 md:text-base"
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
                   >
-                    <span
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
                       aria-hidden="true"
-                      className={`mt-1.5 h-2 w-2 shrink-0 ${
-                        column.title === 'What We Control' ? 'bg-frame-accent' : 'bg-[#121214]'
-                      }`}
                     />
-                    {item}
+                    <span className="leading-snug">{item}</span>
                   </li>
                 ))}
               </ul>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
 
-        <p className="mt-8 border-l-2 border-[#A855F7]/40 bg-[#121214] p-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-          Reporting measures performance and informs decisions. It does not control audience behavior,
-          platform distribution, competition, creative quality, offers, website performance, market
-          conditions, or other factors affecting business results. Our commitment is to provide clear, honest
-          analysis based on the data available and recommendations that can be acted upon.
-        </p>
+          {/* What We Don't Guarantee */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <ShieldAlert
+                  className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+                What We Don&apos;t Guarantee
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                Reporting and analytics alone cannot guarantee:
+              </p>
+
+              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+                {notGuaranteedItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <X
+                      className="h-4 w-4 text-rose-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   )

@@ -199,6 +199,18 @@ export default function Footer() {
                   <span>Terms</span>
                 </Link>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+                  className="group inline-flex items-center gap-1.5 text-zinc-400 transition-colors duration-150 hover:text-white cursor-pointer"
+                >
+                  <span className="text-zinc-600 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-purple-400">
+                    &rsaquo;
+                  </span>
+                  <span>Cookie Settings</span>
+                </button>
+              </li>
             </ul>
           </div>
 

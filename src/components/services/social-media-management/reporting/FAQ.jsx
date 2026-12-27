@@ -1,68 +1,82 @@
 'use client'
 
+import React from 'react'
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
-const fallbackFaqs = [
+const reportingFaqs = [
   {
-    q: 'What is a Monthly Reporting & Analytics Service?',
-    a: 'It is an ongoing service that collects, organizes, analyzes, and interprets social media performance data on a monthly basis. The objective is to understand what happened, why it happened, and what should change next.',
+    question: 'What is a Monthly Reporting & Analytics Service?',
+    answer:
+      'It is an ongoing service that collects, organizes, analyzes, and interprets social media performance data on a monthly basis.\n\nThe objective is to understand what happened, why it happened, and what should change next.',
   },
   {
-    q: 'What is included in a monthly social media report?',
-    a: 'Depending on your scope, a report can include KPI performance, platform performance, audience growth, content analysis, campaign performance, organic vs paid analysis, community metrics, website activity, conversion data where available, and strategic recommendations.',
+    question: 'What is included in a monthly social media report?',
+    answer:
+      'Depending on your scope, a report can include KPI performance, platform performance, audience growth, content analysis, campaign performance, organic vs paid analysis, community metrics, website activity, conversion data where available, and strategic recommendations.',
   },
   {
-    q: 'Can you report on multiple social media platforms?',
-    a: 'Yes. Reporting can consolidate relevant data from Facebook, Instagram, LinkedIn, TikTok, YouTube, and other agreed platforms where the required analytics access is available.',
+    question: 'Can you report on multiple social media platforms?',
+    answer:
+      'Yes.\n\nReporting can consolidate relevant data from Facebook, Instagram, LinkedIn, TikTok, YouTube, and other agreed platforms where the required analytics access is available.',
   },
   {
-    q: 'Can you provide reporting if you don\u2019t manage our social media?',
-    a: 'Yes. Standalone reporting is available for businesses that manage their social media internally or use another service provider.',
+    question: "Can you provide reporting if you don't manage our social media?",
+    answer:
+      'Yes.\n\nStandalone reporting is available for businesses that manage their social media internally or use another service provider.',
   },
   {
-    q: 'Do you track followers and engagement?',
-    a: 'Yes. Audience growth and engagement can be included, but they are interpreted alongside other relevant metrics rather than treated as the only indicators of success.',
+    question: 'Do you track followers and engagement?',
+    answer:
+      'Yes.\n\nAudience growth and engagement can be included, but they are interpreted alongside other relevant metrics rather than treated as the only indicators of success.',
   },
   {
-    q: 'Do you track website traffic and conversions from social media?',
-    a: 'Where the required website analytics, campaign tracking, and conversion setup are available, relevant website traffic and conversion actions can be included. Attribution limitations are clearly identified.',
+    question: 'Do you track website traffic and conversions from social media?',
+    answer:
+      'Where the required website analytics, campaign tracking, and conversion setup are available, relevant website traffic and conversion actions can be included.\n\nAttribution limitations are clearly identified.',
   },
   {
-    q: 'Do you compare Facebook, Instagram, TikTok, LinkedIn, and YouTube?',
-    a: 'Yes, but not by simply putting every platform\u2019s numbers into one ranking. We compare relevant performance within platform-specific context and then provide a broader view of how the channels contribute to the business.',
+    question: 'Do you compare Facebook, Instagram, TikTok, LinkedIn, and YouTube?',
+    answer:
+      "Yes, but not by simply putting every platform's numbers into one ranking.\n\nWe compare relevant performance within platform-specific context and then provide a broader view of how the channels contribute to the business.",
   },
   {
-    q: 'Do you include competitor analysis?',
-    a: 'Competitive context can be included in advanced reporting where reliable and relevant data is available. Because competitor platforms generally do not expose all of their internal analytics, competitor analysis focuses on observable and defensible information rather than invented precision.',
+    question: 'Do you include competitor analysis?',
+    answer:
+      'Competitive context can be included in advanced reporting where reliable and relevant data is available.\n\nBecause competitor platforms generally do not expose all of their internal analytics, competitor analysis focuses on observable and defensible information rather than invented precision.',
   },
   {
-    q: 'Do you analyze which content performed best?',
-    a: 'Yes. We can identify top and underperforming content by relevant formats, topics, campaigns, content pillars, and other available dimensions.',
+    question: 'Do you analyze which content performed best?',
+    answer:
+      'Yes.\n\nWe can identify top and underperforming content by relevant formats, topics, campaigns, content pillars, and other available dimensions.',
   },
   {
-    q: 'Do you report on paid and organic social separately?',
-    a: 'Yes, where paid campaign data is available. This helps distinguish organic performance from paid distribution and understand how the two contribute to overall social activity.',
+    question: 'Do you report on paid and organic social separately?',
+    answer:
+      'Yes, where paid campaign data is available.\n\nThis helps distinguish organic performance from paid distribution and understand how the two contribute to overall social activity.',
   },
   {
-    q: 'How often will we receive the report?',
-    a: 'The primary service is monthly reporting. Quarterly deep-dives and one-time analyses can also be scoped where appropriate.',
+    question: 'How often will we receive the report?',
+    answer:
+      'The primary service is monthly reporting.\n\nQuarterly deep-dives and one-time analyses can also be scoped where appropriate.',
   },
   {
-    q: 'Can you explain the report to our team?',
-    a: 'Yes. A report walkthrough can be included depending on the selected plan and scope.',
+    question: 'Can you explain the report to our team?',
+    answer:
+      'Yes.\n\nA report walkthrough can be included depending on the selected plan and scope.',
   },
   {
-    q: 'Do you provide reporting for businesses outside Bangladesh?',
-    a: 'Yes. Framecipher supports businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE.',
+    question: 'Do you provide reporting for businesses outside Bangladesh?',
+    answer:
+      'Yes.\n\nFramecipher supports businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE.',
   },
 ]
 
-export default function FAQ({ service }) {
-  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
+export default function FAQ() {
   return (
     <UnifiedFAQSection
+      id="faq"
       title="Frequently Asked Questions"
-      faqs={resolvedFaqs}
+      faqs={reportingFaqs}
     />
   )
 }

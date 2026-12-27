@@ -1,169 +1,144 @@
 'use client'
 
 import React from 'react'
-import { Sparkles, Video, Target, ArrowRight } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
-import { AutoLinks } from '../../../seo/AutoLinks'
+import { Video, Megaphone, GitMerge, Check } from 'lucide-react'
 
-const organic = [
+const organicPoints = [
   'Content strategy',
   'Video production',
   'YouTube SEO',
   'Titles and thumbnails',
-  'Publishing & chapters',
+  'Publishing',
   'Audience engagement',
-  'Analytics & retention tracking',
+  'Analytics',
   'Long-term content development',
 ]
 
-const paidGoals = [
-  'Faster immediate audience reach',
-  'Direct product promotion',
-  'High-intent lead generation',
-  'Viewer remarketing',
-  'Campaign-specific landing page traffic',
-  'Targeted brand awareness surges',
-]
-
-const paidRequirements = [
-  'Paid media strategy',
-  'Google Ads campaign architecture',
-  'In-market & custom intent targeting',
-  'Ad creative & hook variations',
-  'Conversion tracking & pixels',
-  'Dedicated advertising budget',
+const paidPoints = [
+  'Faster audience reach',
+  'Product promotion',
+  'Lead generation',
+  'Remarketing',
+  'Campaign-specific traffic',
+  'Brand awareness',
 ]
 
 export default function VsAds() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro Header */}
-        <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Scope Clarity · Organic vs Paid
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Organic YouTube vs.{' '}
-            <span className="italic text-frame-accent">YouTube Ads.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Organic YouTube vs YouTube Ads
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Organic YouTube management and YouTube advertising serve different purposes. Keeping the distinction clear prevents confusion around scope, budget, and expectations.
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Organic YouTube management and YouTube advertising serve different purposes.
           </p>
         </div>
 
         {/* 2-Column Comparison Grid */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Organic Column */}
-          <article className="flex flex-col justify-between rounded-2xl border border-purple-500/30 bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/50 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  Compounding Asset
-                </span>
-                <Video className="h-4 w-4 text-frame-accent" />
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {/* Organic YouTube Management */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <Video
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
               </div>
 
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                 Organic YouTube Management
               </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                Organic management focuses on building the channel and its content library through consistent production and audience engagement:
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                Organic management focuses on building the channel and its content library through:
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300 pt-1">
-                {organic.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
-                    <span>{item}</span>
-                  </div>
+              <ul className="mt-5 grid gap-y-2.5 gap-x-4 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+                {organicPoints.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
 
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">Long-Term Objective:</strong>
-              The objective is to create useful content that can continue generating discovery, organic search traffic, and audience value over time.
+              <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                The objective is to create useful content that can continue generating discovery and audience value over time.
+              </p>
             </div>
           </article>
 
-          {/* Paid Column */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-white/[0.14] hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                  Accelerated Reach
-                </span>
-                <Target className="h-4 w-4 text-zinc-400" />
+          {/* YouTube Ads Management */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <Megaphone
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
               </div>
 
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                 YouTube Ads Management
               </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                YouTube Ads use paid media to place targeted video advertising in front of selected audiences through Google’s advertising ecosystem:
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                YouTube Ads use paid media to place advertising in front of selected audiences through Google&apos;s advertising ecosystem. Paid campaigns can be useful when the goal involves:
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300 pt-1">
-                {paidGoals.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">Separate Scope &amp; Budget:</strong>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {paidRequirements.map((req) => (
-                  <span
-                    key={req}
-                    className="rounded-full border border-white/[0.06] bg-[#09090B] px-2.5 py-0.5 font-mono text-[10px] text-zinc-400"
+              <ul className="mt-5 grid gap-y-2.5 gap-x-4 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+                {paidPoints.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
                   >
-                    {req}
-                  </span>
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
+
+              <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                YouTube Ads require a separate paid-media strategy, campaign structure, targeting, creative, tracking, and budget management.
+              </p>
             </div>
           </article>
         </div>
 
-        {/* Synergy Banner */}
-        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-              How Organic and Paid Work Together
-            </span>
-            <Sparkles className="h-4 w-4 text-frame-accent" />
+        {/* How Organic and Paid Can Work Together */}
+        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
+            <GitMerge className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+            <span className="font-mono text-xs text-zinc-500 tabular-nums">03</span>
           </div>
 
-          <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
-            Organic Content and Paid Campaigns Can Complement Each Other
+          <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            How Organic and Paid Can Work Together
           </h3>
-
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-4xl">
-            <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/paid-advertising"]}>
-              For example, a business may use paid campaigns to promote a specific product or offer while continuing to build organic educational content that supports long-term discovery and trust. We can coordinate both strategies when they are included in the agreed scope.
-            </AutoLinks>
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <PosterButton
-              href="/contact"
-              variant="primary"
-              size="md"
-            >
-              Request a Custom Strategy
-            </PosterButton>
+          <div className="mt-3 max-w-4xl space-y-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            <p>
+              Organic content and paid campaigns can complement each other. For example, a business may use paid campaigns to promote a product or offer while continuing to build organic educational content that supports long-term discovery and trust.
+            </p>
+            <p>
+              We can coordinate both strategies when they are included in the agreed scope.
+            </p>
           </div>
         </div>
       </div>

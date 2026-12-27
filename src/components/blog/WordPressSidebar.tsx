@@ -23,7 +23,6 @@ export function WordPressSidebar({
     }
   };
 
-  // Show exactly 3 latest posts
   const filteredRecent = recentPosts
     .filter((p) => p.slug !== currentPostSlug)
     .slice(0, 3);
@@ -31,13 +30,17 @@ export function WordPressSidebar({
   return (
     <aside className="space-y-6">
       {/* WIDGET 1: Blog Categories */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14] space-y-4 text-white">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] space-y-4 text-white">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-300">
-            <FolderOpen className="h-3.5 w-3.5 text-frame-accent" />
-            <span>Blog Categories</span>
+          <div className="flex items-center gap-2.5">
+            <FolderOpen className="h-5 w-5 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+            <h3 className="font-heading text-base font-medium tracking-tight text-white">
+              Blog Categories
+            </h3>
           </div>
-          <span className="font-mono text-[10px] text-zinc-500 uppercase">{categories.length} Topics</span>
+          <span className="font-mono text-xs text-zinc-400 tabular-nums">
+            {categories.length}
+          </span>
         </div>
 
         <div className="space-y-1">
@@ -52,16 +55,16 @@ export function WordPressSidebar({
                     return pCatNorm === catNorm;
                   }).length;
 
-            const className = `w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors duration-150 ${
+            const className = `w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors duration-200 ${
               isSelected
-                ? "bg-purple-500/10 text-purple-300 border border-purple-500/30 font-medium"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.02]"
+                ? "bg-purple-600/15 text-white border border-purple-600/40"
+                : "text-zinc-300 border border-transparent hover:text-white hover:bg-white/[0.04]"
             }`;
 
             const content = (
               <>
                 <span className="truncate pr-2">{cat}</span>
-                <span className="font-mono text-[10px] text-zinc-500">({count})</span>
+                <span className="font-mono text-[11px] text-zinc-400 tabular-nums">({count})</span>
               </>
             );
 
@@ -93,16 +96,18 @@ export function WordPressSidebar({
         </div>
       </div>
 
-      {/* WIDGET 2: Latest Posts with Featured Image Thumbnail */}
+      {/* WIDGET 2: Latest Articles */}
       {filteredRecent.length > 0 && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14] space-y-4 text-white">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] space-y-4 text-white">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-300">
-              <BookOpen className="h-3.5 w-3.5 text-frame-accent" />
-              <span>Latest Posts ({filteredRecent.length})</span>
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="h-5 w-5 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+              <h3 className="font-heading text-base font-medium tracking-tight text-white">
+                Latest Articles
+              </h3>
             </div>
-            <span className="font-mono text-[10px] text-emerald-300 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              Fresh
+            <span className="font-mono text-xs text-zinc-400 tabular-nums">
+              {filteredRecent.length}
             </span>
           </div>
 
@@ -111,11 +116,10 @@ export function WordPressSidebar({
               const imgUrl = p.featuredImage?.url || "/logo.png";
               return (
                 <div key={p.slug} className="pt-3 first:pt-0 flex items-start gap-3 group">
-                  {/* Featured Thumbnail */}
                   <Link
                     href={`/blog/${p.slug}`}
                     prefetch={false}
-                    className="w-14 h-14 rounded-lg overflow-hidden bg-[#09090B] border border-white/[0.08] shrink-0 block relative group-hover:border-white/[0.16] transition-colors"
+                    className="w-14 h-14 rounded-lg overflow-hidden bg-[#09090B] border border-white/[0.08] shrink-0 block relative group-hover:border-white/[0.16] transition-colors duration-200"
                   >
                     <img
                       src={imgUrl}
@@ -130,17 +134,17 @@ export function WordPressSidebar({
                   </Link>
 
                   <div className="min-w-0 flex-1 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-frame-accent tracking-wider block truncate">
+                    <span className="text-[11px] font-mono text-purple-400 block truncate">
                       {p.category}
                     </span>
                     <Link
                       href={`/blog/${p.slug}`}
                       prefetch={false}
-                      className="font-heading font-medium text-xs sm:text-sm text-white group-hover:text-purple-300 transition-colors line-clamp-2 leading-snug block"
+                      className="font-heading font-medium text-sm text-white group-hover:text-purple-300 transition-colors duration-200 line-clamp-2 leading-snug block"
                     >
                       {p.title}
                     </Link>
-                    <div className="text-[10px] text-zinc-500 font-mono flex items-center gap-2">
+                    <div className="text-[11px] text-zinc-400 font-mono flex items-center gap-2 tabular-nums">
                       <span>{p.publishDate}</span>
                       <span>&bull;</span>
                       <span>{p.readTime}</span>
@@ -153,24 +157,28 @@ export function WordPressSidebar({
         </div>
       )}
 
-      {/* WIDGET 3: Newsletter / Growth Dispatch */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.14] space-y-4 text-white">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-300 border-b border-white/[0.08] pb-3.5">
-          <Mail className="h-3.5 w-3.5 text-frame-accent" />
-          <span>Growth Dispatch</span>
+      {/* WIDGET 3: Newsletter */}
+      <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] space-y-4 text-white">
+        <div className="flex items-center gap-2.5 border-b border-white/[0.08] pb-3.5">
+          <Mail className="h-5 w-5 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+          <h3 className="font-heading text-base font-medium tracking-tight text-white">
+            Growth Newsletter
+          </h3>
         </div>
 
         <div className="space-y-1.5">
-          <h4 className="font-heading font-medium text-base text-white">Get practical growth playbooks</h4>
-          <p className="text-xs font-normal text-zinc-400 leading-relaxed">
+          <h4 className="font-heading font-medium text-base text-white">
+            Get practical growth playbooks
+          </h4>
+          <p className="text-xs sm:text-sm font-normal text-zinc-300 leading-relaxed">
             Bi-weekly strategy notes on connected growth systems, offer messaging, and technical conversion infrastructure.
           </p>
         </div>
 
         {subscribed ? (
-          <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-            <span>You are subscribed to the dispatch!</span>
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+            <span>You are subscribed to the newsletter!</span>
           </div>
         ) : (
           <form onSubmit={handleSubscribe} className="space-y-3 pt-1">
@@ -179,14 +187,14 @@ export function WordPressSidebar({
               placeholder="Your business email..."
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg text-xs bg-[#18181B] border border-white/[0.08] text-white placeholder-zinc-500 font-mono focus:outline-none focus:border-purple-400"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm bg-[#18181B] border border-white/[0.08] text-white placeholder-zinc-500 focus:outline-none focus:border-purple-600 transition-colors duration-200"
               required
             />
             <button
               type="submit"
-              className="sw-btn sw-btn-primary w-full justify-center text-xs"
+              className="w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-purple-500 cursor-pointer"
             >
-              <span>Subscribe Free</span>
+              Subscribe Free
             </button>
           </form>
         )}

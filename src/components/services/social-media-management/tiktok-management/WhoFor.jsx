@@ -1,97 +1,94 @@
 'use client'
 
 import React from 'react'
-import { ShoppingBag, Sparkles, Utensils, MapPin, Briefcase, Cpu, UserCheck, Globe, Check } from 'lucide-react'
+import {
+  ShoppingBag,
+  Sparkles,
+  Utensils,
+  MapPin,
+  Briefcase,
+  Cpu,
+  UserCheck,
+  Globe,
+  Check,
+} from 'lucide-react'
 
 const audiences = [
   {
-    num: '01',
-    title: 'Ecommerce & Product Brands',
     icon: ShoppingBag,
-    body: 'We create product-focused content that can explain, demonstrate, compare, and contextualize products.',
-    points: [
-      'Product education',
-      'Demonstrations',
-      'UGC & Creator content',
-      'Product storytelling',
-      'Lifestyle videos',
-    ],
+    title: 'Ecommerce & Product Brands',
+    body: 'We create product-focused content that can explain, demonstrate, compare, and contextualize products. This can include product education, demonstrations, UGC, creator content, product storytelling, and lifestyle content.',
   },
   {
-    num: '02',
-    title: 'Fashion, Beauty & Lifestyle Brands',
     icon: Sparkles,
-    body: 'Visual categories can use TikTok to demonstrate products, showcase transformations, explain routines, introduce collections, and participate in relevant cultural conversations.',
-    note: 'We build content around the brand rather than simply copying trending formats.',
+    title: 'Fashion, Beauty & Lifestyle Brands',
+    body: 'Visual categories can use TikTok to demonstrate products, showcase transformations, explain routines, introduce collections, and participate in relevant cultural conversations. We build content around the brand rather than simply copying trending formats.',
   },
   {
-    num: '03',
-    title: 'Food & Hospitality Businesses',
     icon: Utensils,
+    title: 'Food & Hospitality Businesses',
     body: 'Restaurants, cafes, hotels, food brands, and hospitality businesses can use short-form video to showcase:',
     points: [
-      'Products & Menus',
-      'Atmosphere & Experiences',
-      'Locations & Spaces',
-      'People & Team',
+      'Products',
+      'Experiences',
+      'Locations',
+      'People',
+      'Menus',
       'Customer moments',
       'Behind-the-scenes activity',
     ],
-    note: 'Local context and geolocation discoverability are especially critical for these businesses.',
+    closing: 'Local context can be especially important for these businesses.',
   },
   {
-    num: '04',
-    title: 'Local Businesses',
     icon: MapPin,
-    body: 'TikTok supports hyper-local brand awareness for businesses serving defined geographic markets. We develop location-relevant content around:',
+    title: 'Local Businesses',
+    body: 'TikTok can support awareness for businesses serving a defined geographic market. We can develop location-relevant content around:',
     points: [
-      'Products & Services',
+      'Products',
+      'Services',
       'Customer questions',
       'Team expertise',
-      'Local interests & culture',
-      'Local promotions',
+      'Local interests',
+      'Local offers',
       'Location-specific experiences',
     ],
   },
   {
-    num: '05',
-    title: 'Service Businesses',
     icon: Briefcase,
-    body: 'Service businesses often need to explain how they solve problems before a customer feels ready to book an inquiry. We produce:',
+    title: 'Service Businesses',
+    body: 'Service businesses often need to explain something before a customer feels ready to contact them. TikTok can help turn complex services into understandable short-form content through:',
     points: [
       'Educational videos',
-      'Interactive FAQs',
-      'Service demonstrations',
+      'FAQs',
+      'Demonstrations',
       'Problem-and-solution content',
       'Expert commentary',
-      'Client success stories',
+      'Customer questions',
     ],
   },
   {
-    num: '06',
-    title: 'SaaS & Technology Businesses',
     icon: Cpu,
-    body: 'Technology brands simplify complex workflows into bite-sized, high-retention video formats through:',
+    title: 'SaaS & Technology Businesses',
+    body: 'Technology brands can simplify complex ideas through:',
     points: [
-      'Step-by-step tutorials',
+      'Tutorials',
       'Product demonstrations',
-      'Real-world use cases',
-      'Founder perspectives',
+      'Use cases',
+      'Founder content',
       'Industry commentary',
+      'Educational videos',
       'Feature explanations',
     ],
   },
   {
-    num: '07',
-    title: 'Creator-Led & Personal Brands',
     icon: UserCheck,
-    body: 'Founders, consultants, creators, coaches, and public-facing professionals need a content system built around their knowledge. We turn expertise into repeatable content formats while maintaining authentic personal authority.',
+    title: 'Creator-Led & Personal Brands',
+    body: "Founders, consultants, creators, coaches, experts, and public-facing professionals often need a content system built around their knowledge and personality. We can help turn expertise into repeatable content formats while maintaining the person's authentic voice.",
   },
   {
-    num: '08',
-    title: 'International Businesses',
     icon: Globe,
-    body: 'Framecipher supports businesses targeting audiences beyond Bangladesh across the US, UK, UAE, Australia, Canada, and Europe. Scope adapts around:',
+    title: 'International Businesses',
+    body: 'Framecipher supports businesses targeting audiences beyond Bangladesh. International TikTok management can be adapted around:',
     points: [
       'Target-market language',
       'Local terminology',
@@ -99,83 +96,81 @@ const audiences = [
       'Audience expectations',
       'Local trends',
       'Publishing windows',
+      'Product positioning',
+      'Calls to action',
+      'Business goals',
     ],
-    note: 'We do not simply publish Bangladesh-focused content to an international audience.',
+    closing: 'We do not simply publish Bangladesh-focused content to an international audience.',
   },
 ]
 
 export default function WhoFor() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Market Fit · Who We Serve
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Our TikTok Management{' '}
-            <span className="italic text-frame-accent">Service Is For.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Who Our TikTok Management Service Is For
           </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
-            Our TikTok management service can be adapted to different business models, audiences, and content requirements across Bangladesh and international markets.
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Our TikTok management service can be adapted to different business models, audiences, and content requirements.
           </p>
         </div>
 
-        {/* 8 Market Segments Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {audiences.map((item) => {
+        {/* Modality B Audience Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {audiences.map((item, index) => {
             const Icon = item.icon
             return (
               <article
                 key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:border-white/[0.16]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                      Segment {item.num} · </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
-                      <Icon className="h-4 w-4" />
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </div>
 
-                  <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
                     {item.body}
                   </p>
 
-                  {item.points && (
-                    <div className="mt-6 border-t border-white/[0.06] pt-4">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 mb-2.5">
-                        Tailored Focus:
-                      </p>
-                      <ul className="space-y-2 text-xs text-zinc-400">
-                        {item.points.map((pt, pIdx) => (
-                          <li key={pIdx} className="flex items-start gap-2">
-                            <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  {item.points && item.points.length > 0 && (
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                      {item.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                        >
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.closing}
+                    </p>
                   )}
                 </div>
-
-                {item.note && (
-                  <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] text-zinc-400 leading-relaxed">
-                    <strong className="text-zinc-200">Standard: </strong>
-                    {item.note}
-                  </div>
-                )}
               </article>
             )
           })}

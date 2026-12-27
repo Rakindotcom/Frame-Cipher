@@ -1,238 +1,233 @@
 'use client'
 
 import React from 'react'
-import { Check, ShieldAlert, Sliders, Clock, Sparkles } from 'lucide-react'
+import { Check, Users } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const packages = [
   {
-    name: 'Company Page',
-    price: '৳15,000',
-    priceNote: 'Per month',
+    name: 'Company Page Management',
+    price: '৳15,000/month',
     bestFor: 'Businesses building a stronger company presence',
+    scope: 'Company Page strategy, optimization, content planning, publishing, and reporting',
     features: [
-      'Company Page strategic architecture',
-      'Profile & About section optimization',
-      'Content planning & calendar design',
-      'Regular post drafting & scheduling',
-      'Monthly B2B performance reporting',
+      'LinkedIn presence audit',
+      'Company Page strategy & optimization',
+      'Content calendar & creation',
+      'Review, approval & publishing',
+      'Performance reporting & refinement',
     ],
-    popular: false,
+    highlight: false,
+    ctaText: 'Select Company Page',
   },
   {
-    name: 'Executive Profile',
-    price: '৳25,000',
-    priceNote: 'Per month',
+    name: 'Executive Profile Management',
+    price: '৳25,000/month',
     bestFor: 'Founders and executives building professional authority',
+    scope: 'One executive profile, voice development, thought leadership content, publishing support, and engagement strategy',
     features: [
-      'One executive profile management',
-      'Personal voice & narrative discovery',
-      'Ghostwritten thought leadership posts',
-      'Publishing support & scheduling cadence',
-      'Strategic commenting & engagement plan',
+      'One executive profile & voice development',
+      'Thought leadership content creation',
+      'Profile optimization & positioning',
+      'Publishing support & engagement strategy',
+      'Performance reporting & refinement',
     ],
-    popular: false,
+    highlight: false,
+    ctaText: 'Select Executive Profile',
   },
   {
-    name: 'Combined Management',
-    price: '৳40,000',
-    priceNote: 'Per month',
+    name: 'Combined LinkedIn Management',
+    price: '৳40,000/month',
     bestFor: 'Businesses building both corporate and executive presence',
+    badge: 'Most Popular',
+    scope: 'Company Page plus one executive profile with coordinated strategy and reporting',
     features: [
-      'Company Page + 1 executive profile',
-      'Harmonized cross-posting strategy',
-      'Thought leadership & corporate updates',
-      'Consolidated monthly B2B reporting',
-      'Integrated B2B content production',
+      'Company Page + one executive profile',
+      'Coordinated corporate & founder strategy',
+      'Thought leadership, Carousels & Documents',
+      'Review, approval & publishing workflow',
+      'Unified performance reporting & optimization',
     ],
-    popular: true,
+    highlight: true,
+    ctaText: 'Select Combined Plan',
   },
   {
-    name: 'Multi-Executive',
+    name: 'Multi-Executive Management',
     price: 'Custom Quote',
-    priceNote: 'Scoped per engagement',
     bestFor: 'Leadership teams and larger organizations',
+    scope: 'Multiple executive profiles, company page management, coordinated content, and custom reporting',
     features: [
-      'Multiple executive leadership profiles',
-      'Company Page & Showcase Pages',
-      'Coordinated multi-channel positioning',
-      'Custom SLA & dedicated account strategist',
-      'Enterprise reporting & pipeline influence',
+      'Multiple executive profiles + Company Page',
+      'Coordinated leadership content & advocacy',
+      'Events, Newsletters & Showcase Pages',
+      'Custom community & approval workflows',
+      'Executive-level custom B2B reporting',
     ],
-    popular: false,
+    highlight: false,
+    ctaText: 'Request a Custom Quote',
   },
 ]
 
 const includedEveryTier = [
-  'LinkedIn presence & profile audit',
-  'Commercial content strategy roadmap',
-  'Editorial content calendar',
-  'Original graphic & text content creation',
-  'Formal client review & approval workflow',
-  'Publishing & peak-time scheduling',
-  'Performance analytics reporting',
-  'Ongoing strategy & topic refinement',
+  'LinkedIn presence audit',
+  'Content strategy',
+  'Content calendar',
+  'Content creation',
+  'Content review and approval',
+  'Publishing or scheduling',
+  'Performance reporting',
+  'Ongoing strategy refinement',
 ]
 
-const priceFactors = [
-  'Number of executive profiles included',
-  'Weekly post cadence & content volume',
-  'Total graphic, carousel & document requirements',
-  'Executive ghostwriting depth & interview time',
-  'Custom visual design & technical illustration',
-  'Video editing or animation requirements',
-  'Community management & comment reply scope',
-  'Employee advocacy program management',
-  'Number of international target markets',
-  'Multiple company handles or Showcase Pages',
-  'LinkedIn Events or Newsletter execution',
-  'Additional on-location content capture needs',
+const pricingFactors = [
+  'Number of profiles',
+  'Number of posts',
+  'Content volume',
+  'Carousel or document requirements',
+  'Executive ghostwriting requirements',
+  'Visual design',
+  'Video requirements',
+  'Community-management scope',
+  'Employee advocacy requirements',
+  'Number of markets',
+  'Number of LinkedIn Pages',
+  'Events or newsletter requirements',
+  'Additional content-production needs',
 ]
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section
+      id="pricing"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Commercial Retainers · Pricing Matrix
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            LinkedIn Management{' '}
-            <span className="italic text-frame-accent">Pricing &amp; Plans.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            LinkedIn Management Pricing
           </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             LinkedIn management pricing depends on the scope of work, content volume, whether company pages or executive profiles are included, the number of executives, engagement requirements, and content-production needs.
           </p>
         </div>
 
-        {/* 4 Package Tiers Grid (Guaranteed Non-clipping headers) */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {packages.map((pkg, index) => (
-            <div
+        {/* Scope & Pricing Factors Summary (Above Cards so Section Terminates Cleanly at Grid) */}
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+            <h3 className="font-heading text-lg font-medium tracking-tight text-white">
+              Included at every applicable tier:
+            </h3>
+            <ul className="mt-4 grid gap-y-2.5 gap-x-6 sm:grid-cols-2">
+              {includedEveryTier.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                >
+                  <Check
+                    className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+            <h3 className="font-heading text-lg font-medium tracking-tight text-white">
+              Final pricing may vary based on:
+            </h3>
+            <ul className="mt-4 grid gap-y-2.5 gap-x-6 sm:grid-cols-2">
+              {pricingFactors.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                >
+                  <Check
+                    className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Canonical 4-Column Package Grid */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {packages.map((pkg, idx) => (
+            <article
               key={pkg.name}
-              className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 md:p-8 transition-colors ${
-                pkg.popular
-                  ? 'border-purple-500/50 bg-[#15121c] ring-1 ring-purple-500/30 shadow-2xl shadow-purple-950/40'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+              className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px ${
+                pkg.highlight
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
               }`}
             >
               <div>
-                {/* Header row with non-clipping featured badge */}
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                    Tier 0{index + 1} · </span>
-                  {pkg.popular && (
-                    <span className="rounded-full border border-purple-500/40 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-violet-300">
-                      Most Requested
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 tabular-nums">
+                    Package 0{idx + 1}
+                  </span>
+                  {pkg.badge && (
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                      {pkg.badge}
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-2 font-heading text-xl font-medium tracking-tight text-white">
+                <h3 className="mt-4 font-heading text-xl font-medium tracking-tight text-white">
                   {pkg.name}
                 </h3>
 
-                <p className="mt-4 font-mono text-2xl md:text-3xl font-medium text-frame-accent">
-                  {pkg.price}
-                </p>
-
-                <p className="mt-1 font-mono text-xs text-zinc-400">
-                  {pkg.priceNote}
-                </p>
-
-                <p className="mt-4 text-xs font-normal leading-relaxed text-zinc-300 min-h-[36px]">
-                  {pkg.bestFor}
-                </p>
-
-                <div className="mt-6 border-t border-white/[0.08] pt-4">
-                  <p className="font-mono text-xs uppercase tracking-wider text-white mb-3">
-                    What&apos;s Included:
-                  </p>
-                  <ul className="space-y-2.5 text-xs font-normal text-zinc-200">
-                    {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-frame-accent mt-0.5">
-                          <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                        </span>
-                        <span className="leading-snug">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
+                    {pkg.price}
+                  </span>
                 </div>
+
+                <div className="mt-4 space-y-2 rounded-xl border border-white/[0.04] bg-white/[0.03] p-3">
+                  <p className="text-xs font-normal leading-snug text-zinc-300">
+                    {pkg.scope}
+                  </p>
+                  <div className="flex items-start gap-1.5 border-t border-white/[0.04] pt-2 font-mono text-[11px] text-zinc-300">
+                    <Users className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{pkg.bestFor}</span>
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                  {pkg.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2.5 text-xs font-normal text-zinc-200"
+                    >
+                      <Check
+                        className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-8 border-t border-white/[0.06] pt-6">
+              <div className="mt-8 border-t border-white/[0.06] pt-5">
                 <PosterButton
                   href="/contact"
-                  variant={pkg.popular ? 'primary' : 'secondary'}
-                  size="md"
-                  className="w-full text-center"
+                  variant={pkg.highlight ? 'primary' : 'outline'}
+                  className="w-full justify-center"
                 >
-                  {pkg.price === 'Custom Quote' ? 'Request Custom Quote' : 'Select Plan'}
+                  {pkg.ctaText}
                 </PosterButton>
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-
-        {/* 2-Column Ledger: Universal Inclusions vs Price Variation Factors */}
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Universal Inclusions */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-500/30 bg-purple-500/10 text-frame-accent">
-                <Check className="h-4 w-4" />
-              </div>
-              <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                Included at Every Applicable Tier
-              </h3>
-            </div>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {includedEveryTier.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-frame-accent mt-0.5">
-                    <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Pricing Variation Factors */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300">
-                <Sliders className="h-4 w-4" />
-              </div>
-              <h3 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                Factors That Influence Pricing
-              </h3>
-            </div>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {priceFactors.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0 mt-2" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Scope Note Banner */}
-        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-[#121214] p-5 text-xs text-zinc-400">
-          <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-          <p className="leading-relaxed">
-            <strong className="text-zinc-200">B2B Retainer Notice:</strong> These reference packages reflect typical organizational structures. Final retainers are scoped around your executive bench, posting frequency, carousel requirements, and community management coverage.
-          </p>
         </div>
       </div>
     </section>

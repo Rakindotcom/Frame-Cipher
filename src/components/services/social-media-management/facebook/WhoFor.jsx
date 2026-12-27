@@ -1,9 +1,15 @@
-import { PosterButton } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { Store, ShoppingBag, Briefcase, Building2, MapPinned, Globe, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const audiences = [
   {
+    icon: Store,
     title: 'Local Businesses',
     body: 'Ideal for businesses that depend on local customers, inquiries, appointments, visits, or service areas.',
+    listLabel: 'Examples include:',
     points: [
       'Restaurants',
       'Clinics',
@@ -16,55 +22,55 @@ const audiences = [
     ],
   },
   {
+    icon: ShoppingBag,
     title: 'Ecommerce & Product Brands',
     body: 'We manage content and customer interactions around products, offers, product education, social proof, and customer questions.',
-    points: [
-      'Product-focused posts',
-      'Reels',
-      'Promotional content',
-      'Reviews',
-      'Messenger inquiries',
-    ],
+    closing:
+      'This can include product-focused posts, Reels, promotional content, reviews, and Messenger inquiries.',
   },
   {
+    icon: Briefcase,
     title: 'Service Businesses',
-    body: 'For service companies, Facebook can help explain what you do before someone contacts you. We build content around the questions customers actually ask.',
+    body: 'For service companies, Facebook can help explain what you do before someone contacts you.',
+    listLabel: 'We build content around:',
     points: [
-      'Services & expertise',
-      'Customer questions & FAQs',
-      'Case examples & proof',
-      'Testimonials & reviews',
+      'Services',
+      'Expertise',
+      'Customer questions',
+      'Case examples',
+      'Testimonials',
       'Educational content',
-      'Special offers & campaigns',
+      'FAQs',
+      'Offers',
     ],
   },
   {
+    icon: Building2,
     title: 'Professional & B2B Businesses',
     body: 'B2B businesses can use Facebook to support brand visibility, employer presence, customer trust, company updates, and audience education.',
-    points: [
-      'Brand visibility',
-      'Employer presence',
-      'Customer trust',
-      'Company updates',
-      'Audience education',
-    ],
-    note: 'Facebook may not be the primary lead-generation channel for every B2B company, so we assess its role within the broader marketing strategy.',
+    closing:
+      'Facebook may not be the primary lead-generation channel for every B2B company, so we assess its role within the broader marketing strategy.',
   },
   {
+    icon: MapPinned,
     title: 'Multi-Location Businesses',
     body: 'Businesses operating across multiple locations need consistent information without making every Page look identical.',
+    listLabel: 'We can structure content and management around:',
     points: [
       'Location-specific information',
-      'Local offers & updates',
+      'Local offers',
       'Regional content',
-      'Reviews per branch',
+      'Reviews',
       'Customer questions',
       'Consistent brand standards',
     ],
   },
   {
+    icon: Globe,
     title: 'International Brands',
-    body: 'We manage Facebook Pages for businesses targeting markets outside Bangladesh, adapting content, communication style, publishing workflow, and audience considerations per market.',
+    body: 'We manage Facebook Pages for businesses targeting markets outside Bangladesh.',
+    listLabel:
+      'Our approach can adapt content, communication style, publishing workflow, and audience considerations for markets including:',
     points: [
       'United States',
       'United Kingdom',
@@ -77,87 +83,85 @@ const audiences = [
 
 export default function WhoFor() {
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="flex items-center gap-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            Target Audience Alignment
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header + Action */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Who Our Facebook Management Service Is For
+            </h2>
           </div>
-          <h2 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Who Our Facebook Management Service Is For
-          </h2>
-          <p className="mt-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Facebook plays a different role depending on your business model, so the plan, publishing
-            cadence, and community scope are adjusted accordingly.
-          </p>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="primary">
+              Talk to Us About Your Market
+            </PosterButton>
+          </div>
         </div>
 
-        {/* Audiences Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {audiences.map((audience, index) => (
-            <article
-              key={audience.title}
-              className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-300 hover:border-white/[0.18] hover:bg-[#151518]"
-            >
-              <div>
-                <span className="font-mono text-xs font-medium text-frame-accent">
-                  Segment {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                  {audience.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                  {audience.body}
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.08] pt-5">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                  Tailored Focus
-                </span>
-                <ul className="mt-3 space-y-2">
-                  {audience.points.map((point, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-2 text-xs text-[#D4D4D8]">
-                      <svg
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className="leading-snug">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {audience.note && (
-                  <div className="mt-4 rounded-xl border border-white/[0.06] bg-[#09090B]/60 p-3 text-xs leading-relaxed text-[#A1A1AA]">
-                    {audience.note}
+        {/* 3-Column Modality B Audience Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {audiences.map((audience, index) => {
+            const Icon = audience.icon
+            return (
+              <article
+                key={audience.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
 
-        {/* Bottom Banner */}
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-          <div className="mb-14 max-w-3xl space-y-4">
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
-              Multi-Channel Coordination
-            </span>
-            <p className="mt-2 text-base leading-relaxed text-[#FAFAFA] sm:text-lg">
-              Facebook is one channel. We also manage Instagram, LinkedIn, TikTok, and YouTube through
-              the same in-house team when you need a coordinated presence.
-            </p>
-          </div>
-          <div className="mt-6 shrink-0 lg:mt-0">
-            <PosterButton href="/contact">Talk to Us About Your Market</PosterButton>
-          </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {audience.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {audience.body}
+                  </p>
+
+                  {audience.points && audience.points.length > 0 && (
+                    <div className="mt-5 border-t border-white/[0.06] pt-4">
+                      {audience.listLabel && (
+                        <p className="mb-3 font-mono text-xs text-zinc-400">
+                          {audience.listLabel}
+                        </p>
+                      )}
+                      <ul className="space-y-2">
+                        {audience.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                          >
+                            <Check
+                              className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                              strokeWidth={2.5}
+                              aria-hidden="true"
+                            />
+                            <span className="leading-snug">{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {audience.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {audience.closing}
+                    </p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

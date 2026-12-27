@@ -1,205 +1,178 @@
 'use client'
 
 import React from 'react'
-import { ArrowRight, Check } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
-import { AutoLinks } from '../../../seo/AutoLinks'
+import { Search, Users, CalendarDays, Film, Upload, LineChart, Check } from 'lucide-react'
 
 const steps = [
   {
     number: '01',
+    icon: Search,
     title: 'Channel & Business Audit',
-    body: 'We start by understanding your current channel and business model:',
-    points: [
-      'Existing content catalog review',
-      'Channel structure & branding',
-      'Topic performance & watch time',
-      'Title, thumbnail & CTR history',
-      'YouTube SEO & search presence',
-      'Audience retention & drop-off points',
-      'Competitor landscape & gaps',
-      'Conversion & lead capture pathways',
+    body: 'We start by understanding your current channel and business. Our review can cover:',
+    bullets: [
+      'Existing content',
+      'Channel structure',
+      'Branding',
+      'Topics',
+      'Titles',
+      'Thumbnails',
+      'SEO',
+      'Audience',
+      'Analytics',
+      'Competitors',
+      'Conversion opportunities',
     ],
   },
   {
     number: '02',
+    icon: Users,
     title: 'Audience & Competitor Research',
-    body: 'We research the people you want to reach and the content already competing for their attention:',
-    points: [
-      'Audience questions & pain points',
-      'High-intent search opportunities',
-      'Competitor topic gaps & formats',
-      'Successful packaging patterns',
-      'Audience retention benchmarks',
-      'Seasonal interest & trending angles',
+    body: 'We research the people you want to reach and the content already competing for their attention. This helps identify:',
+    bullets: [
+      'Audience questions',
+      'Content gaps',
+      'Search opportunities',
+      'Competitor topics',
+      'Content formats',
+      'Packaging patterns',
+      'Market opportunities',
     ],
   },
   {
     number: '03',
+    icon: CalendarDays,
     title: 'Strategy & Content Planning',
-    body: 'We turn the research into an actionable monthly content roadmap:',
-    points: [
-      'Core content pillars & themes',
-      'Search-aware topic selection',
-      'Video format mix (tutorials, demos, etc.)',
-      'Publishing cadence & consistency',
-      'Shorts & long-form synergy roadmap',
-      'Conversion CTAs & destination links',
+    body: 'We turn the research into an actionable content plan. This can include:',
+    bullets: [
+      'Content pillars',
+      'Topics',
+      'Video formats',
+      'Publishing cadence',
+      'Shorts opportunities',
+      'Long-form opportunities',
+      'CTAs',
+      'Content priorities',
     ],
   },
   {
     number: '04',
+    icon: Film,
     title: 'Production & Approval',
-    body: 'Content moves through an organized, transparent production workflow:',
-    flow: ['Brief', 'Script', 'Production', 'Editing', 'Thumbnail', 'SEO', 'Client Review', 'Approval'],
-    note: 'Client approval remains part of the process where required by the service agreement before any upload goes live.',
+    body: 'Content moves through an organized production workflow. Depending on the scope, this can include:',
+    bullets: [
+      'Brief',
+      'Script',
+      'Production',
+      'Editing',
+      'Thumbnail',
+      'SEO',
+      'Client Review',
+      'Approval',
+    ],
+    closing: 'Client approval remains part of the process where required by the service agreement.',
   },
   {
     number: '05',
+    icon: Upload,
     title: 'Publishing & Optimization',
-    body: 'Approved videos are prepared and published according to the agreed schedule:',
-    points: [
-      'Optimized titles & descriptions',
-      'Custom high-converting thumbnails',
-      'Strategic playlist assignments',
-      'Timestamps & chapters',
-      'End screens & cards',
-      'Visibility scheduling & pre-flight checks',
-      'Related content linking',
+    body: 'Approved videos are prepared and published according to the agreed schedule. We manage relevant upload elements, including:',
+    bullets: [
+      'Titles',
+      'Descriptions',
+      'Thumbnails',
+      'Playlists',
+      'Chapters',
+      'End screens',
+      'Publishing settings',
+      'Related content connections',
     ],
   },
   {
     number: '06',
+    icon: LineChart,
     title: 'Reporting & Continuous Improvement',
-    body: 'Each reporting cycle turns performance data into practical next steps:',
-    points: [
-      'What performed well & why',
-      'Underperforming topic analysis',
-      'Audience retention curves & drop-offs',
-      'Packaging CTR & impressions',
-      'Shorts vs long-form response rates',
-      'Hypothesis testing for the next cycle',
+    body: 'Each reporting cycle turns performance data into practical next steps. We review:',
+    bullets: [
+      'What performed well',
+      'What underperformed',
+      'Which topics attracted viewers',
+      'Where retention changed',
+      'How packaging performed',
+      'Which formats generated stronger response',
+      'What should be tested next',
     ],
-    note: 'The strategy continuously evolves as meaningful channel data becomes available.',
+    closing: 'The strategy evolves as meaningful channel data becomes available.',
   },
 ]
 
 export default function Process() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro Header */}
-        <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Execution Playbook · 06 Phases
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            How Our YouTube Management{' '}
-            <span className="italic text-frame-accent">Process Works.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How Our YouTube Management Process Works
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             A structured workflow keeps content aligned with your business goals and makes performance easier to evaluate.
           </p>
         </div>
 
-        {/* 6 Step Cards Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article
-              key={step.number}
-              className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 space-y-4 transition-colors duration-200 hover:border-purple-500/30 hover:bg-[#15121C]"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-frame-accent">
-                    Phase {step.number}
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-500">YouTube Lifecycle</span>
-                </div>
-
-                <h3 className="font-heading text-lg sm:text-xl font-medium leading-snug tracking-tight text-white group-hover:text-frame-accent transition-colors">
-                  {step.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-                  <AutoLinks currentPath="/services/social-media-management/youtube-management" allowed={["/services/content-creation", "/services/content-creation/video-production"]}>
-                    {step.body}
-                  </AutoLinks>
-                </p>
-
-                {step.flow && (
-                  <div className="space-y-2 border-t border-white/[0.06] pt-3">
-                    <span className="font-mono text-[10px] uppercase text-zinc-400 block">
-                      Production Sequence:
+        {/* 6-Step Modality B Process Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step) => {
+            const Icon = step.icon
+            return (
+              <article
+                key={step.number}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      Phase {step.number}
                     </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {step.flow.map((entry, idx) => (
-                        <div key={entry} className="flex items-center gap-1.5">
-                          <span className="rounded border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
-                            {entry}
-                          </span>
-                          {idx < step.flow.length - 1 && (
-                            <ArrowRight className="h-2.5 w-2.5 text-zinc-600" />
-                          )}
-                        </div>
-                      ))}
-                    </div>
                   </div>
-                )}
 
-                {step.points && (
-                  <div className="border-t border-white/[0.06] pt-3">
-                    <ul className="space-y-1.5 text-xs text-zinc-300">
-                      {step.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2">
-                          <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-frame-accent mt-0.5">
-                            <Check className="h-2 w-2 stroke-[2.5]" />
-                          </span>
-                          <span className="leading-snug">{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
 
-              {step.note && (
-                <div className="mt-4 rounded-lg border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] leading-relaxed text-zinc-400">
-                  <span className="font-mono text-[10px] uppercase text-frame-accent font-semibold block mb-0.5">
-                    Workflow Quality Gate
-                  </span>
-                  {step.note}
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.body}
+                  </p>
+
+                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4">
+                    {step.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                      >
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {step.closing && (
+                    <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {step.closing}
+                    </p>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
-        </div>
-
-        {/* Process Ledger Footer */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <div className="space-y-1">
-            <h4 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-              Every Stage Produces Practical Value
-            </h4>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
-              Research feeds planning, planning feeds production, and performance data feeds the next strategic cycle.
-            </p>
-          </div>
-          <div className="w-full sm:w-auto shrink-0">
-            <PosterButton
-              href="/contact"
-              variant="primary"
-              size="lg"
-              className="w-full sm:w-auto text-center"
-            >
-              Get a Free Consultation
-            </PosterButton>
-          </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

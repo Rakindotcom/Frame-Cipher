@@ -1,11 +1,10 @@
 'use client'
 
 import React from 'react'
-import { Compass, Calendar, Sparkles } from 'lucide-react'
+import { Compass, CalendarDays, GitMerge, Check } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
-import { AutoLinks } from '../../../seo/AutoLinks'
 
-const strategyDecides = [
+const strategyPoints = [
   'Who you want to reach',
   'What your audience needs',
   'What your brand should communicate',
@@ -17,144 +16,139 @@ const strategyDecides = [
   'Which campaigns deserve priority',
 ]
 
-const calendarOrganizes = [
-  'Topics & concepts',
-  'Publishing dates & schedules',
-  'Distribution platforms',
-  'Creative formats',
-  'Campaign associations',
-  'Content pillars balance',
-  'Primary CTAs',
-  'Required visual & copy assets',
+const calendarPoints = [
+  'Topics',
+  'Dates',
+  'Platforms',
+  'Formats',
+  'Campaigns',
+  'Content pillars',
+  'CTAs',
+  'Required assets',
   'Production deadlines',
-  'Approval stages & sign-offs',
-  'Publishing sequence & timing',
+  'Approval stages',
+  'Publishing sequence',
 ]
 
 export default function VsStrategy() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro Header */}
-        <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Scope Clarity · Direction vs Execution
-            </span>
+        {/* Section Header + CTA */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Content Calendar vs. Content Strategy
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Content strategy and content calendars are closely connected, but they serve different purposes.
+            </p>
           </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Content Calendar vs.{' '}
-            <span className="italic text-frame-accent">Content Strategy.</span>
-          </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Content strategy and content calendars are closely connected, but they serve different purposes. Keeping the distinction clear helps prevent confusion around scope, responsibilities, and expectations.
-          </p>
-        </div>
-
-        {/* 2-Column Comparison Grid */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Strategy Card */}
-          <article className="flex flex-col justify-between rounded-2xl border border-purple-500/30 bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/50 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  Strategic Direction
-                </span>
-                <Compass className="h-4 w-4 text-frame-accent" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                What Content Strategy Decides
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                Content strategy establishes the direction behind your content. It helps determine:
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300 pt-1">
-                {strategyDecides.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-purple-500/20 bg-purple-500/[0.05] p-4 text-xs font-medium text-white">
-              <span className="font-mono text-[10px] uppercase text-frame-accent block mb-1">
-                Core Question Answered:
-              </span>
-              &ldquo;What should we communicate, to whom, and why?&rdquo;
-            </div>
-          </article>
-
-          {/* Calendar Card */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-white/[0.14] hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                  Operational Execution
-                </span>
-                <Calendar className="h-4 w-4 text-zinc-400" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                What the Content Calendar Organizes
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                The content calendar turns those strategic decisions into an actionable execution plan. It organizes:
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300 pt-1">
-                {calendarOrganizes.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs font-medium text-white">
-              <span className="font-mono text-[10px] uppercase text-zinc-400 block mb-1">
-                Core Question Answered:
-              </span>
-              &ldquo;What are we publishing, where, and when?&rdquo;
-            </div>
-          </article>
-        </div>
-
-        {/* How They Work Together Synergy Card */}
-        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-              How They Work Together
-            </span>
-            <Sparkles className="h-4 w-4 text-frame-accent" />
-          </div>
-
-          <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
-            Strategy Provides Direction · The Calendar Provides Execution
-          </h3>
-
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-4xl">
-            A useful content system connects both. That means your team is not simply scheduling posts in a rush. You are working from a defined content direction that can be measured, reviewed, adjusted, and improved over time.
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <PosterButton
-              href="/contact"
-              variant="primary"
-              size="md"
-            >
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="primary">
               Discuss Your Content Strategy
             </PosterButton>
           </div>
+        </div>
+
+        {/* 2-Column Comparison Grid */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {/* What Content Strategy Decides */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <Compass
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                What Content Strategy Decides
+              </h3>
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                Content strategy establishes the direction behind your content. It helps determine:
+              </p>
+
+              <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {strategyPoints.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-200">
+                In simple terms, content strategy answers: What should we communicate, to whom, and why?
+              </p>
+            </div>
+          </article>
+
+          {/* What the Content Calendar Organizes */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <CalendarDays
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                What the Content Calendar Organizes
+              </h3>
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                The content calendar turns those strategic decisions into an execution plan. It organizes:
+              </p>
+
+              <ul className="mt-5 grid gap-y-2.5 gap-x-4 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+                {calendarPoints.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-200">
+                The calendar answers: What are we publishing, where, and when?
+              </p>
+            </div>
+          </article>
+        </div>
+
+        {/* How They Work Together */}
+        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
+            <GitMerge className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+            <span className="font-mono text-xs text-zinc-500 tabular-nums">03</span>
+          </div>
+
+          <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+            How They Work Together
+          </h3>
+          <p className="mt-3 max-w-4xl text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            Strategy provides the direction. The calendar provides the execution framework. A useful content system connects both. That means your team is not simply scheduling posts. It is working from a defined content direction that can be reviewed, adjusted, and improved over time.
+          </p>
         </div>
       </div>
     </section>

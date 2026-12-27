@@ -169,19 +169,15 @@ export function RouteGlobe({
     window.addEventListener('touchend', onTouchEnd)
 
     let isVisible = true
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    let renderedStaticFrame = false
 
     const scheduleNextFrame = () => {
-      if (prefersReducedMotion && renderedStaticFrame) return
       if (!isVisible || document.hidden) return
+      cancelAnimationFrame(animationFrameId)
       animationFrameId = requestAnimationFrame(render)
     }
 
     const render = () => {
-      if (!isDraggingRef.current && !prefersReducedMotion) {
+      if (!isDraggingRef.current) {
         rotationYRef.current += autoRotateSpeed
       }
 
@@ -350,32 +346,30 @@ export function RouteGlobe({
       }
 
       ctx.globalAlpha = 1.0
-      renderedStaticFrame = true
       scheduleNextFrame()
     }
 
     const observer =
       typeof IntersectionObserver !== 'undefined'
         ? new IntersectionObserver(
-            ([entry]) => {
-              const nextVisible = Boolean(entry?.isIntersecting)
+            (entries) => {
+              const latest = entries[entries.length - 1]
+              const nextVisible = Boolean(latest?.isIntersecting)
               if (nextVisible && !isVisible) {
                 isVisible = true
-                cancelAnimationFrame(animationFrameId)
                 scheduleNextFrame()
               } else {
                 isVisible = nextVisible
                 if (!isVisible) cancelAnimationFrame(animationFrameId)
               }
             },
-            { threshold: 0.05 }
+            { threshold: 0 }
           )
         : null
     observer?.observe(canvas)
 
     const onVisibilityChange = () => {
       if (!document.hidden && isVisible) {
-        cancelAnimationFrame(animationFrameId)
         scheduleNextFrame()
       } else if (document.hidden) {
         cancelAnimationFrame(animationFrameId)

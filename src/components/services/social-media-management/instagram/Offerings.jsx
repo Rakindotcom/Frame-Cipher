@@ -1,15 +1,29 @@
 'use client'
 
 import React from 'react'
-import { Check, ArrowRight, ShieldCheck, Film, Layers, Sparkles, MessageCircle, BarChart3 } from 'lucide-react'
+import {
+  Compass,
+  Search,
+  Layers,
+  Clapperboard,
+  LayoutGrid,
+  Sparkles,
+  MessageSquare,
+  Users,
+  ShoppingBag,
+  CalendarDays,
+  BarChart3,
+  Check,
+} from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
 
 const offerings = [
   {
-    num: '01',
+    icon: Compass,
     title: 'Instagram Strategy, Audience & Competitor Research',
-    description:
+    intro:
       'Effective Instagram management starts with understanding your business, audience, market, and competitors. We review your existing account and research the people you want to reach. We also study competing accounts to identify content patterns, positioning opportunities, audience questions, and gaps your brand can address.',
+    listLabel: 'Our strategy work can include:',
     bullets: [
       'Business and account discovery',
       'Target audience research',
@@ -26,19 +40,21 @@ const offerings = [
       'Brand messaging direction',
       'Content opportunities based on customer intent',
     ],
-    note: 'The result is a structured content direction instead of publishing ideas whenever something comes to mind.',
+    closing:
+      'The result is a structured content direction instead of publishing ideas whenever something comes to mind.',
   },
   {
-    num: '02',
+    icon: Search,
     title: 'Instagram Profile Optimization & SEO',
-    description:
+    intro:
       'Your Instagram profile is often the first place someone evaluates after discovering your content. We optimize the profile so visitors can quickly understand who you serve, what you offer, and what action they can take next.',
+    listLabel: 'Profile optimization can include:',
     bullets: [
       'Username review',
       'Profile name optimization',
       'Bio optimization',
       'Relevant keyword placement',
-      'Business category setup',
+      'Business category',
       'Contact information',
       'Location information',
       'Website and link strategy',
@@ -49,15 +65,17 @@ const offerings = [
       'Service or product information',
       'Search-friendly content structure',
       'Profile-to-conversion journey',
-      'Relevant topic and hashtag discovery',
+      'Relevant topic and hashtag discovery where appropriate',
     ],
-    note: 'Instagram search and discovery can change over time, so we focus on making your profile and content clear, relevant, and aligned with the language your target audience uses.',
+    closing:
+      'Instagram search and discovery can change over time, so we focus on making your profile and content clear, relevant, and aligned with the language your target audience uses.',
   },
   {
-    num: '03',
+    icon: Layers,
     title: 'Multi-Format Content Strategy',
-    description:
-      'Instagram gives businesses several content formats, and each format can support a different objective. We build a content system that can combine the formats that fit your business instead of forcing every idea into one post type.',
+    intro:
+      'Instagram gives businesses several content formats, and each format can support a different objective.',
+    listLabel: 'We build a content system that can combine:',
     bullets: [
       'Reels for short-form discovery and storytelling',
       'Feed posts for brand communication',
@@ -67,13 +85,15 @@ const offerings = [
       'Product content for ecommerce brands',
       'Customer-focused content for trust and conversion',
     ],
-    note: 'The format should support the idea. A product demonstration may work better as a Reel. A step-by-step explanation may work better as a Carousel. A limited-time update may work better through Stories. We plan content around that distinction.',
+    closing:
+      'The format should support the idea. A product demonstration may work better as a Reel. A step-by-step explanation may work better as a Carousel. A limited-time update may work better through Stories. We plan content around that distinction.',
   },
   {
-    num: '04',
+    icon: Clapperboard,
     title: 'Reels Strategy, Production & Optimization',
-    description:
-      'Reels are an important part of Instagram\'s current content ecosystem, particularly for brands looking to reach people beyond their existing audience.',
+    intro:
+      "Reels are an important part of Instagram's current content ecosystem, particularly for brands looking to reach people beyond their existing audience.",
+    listLabel: 'Our Reels management can include:',
     bullets: [
       'Reel concept development',
       'Topic research',
@@ -92,13 +112,15 @@ const offerings = [
       'Calls to action',
       'Performance review',
     ],
-    note: 'We do not use every trend simply because it is popular. A trend should fit your audience, brand, message, and objective before it becomes part of your content plan. We also prioritize original and meaningful content rather than repetitive reposting.',
+    closing:
+      'We do not use every trend simply because it is popular. A trend should fit your audience, brand, message, and objective before it becomes part of your content plan. We also prioritize original and meaningful content rather than building your strategy around repetitive or low-value reposting.',
   },
   {
-    num: '05',
+    icon: LayoutGrid,
     title: 'Feed, Carousel & Visual Content',
-    description:
-      'Your Feed remains important for people evaluating your brand after discovering your account. We maintain visual consistency without allowing design to become more important than the message.',
+    intro:
+      'Your Feed remains important for people evaluating your brand after discovering your account.',
+    listLabel: 'We create and manage:',
     bullets: [
       'Static Feed posts',
       'Educational Carousels',
@@ -115,7 +137,8 @@ const offerings = [
       'Seasonal content',
       'FAQ-based content',
     ],
-    carouselStructures: [
+    secondaryLabel: 'Carousel content can be structured around:',
+    secondaryBullets: [
       'Checklists',
       'Comparisons',
       'Processes',
@@ -125,48 +148,43 @@ const offerings = [
       'Product education',
       'Industry insights',
     ],
+    closing:
+      'We maintain visual consistency without allowing design to become more important than the message.',
   },
   {
-    num: '06',
+    icon: Sparkles,
     title: 'Stories & Highlights Management',
-    description:
-      'Stories create a more frequent and interactive layer of communication between your brand and audience. We structure evergreen highlights so new visitors find critical answers immediately.',
+    intro:
+      'Stories create a more frequent and interactive layer of communication between your brand and audience.',
+    listLabel: 'Our Stories strategy can include:',
     bullets: [
       'Daily or scheduled Story planning',
       'Product and service updates',
       'Behind-the-scenes content',
-      'Polls, questions and quizzes',
-      'Customer feedback & social proof',
+      'Polls',
+      'Questions',
+      'Quizzes',
+      'Customer feedback',
       'Product demonstrations',
-      'Promotions & limited-time offers',
+      'Promotions',
       'Announcements',
-      'Website and campaign links',
-      'Story replies & interactions',
-      'Highlight categorization',
-      'Branded highlight covers',
-      'Evergreen FAQ highlights',
-      'Lead funnel routing',
-      'Audience retention tracking',
+      'Website and campaign links where available',
+      'Story replies',
+      'Audience interactions',
+      'Highlight organization',
     ],
-    highlightExamples: [
-      'Services',
-      'Products',
-      'Reviews',
-      'FAQs',
-      'About Us',
-      'Offers',
-      'Locations',
-      'Contact',
-    ],
+    closing:
+      'We can also structure highlights around information people may need after discovering your profile. Examples include: Services, Products, Reviews, FAQs, About Us, Offers, Locations, and Contact.',
   },
   {
-    num: '07',
+    icon: MessageSquare,
     title: 'Community & DM Management',
-    description:
-      'Instagram can function as an important customer communication channel, not just a publishing platform. We monitor interactions so inquiries turn into real conversations.',
+    intro:
+      'Instagram can function as an important customer communication channel, not just a publishing platform.',
+    listLabel: 'Depending on your selected scope, we can manage:',
     bullets: [
       'Comment responses',
-      'Direct messages (DMs)',
+      'Direct messages',
       'Story replies',
       'Customer questions',
       'Product inquiries',
@@ -174,18 +192,19 @@ const offerings = [
       'Basic information requests',
       'Lead qualification',
       'Inquiry escalation',
-      'Spam and inappropriate comment moderation',
+      'Spam and inappropriate comments',
       'Community interactions',
       'Customer communication guidelines',
-      'Brand voice consistency',
     ],
-    note: 'For sensitive, complex, or sales-critical conversations, we follow an agreed escalation process so the appropriate person from your business can take over. Community coverage and response windows are defined according to your selected plan.',
+    closing:
+      'For sensitive, complex, or sales-critical conversations, we follow an agreed escalation process so the appropriate person from your business can take over. Community coverage, response windows, and escalation procedures are defined according to the selected management plan.',
   },
   {
-    num: '08',
+    icon: Users,
     title: 'UGC, Creator & Collaboration Management',
-    description:
+    intro:
       'User-generated content and creator collaborations can provide additional content opportunities and social proof when the partnership fits your audience.',
+    listLabel: 'Where applicable, our management can include:',
     bullets: [
       'UGC content planning',
       'Creator research',
@@ -197,80 +216,84 @@ const offerings = [
       'Campaign content organization',
       'Brand guidelines for creators',
       'Performance tracking',
-      'Usage-rights coordination',
-      'Creator Marketplace coordination',
-      'Audience demographic alignment',
+      'Usage-rights coordination with relevant parties',
+      'Creator Marketplace research or coordination where available and applicable',
     ],
-    note: 'We focus on audience relevance and brand fit rather than selecting creators based only on follower count.',
+    closing:
+      'We focus on audience relevance and brand fit rather than selecting creators based only on follower count.',
   },
   {
-    num: '09',
+    icon: ShoppingBag,
     title: 'Instagram Ecommerce & Product Content',
-    description:
+    intro:
       'For ecommerce brands, Instagram can support product discovery, education, social proof, customer questions, and purchase consideration.',
+    listLabel: 'We can build content around:',
     bullets: [
       'Product launches',
       'Product demonstrations',
       'Product features',
       'Benefits and use cases',
       'Product comparisons',
-      'Customer reviews & unboxings',
-      'User-generated content curation',
+      'Customer reviews',
+      'UGC',
       'Product-focused Reels',
       'Promotional campaigns',
       'Seasonal collections',
       'Product FAQs',
       'Purchase-related DMs',
-      'Website traffic routing',
-      'Product discovery workflows',
-      'Instagram Shopping integration support',
+      'Website traffic',
+      'Product discovery',
     ],
-    note: 'Where Instagram Shopping or related commerce features are available and your account meets the applicable requirements, we can incorporate them into the broader content strategy based on eligibility and platform policies.',
+    closing:
+      "Where Instagram Shopping or related commerce features are available and your account meets the applicable requirements, we can incorporate them into the broader content strategy. The exact commerce features available can depend on market, account eligibility, product category, and Instagram's current requirements.",
   },
   {
-    num: '10',
+    icon: CalendarDays,
     title: 'Publishing & Content Calendar Management',
-    description:
-      'Consistent publishing becomes easier when content is planned before the publishing date. We build and manage structured monthly content calendars aligned with your operational roadmap.',
+    intro:
+      'Consistent publishing becomes easier when content is planned before the publishing date.',
+    listLabel: 'We build and manage content calendars around:',
     bullets: [
       'Content themes',
-      'Format allocation',
-      'Campaign alignment',
+      'Formats',
+      'Campaigns',
       'Product launches',
-      'Promotions & seasonal dates',
-      'Audience needs analysis',
+      'Promotions',
+      'Important dates',
+      'Seasonal opportunities',
+      'Audience needs',
       'Brand priorities',
       'Production timelines',
       'Approval schedules',
-      'Copywriting & caption drafting',
-      'Multi-stakeholder review workflow',
-      'Meta Business Suite scheduling',
-      'Post-launch publication verification',
     ],
-    note: 'Before publishing, content follows an agreed review and approval workflow so nothing goes live without your team\'s sign-off.',
+    closing:
+      'Before publishing, content follows the agreed review and approval process. We then schedule or publish approved content according to the agreed plan.',
   },
   {
-    num: '11',
+    icon: BarChart3,
     title: 'Performance Tracking & Optimization',
-    description:
-      'Publishing content without reviewing performance makes it difficult to know what deserves more investment. We compare metrics across formats, topics, and objectives to guide future iterations.',
+    intro:
+      'Publishing content without reviewing performance makes it difficult to know what deserves more investment.',
+    listLabel: 'We monitor relevant account and content metrics such as:',
     bullets: [
-      'Reach and impressions',
-      'Video views and watch time',
-      'Engagement rates',
-      'Saves and shares',
-      'Comments and direct responses',
-      'Profile visits and taps',
-      'Follow growth and audience demographics',
-      'Link clicks and outbound traffic',
-      'DM activity and qualified inquiries',
-      'Format-by-format performance analysis',
-      'Audience retention benchmarks',
-      'Content theme performance comparison',
-      'Website conversion correlations',
-      'Monthly actionable strategy refinements',
+      'Reach',
+      'Views',
+      'Watch time where available',
+      'Engagement',
+      'Saves',
+      'Shares',
+      'Comments',
+      'Profile visits',
+      'Follows',
+      'Link clicks where available',
+      'DM activity',
+      'Content format performance',
+      'Audience response',
+      'Discovery activity',
     ],
-    note: 'We compare performance across formats, content themes, audience responses, and business objectives to identify what should be repeated, improved, reduced, or tested next.',
+    closing:
+      'Where reliable tracking is available, we can also consider relevant website visits, inquiries, product interest, or other agreed business actions. We compare performance across formats, content themes, audience responses, and business objectives to identify what should be repeated, improved, reduced, or tested next.',
+    ctaLabel: 'Request Your Instagram Management Quote',
   },
 ]
 
@@ -278,128 +301,112 @@ export default function Offerings() {
   return (
     <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#A855F7]">
-               SCOPE OF WORK · FULL CAPABILITIES 
-            </p>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            What Our Instagram Management{' '}
-            <span className="italic text-[#A855F7]">Service Includes.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Instagram Management Service Includes
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             Our Instagram Management Service covers the strategic, creative, operational, and analytical work required to maintain and grow a professional Instagram presence.
           </p>
         </div>
 
-        {/* 11 Modular Offerings Grid (Single-tier flat elevation #121214) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {offerings.map((item) => (
-            <article
-              key={item.num}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 transition-colors duration-200 hover:border-white/[0.16]"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#A855F7]">
-                    Module {item.num} · </span>
-                  <span className="font-mono text-[11px] uppercase text-zinc-500">
-                    Full Execution
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-                  {item.description}
-                </p>
-
-                {/* Bullet Grid */}
-                <div className="border-t border-white/[0.06] pt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A855F7] block mb-3">
-                    Deliverables &amp; Scope:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {item.bullets.map((b, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-[#A855F7] shrink-0 mt-0.5" />
-                        <span className="leading-snug">{b}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Carousel Structures (If Present) */}
-                {item.carouselStructures && (
-                  <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-4">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#A855F7] block mb-2">
-                      Carousel Content Formats:
+        {/* 3-Column Modality B Capability Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.carouselStructures.map((cs) => (
-                        <span
-                          key={cs}
-                          className="rounded border border-white/[0.08] bg-[#121214] px-2 py-1 font-mono text-[10px] text-zinc-300"
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.intro}
+                  </p>
+
+                  <div className="mt-5 border-t border-white/[0.06] pt-4">
+                    {item.listLabel && (
+                      <p className="mb-3 font-mono text-xs text-zinc-400">{item.listLabel}</p>
+                    )}
+                    <ul className="space-y-2">
+                      {item.bullets.map((bullet, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
                         >
-                          {cs}
-                        </span>
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
                       ))}
+                    </ul>
+                  </div>
+
+                  {item.secondaryBullets && item.secondaryBullets.length > 0 && (
+                    <div className="mt-5 border-t border-white/[0.06] pt-4">
+                      {item.secondaryLabel && (
+                        <p className="mb-3 font-mono text-xs text-zinc-400">
+                          {item.secondaryLabel}
+                        </p>
+                      )}
+                      <ul className="space-y-2">
+                        {item.secondaryBullets.map((asset, cIdx) => (
+                          <li
+                            key={cIdx}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                          >
+                            <Check
+                              className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                              strokeWidth={2.5}
+                              aria-hidden="true"
+                            />
+                            <span className="leading-snug">{asset}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
+                  )}
+
+                  {item.closing && (
+                    <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.closing}
+                    </p>
+                  )}
+                </div>
+
+                {item.ctaLabel && (
+                  <div className="mt-6 border-t border-white/[0.06] pt-5">
+                    <PosterButton
+                      href="/contact"
+                      variant="primary"
+                      className="w-full justify-center"
+                    >
+                      {item.ctaLabel}
+                    </PosterButton>
                   </div>
                 )}
-
-                {/* Highlight Examples (If Present) */}
-                {item.highlightExamples && (
-                  <div className="rounded-lg border border-white/[0.06] bg-[#18181B] p-4">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#A855F7] block mb-2">
-                      Structured Highlight Categorization:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.highlightExamples.map((he) => (
-                        <span
-                          key={he}
-                          className="rounded border border-white/[0.08] bg-[#121214] px-2 py-1 font-mono text-[10px] text-zinc-300"
-                        >
-                          {he}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Note / Philosophy Callout */}
-              {item.note && (
-                <div className="mt-6 rounded-lg border-l-2 border-[#A855F7] bg-[#18181B]/70 p-3.5 text-xs text-zinc-400">
-                  <p className="leading-relaxed">{item.note}</p>
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-
-        {/* Action Callout Card */}
-        <div className="mt-12 flex flex-col gap-6 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#A855F7]">
-              Not Sure What Your Account Needs?
-            </span>
-            <p className="text-sm sm:text-base text-zinc-300 max-w-2xl font-normal leading-relaxed">
-              We review your actual account, existing content, and competitors to determine which improvements matter most before any management work begins.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <PosterButton href="/contact">
-              Request Your Instagram Management Quote
-            </PosterButton>
-          </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

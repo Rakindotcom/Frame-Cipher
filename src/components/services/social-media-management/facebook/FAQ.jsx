@@ -21,7 +21,7 @@ const facebookFaqs = [
   {
     question: 'Why Is My Facebook Page Getting Low Organic Reach?',
     answer:
-      'Organic reach varies based on many factors, including content performance, audience behavior, competition, content format, and Facebook\'s distribution systems. A lower-reach Page should not automatically respond by posting more often. We review the Page, content, audience response, and performance data before recommending changes.',
+      "Organic reach varies based on many factors, including content performance, audience behavior, competition, content format, and Facebook's distribution systems. A lower-reach Page should not automatically respond by posting more often. We review the Page, content, audience response, and performance data before recommending changes.",
   },
   {
     question: 'How Often Should a Facebook Page Post?',
@@ -61,7 +61,7 @@ const facebookFaqs = [
   {
     question: 'Do You Use Meta Business Suite?',
     answer:
-      'We can use Meta\'s business tools where appropriate for publishing, Page management, access coordination, messaging workflows, and performance management. Access should be structured around appropriate business permissions rather than sharing personal passwords.',
+      "We can use Meta's business tools where appropriate for publishing, Page management, access coordination, messaging workflows, and performance management. Access should be structured around appropriate business permissions rather than sharing personal passwords.",
   },
   {
     question: 'Do You Manage Facebook Pages Outside Bangladesh?',
@@ -75,7 +75,6 @@ export default function FAQ({ service }) {
   return (
     <UnifiedFAQSection
       title="Frequently Asked Questions About Facebook Management"
-      subtitle="Straight answers about scope, pricing, content, and what a Page management engagement can realistically deliver."
       faqs={resolvedFaqs}
     />
   )

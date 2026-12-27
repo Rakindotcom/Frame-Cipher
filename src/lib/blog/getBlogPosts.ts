@@ -1,6 +1,7 @@
 import { CANONICAL_BLOG_POSTS, DetailedBlogPost } from "./canonicalPosts";
 import { BlogPostItem } from "@/types/blog";
 import { BASE_URL } from "@/lib/seo/site";
+import { resolvePostReadTime } from "./readTime";
 
 export const BLOG_CATEGORIES = [
   "All Articles",
@@ -127,8 +128,7 @@ export function getMergedPostsFromStorage(
       }
 
       // New post created via CMS
-      const words = item.wordCount || 1800;
-      const readMin = Math.ceil(words / 220);
+      const { wordCount, readTime } = resolvePostReadTime(item);
       const richContent = typeof item.content === "string" && item.content.trim().length > 0;
 
       return {
@@ -145,8 +145,8 @@ export function getMergedPostsFromStorage(
         isFeatured: Boolean(item.isFeatured),
         publishDate: item.publishDate || new Date().toISOString().split("T")[0],
         views: typeof item.views === "number" ? item.views : 0,
-        wordCount: words,
-        readTime: `${readMin} min read`,
+        wordCount,
+        readTime,
         seoScore: typeof item.seoScore === "number" ? item.seoScore : null,
         focusKeyword: item.focusKeyword || item.title.toLowerCase(),
         canonicalUrl: item.canonicalUrl || `${BASE_URL}/blog/${item.slug}`,

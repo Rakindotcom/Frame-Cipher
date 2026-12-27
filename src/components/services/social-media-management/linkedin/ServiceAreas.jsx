@@ -2,127 +2,133 @@
 
 import React from 'react'
 import { MapPin, Globe, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
-const bangladeshFactors = [
-  'Dhaka corporate & B2B ecosystems',
-  'Local executive voice & corporate positioning',
-  'Employer brand & top-tier recruitment in BD',
-  'Bilingual English & professional Bengali capabilities',
-  'Local media, trade association, & industry resonance',
-  'Direct access to Dhaka 1206 production studio',
+const bangladeshFocus = [
+  'Bangladesh-focused audience research',
+  'Local B2B content',
+  'Founder-led content',
+  'Employer-brand communication',
+  'Recruitment content',
+  'Industry-specific topics',
+  'Local company milestones',
+  'Bangladesh market insights',
+  'Professional networking opportunities',
 ]
 
-const internationalFactors = [
-  'United States (North America B2B & SaaS markets)',
-  'United Kingdom (London tech & corporate sectors)',
-  'United Arab Emirates (Dubai & GCC trade hubs)',
-  'Australia & Canada (Enterprise & service markets)',
-  'European Union (Cross-border professional positioning)',
-  'Western corporate tone, compliance & data security standards',
+const internationalFocus = [
+  'Audience research',
+  'ICP development',
+  'Content positioning',
+  'Executive positioning',
+  'Industry research',
+  'Competitor analysis',
+  'Language considerations',
+  'Cultural context',
+  'Publishing schedules',
+  'Content themes',
+  'Thought leadership',
+  'Employer branding',
 ]
 
 export default function ServiceAreas() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Regional Delivery · Markets
-            </span>
+        {/* Section Header + CTA */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              LinkedIn Management Service Areas
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Framecipher provides LinkedIn management for businesses in Bangladesh and international markets.
+            </p>
           </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            LinkedIn Management{' '}
-            <span className="italic text-frame-accent">Service Areas.</span>
-          </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
-            Framecipher provides LinkedIn management for businesses in Bangladesh and international markets, adapted to the professional norms, decision-maker psychology, and commercial context of each region.
-          </p>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="primary">
+              Discuss Your LinkedIn Strategy
+            </PosterButton>
+          </div>
         </div>
 
-        {/* 2-Column Market Cards */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Market 01: Bangladesh */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:border-white/[0.16]">
+        {/* 2-Column Geographic Footprint Matrix */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {/* Domestic: Bangladesh */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                  Regional Delivery 01 · Domestic Hub
-                </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-frame-accent">
-                  <MapPin className="h-4 w-4" />
-                </div>
+              <div className="flex items-center justify-between">
+                <MapPin
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
               </div>
 
-              <h3 className="font-heading text-2xl font-medium tracking-tight text-white">
-                LinkedIn Management In Bangladesh
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                LinkedIn Management in Bangladesh
               </h3>
-
-              <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-                For Bangladeshi businesses, we adapt LinkedIn strategy to local professional audiences, industries, corporate culture, recruitment priorities, and B2B buying behavior.
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                For Bangladeshi businesses, we can adapt LinkedIn strategy to local professional audiences, industries, business culture, recruitment needs, and B2B buying behavior. Depending on your business, this can include:
               </p>
 
-              <div className="mt-8 border-t border-white/[0.06] pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 mb-3">
-                  Local Market Capabilities:
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-400">
-                  {bangladeshFactors.map((factor) => (
-                    <li key={factor} className="flex items-center gap-2">
-                      <Check className="h-3.5 w-3.5 text-frame-accent shrink-0" />
-                      <span>{factor}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs text-zinc-400">
-              <strong className="text-zinc-200">Delivery Base:</strong> In-house B2B strategists, technical copywriters, and ghostwriters located at Dhaka 1206.
+              <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {bangladeshFocus.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
 
-          {/* Market 02: International */}
-          <article className="flex flex-col justify-between rounded-2xl border border-purple-500/30 bg-[#15121c] p-7 md:p-8 shadow-xl">
+          {/* International Markets */}
+          <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                  Regional Delivery 02 · Global B2B Hubs
-                </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-500/30 bg-purple-500/10 text-frame-accent">
-                  <Globe className="h-4 w-4" />
-                </div>
+              <div className="flex items-center justify-between">
+                <Globe
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
               </div>
 
-              <h3 className="font-heading text-2xl font-medium tracking-tight text-white">
+              <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                 International LinkedIn Management
               </h3>
-
-              <p className="mt-4 text-xs sm:text-sm font-normal leading-relaxed text-zinc-300">
-                For businesses targeting professional audiences outside Bangladesh (US, UK, UAE, Australia, Canada, Europe), we adapt content, thought leadership, and engagement to Western and Gulf corporate standards rather than treating every audience as a single generic group.
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                We also support businesses targeting professional audiences outside Bangladesh. International LinkedIn management can include:
               </p>
 
-              <div className="mt-8 border-t border-purple-500/20 pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-purple-300 mb-3">
-                  International Market Capabilities:
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-purple-200/90">
-                  {internationalFactors.map((factor) => (
-                    <li key={factor} className="flex items-center gap-2">
-                      <Check className="h-3.5 w-3.5 text-frame-accent shrink-0" />
-                      <span>{factor}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+              <ul className="mt-6 grid gap-y-2.5 gap-x-4 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+                {internationalFocus.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="mt-8 rounded-xl border border-purple-500/20 bg-purple-500/10 p-4 text-xs text-purple-200/90">
-              <strong className="text-white">Delivery Model:</strong> Asynchronous collaboration via Slack/Teams, synchronized executive interviews, and weekly sprint reviews.
+              <p className="mt-6 border-t border-white/[0.06] pt-5 text-sm font-normal leading-relaxed text-zinc-300">
+                The strategy is adapted to the target market rather than treating every professional audience as one global group.
+              </p>
             </div>
           </article>
         </div>

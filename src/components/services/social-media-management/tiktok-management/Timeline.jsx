@@ -1,191 +1,170 @@
 'use client'
 
 import React from 'react'
-import { Calendar, Check, ArrowRight, Clock, ShieldCheck } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
+import { Search, Wrench, Clapperboard, RefreshCw, Clock, Check } from 'lucide-react'
 
 const phases = [
   {
     number: '01',
-    phase: 'Phase 01 · Discovery',
-    title: 'Initial Audit & Baseline',
-    lead: 'We conduct a comprehensive audit across your brand and TikTok presence:',
+    icon: Search,
+    title: 'Initial Audit',
+    intro: 'We review:',
     bullets: [
-      'Existing TikTok account analysis',
-      'Target audience & demographic fit',
-      'Competitor account benchmarks',
-      'Content performance history',
-      'Commercial goals & conversion paths',
-      'Collection of essential brand assets',
+      'TikTok account',
+      'Business',
+      'Audience',
+      'Competitors',
+      'Existing content',
+      'Performance',
+      'Goals',
     ],
-    note: 'We collect all strategic inputs to establish a high-conviction creative roadmap.',
+    closing: 'We also collect the information required to build the first strategy.',
   },
   {
     number: '02',
-    phase: 'Phase 02 · Architecture',
+    icon: Wrench,
     title: 'Strategy & Content Setup',
-    lead: 'We formulate the foundational operational system for ongoing execution:',
+    intro: 'We establish:',
     bullets: [
-      'Strategic content pillars definition',
-      'Brand messaging voice & visual style',
-      'Creative direction & format selection',
-      'Publishing calendar & initial topics',
-      'Production requirements & asset briefs',
-      'Review & approval workflow setup',
+      'Content pillars',
+      'Brand voice',
+      'Creative direction',
+      'Content calendar',
+      'Initial topics',
+      'Production requirements',
+      'Approval workflow',
+      'Reporting framework',
     ],
-    note: 'Establishes clear criteria for batch production and weekly cadence.',
   },
   {
     number: '03',
-    phase: 'Phase 03 · Activation',
+    icon: Clapperboard,
     title: 'First Content Cycle',
-    lead: 'We create, review, approve, and publish the debut batch of videos:',
-    bullets: [
-      'Concepting & opening hook scripting',
-      'Short-form editing & dynamic text',
-      'Client review & formal sign-off',
-      'Peak-hour publishing & hashtag tagging',
-      'Early comment monitoring & triage',
-      'Establishment of initial baseline data',
+    paragraphs: [
+      'We create, review, approve, and publish the first batch of content.',
+      'This establishes an initial performance baseline and gives the team early information about content response.',
     ],
-    note: 'Generates early viewer signals to calibrate upcoming content batches.',
   },
   {
     number: '04',
-    phase: 'Phase 04 · Compounding',
+    icon: RefreshCw,
     title: 'Ongoing Management & Optimization',
-    lead: 'We run a continuous, evidence-based flywheel to compound growth:',
-    flow: ['Create', 'Publish', 'Measure', 'Learn', 'Improve'],
-    bullets: [
-      'Weekly batch production & publishing',
-      'Continuous TikTok SEO optimization',
-      'Active community care & escalation',
-      'Trend adaptation within brand voice',
-      'Monthly performance retrospectives',
-      'Creative testing on hooks and formats',
+    paragraphs: [
+      'We continue with: Create → Publish → Measure → Learn → Improve.',
+      'Performance patterns inform future topics, formats, hooks, creative directions, and content priorities.',
     ],
-    note: 'Performance patterns directly inform future topics, creative angles, and priorities.',
   },
 ]
 
-const workflow = [
-  { when: 'Week 1', what: 'Account audit, business discovery, audience and competitor research' },
-  { when: 'Week 1–2', what: 'Strategy, content pillars, brand voice, content calendar, initial concepts' },
-  { when: 'Week 2 onward', what: 'Production, approval, publishing, and community management' },
-  { when: 'Monthly', what: 'Reporting, performance review, testing, and next-cycle optimization' },
+const workflowSchedule = [
+  { window: 'Week 1', detail: 'Account audit, business discovery, audience and competitor research' },
+  { window: 'Week 1–2', detail: 'Strategy, content pillars, brand voice, content calendar, initial concepts' },
+  { window: 'Week 2 onward', detail: 'Production, approval, publishing, and community management' },
+  { window: 'Monthly', detail: 'Reporting, performance review, testing, and next-cycle optimization' },
 ]
 
 export default function Timeline() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Engagement Lifecycle · 4 Phases
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            TikTok Management{' '}
-            <span className="italic text-frame-accent">Timeline &amp; Onboarding.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            TikTok Management Timeline
           </h2>
-
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             TikTok management is an ongoing process rather than a one-time setup. The exact timeline depends on content volume, approval speed, production requirements, and account complexity.
           </p>
         </div>
 
-        {/* 4 Phases Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {phases.map((phase) => (
-            <article
-              key={phase.number}
-              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors hover:border-white/[0.16]"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-                    {phase.phase}
-                  </span>
-                  <span className="font-mono text-xs text-zinc-500">
-                    Phase {phase.number} of 04
-                  </span>
-                </div>
+        {/* 4-Card Modality B Timeline Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {phases.map((phase) => {
+            const Icon = phase.icon
+            return (
+              <article
+                key={phase.number}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      Phase {phase.number}
+                    </span>
+                  </div>
 
-                <h3 className="font-heading text-xl font-medium tracking-tight text-white">
-                  {phase.title}
-                </h3>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {phase.title}
+                  </h3>
 
-                <p className="mt-3 text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-                  {phase.lead}
-                </p>
+                  {phase.intro && (
+                    <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                      {phase.intro}
+                    </p>
+                  )}
 
-                {phase.flow && (
-                  <div className="mt-4 rounded-xl border border-purple-500/20 bg-purple-500/5 p-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {phase.flow.map((entry, fIdx) => (
-                        <React.Fragment key={entry}>
-                          <span className="rounded-md border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-purple-200">
-                            {entry}
-                          </span>
-                          {fIdx < phase.flow.length - 1 && (
-                            <span aria-hidden="true" className="text-frame-accent text-xs">
-                              &rarr;
-                            </span>
-                          )}
-                        </React.Fragment>
+                  {phase.paragraphs && (
+                    <div className="mt-3 space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
+                      {phase.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
                       ))}
                     </div>
-                  </div>
-                )}
+                  )}
 
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <ul className="space-y-2 text-xs text-zinc-400">
-                    {phase.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2">
-                        <Check className="h-3.5 w-3.5 text-frame-accent shrink-0 mt-0.5" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {phase.bullets && phase.bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                      {phase.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                        >
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {phase.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {phase.closing}
+                    </p>
+                  )}
                 </div>
-              </div>
-
-              <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] text-zinc-400 leading-relaxed">
-                <strong className="text-zinc-200">Milestone: </strong>
-                {phase.note}
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
 
         {/* Typical Initial Workflow Ledger */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8">
-          <div className="max-w-3xl space-y-2 mb-6">
-            <span className="font-mono text-xs uppercase tracking-widest text-frame-accent">
-              Execution Cadence · </span>
-            <h4 className="font-heading text-xl font-medium tracking-tight text-white">
-              Typical Initial Onboarding Cadence
-            </h4>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              A structured progression from audit to ongoing monthly management:
-            </p>
+        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+              Typical Initial Workflow
+            </h3>
+            <Clock className="h-6 w-6 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4 border-t border-white/[0.06]">
-            {workflow.map((item, idx) => (
-              <div key={idx} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Clock className="h-3.5 w-3.5 text-frame-accent" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent font-semibold">
-                    {item.when}
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-300 leading-relaxed">
-                  {item.what}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {workflowSchedule.map((item) => (
+              <div
+                key={item.window}
+                className="rounded-xl border border-white/[0.06] bg-[#18181B] p-4"
+              >
+                <span className="font-mono text-xs uppercase tracking-wider text-purple-400 tabular-nums">
+                  {item.window}
+                </span>
+                <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-200">
+                  {item.detail}
                 </p>
               </div>
             ))}

@@ -16,6 +16,7 @@ const clients = [
   { name: 'SABCCI', logo: '/Client 12.webp' },
   { name: 'Thrive Clothing', logo: '/thrive-clothing.webp' },
   { name: 'Derma Ghor', logo: '/dg-logo.webp' },
+  { name: 'Eastern IT', logo: '/eastern-it.webp' },
 ]
 
 // Duplicate list for seamless 50% infinite loop

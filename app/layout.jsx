@@ -105,6 +105,26 @@ export default function RootLayout({ children }) {
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                wait_for_update: 500,
+              });
+              try {
+                var saved = localStorage.getItem('fc_cookie_consent_v1');
+                if (saved) {
+                  var p = JSON.parse(saved);
+                  gtag('consent', 'update', {
+                    analytics_storage: p.analytics ? 'granted' : 'denied',
+                    ad_storage: p.marketing ? 'granted' : 'denied',
+                    ad_user_data: p.marketing ? 'granted' : 'denied',
+                    ad_personalization: p.marketing ? 'granted' : 'denied',
+                  });
+                }
+              } catch (e) {}
               gtag('js', new Date());
               gtag('config', 'G-VCCWEYVH74', {
                 page_path: window.location.pathname,

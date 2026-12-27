@@ -1,56 +1,8 @@
 'use client'
 
 import React from 'react'
-import { Check, ShieldAlert, Sparkles } from 'lucide-react'
+import { Check, Users } from 'lucide-react'
 import PosterButton from '../../../home/PosterButton'
-import { AutoLinks } from '../../../seo/AutoLinks'
-
-const engagements = [
-  {
-    name: 'Setup Only',
-    price: '৳20,000',
-    priceNote: 'One-time setup fee',
-    bestFor: 'Businesses with in-house teams that will manage execution internally',
-    features: [
-      'Cross-platform audit',
-      'Strategy framework',
-      'Content pillars architecture',
-      'Master content calendar',
-      'Campaign structure',
-      'Repurposing roadmap',
-      'Workflow setup & handoff',
-    ],
-    popular: false,
-  },
-  {
-    name: 'Ongoing Coordination',
-    price: '৳18,000',
-    priceNote: 'Per month',
-    bestFor: 'Businesses managing multiple platforms that need continued coordination',
-    features: [
-      'Ongoing calendar maintenance',
-      'Monthly campaign coordination',
-      'Continuous repurposing planning',
-      'Content planning support',
-      'Performance-informed adjustments',
-      'Multi-platform sync checks',
-    ],
-    popular: true,
-  },
-  {
-    name: 'Bundled With Platform Management',
-    price: 'Custom',
-    priceNote: 'Bundled retainer rate',
-    bestFor: 'Businesses using Framecipher for ongoing social media management',
-    features: [
-      'Content calendar & strategy coordinated with selected Framecipher platform management services',
-      'Full cross-channel publishing & scheduling',
-      'Creative production & copywriting integration',
-      'Dedicated strategist & monthly reviews',
-    ],
-    popular: false,
-  },
-]
 
 const includedScope = [
   'Content strategy framework',
@@ -65,132 +17,171 @@ const includedScope = [
   'Performance review',
 ]
 
+const packages = [
+  {
+    name: 'Setup Only',
+    price: '৳20,000 one-time',
+    bestFor: 'Businesses with in-house teams that will manage execution internally',
+    scope: 'Cross-platform audit, strategy framework, content pillars, master calendar, campaign structure, repurposing roadmap, and workflow setup',
+    features: [
+      'Cross-platform audit & strategy framework',
+      'Audience & content pillar planning',
+      'Master content calendar & campaign structure',
+      'Platform-specific planning & repurposing roadmap',
+      'CTA direction & approval workflow setup',
+    ],
+    highlight: false,
+    ctaText: 'Select Setup Only',
+  },
+  {
+    name: 'Ongoing Coordination',
+    price: '৳18,000/month',
+    bestFor: 'Businesses managing multiple platforms that need continued coordination',
+    badge: 'Most Popular',
+    scope: 'Ongoing calendar maintenance, campaign coordination, repurposing planning, content planning support, and performance-informed adjustments',
+    features: [
+      'Ongoing monthly calendar maintenance',
+      'Active campaign & launch coordination',
+      'Continuous repurposing & asset planning',
+      'Content planning support across channels',
+      'Performance review & next-cycle adjustments',
+    ],
+    highlight: true,
+    ctaText: 'Select Ongoing Coordination',
+  },
+  {
+    name: 'Bundled With Platform Management',
+    price: 'Custom / Bundled Rate',
+    bestFor: 'Businesses using Framecipher for ongoing social media management',
+    scope: 'Content calendar and strategy coordinated with selected Framecipher platform management services',
+    features: [
+      'Master strategy & calendar integrated with production',
+      'Coordinated across Facebook, Instagram, LinkedIn, TikTok & YouTube',
+      'Unified approval & publishing workflow',
+      'Built-in repurposing from core source assets',
+      'Cross-platform monthly reporting & optimization',
+    ],
+    highlight: false,
+    ctaText: 'Request a Custom Quote',
+  },
+]
+
 export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="relative isolate scroll-mt-20 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro Header */}
-        <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Investment &amp; Plans · Transparent Pricing
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Content Calendar &amp; Strategy{' '}
-            <span className="italic text-frame-accent">Pricing.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Content Calendar &amp; Strategy Pricing
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             Pricing depends on the number of platforms, planning depth, campaign complexity, content volume, and whether you need a one-time framework or ongoing coordination.
+          </p>
+          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            Final pricing depends on platform count, content volume, campaign complexity, responsibilities, and delivery requirements. Your proposal confirms the final scope, fee, and delivery schedule before work begins.
           </p>
         </div>
 
-        {/* 3 Package Cards */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {engagements.map((engagement, index) => (
-            <div
-              key={engagement.name}
-              className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-8 transition-colors duration-200 ${
-                engagement.popular
-                  ? 'border-purple-500/40 bg-[#15121C] shadow-2xl shadow-purple-950/20'
-                  : 'border-white/[0.08] bg-[#121214] hover:border-purple-500/30'
+        {/* Included Within Agreed Scope (Above Cards so Section Terminates Cleanly at Grid) */}
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+          <h3 className="font-heading text-lg font-medium tracking-tight text-white">
+            Included Within the Agreed Scope
+          </h3>
+          <p className="mt-2 text-sm text-zinc-300">
+            Depending on the selected engagement, your content planning system may include:
+          </p>
+          <ul className="mt-4 grid gap-y-2.5 gap-x-6 sm:grid-cols-2 lg:grid-cols-5">
+            {includedScope.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200"
+              >
+                <Check
+                  className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <span className="leading-snug">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Canonical 3-Column Package Grid */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {packages.map((pkg, idx) => (
+            <article
+              key={pkg.name}
+              className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px ${
+                pkg.highlight
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
               }`}
             >
               <div>
-                {/* Header row with inline non-clipping badge */}
-                <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3 mb-5">
-                  <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                    Tier 0{index + 1}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 tabular-nums">
+                    Package 0{idx + 1}
                   </span>
-                  {engagement.popular && (
-                    <span className="rounded-full border border-purple-500/40 bg-purple-500/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-frame-accent">
-                      Most Requested
+                  {pkg.badge && (
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                      {pkg.badge}
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                  {engagement.name}
+                <h3 className="mt-4 font-heading text-xl font-medium tracking-tight text-white">
+                  {pkg.name}
                 </h3>
 
-                <div className="my-5 border-y border-white/[0.08] py-4">
-                  <div className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-white">
-                    {engagement.price}
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
+                    {pkg.price}
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-2 rounded-xl border border-white/[0.04] bg-white/[0.03] p-3">
+                  <p className="text-xs font-normal leading-snug text-zinc-300">
+                    {pkg.scope}
+                  </p>
+                  <div className="flex items-start gap-1.5 border-t border-white/[0.04] pt-2 font-mono text-[11px] text-zinc-300">
+                    <Users className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Best for: {pkg.bestFor}</span>
                   </div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 mt-1 block">
-                    {engagement.priceNote}
-                  </span>
                 </div>
 
-                <div className="mb-6 rounded-lg border border-purple-500/20 bg-purple-500/[0.05] p-3 text-xs text-zinc-300">
-                  <span className="font-mono text-[10px] uppercase text-frame-accent font-semibold block mb-0.5">
-                    Best For
-                  </span>
-                  {engagement.bestFor}
-                </div>
-
-                <div className="space-y-2.5 text-xs text-zinc-300">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block mb-2">
-                    What’s Covered:
-                  </span>
-                  {engagement.features.map((feature) => (
-                    <div key={feature} className="flex items-start gap-2.5">
-                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-frame-accent mt-0.5">
-                        <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                      </span>
-                      <span className="leading-snug">{feature}</span>
-                    </div>
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                  {pkg.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                    >
+                      <Check
+                        className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              <div className="pt-8 border-t border-white/[0.08] mt-8">
+              <div className="mt-8 border-t border-white/[0.06] pt-5">
                 <PosterButton
                   href="/contact"
-                  variant={engagement.popular ? 'primary' : 'secondary'}
-                  size="md"
-                  className="w-full text-center"
+                  variant={pkg.highlight ? 'primary' : 'outline'}
+                  className="w-full justify-center"
                 >
-                  Request a Custom Quote
+                  {pkg.ctaText}
                 </PosterButton>
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-
-        {/* Included Scope Across All Engagements */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-              Included Within the Agreed Scope
-            </span>
-            <Sparkles className="h-4 w-4 text-frame-accent" />
-          </div>
-
-          <h3 className="font-heading text-lg sm:text-xl font-medium text-white">
-            Core Content Planning Capabilities Included:
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-            {includedScope.map((item) => (
-              <div key={item} className="flex items-center gap-2.5 rounded-lg border border-white/[0.04] bg-white/[0.02] p-3 text-xs text-zinc-300">
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-frame-accent">
-                  <Check className="h-2.5 w-2.5 stroke-[2.5]" />
-                </span>
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed pt-4 border-t border-white/[0.06]">
-            Final pricing depends on platform count, content volume, campaign complexity, responsibilities, and delivery requirements. Your proposal confirms the final scope, fee, and delivery schedule before work begins.
-          </p>
         </div>
       </div>
     </section>

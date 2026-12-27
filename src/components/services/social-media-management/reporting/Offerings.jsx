@@ -1,17 +1,30 @@
+'use client'
 
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro } from '../../../Kinetic'
+import React from 'react'
+import {
+  Target,
+  Layers,
+  Users,
+  FileBarChart2,
+  Megaphone,
+  GitCompare,
+  MessageSquare,
+  Globe,
+  Compass,
+  Lightbulb,
+  Check,
+} from 'lucide-react'
 
-const blocks = [
+const offerings = [
   {
-    number: '01',
     title: 'KPI & Goal Tracking',
-    body: [
+    icon: Target,
+    intro: [
       'Reporting should begin with what your business is trying to achieve.',
       'We define the relevant KPIs around your actual objectives rather than using the same metric list for every account.',
     ],
-    listLabel: 'Depending on the goal, this may include',
-    list: [
+    listHeading: 'Depending on the goal, this may include:',
+    items: [
       'Reach and impressions',
       'Engagement',
       'Engagement rate',
@@ -26,29 +39,29 @@ const blocks = [
       'Campaign performance',
       'Community response metrics',
     ],
-    note: 'Where conversion tracking is available, we connect relevant social activity with downstream business actions.',
+    closing: [
+      'Where conversion tracking is available, we connect relevant social activity with downstream business actions.',
+    ],
   },
   {
-    number: '02',
     title: 'Cross-Platform Performance Reporting',
-    body: [
-      'Businesses rarely operate on one social platform.',
-      'We consolidate relevant performance data from platforms such as Facebook, Instagram, LinkedIn, TikTok, and YouTube.',
+    icon: Layers,
+    intro: ['Businesses rarely operate on one social platform.'],
+    listHeading: 'We consolidate relevant performance data from platforms such as:',
+    items: ['Facebook', 'Instagram', 'LinkedIn', 'TikTok', 'YouTube'],
+    closing: [
+      'The report provides a consistent structure while preserving platform-specific context.',
+      'We do not treat every platform metric as directly interchangeable.',
+      'Different platforms use different definitions, audiences, content formats, and distribution systems.',
+      'The objective is to create a coherent business view without creating misleading comparisons.',
     ],
-    extra: [
-      'The report provides a consistent structure while preserving platform-specific context. We do not treat every platform metric as directly interchangeable.',
-    ],
-    note: 'Different platforms use different definitions, audiences, content formats, and distribution systems. The objective is to create a coherent business view without creating misleading comparisons.',
   },
   {
-    number: '03',
     title: 'Audience & Growth Analysis',
-    body: [
-      'Audience growth is useful only when you understand what is changing behind the number.',
-      'We can review the following where platform data allows.',
-    ],
-    listLabel: 'We can review',
-    list: [
+    icon: Users,
+    intro: ['Audience growth is useful only when you understand what is changing behind the number.'],
+    listHeading: 'We can review:',
+    items: [
       'Follower or subscriber growth',
       'Growth trends over time',
       'Audience composition where available',
@@ -58,17 +71,19 @@ const blocks = [
       'Relationship between audience growth and engagement',
       'Changes in audience response',
     ],
-    note: 'We also look for unusual patterns that may require further investigation rather than assuming every increase represents meaningful growth.',
+    closing: [
+      'We also look for unusual patterns that may require further investigation rather than assuming every increase represents meaningful growth.',
+    ],
   },
   {
-    number: '04',
     title: 'Content Performance Analysis',
-    body: [
+    icon: FileBarChart2,
+    intro: [
       'Knowing the average performance of thirty posts is useful.',
-      'Knowing which five posts created the strongest response is often more useful. We analyze performance across relevant content dimensions.',
+      'Knowing which five posts created the strongest response is often more useful.',
     ],
-    listLabel: 'We analyze',
-    list: [
+    listHeading: 'We analyze performance across relevant content dimensions, including:',
+    items: [
       'Top-performing content',
       'Underperforming content',
       'Content formats',
@@ -82,17 +97,16 @@ const blocks = [
       'Brand content',
       'Publishing patterns',
     ],
-    note: 'Where sufficient historical data exists, we can identify recurring patterns that help shape future content planning.',
+    closing: [
+      'Where sufficient historical data exists, we can identify recurring patterns that help shape future content planning.',
+    ],
   },
   {
-    number: '05',
     title: 'Campaign Performance Analysis',
-    body: [
-      'Individual campaigns should be evaluated separately from general account performance.',
-      'We can analyze relevant campaign periods to understand the following.',
-    ],
-    listLabel: 'We can analyze',
-    list: [
+    icon: Megaphone,
+    intro: ['Individual campaigns should be evaluated separately from general account performance.'],
+    listHeading: 'We can analyze relevant campaign periods to understand:',
+    items: [
       'Campaign reach',
       'Engagement',
       'Content response',
@@ -104,17 +118,16 @@ const blocks = [
       'Underperforming campaign elements',
       'Campaign learnings',
     ],
-    note: 'Where tracking is available, campaign performance can also be connected with website or conversion activity.',
+    closing: [
+      'Where tracking is available, campaign performance can also be connected with website or conversion activity.',
+    ],
   },
   {
-    number: '06',
     title: 'Organic vs Paid Performance',
-    body: [
-      'Organic and paid social activity should not always be evaluated using the same framework.',
-      'Where paid campaign data is available, we can separate relevant organic and paid performance to help you understand the following.',
-    ],
-    listLabel: 'We can separate',
-    list: [
+    icon: GitCompare,
+    intro: ['Organic and paid social activity should not always be evaluated using the same framework.'],
+    listHeading: 'Where paid campaign data is available, we can separate relevant organic and paid performance to help you understand:',
+    items: [
       'Organic content performance',
       'Paid campaign performance',
       'Reach generated by each',
@@ -124,17 +137,16 @@ const blocks = [
       'Content that performs well organically',
       'Content that performs differently when promoted',
     ],
-    note: 'The goal is to understand the contribution of each activity rather than treating all social results as one number.',
+    closing: [
+      'The goal is to understand the contribution of each activity rather than treating all social results as one number.',
+    ],
   },
   {
-    number: '07',
     title: 'Community & Reputation Metrics',
-    body: [
-      'Social performance also includes what happens after someone interacts with your content.',
-      'Where relevant data is available, reporting can include the following.',
-    ],
-    listLabel: 'Reporting can include',
-    list: [
+    icon: MessageSquare,
+    intro: ['Social performance also includes what happens after someone interacts with your content.'],
+    listHeading: 'Where relevant data is available, reporting can include:',
+    items: [
       'Comment volume',
       'Message volume',
       'Response time',
@@ -145,17 +157,16 @@ const blocks = [
       'Recurring customer questions',
       'Escalated issues',
     ],
-    note: 'These insights can also inform community management, customer experience, and future content planning.',
+    closing: [
+      'These insights can also inform community management, customer experience, and future content planning.',
+    ],
   },
   {
-    number: '08',
     title: 'Website, Lead & Conversion Analysis',
-    body: [
-      'Social media performance should not always stop at the platform.',
-      'Where the required tracking is available, we can review relevant downstream activity such as the following.',
-    ],
-    listLabel: 'We can review',
-    list: [
+    icon: Globe,
+    intro: ['Social media performance should not always stop at the platform.'],
+    listHeading: 'Where the required tracking is available, we can review relevant downstream activity such as:',
+    items: [
       'Website visits from social',
       'Landing-page sessions',
       'Link clicks',
@@ -165,17 +176,17 @@ const blocks = [
       'Product-page visits',
       'Other tracked conversion actions',
     ],
-    note: 'Attribution has limitations, especially across platforms and devices. We therefore distinguish between tracked data and inferred contribution rather than presenting every conversion as directly caused by social media.',
+    closing: [
+      'Attribution has limitations, especially across platforms and devices.',
+      'We therefore distinguish between tracked data and inferred contribution rather than presenting every conversion as directly caused by social media.',
+    ],
   },
   {
-    number: '09',
     title: 'Competitive & Industry Benchmarking',
-    body: [
-      'Performance needs context.',
-      'Where reliable data is available, we can provide competitive or category-level context around areas such as the following.',
-    ],
-    listLabel: 'We can provide context around',
-    list: [
+    icon: Compass,
+    intro: ['Performance needs context.'],
+    listHeading: 'Where reliable data is available, we can provide competitive or category-level context around areas such as:',
+    items: [
       'Content themes',
       'Publishing patterns',
       'Visible engagement patterns',
@@ -184,17 +195,20 @@ const blocks = [
       'Audience positioning',
       'Industry trends',
     ],
-    note: 'Competitor benchmarking is not presented as an exact comparison when underlying platform data is unavailable. The purpose is to identify opportunities and useful patterns, not manufacture precision.',
+    closing: [
+      'Competitor benchmarking is not presented as an exact comparison when underlying platform data is unavailable.',
+      'The purpose is to identify opportunities and useful patterns, not manufacture precision.',
+    ],
   },
   {
-    number: '10',
     title: 'Strategic Recommendations & Forward Planning',
-    body: [
-      'A report should not end with “Here are your numbers.”',
-      'It should answer “What should we do differently next?”',
+    icon: Lightbulb,
+    intro: [
+      'A report should not end with: “Here are your numbers.”',
+      'It should answer: “What should we do differently next?”',
     ],
-    listLabel: 'Our recommendations can cover',
-    list: [
+    listHeading: 'Our recommendations can cover:',
+    items: [
       'Content priorities',
       'Format changes',
       'Topic opportunities',
@@ -207,76 +221,88 @@ const blocks = [
       'Content to repeat',
       'Content to reduce or rethink',
     ],
-    note: 'Where Framecipher also manages your content or social media, these insights can feed directly into the next planning cycle.',
+    closing: [
+      'Where Framecipher also manages your content or social media, these insights can feed directly into the next planning cycle.',
+    ],
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Capabilities &amp; scope"
-          title="What Our Monthly Reporting &amp; Analytics Service Includes"
-        >
-          Our reporting combines cross-platform data, content analysis, audience insights, campaign
-          performance, and strategic recommendations.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Monthly Reporting &amp; Analytics Service Includes
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Our reporting combines cross-platform data, content analysis, audience insights, campaign performance, and strategic recommendations.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border lg:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                {block.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                  ><AutoLinks currentPath="/services/social-media-management/reporting" allowed={["/services/social-media-management/community-management"]}>
-                    {paragraph}
-                  </AutoLinks></p>
-                ))}
-                {block.extra &&
-                  block.extra.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-              </div>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {offerings.map((item, idx) => {
+            const Icon = item.icon
+            const indexLabel = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {indexLabel}
+                    </span>
+                  </div>
 
-              {block.list && (
-                <div className="mt-6 border-t border-white/[0.08]/60 pt-4">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                    {block.listLabel}
-                  </span>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {block.list.map((entry) => (
+                  <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.intro.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="mt-5 font-mono text-xs text-zinc-400">
+                    {item.listHeading}
+                  </p>
+
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2 border-t border-white/[0.06] pt-4">
+                    {item.items.map((bullet) => (
                       <li
-                        key={entry}
-                        className="border border-white/[0.08] bg-[#121214] px-2.5 py-1 text-[11px] font-semibold text-[#FAFAFA]"
+                        key={bullet}
+                        className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200"
                       >
-                        {entry}
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
 
-              {block.note && (
-                <p className="mt-4 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+                  <div className="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.closing.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

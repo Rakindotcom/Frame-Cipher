@@ -2,8 +2,8 @@ import Hero from './Hero'
 import Overview from './Overview'
 import Offerings from './Offerings'
 import Discoverability from './Discoverability'
-import LongTerm from './LongTerm'
 import Formats from './Formats'
+import LongTerm from './LongTerm'
 import Outcomes from './Outcomes'
 import WhoFor from './WhoFor'
 import VsAds from './VsAds'
@@ -16,14 +16,13 @@ import ServiceAreas from './ServiceAreas'
 import FAQ from './FAQ'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
-import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
 
 const marqueeItems = [
   'Channel Strategy',
   'Long-Form Production',
   'YouTube SEO',
   'Thumbnails & Titles',
-  'Shorts',
+  'YouTube Shorts',
   'Publishing',
   'Community Management',
   'Analytics',
@@ -31,22 +30,14 @@ const marqueeItems = [
 
 export default function SocialMediaManagementYoutubeManagementService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA] selection:bg-purple-600/30 selection:text-white">
       <Hero />
       <TypeMarquee items={marqueeItems} slow />
-      <VideoPortfolioPreview
-        category="short"
-        eyebrow="Social Content Work"
-        title="Social Media Content Portfolio"
-        description="Vertical reels, shorts, and platform-native edits produced consistently for brands, creators, and campaigns."
-        buttonText="Explore Social Content"
-        buttonHref="/projects#short-video-work"
-      />
       <Overview />
       <Offerings />
       <Discoverability />
-      <LongTerm />
       <Formats />
+      <LongTerm />
       <Outcomes />
       <WhoFor />
       <VsAds />
@@ -67,8 +58,8 @@ export {
   Overview,
   Offerings,
   Discoverability,
-  LongTerm,
   Formats,
+  LongTerm,
   Outcomes,
   WhoFor,
   VsAds,

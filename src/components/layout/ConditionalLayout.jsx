@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import ScrollToTopButton from "../ScrollToTop";
+import CookieConsent from "../CookieConsent";
 
 export function ConditionalLayout({ children, pillarNavServices }) {
   const pathname = usePathname();
@@ -22,6 +23,7 @@ export function ConditionalLayout({ children, pillarNavServices }) {
       {children}
       <Footer />
       <ScrollToTopButton />
+      <CookieConsent />
     </div>
   );
 }

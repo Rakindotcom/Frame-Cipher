@@ -1,4 +1,7 @@
-import { PosterButton } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { Users, Check } from 'lucide-react'
 
 const groupScope = [
   'Group strategy',
@@ -8,99 +11,58 @@ const groupScope = [
   'Group moderation',
   'Community guidelines',
   'Page-to-Group coordination',
-]
-
-const additionalFeatures = [
   'Relevant Facebook Events',
   'Additional Facebook features that support your business goals',
 ]
 
 export default function Groups() {
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="flex items-center gap-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            Groups &amp; Additional Features
-          </div>
-          <h2 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Facebook Groups &amp; Community Features
-          </h2>
-          <p className="mt-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            Not every business needs a Facebook Group. If your business has a genuine reason to build
-            an ongoing community, we can help assess whether a Group makes sense.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left Context Card */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className=" rounded-xl border border-white/[0.08] bg-[#121214] p-7">
-              <p className="text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                Groups remain one of the platform&rsquo;s genuinely active spaces, but only where there
-                is a real reason for one. A dormant Group does less for a business than no Group at
-                all, so we assess it before it is added to the workflow.
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                Depending on the scope, Group management can include the following, alongside relevant
-                Facebook Events and other features that support your business goals.
-              </p>
-            </div>
-
-            {/* Also Available Card */}
-            <div className=" rounded-xl border border-white/[0.08] bg-[#121214] p-7">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
-                Also Available Where Relevant
-              </span>
-              <ul className="mt-4 space-y-3">
-                {additionalFeatures.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-[#FAFAFA]">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-frame-accent/10 text-frame-accent">
-                      <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left Narrative Column */}
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Facebook Groups &amp; Additional Features
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Not every business needs a Facebook Group.
+            </p>
+            <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+              If your business has a genuine reason to build an ongoing community, we can help assess whether a Group makes sense.
+            </p>
+            <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+              We do not recommend creating a Group simply to add another channel to your workload.
+            </p>
           </div>
 
-          {/* Right Scope List */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className=" rounded-xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-                Depending on scope, Group management may include
-              </span>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {groupScope.map((item, index) => (
+          {/* Right Scope Checklist Card */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
+                <Users className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">09 Items</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                Depending on the scope, Group management may include:
+              </h3>
+
+              <ul className="mt-5 grid gap-y-3 gap-x-6 sm:grid-cols-2">
+                {groupScope.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-white/[0.12] hover:bg-white/[0.04]"
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
                   >
-                    <span className="font-mono text-xs font-semibold text-frame-accent">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span>{item}</span>
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-6 rounded-xl border border-white/[0.06] bg-[#09090B]/60 p-4">
-                <p className="text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
-                  We do not recommend creating a Group simply to add another channel to your
-                  workload. If a Group does not make strategic sense, we will say so.
-                </p>
-              </div>
-
-              <div className="mt-6">
-                <PosterButton href="/contact" variant="outline">
-                  Discuss Group Management 
-             </PosterButton>
-              </div>
             </div>
           </div>
         </div>

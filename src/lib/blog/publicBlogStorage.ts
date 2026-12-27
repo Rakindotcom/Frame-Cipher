@@ -3,6 +3,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { BlogPostItem } from "@/types/blog";
 import { isLegacyDemoPost } from "./getBlogPosts";
+import { resolvePostReadTime } from "./readTime";
 import { collection, doc, getDoc, getDocs, limit, query, where } from "firebase/firestore/lite";
 import { publicFirestore } from "@/lib/server/publicFirestore";
 
@@ -46,6 +47,7 @@ export interface BlogPostSummary {
   };
   publishDate: string;
   updatedAt?: string;
+  wordCount?: number;
   readTime: string;
   views: number;
   isFeatured: boolean;
@@ -87,6 +89,7 @@ const SUMMARY_SELECT_FIELDS = [
   "publishDate",
   "updatedAt",
   "createdAt",
+  "wordCount",
   "readTime",
   "views",
   "isFeatured",
@@ -230,6 +233,10 @@ export function normalizePublicPost(raw: Record<string, any>, id: string): BlogP
     views: Number(rest.views) || 0,
   };
 
+  const { wordCount, readTime } = resolvePostReadTime(rest);
+  if (wordCount > 0) normalized.wordCount = wordCount;
+  normalized.readTime = readTime;
+
   const isoUpdated = toIsoDate(updatedAt);
   const isoCreated = toIsoDate(createdAt);
   if (isoUpdated) normalized.updatedAt = isoUpdated;
@@ -272,6 +279,8 @@ export function toBlogPostSummary(
       ? post.categories.filter((c): c is string => typeof c === "string" && Boolean(c.trim())).slice(0, 8)
       : [category];
 
+  const { wordCount, readTime } = resolvePostReadTime(post);
+
   return {
     id: String(post.id || post.slug || ""),
     slug: String(post.slug || post.id || ""),
@@ -286,7 +295,8 @@ export function toBlogPostSummary(
     featuredImage,
     publishDate: String(post.publishDate || ""),
     ...(toIsoDate(post.updatedAt) ? { updatedAt: toIsoDate(post.updatedAt) } : {}),
-    readTime: post.readTime ? String(post.readTime) : "5 min read",
+    ...(wordCount > 0 ? { wordCount } : {}),
+    readTime,
     views: Number(post.views) || 0,
     isFeatured: Boolean(post.isFeatured),
     status: (post.status as "published" | "draft" | "scheduled") || "published",

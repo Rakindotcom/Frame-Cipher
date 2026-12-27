@@ -1,178 +1,178 @@
-import { PosterButton } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { Search, CalendarDays, PenTool, Send, LineChart, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
 const steps = [
   {
     number: '01',
+    icon: Search,
     title: 'Page Audit & Business Discovery',
     body: 'We begin by understanding your business before creating a content plan.',
+    listLabel: 'We review:',
     bullets: [
       'Current Page setup',
       'Business information',
       'Existing content',
-      'Audience & competitors',
-      'Content performance history',
-      'Customer questions & reviews',
+      'Audience',
+      'Competitors',
+      'Content performance',
+      'Customer questions',
+      'Reviews',
       'Messaging patterns',
       'Local or international market',
       'Existing content assets',
-      'Business goals & priorities',
+      'Business goals',
     ],
-    note: 'We then identify the highest-priority opportunities before any posting begins.',
+    closing: 'We then identify the highest-priority opportunities.',
   },
   {
     number: '02',
+    icon: CalendarDays,
     title: 'Strategy & Content Planning',
-    body: 'We turn the findings into a practical, repeatable Facebook strategy.',
+    body: 'We turn the findings into a practical Facebook strategy.',
+    listLabel: 'This may define:',
     bullets: [
-      'Content pillars & themes',
+      'Content pillars',
       'Posting cadence',
       'Content formats',
-      'Brand voice & guidelines',
-      'Audience interests',
+      'Brand voice',
+      'Audience themes',
       'Promotional opportunities',
       'Educational topics',
       'Seasonal opportunities',
+      'Community opportunities',
       'Customer questions',
-      'Calls to action & conversion hooks',
+      'Calls to action',
     ],
-    note: 'Your monthly content calendar gives the team a clear publishing direction.',
+    closing: 'Your monthly content calendar gives the team a clear publishing direction.',
   },
   {
     number: '03',
+    icon: PenTool,
     title: 'Content Creation & Client Approval',
-    body: 'We create the agreed content and creative assets tailored for Facebook.',
+    body: 'We create the agreed content and creative assets.',
+    listLabel: 'Depending on your package, this can include:',
     bullets: [
-      'Branded graphics',
+      'Graphics',
       'Carousels',
-      'Platform-native captions',
-      'Reels & short-form videos',
-      'Story creatives & polls',
+      'Captions',
+      'Reels',
+      'Short-form videos',
+      'Stories',
       'Promotional creatives',
     ],
-    note: 'Your approval workflow is built into the process so nothing goes live without signoff.',
+    closing: 'Your approval workflow is built into the process where required.',
   },
   {
     number: '04',
+    icon: Send,
     title: 'Publishing & Community Management',
-    body: 'Once approved, content is scheduled and published according to the calendar.',
+    body: 'Once approved, content is scheduled and published according to the agreed calendar.',
+    listLabel: 'We also monitor relevant:',
     bullets: [
-      'Scheduled feed & story publishing',
-      'Comment monitoring & replies',
-      'Messenger inquiry triage',
-      'Review responses & monitoring',
+      'Comments',
+      'Messages',
+      'Reviews',
       'Community interactions',
-      'Moderation & spam removal',
+      'Customer questions',
+      'Moderation issues',
     ],
-    note: 'Urgent or sensitive matters are escalated according to the agreed process.',
+    closing: 'Urgent or sensitive matters are escalated according to the agreed process.',
   },
   {
     number: '05',
+    icon: LineChart,
     title: 'Reporting & Ongoing Optimization',
-    body: 'At the end of each reporting period, we review actual performance data.',
+    body: 'At the end of each reporting period, we review what happened.',
+    listLabel: 'We identify:',
     bullets: [
       'What performed well',
       'What underperformed',
-      'Which formats drove engagement',
-      'Which topics resonated',
+      'Which formats worked',
+      'Which topics generated interaction',
       'What customers asked about',
-      'Where response times improved',
-      'What to iterate next month',
+      'Where engagement improved or declined',
+      'What should change next',
     ],
-    note: 'The next content cycle is directly informed by these findings, not guesswork.',
+    closing: 'The next content cycle is informed by these findings.',
   },
 ]
 
 export default function Process() {
   return (
-    <section className="relative border-t border-white/[0.08] bg-[#09090B] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        {/* Header */}
-        <div className="mb-14 max-w-3xl space-y-4">
-          <div className="flex items-center gap-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            Execution Framework
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header + CTA */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              How Our Facebook Management Process Works
+            </h2>
           </div>
-          <h2 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            How Our Facebook Management Process Works
-          </h2>
-          <p className="mt-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            We begin with the Page itself, then build outward into content, community, and reporting so
-            each decision is based on what we found.
-          </p>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="primary">
+              Start Your Facebook Management Plan
+            </PosterButton>
+          </div>
         </div>
 
-        {/* Steps Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article
-              key={step.number}
-              className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-300 hover:border-white/[0.18] hover:bg-[#151518]"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-frame-accent">
-                    Phase {step.number}
-                  </span>
-                  <span className="font-mono text-2xl font-bold tracking-tighter text-white/[0.12] transition-colors group-hover:text-frame-accent/40">
-                    {step.number}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                  {step.body}
-                </p>
+        {/* 5-Step Modality B Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step) => {
+            const Icon = step.icon
+            return (
+              <article
+                key={step.number}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      Phase {step.number}
+                    </span>
+                  </div>
 
-                <div className="mt-6 border-t border-white/[0.08] pt-5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#71717A]">
-                    Key Actions
-                  </span>
-                  <ul className="mt-3 space-y-2">
-                    {step.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2 text-xs text-[#D4D4D8]">
-                        <svg
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frame-accent"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2.5}
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.body}
+                  </p>
+
+                  <div className="mt-5 border-t border-white/[0.06] pt-4">
+                    <p className="mb-3 font-mono text-xs text-zinc-400">{step.listLabel}</p>
+                    <ul className="space-y-2">
+                      {step.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
                         >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span className="leading-snug">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              {step.note && (
-                <div className="mt-6 rounded-xl border border-white/[0.06] bg-[#09090B]/60 p-4 text-xs leading-relaxed text-[#A1A1AA]">
-                  {step.note}
+                  <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.closing}
+                  </p>
                 </div>
-              )}
-            </article>
-          ))}
-
-          {/* CTA Card in Grid */}
-          <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#121214] p-7">
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-frame-accent">
-                Ready to Start?
-              </span>
-              <h3 className="mt-4 font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-                Put this proven workflow to work on your Facebook Page.
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                From first audit to monthly reporting, get a dedicated team that treats your Page
-                with care and operational discipline.
-              </p>
-            </div>
-            <div className="mt-8">
-              <PosterButton href="/contact">Start Your Facebook Management Plan</PosterButton>
-            </div>
-          </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

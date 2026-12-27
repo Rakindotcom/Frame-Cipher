@@ -1,239 +1,161 @@
 'use client'
 
 import React from 'react'
-import { Search, Eye, TrendingUp, Sparkles, Compass } from 'lucide-react'
-import PosterButton from '../../../home/PosterButton'
-import { AutoLinks } from '../../../seo/AutoLinks'
+import { Search, Image as ImageIcon, Clock, Heart, TrendingUp, Check } from 'lucide-react'
 
-const searchSignals = [
-  'Search intent',
-  'Topic relevance',
-  'Video titles',
-  'Descriptions',
-  'Video content',
-  'Audience needs',
-  'Competitive results',
-  'Content quality',
-]
-
-const packagingTraits = [
-  'Clear',
-  'Relevant',
-  'Compelling',
-  'Consistent with the actual video',
-  'Appropriate for the target audience',
-]
-
-const retentionSignals = [
-  'Intro performance',
-  'Early drop-offs',
-  'Audience retention',
-  'Average view duration',
-  'Content pacing',
-  'Repeated drop-off points',
-  'Strong moments',
-  'Viewer response',
-]
-
-const externalFactors = [
-  'Topic interest',
-  'Competition',
-  'Seasonality',
+const factors = [
+  {
+    icon: Search,
+    title: 'YouTube Search Discovery',
+    intro: 'YouTube Search helps viewers find videos related to their queries. We consider:',
+    bullets: [
+      'Search intent',
+      'Topic relevance',
+      'Video titles',
+      'Descriptions',
+      'Video content',
+      'Audience needs',
+      'Competitive results',
+      'Content quality',
+    ],
+    closing:
+      'Search optimization is not about inserting keywords everywhere. It is about creating a useful video that clearly addresses the topic a viewer is looking for.',
+  },
+  {
+    icon: ImageIcon,
+    title: 'Video Packaging: Titles & Thumbnails',
+    intro: 'Your title and thumbnail form the first impression of a video. We work to make the packaging:',
+    bullets: [
+      'Clear',
+      'Relevant',
+      'Compelling',
+      'Consistent with the actual video',
+      'Appropriate for the target audience',
+    ],
+    closing:
+      'YouTube identifies titles and thumbnails as important parts of content packaging and recommends evaluating them in the context of audience response and performance. We avoid misleading clickbait because a strong click means little if the video fails to deliver what the viewer expected.',
+  },
+  {
+    icon: Clock,
+    title: 'Viewer Retention & Engagement',
+    intro:
+      'Getting someone to click is only the beginning. The video must then deliver enough value to keep viewers engaged. We analyze areas such as:',
+    bullets: [
+      'Intro performance',
+      'Early drop-offs',
+      'Audience retention',
+      'Average view duration',
+      'Content pacing',
+      'Repeated drop-off points',
+      'Strong moments',
+      'Viewer response',
+    ],
+    closing:
+      'YouTube provides retention data to help creators understand where viewers stay, leave, rewatch, or lose interest. These insights can influence future scripts, editing, hooks, structure, and content topics.',
+  },
+  {
+    icon: Heart,
+    title: 'Viewer Satisfaction & Content Value',
+    paragraphs: [
+      'Views alone do not tell the whole story. A successful content strategy should consider whether viewers found the video useful, enjoyable, relevant, or worth returning to.',
+      "YouTube's recommendation guidance describes content performance through three broad areas: appeal, engagement, and satisfaction.",
+      'That means our focus stays on creating content that earns attention and delivers on the promise made by the title and thumbnail.',
+    ],
+  },
+  {
+    icon: TrendingUp,
+    title: 'Topic Interest, Competition & Seasonality',
+    paragraphs: [
+      'Even strong content operates within a competitive environment. Audience interest can change by topic, location, season, trend, and time of year. Competition also affects the number of impressions a video may receive.',
+      'YouTube specifically identifies topic interest, competition, and seasonality as external factors that can affect content reach.',
+      'We use these factors when planning content rather than treating every performance change as an SEO issue.',
+    ],
+  },
 ]
 
 export default function Discoverability() {
   return (
-    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Intro Header */}
-        <div className="mb-14 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-frame-accent">
-              Platform Algorithms · Viewer Signals
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            YouTube Search, Recommendations &amp;{' '}
-            <span className="italic text-frame-accent">Viewer Behavior.</span>
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            YouTube Search, Recommendations &amp; Viewer Behavior
           </h2>
-
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300">
-            YouTube discovery does not depend on one universal ranking factor. Search and recommendation systems use different signals and surfaces to connect viewers with content they are likely to watch and enjoy. YouTube describes search around relevance, engagement, and quality, while recommendations consider viewer behavior, content performance, personalization, and satisfaction.
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            YouTube discovery does not depend on one universal ranking factor. Search and recommendation systems use different signals and surfaces to connect viewers with content they are likely to watch and enjoy.
           </p>
-
-          <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-400">
-            Our strategy therefore focuses on the complete viewer experience: something worth searching for, something worth clicking, and something worth watching to the end.
+          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            YouTube describes search around relevance, engagement, and quality, while recommendations consider viewer behavior, content performance, personalization, and satisfaction. Our strategy therefore focuses on the complete viewer experience.
           </p>
         </div>
 
-        {/* 4 Core Signal Cards */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Card 1: Search Discovery */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/30 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  Intent-Driven Traffic
-                </span>
-                <Search className="h-4 w-4 text-frame-accent" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                YouTube Search Discovery
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                YouTube Search helps viewers find videos related to their queries. We consider the signals that shape how a video matches search queries:
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 text-xs text-zinc-300 pt-2">
-                {searchSignals.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">Human-First Search Optimization:</strong>
-              Search optimization is not about inserting keywords everywhere. It is about creating a useful video that clearly addresses the topic a viewer is looking for.
-            </div>
-          </article>
-
-          {/* Card 2: Packaging (Titles & Thumbnails) */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/30 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  First Impression Architecture
-                </span>
-                <Eye className="h-4 w-4 text-frame-accent" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                Video Packaging: Titles &amp; Thumbnails
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                Your title and thumbnail form the first impression of a video. We work to make the packaging meet five essential quality standards:
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {packagingTraits.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-frame-accent"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">Avoiding Misleading Clickbait:</strong>
-              We avoid misleading clickbait because a strong click means little if the video fails to deliver what the viewer expected. YouTube identifies titles and thumbnails as important parts of content packaging and recommends evaluating them in the context of audience response and performance.
-            </div>
-          </article>
-
-          {/* Card 3: Retention & Engagement */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/30 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  Post-Click Watch Time
-                </span>
-                <TrendingUp className="h-4 w-4 text-frame-accent" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                Viewer Retention &amp; Engagement
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                Getting someone to click is only the beginning. The video must then deliver enough value to keep viewers engaged. We analyze:
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 text-xs text-zinc-300 pt-2">
-                {retentionSignals.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">Retention Data Iteration:</strong>
-              YouTube provides retention data to help creators understand where viewers stay, leave, rewatch, or lose interest. These insights influence future scripts, editing, hooks, structure, and content topics.
-            </div>
-          </article>
-
-          {/* Card 4: Satisfaction & External Factors */}
-          <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 space-y-6 transition-colors duration-200 hover:border-purple-500/30 hover:bg-[#15121C]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-frame-accent">
-                  Algorithm Satisfaction Triad
-                </span>
-                <Sparkles className="h-4 w-4 text-frame-accent" />
-              </div>
-
-              <h3 className="font-heading text-xl sm:text-2xl font-medium text-white">
-                Viewer Satisfaction &amp; Content Value
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
-                Views alone do not tell the whole story. A successful content strategy considers whether viewers found the video useful, enjoyable, relevant, or worth returning to.
-              </p>
-
-              {/* The Triad */}
-              <div className="grid grid-cols-3 gap-2 pt-2">
-                {['Appeal', 'Engagement', 'Satisfaction'].map((area) => (
-                  <div key={area} className="rounded-xl border border-white/[0.06] bg-[#09090B] p-3 text-center">
-                    <span className="block font-mono text-[9px] uppercase tracking-wider text-frame-accent">
-                      Metric
-                    </span>
-                    <span className="font-heading text-xs sm:text-sm uppercase font-semibold text-white mt-0.5 block">
-                      {area}
+        {/* Modality B Grid */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {factors.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
-                ))}
-              </div>
-            </div>
 
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-xs leading-relaxed text-zinc-400">
-              <strong className="text-white block font-medium mb-1">External Market Factors:</strong>
-              YouTube specifically identifies topic interest, competition, and seasonality as external factors that affect reach. We use these factors when planning content rather than treating every performance change as an SEO issue.
-            </div>
-          </article>
-        </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
 
-        {/* Discovery Action Ledger */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
-          <div className="space-y-1">
-            <h4 className="font-heading text-lg sm:text-xl font-medium tracking-tight text-white">
-              The Complete Viewer Experience
-            </h4>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
-              Our strategy focuses on the entire journey: something worth searching for, something worth clicking, and something worth watching to the end.
-            </p>
-          </div>
-          <div className="w-full sm:w-auto shrink-0">
-            <PosterButton
-              href="/contact"
-              variant="primary"
-              size="lg"
-              className="w-full sm:w-auto text-center"
-            >
-              Get a Free Consultation
-            </PosterButton>
-          </div>
+                  {item.intro && (
+                    <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.intro}
+                    </p>
+                  )}
+
+                  {item.paragraphs && (
+                    <div className="mt-3 space-y-3 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {item.bullets && item.bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                      {item.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                        >
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.closing}
+                    </p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

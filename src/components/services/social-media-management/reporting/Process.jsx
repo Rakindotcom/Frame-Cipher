@@ -1,69 +1,120 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const steps = [
+import React from 'react'
+import {
+  Target,
+  Database,
+  Layers,
+  Search,
+  FileText,
+  Presentation,
+  TrendingUp,
+} from 'lucide-react'
+
+const phases = [
   {
-    number: '01',
     title: 'Business Goals & KPI Definition',
-    body: 'We first identify what social media is expected to contribute to the business. Then we establish the relevant metrics and reporting priorities.',
+    icon: Target,
+    paragraphs: [
+      'We first identify what social media is expected to contribute to the business.',
+      'Then we establish the relevant metrics and reporting priorities.',
+    ],
   },
   {
-    number: '02',
     title: 'Data Collection & Tracking Setup',
-    body: 'We identify the platforms, accounts, available analytics, website tracking, campaign data, and other relevant measurement sources. Where required data is unavailable, we make that limitation clear rather than filling the gap with assumptions.',
+    icon: Database,
+    paragraphs: [
+      'We identify the platforms, accounts, available analytics, website tracking, campaign data, and other relevant measurement sources.',
+      'Where required data is unavailable, we make that limitation clear rather than filling the gap with assumptions.',
+    ],
   },
   {
-    number: '03',
     title: 'Cross-Platform Data Consolidation',
-    body: 'Relevant data is organized into a consistent reporting structure. Platform-specific differences are preserved where they affect interpretation.',
+    icon: Layers,
+    paragraphs: [
+      'Relevant data is organized into a consistent reporting structure.',
+      'Platform-specific differences are preserved where they affect interpretation.',
+    ],
   },
   {
-    number: '04',
     title: 'Analysis & Interpretation',
-    body: 'We review trends, content, campaigns, audience behavior, community activity, and other relevant signals. The objective is to explain performance rather than simply repeat it.',
+    icon: Search,
+    paragraphs: [
+      'We review trends, content, campaigns, audience behavior, community activity, and other relevant signals.',
+      'The objective is to explain performance rather than simply repeat it.',
+    ],
   },
   {
-    number: '05',
     title: 'Report Preparation',
-    body: 'The findings are organized into a readable monthly report focused on the metrics and insights that matter to your business.',
+    icon: FileText,
+    paragraphs: [
+      'The findings are organized into a readable monthly report focused on the metrics and insights that matter to your business.',
+    ],
   },
   {
-    number: '06',
     title: 'Walkthrough & Recommendations',
-    body: 'Where included in your plan, we walk through the report and explain the important findings. Recommendations are tied to the actual data and business goals.',
+    icon: Presentation,
+    paragraphs: [
+      'Where included in your plan, we walk through the report and explain the important findings.',
+      'Recommendations are tied to the actual data and business goals.',
+    ],
   },
   {
-    number: '07',
     title: 'Ongoing Trend Analysis',
-    body: 'Over time, monthly reports create a larger performance history. That makes it easier to identify recurring patterns rather than making decisions from one isolated month.',
+    icon: TrendingUp,
+    paragraphs: [
+      'Over time, monthly reports create a larger performance history.',
+      'That makes it easier to identify recurring patterns rather than making decisions from one isolated month.',
+    ],
   },
 ]
 
 export default function Process() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="process"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Reporting workflow"
-          title="How Our Monthly Reporting &amp; Analytics Process Works"
-        >
-          Reporting works better when the goal, the KPI set, and the available data are defined before
-          analysis begins.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How Our Monthly Reporting &amp; Analytics Process Works
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="bg-[#09090B] p-7 md:p-8">
-              <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                {step.number}
-              </span>
-              <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {step.title}
-              </h3>
-              <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                {step.body}
-              </p>
-            </article>
-          ))}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {phases.map((phase, idx) => {
+            const Icon = phase.icon
+            return (
+              <article
+                key={phase.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {phase.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2.5 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {phase.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
