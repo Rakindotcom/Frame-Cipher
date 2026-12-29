@@ -1,126 +1,135 @@
 'use client'
 
+import { useState } from 'react'
 import { MapPin, Navigation, ArrowUpRight, Phone, Clock } from 'lucide-react'
 import { contact } from '../../data/agency'
 
 export default function GoogleMapEmbed({
-  title = 'FrameCipher Studio Location',
+  title = 'Frame Cipher Studio & Headquarters',
   description = '6th Floor, Eurasia Building, Khan Polli Jame Masjid, Matikata ECB Chattar, Dhaka 1206',
   className = '',
-  height = '480px',
+  height = '440px',
   showDetails = true,
-  mapQuery = contact.studioCoords,
-  zoom = 16,
-  directionsUrl = contact.googleMapsUrl || 'https://maps.app.goo.gl/Ht7yUXyMw6V1fAcF6',
+  mapQuery = contact.officeCoords || contact.studioCoords,
+  zoom = 17,
+  directionsUrl = contact.officeMapsUrl || contact.googleMapsUrl || 'https://maps.app.goo.gl/Ht7yUXyMw6V1fAcF6',
 }) {
-  const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&t=&z=${zoom}&ie=UTF8&output=embed`
+  const [mapType, setMapType] = useState('roadmap')
+  const tParam = mapType === 'satellite' ? 'k' : ''
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=${tParam}&z=${zoom}&ie=UTF8&iwloc=B&output=embed`
 
   return (
-    <div className={`relative isolate overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] ${className}`}>
-      {/* Map Header Bar */}
-      <div className="relative z-10 border-b border-white/[0.08] bg-[#18181B] px-6 py-4.5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121214] text-frame-accent">
-            <MapPin className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            </span>
+    <div
+      className={`relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${className}`}
+    >
+      {/* Clean Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-[#18181B] px-5 py-4 sm:px-6">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#121214] text-purple-600">
+            <MapPin className="h-5 w-5" strokeWidth={1.75} />
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h4 className="font-heading text-sm md:text-base font-medium tracking-tight text-white">
-                {title}
-              </h4>
-              <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-[#121214] px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-frame-accent">
-                Live GPS
-              </span>
-            </div>
-            <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">{description}</p>
+          <div className="min-w-0">
+            <h3 className="font-heading text-base font-medium leading-snug tracking-tight text-white sm:text-lg">
+              {title}
+            </h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+              {description}
+            </p>
           </div>
         </div>
 
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex min-h-[44px] h-[44px] items-center gap-2 rounded-full border border-white/[0.14] bg-[#18181B] px-5 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200 hover:border-white/[0.25] hover:bg-[#1f1f23]"
-        >
-          <span>Open in Google Maps</span>
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Map / Satellite Toggle */}
+          <div
+            role="group"
+            aria-label="Map view mode"
+            className="inline-flex rounded-full border border-white/[0.1] bg-[#121214] p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setMapType('roadmap')}
+              aria-pressed={mapType === 'roadmap'}
+              className={`min-h-[34px] rounded-full px-3 text-xs font-medium transition-colors duration-200 cursor-pointer ${
+                mapType === 'roadmap'
+                  ? 'bg-purple-600 text-white'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              Map
+            </button>
+            <button
+              type="button"
+              onClick={() => setMapType('satellite')}
+              aria-pressed={mapType === 'satellite'}
+              className={`min-h-[34px] rounded-full px-3 text-xs font-medium transition-colors duration-200 cursor-pointer ${
+                mapType === 'satellite'
+                  ? 'bg-purple-600 text-white'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              Satellite
+            </button>
+          </div>
+
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-purple-600 px-4 text-xs font-semibold text-white transition-colors duration-200 hover:bg-purple-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+          >
+            <span>Open in Google Maps</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
       </div>
 
-      {/* Map surface with Cyber-Luxury Dark Shader */}
-      <div className="relative w-full bg-[#09090B]" style={{ height }}>
+      {/* Crisp Unobstructed Google Map Frame */}
+      <div className="relative w-full bg-[#18181B]" style={{ height }}>
         <iframe
           src={mapSrc}
           title={title}
           width="100%"
           height="100%"
-          style={{
-            border: 0,
-            filter: 'invert(90%) hue-rotate(180deg) contrast(1.18) brightness(0.92) saturate(0.85)',
-          }}
+          style={{ border: 0 }}
           loading="lazy"
+          allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
           className="h-full w-full"
         />
-
-        {/* Ambient Map Vignette Overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121214]/80 via-transparent to-transparent z-10" />
-
-        {/* Floating Location Badge */}
-        <div className="pointer-events-none absolute top-4 left-4 z-20 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#09090B]/90 px-3.5 py-1.5 font-mono text-[11px] text-zinc-300 backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Matikata ECB Chattar &bull; Dhaka 1206</span>
-        </div>
-
-        {/* Floating Quick Action Button */}
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${title} in Google Maps`}
-          className="group absolute bottom-4 right-4 z-20 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#09090B]/90 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-white/[0.2] hover:bg-[#18181B]"
-        >
-          <Navigation className="h-3.5 w-3.5 text-frame-accent" />
-          <span>Navigate with Maps</span>
-          <ArrowUpRight className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </a>
       </div>
 
-      {/* Details Bar */}
+      {/* Clean Details Footer */}
       {showDetails && (
-        <div className="relative z-10 border-t border-white/[0.08] bg-[#18181B] p-5 md:p-6 grid gap-4 sm:grid-cols-3">
-          <div className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-[#121214] p-4 transition-colors hover:border-white/[0.14]">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#18181B] text-frame-accent">
-              <Navigation className="h-4 w-4" />
-            </div>
+        <div className="grid gap-4 border-t border-white/[0.08] bg-[#18181B] p-5 sm:grid-cols-3 sm:p-6">
+          <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#121214] p-4">
+            <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" strokeWidth={1.75} />
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-white">Transit &amp; Directions</p>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">Off Mirpur DOHS to Banani flyover road at Matikata ECB Chattar.</p>
+              <p className="font-heading text-sm font-medium text-white">Transit &amp; Directions</p>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Off Mirpur DOHS to Banani flyover road at Matikata ECB Chattar, Dhaka.
+              </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-[#121214] p-4 transition-colors hover:border-white/[0.14]">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#18181B] text-frame-accent">
-              <Clock className="h-4 w-4" />
-            </div>
+          <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#121214] p-4">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" strokeWidth={1.75} />
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-white">Opening Hours</p>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">Open 24 Hours &bull; Sessions by advance reservation.</p>
+              <p className="font-heading text-sm font-medium text-white">Studio &amp; Office Hours</p>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Open 24 Hours · In-person meetings &amp; studio sessions by advance booking.
+              </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-[#121214] p-4 transition-colors hover:border-white/[0.14]">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#18181B] text-frame-accent">
-              <Phone className="h-4 w-4" />
-            </div>
+          <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#121214] p-4">
+            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" strokeWidth={1.75} />
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-white">Hotline &amp; WhatsApp</p>
-              <a href="tel:+8801768146650" className="inline-block text-xs font-mono font-medium text-frame-accent hover:text-white mt-1 transition-colors">
-                +880 1768-146650
+              <p className="font-heading text-sm font-medium text-white">Hotline &amp; WhatsApp</p>
+              <a
+                href={contact.phoneHref || 'tel:+8801768146650'}
+                className="mt-1 inline-block text-sm font-medium text-zinc-200 underline decoration-purple-600/60 underline-offset-4 transition-colors duration-200 hover:text-white"
+              >
+                {contact.phone || '+880 1768-146650'}
               </a>
             </div>
           </div>

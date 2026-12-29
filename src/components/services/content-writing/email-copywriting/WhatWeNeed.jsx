@@ -1,6 +1,8 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const inputs = [
+import { Check, ClipboardList } from 'lucide-react'
+
+const requirements = [
   'Business and offer information',
   'Target audience details',
   'Customer research',
@@ -18,25 +20,55 @@ const inputs = [
 
 export default function WhatWeNeed() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Inputs" title="What We Need From You">
-          Useful source information helps us make the copy more specific. Depending on the project, we may need:
-        </SectionIntro>
+    <section
+      id="what-we-need"
+      className="border-t border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.08]">
+              What We Need From You
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-zinc-400">
+              Useful source information helps us make the copy more specific.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              You do not need to have everything prepared before contacting us. We can
+              identify the missing information during the initial project discussion.
+            </p>
+          </div>
 
-        <ul className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {inputs.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 bg-[#09090B] p-5">
-              <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-              <span className="text-sm font-medium leading-relaxed text-[#FAFAFA]">{item}</span>
-            </li>
-          ))}
-        </ul>
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <ClipboardList className="h-7 w-7 text-purple-600 shrink-0" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    SOURCE INPUTS
+                  </span>
+                </div>
 
-        <p className="mt-8 max-w-4xl border-l-2 border-[#A855F7]/40 bg-[#09090B] p-4 text-sm font-semibold leading-relaxed text-[#FAFAFA]">
-          You do not need to have everything prepared before contacting us. We can identify the missing information
-          during the initial project discussion.
-        </p>
+                <p className="text-xs font-medium text-zinc-300 mb-4">
+                  Depending on the project, we may need:
+                </p>
+
+                <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {requirements.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-zinc-300"
+                    >
+                      <Check
+                        className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+          </div>
+        </div>
       </div>
     </section>
   )

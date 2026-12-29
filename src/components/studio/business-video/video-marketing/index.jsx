@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function VideoMarketingService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function VideoMarketingService({ service }) {
         title="Video Marketing Portfolio"
         description="Campaign videos, ad cut-downs, and always-on social video built to move the funnel, not just fill a feed."
         buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#short-video-work"
       />
 
       <AtGlance />

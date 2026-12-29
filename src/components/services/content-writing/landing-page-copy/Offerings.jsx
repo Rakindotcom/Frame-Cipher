@@ -1,198 +1,265 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Search,
+  Target,
+  Layout,
+  Sparkles,
+  ShieldCheck,
+  MousePointerClick,
+  Link2,
+  Globe,
+  GitCompare,
+  Check,
+} from 'lucide-react'
+
+const offerings = [
   {
-    number: '01',
     title: 'Conversion Research & Audience Understanding',
-    body: [
-      'Before writing, we review the offer, target audience, traffic source, competitors, objections, and existing customer language.',
+    icon: Search,
+    intro: [
+      'Good landing page copy starts before the first sentence is written.',
+      'We review the offer, target audience, campaign context, customer concerns, and available evidence to understand what the page needs to communicate.',
     ],
-    bullets: [
-      'Audience awareness and intent',
-      'Traffic source review',
-      'Competitor message review',
+    listHeading: 'What we can cover:',
+    items: [
+      'Audience and buyer research',
+      'Customer pain points and motivations',
+      'Offer analysis',
+      'Competitor landing-page review',
+      'Existing page and copy review',
       'Customer language and objections',
-      'Existing analytics or campaign insight',
+      'Conversion goal definition',
+      'Traffic-source analysis',
     ],
-    note: 'Research keeps the copy specific to the audience instead of generic.',
+    closing: 'Where customer research, reviews, sales calls, or other first-party information is available, we use it to make the messaging more specific.',
   },
   {
-    number: '02',
     title: 'Offer & Value Proposition Messaging',
-    body: [
-      'We identify what the offer actually provides, why it matters to the audience, and why it is different from the alternatives.',
+    icon: Target,
+    intro: ['Visitors should understand what you are offering and why it matters without having to decode the page.'],
+    listHeading: 'We clarify:',
+    items: [
+      'What the offer is',
+      'Who it is for',
+      'The problem it addresses',
+      'Key benefits',
+      'Differentiators',
+      'Supporting features',
+      'Expected next step',
+      'Relevant risk-reduction information',
     ],
-    bullets: [
-      'Core value proposition',
-      'Primary and supporting benefits',
-      'Offer framing',
-      'Differentiation',
-      'Pricing and risk framing where relevant',
-    ],
-    note: 'A clear value proposition gives every later section something specific to build on.',
+    closing: 'The final message depends on the offer and audience rather than forcing every business into the same copywriting formula.',
   },
   {
-    number: '03',
     title: 'Headline, Subheadline & Hero Copy',
-    body: [
-      'The hero section has a short amount of time to set the frame for the entire page.',
+    icon: Layout,
+    intro: ['The opening section establishes whether the visitor is in the right place.'],
+    listHeading: 'We write and refine:',
+    items: [
+      'Headlines',
+      'Subheadlines',
+      'Supporting hero copy',
+      'Primary CTA messaging',
+      'Value propositions',
+      'Offer summaries',
+      'Trust or reassurance microcopy',
     ],
-    bullets: [
-      'Primary headline',
-      'Supporting subheadline',
-      'Short supporting statement',
-      'Hero call to action',
-      'Microcopy around buttons or forms',
-    ],
-    note: 'The hero should state the offer, the audience benefit, and the next step without unnecessary detail.',
+    closing: "The hero should quickly connect the visitor's expectation with the offer on the page.",
   },
   {
-    number: '04',
     title: 'Benefit-Led Page Copy',
-    body: [
-      'We translate features into outcomes the audience cares about, in language that is easy to understand and quick to scan.',
+    icon: Sparkles,
+    intro: [
+      'Features explain what a product or service includes. Benefits explain why those features matter to the person considering the offer.',
+      'We structure the copy around the benefits most relevant to the campaign while keeping technical or detailed information where it supports the decision.',
     ],
-    bullets: [
-      'Benefit statements',
-      'Use-case framing',
-      'Outcome language',
-      'Specificity where the business has it',
-      'Consistent message hierarchy',
+    listHeading: 'This can include:',
+    items: [
+      'Problem and solution sections',
+      'Benefits',
+      'Features',
+      'Use cases',
+      'Outcomes',
+      'Process explanations',
+      'Offer details',
+      'Service inclusions',
+      'Product information',
     ],
-    note: 'Specific and credible benefits are generally stronger than broad claims.',
   },
   {
-    number: '05',
     title: 'Objection Handling & Trust Messaging',
-    body: [
-      'Most hesitation comes from unanswered questions. We identify likely objections and answer them honestly with the information you provide.',
+    icon: ShieldCheck,
+    intro: [
+      'Visitors may hesitate because of price, risk, complexity, credibility, timing, fit, implementation, or other concerns.',
+      'We identify the objections relevant to the offer and place answers where they support the decision.',
     ],
-    bullets: [
-      'Common objections',
-      'Risk and commitment concerns',
-      'Trust signals',
-      'Testimonials or proof placement',
-      'FAQ and reassurance content',
+    listHeading: 'Depending on the business, this can include:',
+    items: [
+      'Testimonials',
+      'Reviews',
+      'Case studies',
+      'Client logos',
+      'Credentials',
+      'Guarantees',
+      'Policies',
+      'Certifications',
+      'Product information',
+      'FAQs',
+      'Risk-reversal messaging',
     ],
-    note: 'We only use genuine proof. Unsupported claims and invented statistics are never added.',
+    closing: 'We only use claims and proof that the business can substantiate.',
   },
   {
-    number: '06',
     title: 'CTA & Microcopy',
-    body: [
-      'Calls to action should describe the next step accurately rather than using generic language that could apply to any page.',
-    ],
-    bullets: [
+    icon: MousePointerClick,
+    intro: ['A CTA should tell visitors what happens next.'],
+    listHeading: 'We write and recommend:',
+    items: [
       'Primary CTA text',
-      'Secondary CTA text',
-      'Button microcopy',
-      'Form labels and helper text',
-      'Confirmation or follow-up messaging',
+      'Secondary microcopy where appropriate',
+      'Form guidance',
+      'Button-supporting text',
+      'Booking instructions',
+      'Confirmation expectations',
+      'Trust or reassurance copy',
+      'CTA placement and repetition',
     ],
-    note: 'Accurate CTA language usually communicates more than simply choosing the most aggressive wording.',
+    closing: 'The CTA language depends on the action. For example, “Book a Consultation” communicates something different from “Start Free Trial” or “Get Your Quote.”',
   },
   {
-    number: '07',
     title: 'Message Match With Ads & Traffic Sources',
-    body: [
-      'When the campaign and the landing page communicate the same promise, visitors are less likely to feel they have been moved somewhere unrelated to what they clicked.',
+    icon: Link2,
+    intro: [
+      'When a visitor clicks an ad, email, social post, or campaign link, they arrive with an expectation. The landing page should make that expectation easy to recognize.',
     ],
-    bullets: [
-      'Ad-to-page consistency',
-      'Audience and intent alignment',
-      'Offer continuity',
-      'Tone and terminology consistency',
-      'Expectation setting',
+    listHeading: 'We review the relevant traffic source and align the landing page with:',
+    items: [
+      'Campaign message',
+      'Ad headline',
+      'Ad offer',
+      'Audience',
+      'Search or social intent',
+      'Promotional angle',
+      'Product or service being promoted',
+      'Desired conversion action',
     ],
-    note: 'Message match is strongest when the ad and the page are developed from the same campaign brief.',
+    closing: 'This is particularly useful for businesses running Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, email campaigns, or other targeted traffic.',
   },
   {
-    number: '08',
     title: 'SEO-Aware Structure & On-Page Recommendations',
-    body: [
-      'Landing pages often need to be clear and campaign-focused first, but they can still be structured in a way that supports organic visibility where relevant.',
-    ],
-    bullets: [
+    icon: Globe,
+    intro: ['Not every landing page needs to function as an organic search page.'],
+    listHeading: 'For campaign landing pages where search visibility matters, we can provide SEO-aware recommendations around:',
+    items: [
+      'Search intent',
+      'Primary topic',
+      'Relevant terminology',
       'Heading structure',
-      'Keyword-aware phrasing',
-      'Title and meta direction',
-      'Internal linking recommendations',
-      'Content depth considerations',
+      'Page title',
+      'Meta description',
+      'Content hierarchy',
+      'Internal links where appropriate',
+      'FAQ opportunities',
+      'Search-focused wording',
     ],
-    note: 'SEO considerations are applied where they support the campaign goal rather than replacing it.',
+    closing: 'The primary conversion goal remains central.',
   },
   {
-    number: '09',
     title: 'A/B Test Variants & Copy Optimization',
-    body: [
-      'Where testing is appropriate, we can write structured copy variations around the elements most likely to affect conversion.',
+    icon: GitCompare,
+    intro: [
+      'A first draft is not always the final version. Where enough traffic and an appropriate testing setup exist, we can create copy variants for structured experimentation.',
     ],
-    bullets: [
-      'Alternative headlines',
-      'CTA variations',
-      'Section-level variants',
-      'Offer framing variants',
-      'Testing notes and hypotheses',
+    listHeading: 'Possible test elements include:',
+    items: [
+      'Headlines',
+      'Subheadlines',
+      'CTAs',
+      'Benefit sections',
+      'Offer framing',
+      'Objection-handling sections',
+      'Form-supporting copy',
+      'Proof placement',
+      'Section order',
     ],
-    note: 'Variants should test one meaningful idea at a time, and testing setup and analysis can be scoped separately.',
+    closing: 'Testing should be based on a clear hypothesis and actual campaign data rather than random changes.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Capabilities &amp; scope"
-          title="What Our Landing Page Copywriting Service Includes"
-        >
-          Every landing page needs a defined audience, offer, and action. The copy is planned around those three
-          elements first.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Landing Page Copywriting Service Includes
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border lg:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                {block.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                  >
-                    {paragraph}
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {offerings.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.intro.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="mt-5 font-mono text-xs text-zinc-400">
+                    {item.listHeading}
                   </p>
-                ))}
 
-                {block.bullets && (
-                  <ul className="mt-4 space-y-2">
-                    {block.bullets.map((item) => (
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2 border-t border-white/[0.06] pt-4">
+                    {item.items.map((bullet) => (
                       <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
+                        key={bullet}
+                        className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200"
                       >
-                        <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                          &bull;
-                        </span>
-                        {item}
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                )}
-              </div>
 
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+                  {item.closing && (
+                    <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                      {item.closing}
+                    </p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

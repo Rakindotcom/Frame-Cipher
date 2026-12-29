@@ -1,146 +1,128 @@
-import { SectionIntro } from '../../../Kinetic'
+import {
+  Layers,
+  Contrast,
+  FileCode2,
+  Smartphone,
+  BookOpen,
+  ShieldCheck,
+  Check,
+} from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const deliverablesData = [
+const variations = [
   {
-    category: 'Primary & Secondary Variations',
-    badge: 'Responsive Lockups',
-    desc: 'Structured configurations that adapt seamlessly across wide website headers, square packaging, and mobile viewports.',
+    icon: Layers,
+    title: 'Primary & Secondary Logo',
     items: [
-      'Primary horizontal logo lockup',
-      'Stacked vertical centered version',
-      'Compact secondary lockup for tight spaces',
-      'Standalone icon-only symbol mark',
-      'Sub-brand or tagline lockup configuration'
-    ]
+      'Primary logo',
+      'Horizontal version',
+      'Stacked version',
+      'Secondary lockup',
+      'Icon-only version',
+    ],
   },
   {
-    category: 'Color, Monochrome & Reversed',
-    badge: 'Substrate Versatility',
-    desc: 'Prepared to ensure uncompromised contrast whether stamped on kraft paper, displayed on dark OLED screens, or printed in single-color ink.',
+    icon: Contrast,
+    title: 'Full-Color, Monochrome & Reversed',
     items: [
-      'Full-color primary brand logo',
-      'Solid pure black (100% K) monochrome version',
-      'Reversed pure white asset for dark backgrounds',
-      'Single-tone grayscale version for newsprint/fax',
-      'Calibrated high-contrast dark/light mode assets'
-    ]
+      'Full-color logo',
+      'Black version & white version',
+      'Monochrome version',
+      'Reversed version for dark backgrounds',
+    ],
   },
   {
-    category: 'Vector & Digital File Formats',
-    badge: 'Infinite Scalability',
-    desc: 'Delivered in commercial vector formats that scale infinitely without pixelation, alongside web-ready compressed raster formats.',
+    icon: FileCode2,
+    title: 'Vector & Digital File Formats',
     items: [
-      'Adobe Illustrator master vector file (.AI)',
-      'Clean web vector format (.SVG) for responsive DOM use',
-      'Encapsulated PostScript (.EPS) for commercial presses',
-      'Print-ready high-resolution vector PDF (.PDF)',
-      'Transparent high-res PNGs & web-optimized JPGs'
-    ]
+      'AI, SVG, EPS & PDF scalable vector files',
+      'Transparent PNG exports',
+      'Digital JPG exports',
+      'Editable source files as agreed in scope',
+    ],
   },
   {
-    category: 'Favicon & App Icon Suite',
-    badge: 'Digital Ecosystem',
-    desc: 'Specially simplified and pixel-aligned graphics that maintain crisp legibility in ultra-small digital spaces.',
+    icon: Smartphone,
+    title: 'Favicon & App Icon',
     items: [
-      'Multi-resolution browser favicons (16x16, 32x32, 48x48)',
-      'iOS & Android mobile application icons',
-      'Social media profile avatars (circular & square)',
-      'Email signature and digital watermark badges',
-      'PWA and touch icon webmanifest assets'
-    ]
+      'Website favicon',
+      'Mobile app icon',
+      'Social profile image mark',
+      'Simplified small-size digital placements',
+    ],
   },
   {
-    category: 'Logo Usage Reference Guide',
-    badge: 'Brand Governance',
-    desc: 'Practical operational guidance that empowers your team, developers, and print vendors to apply the mark consistently.',
+    icon: BookOpen,
+    title: 'Basic Usage Guidelines',
     items: [
-      'Clear space and exclusion zone parameters',
-      'Minimum reproduction size limits (print & screen)',
-      'Exact color codes (HEX, RGB, CMYK, Pantone PMS)',
-      'Approved background contrast combinations',
-      'Visual breakdown of unacceptable misuses & distortions'
-    ]
+      'Clear space & minimum size',
+      'Approved colors & background use',
+      'Logo variations & common misuse examples',
+    ],
   },
   {
-    category: 'Ownership & Legal Protections',
-    badge: 'Full Transfer',
-    desc: 'Clear legal transfer of files with practical counsel on brand name protection and intellectual property.',
+    icon: ShieldCheck,
+    title: 'Ownership, Rights & Trademark Note',
     items: [
-      'Full commercial ownership and usage rights handover',
-      'Editable source artwork included in agreed scope',
-      'Competitive originality audit conducted during discovery',
-      'No proprietary font embedding locks on logo vectors',
-      'Guidance for formal trademark registration filing'
-    ]
-  }
+      'Final ownership & usage rights handled per project agreement',
+      'Specific copyright transfer terms confirmed before project start',
+      'Logo design is original creative work, not legal trademark clearance',
+      'Independent trademark search & legal review recommended before registration',
+    ],
+  },
 ]
 
 export default function Deliverables() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="deliverables"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Complete Handover"
-          title="Logo Variations & Deliverables"
-        >
-          A logo is only as useful as the files handed over to your team. We provide a complete, organized asset package ready for immediate digital deployment and commercial press production.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Logo Variations &amp; Deliverables
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            The exact deliverables depend on your project scope. Every logo package is structured so your team receives scalable vector files, practical variations, and clear handover documentation.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {deliverablesData.map((deliv, idx) => (
-            <div
-              key={idx}
-              className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    PACKAGE 0{idx + 1}
-                  </span>
-                  <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {deliv.badge}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {variations.map((group, idx) => {
+            const Icon = group.icon
+            return (
+              <article
+                key={group.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {deliv.category}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {group.title}
                 </h3>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {deliv.desc}
-                </p>
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4">
-                  {deliv.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2 text-xs font-medium text-zinc-200">
-                      <CheckIcon />
-                      <span>{item}</span>
+                <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* TRADEMARK DISCLAIMER CALLOUT */}
-        <div className="mt-8 border border-white/[0.08] bg-[#09090B] p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.06] pb-3">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Intellectual Property Clarity
-            </span>
-            <span className="text-xs font-mono font-bold text-[#A1A1AA]">
-              Trademark Considerations
-            </span>
-          </div>
-          <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] max-w-4xl">
-            We design 100% original logo concepts based on rigorous competitive audits and agreed creative briefs. However, creative design services do not constitute formal legal trademark clearance or statutory registration. If you plan to register your logo with government IP authorities, we recommend conducting formal trademark searches and legal review before final filing.
-          </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

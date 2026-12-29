@@ -1,17 +1,26 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import {
+  ChevronRight,
+  ArrowRight,
+  UserCheck,
+  BarChart3,
+  Search,
+  Check,
+} from 'lucide-react'
 import PosterButton from '../home/PosterButton'
 import AnimatedCounter from '../home/AnimatedCounter'
-import { ChevronRight, Check, ArrowRight } from 'lucide-react'
+import { TypeMarquee } from '../Kinetic'
 
 const inlineLink =
-  'text-white underline underline-offset-4 decoration-white/30 hover:decoration-purple-500 hover:text-purple-400 transition-colors font-medium'
+  'text-white underline underline-offset-4 decoration-white/30 hover:decoration-purple-500 hover:text-purple-400 transition-colors duration-200 font-medium'
 
 const caseStudyMarqueeItems = [
   'Meta Ads Scale',
   'Search Growth & SEO',
-  '1.8M+ Ad Impressions',
+  '14M+ Ad Impressions',
   'High-Converting Websites',
   '7.2M+ Facebook Views',
   '350K+ First Short Views',
@@ -19,169 +28,268 @@ const caseStudyMarqueeItems = [
   'Multi-Channel Growth OS',
 ]
 
-const baseItems = [...caseStudyMarqueeItems, ...caseStudyMarqueeItems]
-const repeatedItems = [...baseItems, ...baseItems]
+const heroStats = [
+  { value: '14M+', label: 'Impressions' },
+  { value: '5.5M+', label: 'People Reached' },
+  { value: '7.2M+', label: 'Video Views' },
+  { value: '91%', label: 'Top-10 SEO' },
+]
+
+const proofTabs = [
+  {
+    id: 'personal-brand',
+    label: 'Personal Brand',
+    icon: UserCheck,
+    client: 'Dr. Ferdoush Saleheen',
+    subline: 'YouTube Studio & Facebook Reels verified performance',
+    href: '/case-studies/dr-ferdoush-saleheen',
+    ctaLabel: 'Read Dr. Ferdoush Saleheen Case Study',
+    images: [
+      {
+        src: '/images/case-studies/ferdoush-saleheen/proof-youtube-analytics.webp',
+        alt: 'YouTube Studio 28-day channel analytics showing 108.9K views and 15.3K watch hours',
+      },
+      {
+        src: '/images/case-studies/ferdoush-saleheen/proof-1m-views.webp',
+        alt: 'Facebook Reels breakout video crossing 1M views',
+      },
+    ],
+    highlights: [
+      'YouTube Studio: 108.9K Views/Mo · >999% Watch Hours (+1.2K subs in 28d)',
+      'Facebook Reels: 7.2M+ Organic Views with 1M+ breakout episodes',
+    ],
+  },
+  {
+    id: 'paid-ads',
+    label: 'Paid Ads',
+    icon: BarChart3,
+    client: '7 Managed Meta Ads Accounts',
+    subline: 'First-party Meta Ads Manager lifetime reporting across 334 campaigns',
+    href: '/case-studies/facebook-instagram-ads-portfolio',
+    ctaLabel: 'Explore Meta Ads Portfolio Case Study',
+    images: [
+      {
+        src: '/images/growth-work/paid-ads/sumons-aroma.webp',
+        alt: "Sumon's Aroma Meta Ads Manager results below $0.10 per conversation",
+      },
+      {
+        src: '/images/growth-work/paid-ads/ruposhi-mart.webp',
+        alt: 'Ruposhi Mart 138 campaigns generating 7.28M impressions',
+      },
+    ],
+    highlights: [
+      'Meta Ads Manager: 334 Campaigns Managed · $0.04 Min Cost/Msg',
+      '14M+ Impressions and 5.5M+ unique people reached on lean budgets',
+    ],
+  },
+  {
+    id: 'seo',
+    label: 'SEO Growth',
+    icon: Search,
+    client: 'Border Locksmiths & PixC Retouch',
+    subline: 'Google Search Console & GA4 verified organic compounding',
+    href: '/case-studies/pixc-retouch-global-seo',
+    ctaLabel: 'Read Global & Local SEO Case Studies',
+    images: [
+      {
+        src: '/images/growth-work/border-locksmiths/border-locksmiths-1.webp',
+        alt: 'Border Locksmiths Google Search Console 2.1M impressions snapshot',
+      },
+      {
+        src: '/images/growth-work/pixc-retouch/image-1.webp',
+        alt: 'PixC Retouch six-month Search Console comparison showing +203% clicks',
+      },
+    ],
+    highlights: [
+      'Google Search Console: 2.1M Impressions · +203% Organic Click Surge',
+      '91% of tracked keywords ranked in Top 10 across global & local silos',
+    ],
+  },
+]
 
 export default function CaseStudiesHero() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [userInteracted, setUserInteracted] = useState(false)
+
+  useEffect(() => {
+    if (userInteracted) return undefined
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % proofTabs.length)
+    }, 5200)
+    return () => clearInterval(timer)
+  }, [userInteracted])
+
+  const activeTab = proofTabs[activeIndex]
+
   return (
-    <>
-      <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 md:px-8 md:pb-24 md:pt-40 lg:pt-44">
-        {/* Linear / Raycast Atmospheric Ambient Radial Glow */}
-        <div
-          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.18),transparent_70%)] blur-[90px]"
-          aria-hidden="true"
-        />
-
-        {/* Precision Architectural Grid Pattern */}
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-          aria-hidden="true"
-        />
-
-        {/* 360 Watermark Background Mark */}
-        <div
-          className="pointer-events-none absolute right-0 top-6 -z-10 select-none font-heading text-[48vw] font-medium leading-none text-white/[0.02] md:-right-6 md:top-10 md:text-[24vw]"
-          aria-hidden="true"
-        >
-          360
+    <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-16 pt-28 text-white sm:px-6 md:px-8 md:pb-24 md:pt-36">
+      <div className="mx-auto w-full max-w-7xl">
+        {/* Breadcrumb Header Row */}
+        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400"
+          >
+            <Link href="/" className="transition-colors duration-200 hover:text-white">
+              Home
+            </Link>
+            <ChevronRight className="h-3 w-3 text-zinc-600" />
+            <span className="font-semibold text-purple-400">Case Studies</span>
+          </nav>
         </div>
 
-        <div className="mx-auto w-full max-w-7xl">
-          {/* Symmetrical Two-Column Hero Grid (Modality A) */}
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            {/* Left Column: Breadcrumb + Two-Tone H1 + Narrative + CTAs */}
-            <div>
-              {/* Breadcrumb */}
-              <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400">
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="h-3 w-3 text-zinc-600" />
-                <span className="text-purple-400 font-semibold">Case Studies</span>
-              </nav>
+        {/* Symmetrical Two-Column Hero Grid */}
+        <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+          {/* Left Column: Two-Tone H1 + Narrative + CTAs + Verified Metrics Strip */}
+          <div className="space-y-6">
+            <h1 className="font-heading text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl xl:text-[4.25rem]">
+              <span className="block text-white">Documented growth across systems.</span>
+              <span className="block text-purple-600">Zero vanity. Pure proof.</span>
+            </h1>
 
-              {/* Display Heading H1: Two-Tone Pure White + Signature Deep Purple */}
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[0.96]">
-                <span className="block text-white">Documented growth across systems.</span>
-                <span className="block text-purple-600">Zero vanity. Pure proof.</span>
-              </h1>
+            <p className="max-w-2xl text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              In-depth breakdowns of how Frame Cipher engineers measurable growth: from high-ROI{' '}
+              <Link href="/services/paid-advertising/meta-ads" className={inlineLink}>
+                Meta advertising
+              </Link>{' '}
+              campaigns and{' '}
+              <Link href="/services/seo" className={inlineLink}>
+                organic search
+              </Link>{' '}
+              dominance to{' '}
+              <Link href="/services/website-design-development" className={inlineLink}>
+                digital platforms
+              </Link>{' '}
+              and{' '}
+              <Link href="/services/content-creation" className={inlineLink}>
+                content systems
+              </Link>{' '}
+              built to scale.
+            </p>
 
-              {/* Editorial Description with Preserved Internal Links */}
-              <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-white sm:text-lg">
-                In-depth breakdowns of how Frame Cipher engineers measurable growth: from high-ROI{' '}
-                <Link href="/services/paid-advertising/meta-ads" className={inlineLink}>Meta advertising</Link> campaigns and{' '}
-                <Link href="/services/seo" className={inlineLink}>organic search</Link> dominance to{' '}
-                <Link href="/services/website-design-development" className={inlineLink}>digital platforms</Link> and{' '}
-                <Link href="/services/content-creation" className={inlineLink}>content systems</Link> built to scale.
-              </p>
+            {/* Symmetrical 52px Button Pair */}
+            <div className="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center">
+              <PosterButton href="/contact" variant="primary" className="h-[52px]">
+                Book a Strategy Call
+              </PosterButton>
+              <PosterButton href="/projects" variant="outline" className="h-[52px]">
+                View Archive Portfolio
+              </PosterButton>
+            </div>
 
-              {/* Symmetrical Button Pair (52px Height + Arrows) */}
-              <div className="pt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <PosterButton href="/contact">
-                  Book a Strategy Call
-                </PosterButton>
-                <PosterButton href="/projects" variant="outline">
-                  View Archive Portfolio
-                </PosterButton>
+            {/* Clean Tabular Metrics Strip */}
+            <div className="grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-7 sm:grid-cols-4">
+              {heroStats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-heading text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">
+                    <AnimatedCounter
+                      value={stat.value}
+                      duration={1300}
+                      suffixClassName="text-purple-600 font-semibold"
+                    />
+                  </p>
+                  <p className="mt-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Verified Proof Dossier */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-6">
+            {/* Discipline Switcher Tabs */}
+            <div
+              className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/[0.08] bg-[#09090B] p-1.5"
+              role="tablist"
+              aria-label="Verified case study disciplines"
+            >
+              {proofTabs.map((tab, idx) => {
+                const Icon = tab.icon
+                const isActive = idx === activeIndex
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setUserInteracted(true)
+                      setActiveIndex(idx)
+                    }}
+                    className={`flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm ${
+                      isActive
+                        ? 'border border-white/[0.12] bg-[#18181B] text-white'
+                        : 'border border-transparent text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-purple-600" />
+                    <span className="truncate">{tab.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Real First-Party Analytics Proof Frames (Zero overlays on images) */}
+            <div key={activeTab.id} className="mt-4 transition-opacity duration-300">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {activeTab.images.map((img) => (
+                  <div
+                    key={img.src}
+                    className="aspect-[16/10] overflow-hidden rounded-xl border border-white/[0.08] bg-[#18181B]"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+                      loading="eager"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Metadata Caption Below Visuals */}
+              <div className="mt-4 border-t border-white/[0.08] pt-4">
+                <p className="font-heading text-base font-medium tracking-tight text-white sm:text-lg">
+                  {activeTab.client}
+                </p>
+                <p className="mt-1 text-sm font-normal leading-relaxed text-zinc-400">
+                  {activeTab.subline}
+                </p>
+              </div>
+
+              {/* Verified Outcomes Checklist */}
+              <div className="mt-4 space-y-2.5">
+                {activeTab.highlights.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm font-normal leading-relaxed text-zinc-200">
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-emerald-400"
+                      strokeWidth={2.5}
+                    />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Verified Analytics Dossier Card */}
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.4)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                    Verified Outcomes
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  First-Party Platform Proof
-                </span>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-4">
-                  <p className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
-                    <AnimatedCounter value="14M+" duration={1400} suffixClassName="text-purple-600 font-semibold" />
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    Impressions Delivered
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-4">
-                  <p className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
-                    <AnimatedCounter value="5.5M+" duration={1400} suffixClassName="text-purple-600 font-semibold" />
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    Unique People Reached
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-4">
-                  <p className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
-                    <AnimatedCounter value="7.2M+" duration={1400} suffixClassName="text-purple-600 font-semibold" />
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    Video Views Managed
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-4">
-                  <p className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
-                    <AnimatedCounter value="91%" duration={1400} suffixClassName="text-purple-600 font-semibold" />
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    Top-10 SEO Rankings
-                  </p>
-                </div>
-              </div>
-
-              {/* Verified Systems Checklist */}
-              <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
-                <div className="flex items-center gap-2.5 text-xs text-zinc-300 font-medium">
-                  <Check className="h-3.5 w-3.5 text-purple-600 shrink-0" />
-                  <span>Meta Ads Manager: 334 Campaigns Managed · $0.04 Min CPC</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-zinc-300 font-medium">
-                  <Check className="h-3.5 w-3.5 text-purple-600 shrink-0" />
-                  <span>Google Search Console: 2.1M Impressions · 203% Organic Surge</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-zinc-300 font-medium">
-                  <Check className="h-3.5 w-3.5 text-purple-600 shrink-0" />
-                  <span>YouTube Studio: 108.9K Views/Mo · &gt;999% Watch Hours</span>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.08] pt-4">
-                <Link
-                  href="/case-studies/dr-ferdoush-saleheen"
-                  className="group flex items-center justify-between font-mono text-xs uppercase tracking-wider text-zinc-300 hover:text-white transition-colors"
-                >
-                  <span>Featured: Dr. Ferdoush Saleheen</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-purple-600 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
+            {/* Footer Action Link */}
+            <div className="mt-5 border-t border-white/[0.08] pt-4">
+              <Link
+                href={activeTab.href}
+                className="group flex min-h-[44px] items-center justify-between rounded-full border border-white/[0.12] bg-white/[0.03] px-4 text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-purple-600/60 hover:bg-white/[0.06] hover:text-white"
+              >
+                <span className="truncate">{activeTab.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-purple-600 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Kinetic Marquee Ticker */}
-      <section className="kinetic-marquee relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] py-8 text-white">
-        <p className="sr-only">Case studies outcome metrics ticker</p>
-        <div className="kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]" aria-hidden="true">
-          {repeatedItems.map((item, index) => (
-            <div key={`${item}-${index}`} className="flex shrink-0 items-center gap-8 px-6">
-              <span className="font-heading text-2xl sm:text-4xl md:text-5xl font-medium leading-none tracking-tight text-white">
-                {item}
-              </span>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-purple-600" />
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+      {/* Marquee Ticker */}
+      <div className="-mx-4 mt-14 md:-mx-8">
+        <TypeMarquee items={caseStudyMarqueeItems} slow />
+      </div>
+    </section>
   )
 }

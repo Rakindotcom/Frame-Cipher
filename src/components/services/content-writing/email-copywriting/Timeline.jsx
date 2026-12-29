@@ -1,51 +1,76 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const rows = [
-  { project: 'Single Campaign Email', timeline: 'About 2 to 3 business days' },
-  { project: 'Welcome Sequence', timeline: 'About 5 to 7 business days' },
-  { project: 'Nurture Sequence', timeline: 'About 7 to 10 business days' },
-  { project: 'Larger Multi-Sequence Project', timeline: 'Custom schedule' },
+import { Clock, Calendar, GitBranch, Layers } from 'lucide-react'
+
+const timelines = [
+  {
+    num: '01',
+    icon: Clock,
+    project: 'Single Campaign Email',
+    duration: 'About 2–3 business days',
+  },
+  {
+    num: '02',
+    icon: Calendar,
+    project: 'Welcome Sequence',
+    duration: 'About 5–7 business days',
+  },
+  {
+    num: '03',
+    icon: GitBranch,
+    project: 'Nurture Sequence',
+    duration: 'About 7–10 business days',
+  },
+  {
+    num: '04',
+    icon: Layers,
+    project: 'Larger Multi-Sequence Project',
+    duration: 'Custom schedule',
+  },
 ]
 
 export default function Timeline() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Timeline & delivery" title="Timeline & Delivery">
-          Typical timelines depend on the number of emails and research requirements.
-        </SectionIntro>
-
-        <div className="overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-          <table className="w-full min-w-[600px] text-left border-collapse">
-            <thead>
-              <tr className="border-b border-white/[0.08] bg-[#121214]/40">
-                <th className="p-4 md:p-5 text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                  Project
-                </th>
-                <th className="p-4 md:p-5 text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                  Typical Timeline
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-frame-border/60 text-xs md:text-sm font-medium">
-              {rows.map((row) => (
-                <tr key={row.project} className="hover:bg-[#121214] transition-colors">
-                  <td className="p-4 md:p-5 font-bold text-[#FAFAFA]">{row.project}</td>
-                  <td className="p-4 md:p-5 font-semibold text-[#A855F7]">{row.timeline}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-8 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          <p className="bg-[#09090B] p-5 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Client interviews, missing information, approvals, additional revision rounds, and complex research can
-            affect the final timeline.
-          </p>
-          <p className="bg-[#09090B] p-5 text-sm font-semibold leading-relaxed text-[#FAFAFA] md:text-base">
+    <section
+      id="timeline"
+      className="border-t border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mb-14">
+          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.08]">
+            Timeline &amp; Delivery
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400">
+            Typical timelines depend on the number of emails and research requirements.
             A confirmed schedule is provided after the project scope is agreed.
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {timelines.map((item) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.num}
+                className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                  <div className="flex items-start justify-between gap-4 mb-5">
+                    <Icon className="h-7 w-7 text-purple-600 shrink-0" />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {item.num}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-medium tracking-tight text-white mb-2">
+                    {item.project}
+                  </h3>
+
+                  <p className="mt-auto pt-3 font-mono text-sm text-purple-400 tabular-nums">
+                    {item.duration}
+                  </p>
+                </div>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,6 +1,10 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const copyFocus = [
+import React from 'react'
+import { PenTool, Settings2, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const copywritingFocus = [
   'Subject lines',
   'Preview text',
   'Body copy',
@@ -11,7 +15,7 @@ const copyFocus = [
   'Audience-specific communication',
 ]
 
-const operations = [
+const marketingFocus = [
   'Platform setup',
   'Automation implementation',
   'Segmentation setup',
@@ -23,92 +27,65 @@ const operations = [
   'Ongoing campaign management',
 ]
 
-const outsideFactors = [
-  'List quality',
-  'Sender reputation',
-  'Authentication',
-  'Sending practices',
-  'Audience engagement',
-]
-
 export default function VsEmailMarketing() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="vs-email-marketing"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Comparison" title="Email Copywriting vs Email Marketing">
-          Email copywriting and email marketing work together, but they are not the same service.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              Email Copywriting Focuses on the Message
-            </h3>
-            <ul className="mt-5 space-y-2.5">
-              {copyFocus.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#A855F7]">
-                    ✓
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              Email Marketing Management Includes the Operational Side
-            </h3>
-            <ul className="mt-5 space-y-2.5">
-              {operations.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-[#121214]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
-
-        <div className="mt-8 space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-          <p>
-            <span className="font-semibold text-[#FAFAFA]">
-              Framecipher&rsquo;s email copywriting service focuses primarily on the strategy and writing of the
-              email communication.
-            </span>{' '}
-            If you already have an email platform and marketing workflow, we can provide copy prepared for your
-            existing process.
-          </p>
-          <p>
-            Email performance also depends on factors outside the copy itself, including:
-          </p>
-        </div>
-
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {outsideFactors.map((item) => (
-            <li
-              key={item}
-              className="border border-white/[0.08] bg-[#121214] px-2.5 py-1 text-[11px] font-semibold text-[#FAFAFA]"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Already have a platform in place? We can write copy that fits the way you already send.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Talk to Our Content Team &rarr;</PosterButton>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Email Copywriting vs Email Marketing
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Email copywriting and email marketing work together, but they are not the same service. Framecipher&apos;s email copywriting service focuses primarily on the strategy and writing of the email communication.
+            </p>
           </div>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="outline">
+              Talk to Our Content Team
+            </PosterButton>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <article className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div className="flex items-center justify-between">
+              <PenTool className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.9} aria-hidden="true" />
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Email Copywriting focuses on the message:
+            </h3>
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+              {copywritingFocus.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div className="flex items-center justify-between">
+              <Settings2 className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.9} aria-hidden="true" />
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Email Marketing Management can include:
+            </h3>
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+              {marketingFocus.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>

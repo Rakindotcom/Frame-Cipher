@@ -1,158 +1,190 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  PlayCircle,
+  Type,
+  Sparkles,
+  BarChart3,
+  Megaphone,
+  MonitorSmartphone,
+  Box,
+  Check,
+} from 'lucide-react'
+import { AutoLinks } from '@/components/seo/AutoLinks'
+import PosterButton from '@/components/home/PosterButton'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const offerings = [
+const services = [
   {
-    category: 'Format 01',
+    icon: PlayCircle,
     title: 'Explainer & Process Animation',
-    desc: 'Explainer animation makes complex products, services, processes, or concepts easier to follow. We develop the script, visual structure, storyboard, style frames, animation, voice-over coordination, and sound design as part of the agreed scope.',
-    bullets: [
-      'Product and service explainer videos',
-      'Process, system & workflow animation',
-      'SaaS and technology interface explainers',
-      'App and software walkthrough animations',
-      'Educational and internal training animation'
+    description:
+      'Explainer animation makes complex products, services, processes, or concepts easier to follow. We can develop the script, visual structure, storyboard, style frames, animation, voice-over coordination, and sound design as part of the agreed scope.',
+    items: [
+      'Product and service explainers',
+      'Process and workflow animation',
+      'SaaS and technology explainers',
+      'App and software walkthroughs',
+      'Educational & internal training animation',
+      'Step-by-step process & concept visualization',
     ],
-    ctaText: 'Request an Explainer Quote',
-    ctaLink: '/contact'
+    cta: 'Request an Explainer Quote',
   },
   {
-    category: 'Format 02',
+    icon: Type,
     title: 'Kinetic Typography & Text Animation',
-    desc: 'Sometimes the message itself is the visual. Kinetic typography uses movement, timing, typography, and sound to give written or spoken words a stronger visual hierarchy and emotional resonance.',
-    bullets: [
-      'Kinetic typography campaign videos',
-      'Animated quotes, reviews & testimonials',
-      'Text-led promotional & announcement content',
-      'Lyric and audio-synced typography animations',
-      'Social-first branded animated captions'
-    ]
-  },
-  {
-    category: 'Format 03',
-    title: 'Logo Animation & Brand Motion',
-    desc: 'A static identity can also have a signature motion language. We create short animated brand elements for videos, campaigns, pitch decks, websites, and social channels to keep content connected.',
-    bullets: [
-      'Signature logo reveals & brand stings',
-      'Animated video intros, outros & end cards',
-      'Broadcast title cards & motion lower-thirds',
-      'Branded scene transitions & UI motion assets',
-      'Motion guidelines for future brand assets'
+    description:
+      'Sometimes the message itself is the visual. Kinetic typography uses movement, timing, typography, and sound to give written or spoken words a stronger visual structure — developed around the tone of the message rather than generic presets.',
+    items: [
+      'Kinetic typography videos',
+      'Animated quotes and testimonials',
+      'Text-led promotional content',
+      'Lyric and audio-synced animation',
+      'Animated captions & social-first text animation',
+      'Campaign messages and announcements',
     ],
-    ctaText: 'Animate Your Brand',
-    ctaLink: '/contact'
   },
   {
-    category: 'Format 04',
+    icon: Sparkles,
+    title: 'Logo Animation & Brand Motion',
+    description:
+      'A static identity can also have a motion language. We create short animated brand elements for videos, campaigns, presentations, websites, and social channels so different videos remain visually connected.',
+    items: [
+      'Logo reveals, intro and outro animation',
+      'Animated end cards & title cards',
+      'Lower thirds & branded transitions',
+      'Animated brand elements & reusable motion assets',
+      'Motion direction for future content',
+    ],
+    cta: 'Animate Your Brand',
+  },
+  {
+    icon: BarChart3,
     title: 'Data & Infographic Animation',
-    desc: 'Large numbers and static charts can be difficult to process quickly. Animated data visualization reveals information in a controlled sequence so audiences understand relationships and trends easily.',
-    bullets: [
-      'Animated financial charts and metric graphs',
-      'Data visualization & research report animation',
-      'Animated whitepaper infographics & stats',
-      'Before-and-after visual comparisons',
-      'Executive presentation graphics & pitch decks'
-    ]
+    description:
+      'Large numbers and static charts can be difficult to process quickly. Animated data visualization reveals information in a controlled sequence so movement supports understanding instead of becoming visual noise.',
+    items: [
+      'Animated charts, graphs & data visualization',
+      'Animated infographics & research/report animation',
+      'Before-and-after comparisons & statistical storytelling',
+      'Business performance visuals & presentation graphics',
+    ],
   },
   {
-    category: 'Format 05',
+    icon: Megaphone,
     title: 'Animated Ads & Social Content',
-    desc: 'Motion creates campaign assets without requiring a full live-action shoot. For paid campaigns, motion assets are coordinated with our Paid Advertising team for maximum conversion velocity.',
-    bullets: [
-      'High-converting animated social media ads',
-      'Product feature spotlight animations',
-      'Feed (1:1) and story/Reels (9:16) motion cuts',
-      'Display ads, web banners & animated GIFs',
-      'Seasonal campaign & promotional creatives'
-    ]
+    description:
+      'Motion can be used to create campaign assets without requiring a full live-action shoot. For paid campaigns, motion assets can also be developed alongside our Paid Advertising service when creative production and media execution need to work together.',
+    items: [
+      'Animated social media ads & product feature animations',
+      'Promotional motion graphics & campaign creatives',
+      'Story, feed & short-form motion content',
+      'Animated banners, display assets & seasonal campaigns',
+    ],
   },
   {
-    category: 'Format 06',
+    icon: MonitorSmartphone,
     title: 'Product, UI & App Animation',
-    desc: 'Digital products often need to show functionality that traditional video cannot capture cleanly. We animate web and mobile interfaces to showcase intuitive user flows and onboarding.',
-    bullets: [
-      'Web, mobile app, and SaaS UI walkthroughs',
-      'Feature demonstrations & interaction states',
-      'Customer onboarding & product adoption loops',
-      'Micro-interactions & screen transitions',
-      'Digital product concepts & design prototypes'
-    ]
+    description:
+      'Digital products often need to show functionality that a traditional product video cannot capture clearly. Particularly useful for software, SaaS, fintech, ecommerce, mobile apps, and technology businesses.',
+    items: [
+      'App & website interface animation',
+      'SaaS product flows & UI walkthroughs',
+      'Feature demonstrations & onboarding sequences',
+      'Product interactions, screen transitions & digital concepts',
+    ],
   },
   {
-    category: 'Format 07',
+    icon: Box,
     title: '2D Character & 3D Product Animation',
-    desc: 'Some projects need a more developed animation style. We produce illustrated 2D characters, mascots, and photorealistic 3D product visualizations with custom lighting, camera sweeps, and exploded views.',
-    bullets: [
-      '2D character animation & illustrated narratives',
-      'Custom brand mascot development & motion',
-      '3D product modeling, rendering & rotations',
-      'Internal hardware exploded views & cutaways',
-      'Hybrid 2D and 3D mixed-media productions'
-    ]
-  }
+    description:
+      'Some projects need a more developed animation style than standard motion graphics. The required production approach depends on visual complexity, product detail, camera movement, realism, and final output.',
+    items: [
+      '2D character, illustrated & mascot animation',
+      '3D product visualization, rotation & walkthroughs',
+      '3D feature visualization & 3D environments',
+      'Hybrid 2D/3D motion',
+    ],
+  },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="offerings"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Specialized Capabilities"
-          title="Our Motion Graphics & Animation Services"
-        >
-          We build different animation formats around the message, audience, platform, and production requirements, from swift logo stings to full-length SaaS explainers and 3D product films.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Our Motion Graphics &amp; Animation Services
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            We build different animation formats around the message, audience, platform, and production requirements.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {offerings.map((item, index) => (
-            <div
-              key={index}
-              className={`bg-[#09090B] p-6 md:p-8 flex flex-col justify-between transition-colors hover:bg-[#A855F7]/[0.05] ${
-                index === 6 ? 'md:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    {item.category}
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    Specialized
-                  </span>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {services.map((service, idx) => {
+            const Icon = service.icon
+            const isLastOdd = idx === services.length - 1
+            return (
+              <article
+                key={service.title}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isLastOdd ? 'md:col-span-2' : ''
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
+                    <AutoLinks
+                      currentPath="/services/content-creation/motion-graphics-animation"
+                      allowed={['/services/paid-advertising']}
+                    >
+                      {service.description}
+                    </AutoLinks>
+                  </p>
+
+                  <ul
+                    className={`mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 ${
+                      isLastOdd ? 'grid sm:grid-cols-2 sm:gap-x-6 sm:space-y-0 sm:gap-y-2.5' : ''
+                    }`}
+                  >
+                    {service.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.desc}
-                </p>
 
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4 text-xs sm:text-sm font-medium text-zinc-200">
-                  {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2">
-                      <CheckIcon />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {item.ctaText && (
-                <div className="mt-8 pt-4 border-t border-white/[0.06]">
-                  <PosterButton href={item.ctaLink} variant="outline" className="w-full justify-center text-xs">
-                    {item.ctaText} &rarr;
-                  </PosterButton>
-                </div>
-              )}
-            </div>
-          ))}
+                {service.cta && (
+                  <div className="mt-6 border-t border-white/[0.06] pt-5">
+                    <PosterButton href="/contact" variant="outline" className="w-full sm:w-auto min-h-[44px]">
+                      {service.cta}
+                    </PosterButton>
+                  </div>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

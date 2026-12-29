@@ -1218,10 +1218,9 @@ img.fc-editorial-media {
 }
 
 /* Non-service pages use the SoftWeb display-lg register (64px cap, lh 1.02,
-   -1.92px @ 64px = -0.03em). Content column and rules otherwise unchanged. */
+   -1.92px @ 64px = -0.03em). Legal and contact pages control their own
+   document/form heading hierarchy via Tailwind utilities. */
 .about-page h2,
-.contact-page h2,
-.legal-page h2,
 .projects-page h2,
 .case-studies-page h2,
 .studio-page h2 {

@@ -1,131 +1,109 @@
-import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Users,
+  MessageSquare,
+  Briefcase,
+  ShieldCheck,
+  Layers,
+  Check,
+} from 'lucide-react'
 
-const pillars = [
+const reasons = [
   {
-    num: '01',
-    title: 'Strategy & Creative Under One In-House Team',
-    desc: 'Brand strategy, graphic design, copywriting, and technical production are executed by one coordinated in-house team. This eliminates the expensive friction that occurs when strategy is developed by one consultancy and handed to disconnected designers.'
+    icon: Users,
+    title: 'Strategy and Creative Under One In-House Team',
+    desc: 'Brand strategy, design, content, and creative production are coordinated within one team — reducing the disconnect that happens when strategy and visual execution are split across providers.',
   },
   {
-    num: '02',
-    title: 'Visual & Verbal Identity Developed Together',
-    desc: 'A brand should never look sophisticated while reading like generic boilerplate. We develop your visual design language and tone of voice simultaneously, ensuring words and visuals reinforce the exact same premium identity.'
+    icon: MessageSquare,
+    title: 'Visual and Verbal Identity Developed Together',
+    desc: 'A brand should not look premium while sounding generic. We consider visual identity and communication as connected parts of the same brand experience.',
   },
   {
-    num: '03',
-    title: 'Engineered for Real-World Business Use',
-    desc: 'We stress-test how the brand system performs across real touchpoints (commercial websites, pitch decks, retail packaging, social feeds, and corporate documents) rather than designing for an isolated, sterile presentation mockup).'
+    icon: Briefcase,
+    title: 'Built for Actual Business Use',
+    desc: 'We think about how the system works on websites, presentations, social content, advertisements, packaging, print, and other real business applications.',
   },
   {
-    num: '04',
-    title: 'Existing Brand Equity Is Respected',
-    desc: 'A rebrand rarely requires throwing away everything you have built. We audit existing customer recognition, brand awareness, and recognizable visual equities, formulating an evolution that respects past commercial investment.'
+    icon: ShieldCheck,
+    title: 'Existing Brand Equity Is Considered',
+    desc: 'A rebrand does not always require starting over. We assess existing recognition and useful brand assets before recommending significant changes.',
   },
   {
-    num: '05',
-    title: 'Connected Creative Capabilities Post-Launch',
-    desc: 'Branding establishes the rulebook; our related in-house teams (Graphic Design, Content Writing, Video Production, and Motion Graphics) help you immediately execute against it, keeping future marketing flawlessly aligned.'
-  }
-]
-
-const portfolioAttributes = [
-  'Client & Industry Category',
-  'Commercial Positioning Challenge',
-  'Existing Brand Equity Audit',
-  'Core Strategic Direction & Pillars',
-  'Visual Identity System & Typography',
-  'Brand Voice & Messaging Guidelines',
-  'Real-World Collateral Applications',
-  'Documented Business Outcomes'
+    icon: Layers,
+    title: 'Connected Creative Services After Branding',
+    desc: 'Branding establishes the system, and our related in-house services keep future creative production aligned with the identity.',
+    connected: [
+      'Graphic design',
+      'Content writing',
+      'Video production',
+      'Motion graphics',
+      'Social media content',
+      'Marketing creative',
+    ],
+  },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="why-choose"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Proven Methodology"
-          title="Why Businesses Choose Framecipher for Branding"
-        >
-          We bridge corporate business strategy, sophisticated aesthetic design, and operational brand governance to deliver brand systems that command immediate authority and scale gracefully.
-        </SectionIntro>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className={`border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between ${
-                idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <span className="font-mono text-xs font-black text-[#A855F7]">
-                  PILLAR 0{pillar.num}
-                </span>
-                <h3 className="mt-3 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {pillar.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Why Businesses Choose Framecipher for Branding
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Coordinated strategy, visual identity, verbal voice, and practical documentation built under one roof.
+          </p>
         </div>
 
-        {/* SELECTED BRANDING WORK SHOWCASE */}
-        <div className="mt-16 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 md:p-10">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-white/[0.06] pb-6">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Work In The Real World
-              </span>
-              <h3 className="mt-1 font-heading text-2xl md:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-                Selected Branding Work
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] max-w-2xl wide:text-lg">
-                See how Framecipher approaches brand strategy, visual identity, voice guidelines, and practical brand applications across diverse corporate and consumer categories.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <PosterButton href="/projects#branding">
-                View Branding Portfolio &rarr;
-              </PosterButton>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#A1A1AA]">
-              Every Published Case Study Documents:
-            </span>
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {portfolioAttributes.map((attr, idx) => (
-                <div key={idx} className="flex items-center gap-2 border border-white/[0.06] bg-[#121214] px-3 py-2 text-[11px] font-bold uppercase tracking-tight text-[#FAFAFA]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
-                  <span className="truncate">{attr}</span>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {reasons.map((item, idx) => {
+            const Icon = item.icon
+            const isFull = idx === reasons.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isFull ? 'md:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.desc}
+                </p>
 
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/[0.08] bg-[#121214] p-4">
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                Featured Brand Case Study
-              </span>
-              <h4 className="font-heading text-sm font-bold text-[#FAFAFA]">
-                Dr. Ferdoush Saleheen | Personal Brand &amp; Authority Architecture
-              </h4>
-            </div>
-            <Link
-              href="/case-studies/dr-ferdoush-saleheen"
-              className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#A855F7] hover:text-[#FAFAFA] transition-colors shrink-0"
-            >
-              <span>Read Case Study</span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </div>
+                {item.connected && (
+                  <ul className="mt-5 grid gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {item.connected.map((svc) => (
+                      <li key={svc} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span>{svc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

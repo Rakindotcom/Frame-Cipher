@@ -1,176 +1,156 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  ShieldCheck,
+  Crop,
+  Smartphone,
+  LayoutGrid,
+  Zap,
+  ArrowRight,
+  Layers,
+  CheckCircle2,
+} from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const safeZoneRules = [
+const safeZonePoints = [
   {
-    num: "01",
-    title: "Safe Zones Protect Important Content",
-    subtitle: "UI Overlay Immunity",
-    desc: "Vertical content can include interface elements around the frame, such as profile icons, audio badges, comment drawers, and bottom bars. Important text, logos, product information, and CTAs are strictly kept clear of areas where native UI controls appear."
+    icon: ShieldCheck,
+    title: 'Safe Zones Protect Important Content',
+    description:
+      'Vertical content includes platform interface elements around the frame. Important text, logos, product information, and CTAs are given enough breathing room from UI zones.',
   },
   {
-    num: "02",
-    title: "Crops Can Change What People Notice First",
-    subtitle: "Edge-Independent Composition",
-    desc: "A profile feed preview or algorithmic placement rarely displays the entire vertical composition. Critical headlines and focal subjects never depend on being visible only at the extreme perimeter of a frame."
+    icon: Crop,
+    title: 'Crops Can Change What People Notice First',
+    description:
+      'Feed previews and placements may crop edges differently. Critical information never depends on sitting right against the outer edge of the design.',
   },
   {
-    num: "03",
-    title: "Mobile Viewing Changes Scale",
-    subtitle: "Thumb-Stopping Typography",
-    desc: "Most social content is consumed rapidly on compact mobile displays while scrolling. Font sizes, line spacing, color contrast, and graphic density are calibrated specifically to remain effortlessly readable in motion."
+    icon: Smartphone,
+    title: 'Mobile Viewing Changes Scale',
+    description:
+      'Most social content is viewed on small mobile screens, so typography, spacing, contrast, and information density are engineered for immediate readability.',
   },
   {
-    num: "04",
-    title: "Different Formats Need Different Composition",
-    subtitle: "Structural Recomposition",
-    desc: "A 1:1 square feed design and a 9:16 vertical Story are not simply the same canvas with different borders. When the canvas shape shifts, we re-architect the visual hierarchy and spacing so the message remains balanced."
-  }
+    icon: LayoutGrid,
+    title: 'Different Formats Need Different Composition',
+    description:
+      'A square feed design and a vertical Story are not the same canvas. We adapt hierarchy and positioning so each format communicates properly.',
+  },
 ]
 
-const carouselPrinciples = [
+const carouselPoints = [
   {
-    step: "Slide 01",
-    title: "The First Slide Has to Earn the Swipe",
-    subtitle: "The Visual Hook",
-    desc: "The opening frame carries the entire burden of stopping the scroll. It needs high visual hierarchy, an intriguing tension or promise, and an unmistakable prompt signaling that more value follows."
+    icon: Zap,
+    title: 'The First Slide Has to Earn the Swipe',
+    description:
+      'The opening slide establishes a clear visual hierarchy and a compelling reason to continue through the sequence.',
   },
   {
-    step: "Slide 02 to 07",
-    title: "The Middle Slides Need Progression",
-    subtitle: "Information Velocity",
-    desc: "Each subsequent slide must contribute fresh insight rather than filler. Micro-steps, frameworks, teardowns, or supporting visual evidence move the viewer forward without cognitive fatigue."
+    icon: ArrowRight,
+    title: 'The Middle Slides Need Progression',
+    description:
+      'Each slide contributes something new — examples, steps, comparisons, or visuals that move the message forward.',
   },
   {
-    step: "Continuity",
-    title: "Visual Continuity Keeps the Sequence Connected",
-    subtitle: "Seamless Flow",
-    desc: "Consistent typography, grid baselines, subtle graphic threads crossing slide boundaries, and disciplined color palettes reassure the viewer that they are navigating one unified master narrative."
+    icon: Layers,
+    title: 'Visual Continuity Keeps the Sequence Connected',
+    description:
+      'Typography, spacing, imagery, color, and layout patterns unify every slide into one coherent piece of content.',
   },
   {
-    step: "Final Slide",
-    title: "The Final Slide Should Complete the Message",
-    subtitle: "The Actionable Exit",
-    desc: "The closing frame synthesizes the core lesson, delivers a definitive conclusion, and presents an unambiguous next step: save for later, share with a team, or click through to book a consultation."
-  }
+    icon: CheckCircle2,
+    title: 'The Final Slide Completes the Message',
+    description:
+      'Reinforces the key takeaway, introduces a clear CTA, or directs the viewer toward the next step.',
+  },
 ]
 
 export default function SafeZonesAndCarousels() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        
-        {/* PART 1: DESIGNING FOR CROPS, SAFE ZONES & MOBILE VIEWING */}
+    <section
+      id="safe-zones-carousels"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* Designing for Crops, Safe Zones & Mobile Viewing */}
         <div>
-          <SectionIntro
-            eyebrow="Display Engineering"
-            title="Designing for Crops, Safe Zones & Mobile Viewing"
-            align="center"
-          >
-            A social graphic can look flawless on a desktop design monitor and still fail once posted. Platform interface behavior must dictate composition from day one.
-          </SectionIntro>
-
-          <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-            {safeZoneRules.map((rule, rIdx) => (
-              <div
-                key={rIdx}
-                className="bg-[#09090B] p-6 md:p-7 flex flex-col justify-between hover:bg-[#121214] transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                    <span className="font-heading text-2xl font-black text-[#A855F7]">
-                      {rule.num}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-1.5 py-0.5">
-                      {rule.subtitle}
-                    </span>
-                  </div>
-
-                  <h3 className="font-heading text-base md:text-lg font-bold tracking-tight text-[#FAFAFA] leading-snug">
-                    {rule.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                    {rule.desc}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-3 flex items-center gap-1.5 text-xs font-mono font-bold text-[#A855F7]">
-                  <CheckIcon className="h-3.5 w-3.5" />
-                  <span>Platform Verified Rule</span>
-                </div>
-              </div>
-            ))}
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Designing for Crops, Safe Zones &amp; Mobile Viewing
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              A social graphic can look correct in the design workspace and still become difficult to use after publishing. Platform display behavior shapes our design from the beginning.
+            </p>
           </div>
-        </div>
 
-        {/* PART 2: CAROUSELS ARE SEQUENCES, NOT STACKS OF SLIDES */}
-        <div className="mt-24">
-          <SectionIntro
-            eyebrow="Sequence Architecture"
-            title="Carousels Are Sequences, Not Stacks of Slides"
-            align="center"
-          >
-            A carousel has a fundamentally different design problem from a single post. The viewer must actively decide to swipe at every transition point.
-          </SectionIntro>
-
-          <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-            {carouselPrinciples.map((item, cIdx) => (
-              <div
-                key={cIdx}
-                className="bg-[#09090B] p-6 md:p-7 flex flex-col justify-between hover:bg-[#121214] transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                    <span className="font-mono text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                      {item.step}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-1.5 py-0.5">
-                      {item.subtitle}
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {safeZonePoints.map((item, idx) => {
+              const Icon = item.icon
+              return (
+                <article
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-
-                  <h3 className="font-heading text-base md:text-lg font-bold tracking-tight text-[#FAFAFA] leading-snug">
+                  <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
-
-                  <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                    {item.desc}
+                  <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.description}
                   </p>
-                </div>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-3 flex items-center gap-1.5 text-xs font-mono font-bold text-[#A855F7]">
-                  <CheckIcon className="h-3.5 w-3.5" />
-                  <span>Engineered Sequence</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-1 text-center sm:text-left">
-              <h4 className="font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Have Complex Insights That Need Carousel Sequencing?
-              </h4>
-              <p className="text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-                We transform company research, case studies, and tutorials into high-retention multi-slide narratives.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <PosterButton href="/contact">
-                Plan a Carousel Sequence &rarr;
-              </PosterButton>
-            </div>
+                </article>
+              )
+            })}
           </div>
         </div>
 
+        {/* Carousels Are Sequences, Not Stacks of Slides */}
+        <div>
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Carousels Are Sequences, Not Stacks of Slides
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              A carousel has a different design problem from a single post — especially for educational content, product explainers, case studies, service breakdowns, and campaign storytelling.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {carouselPoints.map((item, idx) => {
+              const Icon = item.icon
+              return (
+                <article
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.description}
+                  </p>
+                </article>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   )

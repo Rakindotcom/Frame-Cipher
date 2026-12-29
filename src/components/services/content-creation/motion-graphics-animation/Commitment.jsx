@@ -1,57 +1,56 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import { ShieldCheck, Check } from 'lucide-react'
 
 const commitments = [
-  "Choosing the appropriate animation format (2D vs. 3D vs. live-action) before taking your budget",
-  "Agreeing on the script and creative direction before full production begins",
-  "Using comprehensive storyboards and style frames to reduce avoidable production changes",
-  "Keeping all keyframed motion strictly aligned with approved brand and visual guidelines",
-  "Communicating scope, timelines, and revision rounds transparently at every stage",
-  "Delivering all agreed aspect ratios (16:9, 9:16, 1:1) and technical master files",
-  "Flagging potential production bottlenecks or asset issues before they become expensive revisions"
+  'Choosing the appropriate animation format',
+  'Agreeing on the creative direction before full production',
+  'Using storyboards and style frames to reduce avoidable production changes',
+  'Keeping animation aligned with the approved visual direction',
+  'Communicating scope and revisions clearly',
+  'Delivering agreed formats and assets',
+  'Flagging production issues before they become expensive changes',
 ]
 
 export default function Commitment() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="commitment"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Integrity & Standards"
-          title="What We Commit To"
-        >
-          We do not promise arbitrary viral numbers or guaranteed conversion percentages from an animation alone; distribution, landing pages, and audience targeting shape those metrics. What we control with absolute discipline is our production process.
-        </SectionIntro>
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <ShieldCheck className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+              <h2 className="mt-5 font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+                What We Commit To
+              </h2>
+              <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200">
+                We do not promise a specific conversion, engagement, or campaign result from an animation alone. Distribution, media placement, audience, offer, landing page, and other factors influence those outcomes.
+              </p>
+              <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+                What we can control is the production process. The exact number of revisions, source files, voice-over requirements, licensing, and additional versions are defined in the project scope.
+              </p>
+            </div>
 
-        <div className="mt-12 border border-white/[0.08] bg-[#121214] p-6 md:p-10">
-          <div className="max-w-3xl mb-6">
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-              Our Production Guarantee
-            </span>
-            <h3 className="mt-2 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              Transparent, Milestone-Driven Execution
-            </h3>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {commitments.map((text, idx) => (
-              <div key={idx} className="flex items-start gap-3 bg-[#09090B] p-4 border border-white/[0.08]">
-                <CheckIcon />
-                <span className="text-xs sm:text-sm font-medium text-[#FAFAFA] leading-relaxed">
-                  {text}
-                </span>
+            <div className="lg:col-span-7">
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-6 sm:p-8">
+                <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+                  Our Production Commitments
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {commitments.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-
-          <div className="mt-8 border-t border-white/[0.06] pt-4 text-xs font-medium text-[#A1A1AA]">
-            The exact number of revisions, editable source files, voice-over casting, music licenses, and additional cutdowns are outlined clearly in your project scope before kick-off.
+            </div>
           </div>
         </div>
       </div>

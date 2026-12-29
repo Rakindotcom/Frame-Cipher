@@ -27,7 +27,7 @@ const marqueeItems = [
 
 export default function CommercialVideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
       <VideoPortfolioPreview
@@ -36,7 +36,7 @@ export default function CommercialVideoProductionService({ service }) {
         title="Our Commercial Video Portfolio"
         description="Cinema-grade commercials, product reveals, and high-impact advertising campaigns produced for multi-channel broadcast and social ads."
         buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#short-video-work"
       />
       <AtGlance />
       <TypesOfVideo />

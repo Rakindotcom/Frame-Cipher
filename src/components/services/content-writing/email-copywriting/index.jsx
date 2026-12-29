@@ -1,5 +1,4 @@
 import { TypeMarquee } from '../../../Kinetic'
-import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 
 import Hero from './Hero'
 import AttentionClarityAction from './AttentionClarityAction'
@@ -33,12 +32,6 @@ export default function ContentWritingEmailCopywritingService({ service }) {
     <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
       <Hero />
       <TypeMarquee items={marqueeItems} slow />
-      <WritingPortfolioPreview
-        type="content"
-        eyebrow="Published writing samples"
-        title="Writing samples archive."
-        description="A cross-section of delivered writing, including guides, service pages, product copy, and campaign copy."
-      />
       <AttentionClarityAction />
       <Offerings />
       <HowWeBuild />

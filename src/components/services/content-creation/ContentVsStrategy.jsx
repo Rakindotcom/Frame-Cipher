@@ -1,126 +1,139 @@
-
+import { Clapperboard, Compass, Share2, ArrowRight } from 'lucide-react'
 import { AutoLinks } from '../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../Kinetic'
+import PosterButton from '@/components/home/PosterButton'
 
 const serviceRoles = [
   {
-    role: 'Creation',
+    icon: Clapperboard,
+    num: '01',
     title: 'Content Creation Makes the Asset',
-    lead: 'The tangible production stage.',
-    description: 'Turns ideas, briefs, and requirements into actual videos, photographs, graphics, animations, and creative assets. Without creation, plans remain abstract documents that generate no impressions or sales.',
-    deliverable: 'Actual videos, photos, carousels, pitch decks & designs'
+    lead: 'The production stage',
+    description:
+      'Content creation turns concepts and requirements into actual videos, photographs, graphics, animations, and other creative assets.',
+    highlighted: true,
   },
   {
-    role: 'Strategy',
-    title: 'Content Strategy Decides What Gets Made',
-    lead: 'The architectural planning stage.',
-    description: 'Determines what content should be created, who it is for, what role it plays in the buyer journey, and which priority channels to focus on. Strategy ensures production budget is never spent on random, zero-ROI assets.',
-    deliverable: 'Content pillars, audience research & production roadmap'
+    icon: Compass,
+    num: '02',
+    title: 'Content Strategy Decides What Should Be Made',
+    lead: 'The planning layer',
+    description:
+      'Content strategy determines what content should be created, who it is for, what role it plays, how it fits into the buyer journey, and how priorities should be set. Our Content Strategy Service can work alongside production when a business needs strategic planning first.',
+    highlighted: false,
   },
   {
-    role: 'Management',
-    title: 'Social Media Management Distributes & Engages',
-    lead: 'The publishing & operational stage.',
-    description: 'Covers ongoing publishing, scheduling, community management, comment moderation, platform optimization, and analytics tracking. Management ensures assets get distributed consistently and audience trust is built.',
-    deliverable: 'Publishing schedule, community engagement & monthly reports'
-  }
+    icon: Share2,
+    num: '03',
+    title: 'Social Media Management Publishes & Manages It',
+    lead: 'Ongoing channel operations',
+    description:
+      'Social media management covers ongoing publishing, scheduling, community management, platform activity, and account-management responsibilities. Content can be produced by Framecipher or supplied by your business.',
+    highlighted: false,
+  },
 ]
 
 const workflowSteps = [
-  { step: '01', title: 'Strategy', note: 'Audience & Journey' },
-  { step: '02', title: 'Content Plan', note: 'Editorial Calendar' },
-  { step: '03', title: 'Production', note: 'Framecipher Creation' },
-  { step: '04', title: 'Publishing', note: 'Channel Distribution' },
-  { step: '05', title: 'Performance Review', note: 'Data & Iteration' }
+  { step: '01', title: 'Strategy', note: 'Audience & goals' },
+  { step: '02', title: 'Content Plan', note: 'Priorities & calendar' },
+  { step: '03', title: 'Production', note: 'Content creation' },
+  { step: '04', title: 'Publishing', note: 'Channel distribution' },
+  { step: '05', title: 'Performance Review', note: 'Data & iteration' },
 ]
 
 export default function ContentVsStrategy() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Service Boundaries & Synergy"
-          title="Content Creation vs. Content Strategy vs. Social Media Management"
-          index="04"
-        >
-          These services work together, but they solve fundamentally different business problems.
-        </SectionIntro>
-
-        {/* 3 DISTINCT ROLES */}
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px lg:grid-cols-3">
-          {serviceRoles.map((item, idx) => (
-            <div
-              key={idx}
-              className={`p-7 md:p-9 flex flex-col justify-between ${
-                idx === 0 ? 'bg-[#A855F7]/10 border-2 border-[#A855F7]/40' : 'bg-[#09090B]'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    Function {idx + 1}: {item.role}
-                  </span>
-                  {idx === 0 && (
-                    <span className="border border-[#A855F7]/40 bg-frame-accent px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#FAFAFA]">
-                      This Service
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#A855F7]"><AutoLinks currentPath="/services/content-creation" allowed={["/services/social-media-management/community-management"]}>
-                  {item.lead}
-                </AutoLinks></p>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Content Creation vs. Content Strategy vs. Social Media Management
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            These services work together, but they solve different problems.
+          </p>
         </div>
 
-        {/* INTERCONNECTED WORKFLOW */}
-        <div className="mt-16 border border-white/[0.08] bg-[#121214] p-8 md:p-12">
+        {/* 3 Distinct Roles */}
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {serviceRoles.map((item) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.num}
+                className={`group relative overflow-hidden rounded-2xl border p-6 sm:p-7 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  item.highlighted
+                    ? 'border-purple-600/50 bg-[#121214] hover:bg-[#18181B]'
+                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B]'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {item.num}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1 font-mono text-xs text-zinc-400">{item.lead}</p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                  <AutoLinks
+                    currentPath="/services/content-creation"
+                    allowed={[
+                      '/services/content-writing/content-strategy',
+                      '/services/social-media-management/community-management',
+                    ]}
+                  >
+                    {item.description}
+                  </AutoLinks>
+                </p>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Integrated Workflow */}
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Integrated Workflow
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              How The Services Work Together
+            <h3 className="font-heading text-2xl font-medium tracking-tight text-white sm:text-3xl">
+              How the Services Work Together
             </h3>
-            <p className="mt-2 text-sm md:text-base font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              You can utilize only the production stage you need, or combine multiple services when you want one seamlessly coordinated workflow from strategy through execution.
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              You can use only the stage you need, or combine multiple services when you want one coordinated workflow.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-5">
-            {workflowSteps.map((wf, wIdx) => (
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {workflowSteps.map((wf, idx) => (
               <div
-                key={wIdx}
-                className="border border-white/[0.08] bg-[#09090B] p-5 flex flex-col justify-between"
+                key={wf.step}
+                className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#18181B] p-4"
               >
-                <div>
-                  <span className="font-heading text-2xl font-black text-[#A855F7]">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums">
                     {wf.step}
                   </span>
-                  <h4 className="mt-2 font-heading text-base font-bold tracking-tight text-[#FAFAFA]">
-                    {wf.title}
-                  </h4>
+                  {idx < workflowSteps.length - 1 && (
+                    <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-600 lg:block" />
+                  )}
                 </div>
-                <p className="mt-3 text-xs font-medium text-[#A1A1AA] border-t border-white/[0.06] pt-2">
-                  {wf.note}
-                </p>
+                <div className="mt-3">
+                  <h4 className="font-heading text-base font-medium text-white">{wf.title}</h4>
+                  <p className="mt-1 text-xs text-zinc-400">{wf.note}</p>
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-t border-white/[0.08] pt-6">
-            <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] max-w-xl"><AutoLinks currentPath="/services/content-creation" allowed={["/services/content-writing/content-strategy"]}>
-              Already have a content strategy in place? We produce against your established brief. Need strategy first? Our strategy team can map your plan before production starts.
-            </AutoLinks></p>
-            <PosterButton href="/contact" className="shrink-0">
-              Build Your Content Production Plan &rarr;
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-sm leading-relaxed text-zinc-300">
+              Already have a content strategy? We produce against your brief. Need planning first? Our strategy team can map your roadmap before shoots begin.
+            </p>
+            <PosterButton href="/contact" variant="primary" className="shrink-0">
+              Build Your Content Production Plan
             </PosterButton>
           </div>
         </div>

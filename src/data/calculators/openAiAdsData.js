@@ -1,8 +1,17 @@
 /**
  * openAiAdsData.js
- * Benchmark data for ChatGPT / OpenAI & Conversational AI Search Placements.
- * Illustrative planning estimates for conversational sponsored answers, product cards, and voice mode.
+ * Emerging-inventory planning assumptions for ChatGPT / OpenAI & Conversational AI Search.
+ * All CPC and CTR values are illustrative estimates — edit with pilot data when available.
  */
+
+export const ASSUMPTIONS_META = {
+  source: null,
+  updatedAt: '2026-12-29',
+  fxNote: 'Illustrative FX assumption (default 118 BDT / USD) — editable in calculator.',
+  label: 'Emerging inventory — illustrative planning assumptions only',
+  disclosure:
+    'Conversational AI search ad inventory is emerging. All CPC, CTR, and relevance estimates are illustrative planning assumptions, not guarantees.',
+}
 
 export const CURRENCIES = {
   USD: { label: 'USD (US Dollar)', symbol: '$', usdRate: 1 },

@@ -11,7 +11,6 @@ import StudioExtendedSections from '../../StudioExtendedSections'
 import { getStudioExtended } from '../../../../data/studioExtended'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
-import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
 
 import StudioBookingForm from '../../StudioBookingForm'
 
@@ -28,18 +27,9 @@ const marqueeItems = [
 
 export default function GreenScreenVideoService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
-
-      <VideoPortfolioPreview
-        category="commercial"
-        eyebrow="Studio Deployments"
-        title="Green Screen & Virtual Set Portfolio"
-        description="Keyed studio presenters, virtual backdrops, and explainer content produced on our green screen stage."
-        buttonText="Explore Studio Work →"
-        buttonHref="/projects#video-work"
-      />
 
       <AtGlance />
       <TypesOfService />

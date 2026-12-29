@@ -52,28 +52,28 @@ const quoteFactors = [
 
 function RateCardTable() {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-      <div className="hidden grid-cols-[1.3fr_0.7fr_0.4fr] gap-4 border-b border-white/10 bg-[#121214] px-6 py-4 font-mono text-xs uppercase tracking-wider text-purple-400 md:grid">
+    <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+      <div className="hidden grid-cols-[1.3fr_0.7fr_0.4fr] gap-4 border-b border-white/[0.08] bg-[#18181B] px-6 py-4 font-mono text-xs uppercase tracking-wider text-zinc-300 md:grid">
         <span>Production Discipline</span>
         <span>Indicative Baseline Rate</span>
-        <span className="text-right">Inspection</span>
+        <span className="text-right">Details</span>
       </div>
-      <div className="divide-y divide-white/10">
+      <div className="divide-y divide-white/[0.06]">
         {hubRateCard.map(([service, rate], i) => (
           <Link
             key={i}
             href={rateLinks[i] || '/studio/'}
-            className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-white/[0.02] md:grid-cols-[1.3fr_0.7fr_0.4fr] md:items-center md:gap-4 md:px-6 md:py-4"
+            className="group grid grid-cols-1 gap-2 p-5 transition-colors duration-150 hover:bg-white/[0.03] md:grid-cols-[1.3fr_0.7fr_0.4fr] md:items-center md:gap-4 md:px-6 md:py-4"
           >
             <span className="font-heading text-sm font-medium text-white">
               {service}
             </span>
-            <span className="font-mono text-sm text-zinc-300 tabular-nums whitespace-nowrap">
+            <span className="font-mono text-sm text-zinc-200 tabular-nums whitespace-nowrap">
               {rate}
             </span>
-            <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-purple-400 md:justify-end whitespace-nowrap transition-colors group-hover:text-white">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-purple-400 md:justify-end whitespace-nowrap transition-colors duration-150 group-hover:text-white">
               <span>{serviceAnchors[i] || 'Studio service'}</span>
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </Link>
         ))}
@@ -84,31 +84,33 @@ function RateCardTable() {
 
 function QuoteFactorsGrid() {
   return (
-    <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {quoteFactors.map((item, i) => {
         const Icon = item.icon
         return (
-          <div
+          <article
             key={i}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] p-6 sm:p-7 transition-all duration-300 hover:border-white/20 hover:bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+            className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-medium">
-                  Factor 0{i + 1}
+              <div className="flex items-center justify-between">
+                <Icon
+                  className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  0{i + 1}
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-600/20 bg-purple-600/10 text-purple-600 transition-colors group-hover:border-purple-600/40 group-hover:bg-purple-600/15">
-                  <Icon className="h-4 w-4" />
-                </div>
               </div>
-              <h3 className="font-heading text-lg font-medium text-white">
+              <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
                 {item.factor}
               </h3>
-              <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300">
+              <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
                 {item.why}
               </p>
             </div>
-          </div>
+          </article>
         )
       })}
     </div>
@@ -117,16 +119,13 @@ function QuoteFactorsGrid() {
 
 export default function StudioPricing() {
   return (
-    <section id="pricing" className="relative isolate border-b border-white/10 bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section id="pricing" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Studio Rates &amp; Pricing Parameters.
-            </h2>
-          </div>
-          <p className="max-w-md text-base font-normal leading-relaxed text-zinc-300">
+        <div className="mb-12 max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Studio Rates &amp; Pricing Parameters
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             Transparent baseline fees across all studio and post-production disciplines. Every shoot receives an itemised written quotation before confirmation.
           </p>
         </div>
@@ -136,8 +135,8 @@ export default function StudioPricing() {
 
         {/* Quote Variables Headline */}
         <div className="mt-16 mb-6">
-          <h3 className="font-heading text-2xl sm:text-3xl font-medium text-white">
-            Six Variables That Determine Your Final Investment.
+          <h3 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Six Variables That Determine Your Final Investment
           </h3>
         </div>
 

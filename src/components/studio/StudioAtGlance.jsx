@@ -17,50 +17,47 @@ const rows = [
 
 export default function StudioAtGlance() {
   return (
-    <section className="relative isolate border-b border-white/10 bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Studio Essentials.
-            </h2>
-          </div>
-          <p className="max-w-md text-base font-normal leading-relaxed text-zinc-300">
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Studio Essentials
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             The facts you need before you book: verified rates, soundstage location, operational hours, and payment terms.
           </p>
         </div>
 
-        {/* Discrete Cards Grid (gap-6) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((row, i) => {
             const Icon = row.icon
             return (
-              <div
+              <article
                 key={i}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] p-6 sm:p-7 transition-all duration-300 hover:border-white/20 hover:bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-medium">
-                      {row.label}
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{i + 1}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-600/20 bg-purple-600/10 text-purple-600 transition-colors group-hover:border-purple-600/40 group-hover:bg-purple-600/15">
-                      <Icon className="h-4 w-4" />
-                    </div>
                   </div>
-                  <dd className="font-heading text-base sm:text-lg font-medium leading-snug text-white">
+
+                  <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-white">
+                    {row.label}
+                  </h3>
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300 tabular-nums">
                     {row.value}
-                  </dd>
+                  </p>
                 </div>
-              </div>
+              </article>
             )
           })}
-        </div>
-
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-zinc-400">
-          <p>Last updated: October 2026. Official studio ledger.</p>
-          <p className="text-purple-400">For stage dimensions and guest capacity, ask on WhatsApp.</p>
         </div>
       </div>
     </section>

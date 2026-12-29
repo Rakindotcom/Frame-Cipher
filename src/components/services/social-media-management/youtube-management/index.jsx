@@ -1,5 +1,7 @@
 import Hero from './Hero'
 import Overview from './Overview'
+import YouTubePortfolioProof from './YouTubePortfolioProof'
+import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
 import Offerings from './Offerings'
 import Discoverability from './Discoverability'
 import Formats from './Formats'
@@ -34,6 +36,15 @@ export default function SocialMediaManagementYoutubeManagementService({ service 
       <Hero />
       <TypeMarquee items={marqueeItems} slow />
       <Overview />
+      <YouTubePortfolioProof />
+      <VideoPortfolioPreview
+        category="long-form"
+        limit={4}
+        title="YouTube & Long-Form Video Portfolio"
+        description="Watch long-form episodes, executive interviews, and brand films produced and packaged for YouTube."
+        buttonText="View Full Video Archive"
+        buttonHref="/projects#video-work"
+      />
       <Offerings />
       <Discoverability />
       <Formats />

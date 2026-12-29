@@ -1,6 +1,9 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const sources = [
+import React from 'react'
+import { ClipboardList, Check } from 'lucide-react'
+
+const materials = [
   'Product specifications',
   'Manufacturer documentation',
   'Product images',
@@ -17,43 +20,42 @@ const sources = [
 
 export default function WhatWeNeed() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="what-we-need"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Client inputs" title="What We Need From You">
-          The more accurate the product information, the more accurate the final copy. Useful source materials
-          include:
-        </SectionIntro>
-
-        <ul className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-4">
-          {sources.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 bg-[#09090B] p-4 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-            >
-              <span aria-hidden="true" className="mt-0.5 h-2 w-2 shrink-0 bg-frame-accent" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          <div className="bg-[#09090B] p-7 md:p-8">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              You do not need everything
-            </h3>
-            <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-              You do not need to provide every item above. A partial set of reliable information is often enough
-              to start.
-            </p>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              What We Need From You
+            </h2>
+            <div className="space-y-3 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p>The more accurate the product information, the more accurate the final copy.</p>
+              <p className="text-zinc-300">
+                You do not need to provide every item listed. If important product information is missing, we will flag it before making claims that cannot be supported.
+              </p>
+            </div>
           </div>
-          <div className="bg-[#A855F7]/10 p-7 md:p-8">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#A855F7] md:text-lg">
-              If information is missing
-            </h3>
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#FAFAFA]">
-              If important product information is missing, we will flag it before making claims that cannot be
-              supported.
-            </p>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <ClipboardList className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">Source Materials</span>
+              </div>
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                Useful source materials include:
+              </h3>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+                {materials.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

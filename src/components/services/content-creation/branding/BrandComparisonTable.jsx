@@ -1,85 +1,68 @@
-import { SectionIntro } from '../../../Kinetic'
-
 const rows = [
   {
     area: 'Brand Strategy',
-    badge: 'Foundation',
-    defines: 'Positioning, target audience, market differentiation, core values, personality attributes, and messaging direction.',
-    purpose: 'Determines what the brand should stand for and how it competes.'
+    defines: 'Positioning, audience, differentiation, personality, messaging direction',
+    purpose: 'Determines what the brand should stand for',
   },
   {
     area: 'Brand Identity',
-    badge: 'Visual Expression',
-    defines: 'Logo system, color palettes, typography hierarchy, imagery style, iconography, and graphic motifs.',
-    purpose: 'Determines how the brand looks across physical and digital environments.'
+    defines: 'Logo, color, typography, imagery, graphic language, visual expression',
+    purpose: 'Determines how the brand looks',
   },
   {
     area: 'Brand Voice',
-    badge: 'Verbal Expression',
-    defines: 'Tone of voice, language style, core messaging pillars, vocabulary standards, and formality rules.',
-    purpose: 'Determines how the brand sounds and communicates in writing.'
+    defines: 'Tone, language, messaging, terminology',
+    purpose: 'Determines how the brand sounds',
   },
   {
     area: 'Brand Guidelines',
-    badge: 'Operational Rules',
-    defines: 'Documented specifications, clear space rules, color codes, and visual correct vs incorrect usage examples.',
-    purpose: 'Empowers internal teams and external vendors to apply the brand consistently.'
-  }
+    defines: 'Rules for applying the system',
+    purpose: 'Helps teams use the brand consistently',
+  },
 ]
 
 export default function BrandComparisonTable() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="brand-comparison"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Architectural Interdependence"
-          title="Brand Identity vs. Brand Strategy vs. Brand Guidelines"
-        >
-          These terms are often conflated, but they describe distinct, interlocking disciplines. A visually stunning identity will still fail if its strategic positioning is undefined or if teams lack documented rules to apply it.
-        </SectionIntro>
-
-        <div className="mt-12 overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-          <table className="w-full text-left">
-            <thead className="border-b border-white/[0.08] bg-[#121214]">
-              <tr>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Branding Discipline
-                </th>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  What It Defines
-                </th>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Main Commercial Purpose
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y-2 divide-frame-border text-xs sm:text-sm font-medium">
-              {rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#121214]">
-                  <td className="p-4 md:p-6 font-bold uppercase tracking-tight text-[#FAFAFA] whitespace-nowrap">
-                    <div>
-                      <span>{row.area}</span>
-                      <span className="block mt-1 font-mono text-[10px] text-[#A855F7]">
-                        {row.badge}
-                      </span>
-                    </div>
-                  </td>
-                  <td className="p-4 md:p-6 text-[#A1A1AA] leading-relaxed max-w-md">
-                    {row.defines}
-                  </td>
-                  <td className="p-4 md:p-6 font-semibold text-[#FAFAFA] leading-relaxed max-w-sm">
-                    {row.purpose}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Brand Identity vs. Brand Strategy vs. Brand Guidelines
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            These terms are often used interchangeably, but they describe different parts of the branding process. A complete branding project connects all four so visual expression and communication stay aligned.
+          </p>
         </div>
 
-        <div className="mt-8 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] leading-relaxed max-w-4xl mx-auto text-center">
-            A complete Framecipher branding engagement unifies all four disciplines into one working ecosystem, ensuring your company looks authoritative, speaks with unmistakable distinction, and maintains visual discipline for years to come.
-          </p>
+        <div className="mt-12 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-white/[0.08] bg-[#18181B]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  <th className="px-6 py-4 font-medium">Area</th>
+                  <th className="px-6 py-4 font-medium">What It Defines</th>
+                  <th className="px-6 py-4 font-medium">Main Purpose</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-sm text-zinc-300">
+                {rows.map((row) => (
+                  <tr
+                    key={row.area}
+                    className="transition-colors duration-200 hover:bg-white/[0.02]"
+                  >
+                    <td className="px-6 py-4 font-heading font-medium text-white whitespace-nowrap">
+                      {row.area}
+                    </td>
+                    <td className="px-6 py-4 leading-relaxed text-zinc-200">{row.defines}</td>
+                    <td className="px-6 py-4 leading-relaxed text-zinc-300">{row.purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

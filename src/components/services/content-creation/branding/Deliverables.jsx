@@ -1,146 +1,121 @@
-import { SectionIntro } from '../../../Kinetic'
+import {
+  Compass,
+  Palette,
+  MessageSquare,
+  BookOpen,
+  FolderCheck,
+  Check,
+} from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const deliverables = [
+const groups = [
   {
-    category: 'Brand Strategy Deliverables',
-    badge: 'Strategic Foundation',
-    desc: 'The documented commercial roadmap defining how your brand competes and connects.',
+    icon: Compass,
+    title: 'Strategy Deliverables',
     items: [
-      'Documented brand positioning statement',
-      'Target audience segments & persona profiles',
-      'Category differentiation framework & USP mapping',
-      'Brand personality attributes & corporate values',
-      'Core messaging pillars & strategic growth recommendations'
-    ]
+      'Brand positioning direction & audience definition',
+      'Differentiation framework & brand personality',
+      'Core values, messaging pillars & strategic recommendations',
+    ],
   },
   {
-    category: 'Visual Identity Deliverables',
-    badge: 'Design System',
-    desc: 'The complete visual toolkit engineered for cohesive physical and digital execution.',
+    icon: Palette,
+    title: 'Visual Identity Deliverables',
     items: [
-      'Primary logo development or existing logo integration',
-      'Secondary horizontal, stacked & icon-only lockups',
-      'Color palette values (HEX, RGB, CMYK, Pantone PMS)',
-      'Primary & secondary web/print typography pairings',
-      'Art direction, iconography library & graphic patterns'
-    ]
+      'Primary logo integration or development where included',
+      'Secondary logo variations where required',
+      'Color palette, typography system & imagery direction',
+      'Iconography direction & supporting graphic elements',
+    ],
   },
   {
-    category: 'Voice & Messaging Deliverables',
-    badge: 'Verbal Identity',
-    desc: 'The rules of engagement for how your business communicates across written touchpoints.',
+    icon: MessageSquare,
+    title: 'Voice & Messaging Deliverables',
     items: [
-      'Documented brand tone of voice framework',
-      'Formality spectrum & context-specific tone guidance',
-      'Core elevator pitches & value proposition messaging',
-      'Corporate vocabulary, approved phrases & terms to avoid',
-      'Practical copywriting examples (web, email, social, sales)'
-    ]
+      'Brand voice framework & tone guidance',
+      'Messaging pillars & key messaging',
+      'Terminology standards & practical communication examples',
+    ],
   },
   {
-    category: 'Brand Guidelines Manual',
-    badge: 'Master Reference',
-    desc: 'The authoritative reference manual governing internal teams, agencies, and vendors.',
+    icon: BookOpen,
+    title: 'Brand Guideline Deliverables',
     items: [
-      'Logo clear space, minimum sizing & placement rules',
-      'Color distribution, contrast ratios & accessibility specs',
-      'Typography hierarchy, webfont embedding & line heights',
-      'Photographic composition, lighting & cropping standards',
-      'Extensive visual correct vs incorrect usage case studies'
-    ]
+      'Logo, color, typography, imagery & graphic-element rules',
+      'Voice guidelines, correct-use & misuse examples',
+      'Digital and print considerations',
+    ],
   },
   {
-    category: 'Final Files & Asset Library',
-    badge: 'Production-Ready',
-    desc: 'Neatly structured, cloud-accessible folders organized for immediate production use.',
+    icon: FolderCheck,
+    title: 'Final Files & Handoff',
     items: [
-      'Master vector artwork files (.AI, .EPS, .SVG, .PDF)',
-      'Web-optimized transparent PNGs & high-res JPGs',
-      'Complete digital Brand Guidebook (.PDF & interactive)',
-      'Editable source files for branded design templates',
-      'Comprehensive favicon & app icon package'
-    ]
+      'Editable source files & scalable vector files',
+      'Web-ready & print-ready exports',
+      'Brand guideline document & organized brand asset library',
+      'Ownership & usage rights defined per agreement (legal trademark registration handled separately)',
+    ],
   },
-  {
-    category: 'Ownership & Legal Protections',
-    badge: 'Full Transfer',
-    desc: 'Clear legal transfer of files with practical counsel on intellectual property protection.',
-    items: [
-      'Full commercial ownership & usage rights transfer',
-      'No proprietary font embedding locks on logo vectors',
-      'Originality audit conducted during competitive review',
-      'Guidance for formal trademark search and legal review',
-      'Vendor onboarding checklist for outside suppliers'
-    ]
-  }
 ]
 
 export default function Deliverables() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="deliverables"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Asset Handover"
-          title="What You Receive With Our Branding Service"
-        >
-          Deliverables depend on your selected project scope, but a complete engagement yields an end-to-end strategic, visual, and verbal asset library ready for immediate operational deployment.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            What You Receive With Our Branding Service
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            The exact deliverables depend on your selected scope. Every branding handoff is organized so your internal team or future creative partners can apply the identity without rebuilding from scratch.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {deliverables.map((deliv, idx) => (
-            <div
-              key={idx}
-              className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    DELIV 0{idx + 1}
-                  </span>
-                  <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {deliv.badge}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, idx) => {
+            const Icon = group.icon
+            const isWide = idx === groups.length - 1
+            return (
+              <article
+                key={group.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {deliv.category}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {group.title}
                 </h3>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {deliv.desc}
-                </p>
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4">
-                  {deliv.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2 text-xs font-medium text-zinc-200">
-                      <CheckIcon />
-                      <span>{item}</span>
+                <ul
+                  className={`mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 ${
+                    isWide ? 'grid sm:grid-cols-2 sm:gap-x-6 sm:space-y-0 sm:gap-y-2.5' : ''
+                  }`}
+                >
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* TRADEMARK DISCLAIMER */}
-        <div className="mt-8 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.06] pb-3">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Intellectual Property Governance
-            </span>
-            <span className="text-xs font-mono font-bold text-[#A1A1AA]">
-              Trademark Guidance
-            </span>
-          </div>
-          <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] max-w-4xl">
-            We develop original brand concepts grounded in thorough competitive category audits. However, branding services do not constitute formal legal trademark clearance or statutory registration. If you plan to register trademarks with national IP authorities, we recommend conducting formal trademark searches and legal review before final filing.
-          </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,117 +1,151 @@
 import Link from 'next/link'
-import { PageHero, PosterButton } from '../../../Kinetic'
+import Image from 'next/image'
+import { ChevronRight, Building2, Megaphone, PlayCircle } from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
+
+const FORMAT_ALIGNMENT = [
+  {
+    icon: Building2,
+    num: '01',
+    title: 'Corporate & Brand Films',
+    description:
+      'A corporate profile video needs a structured narrative and authority, while a brand film depends on visual storytelling and positioning.',
+  },
+  {
+    icon: Megaphone,
+    num: '02',
+    title: 'Commercial & Product Videos',
+    description:
+      'A product advertisement requires clear feature demonstrations, while a paid social video needs immediate pacing and a sharp opening hook.',
+  },
+  {
+    icon: PlayCircle,
+    num: '03',
+    title: 'YouTube & Long-Form Content',
+    description:
+      'Long-form video needs structured pacing, clear audio quality, and visual continuity so viewers stay engaged through the entire episode.',
+  },
+]
 
 export default function Hero({ service }) {
-  const title = service?.h1 || "Video Production Service in Bangladesh"
-  const subtitle = service?.shortDesc || "From concept to final export, Framecipher handles video production through one in-house creative team. We plan, film, edit, and deliver corporate videos, brand films, product videos, commercial content, and social media videos built around your audience and goals."
-  const _isPillar = service?.pageType === 'Pillar Service'
-  const _pillarParent = service?.pillarParent || "Content Creation"
+  const title = service?.h1 || 'Video Production Service in Bangladesh'
 
   return (
-    <div className="bg-[#09090B] text-[#FAFAFA]">
-      {/* BREADCRUMB */}
-      <nav aria-label="Breadcrumb" className="border-b border-white/[0.06] bg-[#09090B]/80 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] md:px-8">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto">
-          <Link href="/" className="transition hover:text-[#FAFAFA]">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="transition hover:text-[#FAFAFA]">Services</Link>
-          <span>/</span>
-          <Link href="/services/content-creation" className="transition hover:text-[#FAFAFA]">Content Creation</Link>
-          <span>/</span>
-          <span className="text-[#A855F7]">Video Production</span>
-        </div>
-      </nav>
+    <div className="bg-[#09090B] text-white">
+      {/* Main Hero */}
+      <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-16 pt-28 sm:px-6 md:px-8 md:pb-24 md:pt-36">
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.16),transparent_70%)] blur-[90px]"
+          aria-hidden="true"
+        />
 
-      {/* HERO */}
-      <PageHero
-        eyebrow="Specialized Video Capability"
-        meta="Concept To Final Export / One In-House Team"
-        number="01"
-        title={title}
-        actions={
-          <>
-            <PosterButton href="/contact">
-              Get a Free Video Production Consultation &rarr;
-            </PosterButton>
-            <PosterButton href="/projects#video-work" variant="outline">
-              View Our Video Portfolio &rarr;
-            </PosterButton>
-          </>
-        }
-      >
-        {subtitle}
-      </PageHero>
+        <div className="mx-auto max-w-7xl">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1 font-mono text-[11px] sm:text-xs text-zinc-400"
+          >
+            <Link href="/" className="shrink-0 transition-colors hover:text-white">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <Link href="/services" className="shrink-0 transition-colors hover:text-white">
+              Services
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <Link
+              href="/services/content-creation"
+              className="shrink-0 transition-colors hover:text-white"
+            >
+              Content Creation
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <span className="shrink-0 font-medium text-purple-600">Video Production</span>
+          </nav>
 
-      {/* OBJECTIVE-LED PRODUCTION SECTION */}
-      <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7] mb-4">
-            Objective-Led Production
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium font-medium leading-[0.96] tracking-[-0.03em] text-[#FAFAFA]">
-            Video Production Built Around Your Goal
-          </h2>
-          <p className="mx-auto mt-6 max-w-3xl text-sm md:text-base font-medium leading-relaxed text-[#A1A1AA] wide:text-lg">
-            A video can look professional and still fail to communicate the right message. That is why we start with the purpose behind the video, not just the production itself. Before filming begins, we consider your audience, message, platform, visual direction, required deliverables, and the action you want viewers to take. This helps us build the production around the final outcome.
-          </p>
-
-          {/* PIPELINE BADGES */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-black uppercase tracking-wider text-[#FAFAFA]">
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Audience & Message</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Creative Direction</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Pre-Production Shoot</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Pacing & Color Grade</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-[#A855F7]/40 bg-[#A855F7]/10 px-3 py-1.5 text-[#A855F7]">Multi-Platform Master</span>
-          </div>
-
-          {/* 3 FORMAT ALIGNMENT CARDS */}
-          <div className="mt-10 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-3 text-left">
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Corporate & Brand</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Trust & Narrative
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                A corporate profile video needs a structured narrative and authority. A brand film depends on emotive visual storytelling.
-              </p>
-            </div>
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Commercial & Ads</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Demonstration & Hook
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                A product advertisement needs clear feature demonstrations. A paid social video needs immediate 3-second hook pacing.
-              </p>
-            </div>
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Long-Form & YouTube</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Retention & Continuity
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                YouTube productions need structured chaptering, audio excellence, and visual continuity across longer view times.
-              </p>
-            </div>
-          </div>
-
-          {/* PRINCIPLE BANNER */}
-          <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center gap-5 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 sm:flex-row sm:justify-between text-left">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            {/* Left Column */}
             <div>
-              <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#A855F7]">
-                Core Production Principle
-              </span>
-              <p className="mt-1 text-xs sm:text-sm font-medium leading-relaxed text-[#FAFAFA]">
-                The format should serve the objective. That principle guides our production decisions from the first brief to the final export.
+              <h1 className="font-heading text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl xl:text-[4.25rem]">
+                <span className="block text-white">{title.replace(/\s+in Bangladesh$/i, '')}</span>
+                <span className="block text-purple-600">in Bangladesh.</span>
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+                From concept to final export, Framecipher handles video production through one in-house creative team. We plan, film, edit, and deliver corporate videos, brand films, product videos, commercial content, and social media videos built around your audience and goals.
               </p>
+
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <PosterButton href="/contact" variant="primary" className="h-[52px]">
+                  Get a Free Video Production Consultation
+                </PosterButton>
+                <PosterButton href="/projects#video-work" variant="outline" className="h-[52px]">
+                  View Our Video Portfolio
+                </PosterButton>
+              </div>
             </div>
-            <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-              Discuss Your Video Objective &rarr;
-            </PosterButton>
+
+            {/* Right Column: Pure Editorial Studio Cinema Rig Visual */}
+            <figure className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <div className="relative aspect-[3/2] w-full">
+                <Image
+                  src="/images/studio/studio-01-camera.jpg"
+                  alt="4K cinema camera rig and studio lighting setup inside Frame Cipher Studio Dhaka"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="sr-only">
+                Frame Cipher in-house 4K cinema camera rig and studio lighting production setup in Dhaka.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Objective-Led Production Section */}
+      <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Video Production Built Around Your Goal
+            </h2>
+            <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              A video can look professional and still fail to communicate the right message. That is why we start with the purpose behind the video, not just the production itself.
+            </p>
+            <p className="text-sm font-normal leading-relaxed text-zinc-400 md:text-base">
+              Before filming begins, we consider your audience, message, platform, visual direction, required deliverables, and the action you want viewers to take. The format should serve the objective — that principle guides our production decisions from the first brief to the final export.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {FORMAT_ALIGNMENT.map((item) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.num}
+                  className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-purple-600/40"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {item.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                    {item.description}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>

@@ -2,72 +2,68 @@
 
 import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
 
-const defaultPackages = [
+const packages = [
   {
     name: 'Single Design Piece',
     price: '৳5,000+',
-    period: 'starting',
-    suitableFor: 'One defined business or marketing design asset',
+    tag: 'One-Off Asset',
+    description: 'One defined business or marketing design asset prepared for print or digital use.',
+    suitableFor: 'One brochure, banner, label, one-pager, or sales sheet',
     features: [
-      'One deliverable (flyer, one-pager, single ad, or poster)',
-      'Custom layout tailored to your brand guidelines',
-      'High-resolution print-ready and digital PDF exports',
-      'Web-optimized PNG and JPG formats',
-      'Structured revision rounds included'
-    ]
+      'Brand-aligned layout & visual hierarchy',
+      'Print-ready (CMYK/bleed) or digital (RGB) export',
+      'Agreed revision rounds before final delivery',
+      'High-resolution PDF, PNG, or JPG deliverables',
+    ],
   },
   {
     name: 'Pitch Deck / Presentation',
     price: '৳15,000+',
-    period: 'starting',
-    suitableFor: 'Structured presentation design for fundraising & sales',
-    popular: true,
+    tag: 'Most Popular',
+    isPopular: true,
+    description: 'Structured presentation design for investor pitch decks, sales decks, or corporate profiles.',
+    suitableFor: 'Startups, B2B sales teams & executive presentations',
     features: [
-      '10 to 20 slide custom structured presentation deck',
-      'Narrative visual hierarchy, charts & infographics',
-      'Problem, solution, market & financial projections slides',
-      'Editable PowerPoint / Keynote / Canva master file',
-      'Interactive digital PDF distribution export',
-      'Structured revision rounds included'
-    ]
+      'Clear information hierarchy & slide structuring',
+      'Custom charts, diagrams & visual callouts',
+      'Consistent typography, grid & brand styling',
+      'Editable presentation handover & PDF export',
+    ],
   },
   {
     name: 'Print Collateral Package',
     price: '৳20,000+',
-    period: 'starting',
-    suitableFor: 'Multiple coordinated business materials',
+    tag: 'Coordinated Set',
+    description: 'Multiple coordinated business and marketing materials designed within one system.',
+    suitableFor: 'Events, launches, stationery & multi-piece collateral',
     features: [
-      'Coordinated business card, letterhead & envelope suite',
-      'Multi-page corporate brochure or product booklet',
-      'Event roll-up banner or conference backdrop',
-      'Complete print-ready PDFs with bleeds & trim marks',
-      'Editable Adobe InDesign / Illustrator source files',
-      'Structured revision rounds included'
-    ]
+      'Coordinated suite of print & business materials',
+      'Exact printer specifications, bleed & safe margins',
+      'Press-ready PDF exports & digital copies',
+      'Consistent brand language across every piece',
+    ],
   },
   {
     name: 'Design Retainer',
-    price: '৳25,000/mo',
-    period: 'starting',
-    suitableFor: 'Ongoing recurring design support at agreed volume',
+    price: '৳25,000/month',
+    tag: 'Ongoing Support',
+    description: 'Recurring monthly design support with agreed asset scope, turnaround, and priority.',
+    suitableFor: 'Businesses needing regular marketing & sales design',
     features: [
-      'Agreed monthly quota of marketing and sales assets',
-      'Priority turnaround and dedicated creative designer queue',
-      'Decks, brochures, packaging updates & campaign banners',
-      'Ongoing brand consistency & visual system governance',
-      'Continuous template creation and asset organization',
-      'Agreed turnaround expectations & revision workflow'
-    ]
-  }
+      'Monthly recurring design deliverables',
+      'Reusable templates & brand-consistent system',
+      'Defined turnaround expectations & revision workflow',
+      'Custom scoping available for catalogues & packaging',
+    ],
+  },
 ]
 
-export default function Pricing({ service }) {
-  const resolvedPackages = service?.pricing?.packages?.length ? service.pricing.packages : defaultPackages
+export default function Pricing() {
   return (
     <UnifiedPricingSection
       title="Graphic Design Pricing in Bangladesh"
-      description="Graphic design pricing depends on the format, complexity, number of pages or assets, content readiness, production requirements, revision scope, and timeline."
-      packages={resolvedPackages}
+      description="Graphic design pricing depends on the format, complexity, number of pages or assets, content readiness, production requirements, revision scope, and timeline. Larger company profiles, catalogues, annual reports, packaging systems, multi-format campaigns, and complex projects receive custom pricing."
+      packages={packages}
     />
   )
 }

@@ -1,10 +1,24 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Sparkles,
+  UserPlus,
+  GitBranch,
+  Rocket,
+  Newspaper,
+  ShoppingCart,
+  RefreshCw,
+  Check,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const offerings = [
   {
-    number: '01',
     title: 'Subject Line & Preview Text Strategy',
-    lead: 'The subject line and preview text create the first impression in the inbox. We develop:',
+    icon: Sparkles,
+    intro: ['The subject line and preview text create the first impression in the inbox.'],
+    listHeading: 'We develop:',
     items: [
       'Subject line options',
       'Preview text',
@@ -14,13 +28,13 @@ const blocks = [
       'Offer-led subject lines',
       'Testing variants where appropriate',
     ],
-    note: 'We do not use misleading subject lines simply to generate an opening. The subject should create a reason to open that the email itself can support.',
-    note2: 'Where testing is available, we can provide subject-line variants for your email platform to test against actual audience data.',
+    closing: 'We do not use misleading subject lines simply to generate an opening. The subject should create a reason to open that the email itself can support. Where testing is available, we can provide subject-line variants for your email platform to test against actual audience data.',
   },
   {
-    number: '02',
     title: 'Welcome & Onboarding Sequences',
-    lead: 'The first emails after signup or purchase establish expectations for the relationship. We can write:',
+    icon: UserPlus,
+    intro: ['The first emails after signup or purchase establish expectations for the relationship.'],
+    listHeading: 'We can write:',
     items: [
       'Welcome emails',
       'Lead-magnet delivery sequences',
@@ -31,12 +45,13 @@ const blocks = [
       'Expectation-setting emails',
       'Early engagement prompts',
     ],
-    note: 'The sequence can introduce the brand, establish context, provide useful value, and guide the subscriber toward the appropriate next step.',
+    closing: 'The sequence can introduce the brand, establish context, provide useful value, and guide the subscriber toward the appropriate next step.',
   },
   {
-    number: '03',
     title: 'Lead Nurture & Lifecycle Campaigns',
-    lead: 'Not every subscriber is ready to buy immediately. Nurture sequences can help move prospects through different stages of awareness and consideration. We can develop:',
+    icon: GitBranch,
+    intro: ['Not every subscriber is ready to buy immediately. Nurture sequences can help move prospects through different stages of awareness and consideration.'],
+    listHeading: 'We can develop:',
     items: [
       'Lead nurture sequences',
       'Educational email sequences',
@@ -47,12 +62,13 @@ const blocks = [
       'Lifecycle messaging',
       'Segment-specific email copy',
     ],
-    note: 'The messaging changes according to where the recipient is in the relationship with the business.',
+    closing: 'The messaging changes according to where the recipient is in the relationship with the business.',
   },
   {
-    number: '04',
     title: 'Sales & Launch Campaigns',
-    lead: 'When there is a specific offer to communicate, the sequence needs to build toward a clear action. We can write:',
+    icon: Rocket,
+    intro: ['When there is a specific offer to communicate, the sequence needs to build toward a clear action.'],
+    listHeading: 'We can write:',
     items: [
       'Product launch emails',
       'Service launch campaigns',
@@ -63,12 +79,13 @@ const blocks = [
       'Offer emails',
       'Deadline emails based on genuine deadlines',
     ],
-    note: 'Each email has a defined role within the campaign rather than repeating the same sales message.',
+    closing: 'Each email has a defined role within the campaign rather than repeating the same sales message.',
   },
   {
-    number: '05',
     title: 'Newsletter & Content Emails',
-    lead: 'Regular newsletters can keep your audience informed without turning every send into a sales pitch. We can write:',
+    icon: Newspaper,
+    intro: ['Regular newsletters can keep your audience informed without turning every send into a sales pitch.'],
+    listHeading: 'We can write:',
     items: [
       'Weekly newsletters',
       'Monthly newsletters',
@@ -79,12 +96,13 @@ const blocks = [
       'Company announcements',
       'Product and service updates',
     ],
-    note: 'The format can be adapted to your existing brand voice and publishing cadence.',
+    closing: 'The format can be adapted to your existing brand voice and publishing cadence.',
   },
   {
-    number: '06',
     title: 'Ecommerce Lifecycle Emails',
-    lead: 'Ecommerce businesses often need different messages at different points in the customer journey. We can write:',
+    icon: ShoppingCart,
+    intro: ['Ecommerce businesses often need different messages at different points in the customer journey.'],
+    listHeading: 'We can write:',
     items: [
       'Abandoned-cart emails',
       'Browse-abandonment copy',
@@ -96,12 +114,13 @@ const blocks = [
       'Customer retention emails',
       'Win-back sequences',
     ],
-    note: "The goal is to match the message to the customer's actual stage rather than send the same promotional email to everyone.",
+    closing: "The goal is to match the message to the customer's actual stage rather than send the same promotional email to everyone.",
   },
   {
-    number: '07',
     title: 'Re-Engagement & Win-Back Campaigns',
-    lead: 'Some subscribers stop opening, clicking, or buying. A re-engagement sequence can test whether there is still a useful relationship to rebuild. We can write:',
+    icon: RefreshCw,
+    intro: ['Some subscribers stop opening, clicking, or buying. A re-engagement sequence can test whether there is still a useful relationship to rebuild.'],
+    listHeading: 'We can write:',
     items: [
       'Re-engagement emails',
       'Win-back sequences',
@@ -110,65 +129,80 @@ const blocks = [
       'Final re-engagement messages',
       'Customer reactivation campaigns',
     ],
-    note: 'The goal is not to chase every inactive subscriber indefinitely. It is to give disengaged contacts a clear, relevant reason to return before they are removed from an active audience.',
+    closing: 'The goal is not to chase every inactive subscriber indefinitely. It is to give disengaged contacts a clear, relevant reason to return before they are removed from an active audience.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Capabilities & scope" title="What Our Email Copywriting Service Includes">
-          Email copy can sit at any point in the customer journey. The format changes, but each message still
-          needs a clear purpose.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {block.lead}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {block.note && (
-                <div className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  <p>{block.note}</p>
-                  {block.note2 && <p className="mt-2">{block.note2}</p>}
-                </div>
-              )}
-            </article>
-          ))}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              What Our Email Copywriting Service Includes
+            </h2>
+          </div>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="outline">
+              Request an Email Copywriting Quote
+            </PosterButton>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Not sure which type of email program you need? Start with what the email has to achieve.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Request an Email Copywriting Quote &rarr;</PosterButton>
-          </div>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {offerings.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.intro.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="mt-5 font-mono text-xs text-zinc-400">
+                    {item.listHeading}
+                  </p>
+
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2 border-t border-white/[0.06] pt-4">
+                    {item.items.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-200">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="leading-snug">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.closing}
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

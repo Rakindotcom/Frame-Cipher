@@ -1,6 +1,9 @@
 'use client'
 
+import { MessageSquare, ClipboardList, Clapperboard, Sliders, Send } from 'lucide-react'
 import { SectionIntro } from '../../../Kinetic'
+
+const phaseIcons = [MessageSquare, ClipboardList, Clapperboard, Sliders, Send]
 
 const processPhases = [
   {
@@ -32,7 +35,7 @@ const processPhases = [
 
 export default function Process() {
   return (
-    <section id="process" className="border-t-2 border-frame-border bg-frame-bg px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="process" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Workflow & Delivery"
@@ -42,38 +45,31 @@ export default function Process() {
           One facilities team owns the booking from enquiry to wrap, so the stage is shoot-ready on arrival.
         </SectionIntro>
 
-        <div className="grid border-2 border-frame-border bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-5">
-          {processPhases.map((phase) => (
-            <div
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {processPhases.map((phase, idx) => {
+            const Icon = phaseIcons[idx % phaseIcons.length]
+            return (
+            <article
               key={phase.num}
-              className="relative overflow-hidden bg-frame-bg p-7 flex flex-col justify-between"
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
             >
-              <span
-                className="pointer-events-none absolute -right-2 -bottom-6 font-heading text-[6rem] md:text-[7rem] font-bold leading-none tracking-tighter text-frame-muted/25 select-none"
-                aria-hidden="true"
-              >
-                {phase.num}
-              </span>
-
-              <div className="relative z-10">
-                <span className="text-xs font-black uppercase tracking-[0.28em] text-frame-accent">
-                  Phase {phase.num}
-                </span>
-                <h3 className="mt-2 font-heading text-lg md:text-xl font-bold tracking-tight text-frame-fg">
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    Step {phase.num}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-heading text-xl font-semibold tracking-tight text-white">
                   {phase.title}
                 </h3>
-                <p className="mt-3 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">
+                <p className="mt-3 text-xs md:text-sm font-normal leading-relaxed text-zinc-300">
                   {phase.desc}
                 </p>
               </div>
-
-              <div className="relative z-10 mt-6 border-t border-frame-border/60 pt-4">
-                <span className="text-[11px] font-mono text-frame-accent uppercase font-bold">
-                  Stage Verified &rarr;
-                </span>
-              </div>
-            </div>
-          ))}
+            </article>
+            )
+          })}
         </div>
       </div>
     </section>

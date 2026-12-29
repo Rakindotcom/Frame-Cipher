@@ -1,16 +1,24 @@
+'use client'
 
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro } from '../../../Kinetic'
+import React from 'react'
+import {
+  Target,
+  Users,
+  Layout,
+  AlignLeft,
+  ShieldCheck,
+  ArrowRightCircle,
+  BookOpen,
+  Check,
+} from 'lucide-react'
 
-const steps = [
+const principles = [
   {
-    number: '01',
     title: 'Start With the Business Value Proposition',
-    body: [
-      'Before writing, we need to understand what the business actually offers and why someone should care.',
-      'We look at:',
-    ],
-    bullets: [
+    icon: Target,
+    intro: 'Before writing, we need to understand what the business actually offers and why someone should care.',
+    listHeading: 'We look at:',
+    items: [
       'Products or services',
       'Target customers',
       'Business model',
@@ -20,13 +28,14 @@ const steps = [
       'Competitive positioning',
       'Desired actions',
     ],
-    note: 'Without a clear value proposition, even polished writing can remain vague.',
+    closing: 'Without a clear value proposition, even polished writing can remain vague.',
   },
   {
-    number: '02',
     title: 'Understand the Audience',
-    body: ['Website content should reflect the people it is written for. We consider:'],
-    bullets: [
+    icon: Users,
+    intro: 'Website content should reflect the people it is written for.',
+    listHeading: 'We consider:',
+    items: [
       'Audience needs',
       'Awareness level',
       'Common questions',
@@ -36,31 +45,28 @@ const steps = [
       'Geographic market',
       'Desired action',
     ],
-    note: 'The language should be appropriate for the intended customer rather than written for the business owner.',
+    closing: 'The language should be appropriate for the intended customer rather than written for the business owner.',
   },
   {
-    number: '03',
     title: 'Give Every Page a Clear Job',
-    body: [
-      'A homepage, About page, service page, and landing page should not all communicate the same information.',
-    ],
-    pairs: [
+    icon: Layout,
+    intro: 'A homepage, About page, service page, and landing page should not all communicate the same information.',
+    listHeading: 'For example:',
+    items: [
       'A homepage introduces and directs.',
       'An About page builds context and credibility.',
       'A service page explains and helps the visitor evaluate an offer.',
       'A landing page focuses on one specific action.',
       'A product page helps a buyer understand a specific product.',
     ],
-    note: 'Clear page purpose helps prevent unnecessary repetition across the website.',
+    closing: 'Clear page purpose helps prevent unnecessary repetition across the website.',
   },
   {
-    number: '04',
     title: 'Lead With the Most Important Information',
-    body: [
-      'Website visitors often scan before deciding where to focus. Important information should therefore be easy to find.',
-      'We prioritize:',
-    ],
-    bullets: [
+    icon: AlignLeft,
+    intro: 'Website visitors often scan before deciding where to focus. Important information should therefore be easy to find.',
+    listHeading: 'We prioritize:',
+    items: [
       'Clear headlines',
       'Direct explanations',
       'Shorter sections where appropriate',
@@ -69,16 +75,14 @@ const steps = [
       'Relevant proof',
       'Clear calls to action',
     ],
-    note: 'The objective is not to remove detail. It is to organize detail so the reader can understand it efficiently.',
+    closing: 'The objective is not to remove detail. It is to organize detail so the reader can understand it efficiently.',
   },
   {
-    number: '05',
     title: 'Build Trust With Specific Evidence',
-    body: [
-      'Generic claims such as “high quality,” “professional service,” or “customer-focused” rarely differentiate a business on their own.',
-      'Where available, stronger credibility can come from:',
-    ],
-    bullets: [
+    icon: ShieldCheck,
+    intro: 'Generic claims such as "high quality," "professional service," or "customer-focused" rarely differentiate a business on their own.',
+    listHeading: 'Where available, stronger credibility can come from:',
+    items: [
       'Experience',
       'Certifications',
       'Client examples',
@@ -91,15 +95,14 @@ const steps = [
       'Original information',
       'First-hand experience',
     ],
-    note: 'We use the evidence available from the business rather than inventing credibility claims.',
+    closing: 'We use the evidence available from the business rather than inventing credibility claims.',
   },
   {
-    number: '06',
     title: 'Make the Next Step Clear',
-    body: [
-      'A visitor should not have to guess what to do after understanding the offer. The page can guide them toward an appropriate action such as:',
-    ],
-    bullets: [
+    icon: ArrowRightCircle,
+    intro: 'A visitor should not have to guess what to do after understanding the offer.',
+    listHeading: 'The page can guide them toward an appropriate action such as:',
+    items: [
       'Requesting a quote',
       'Booking a consultation',
       'Starting a project',
@@ -107,90 +110,80 @@ const steps = [
       'Contacting the business',
       'Exploring a related service',
     ],
-    note: 'The CTA should support the page’s purpose rather than appear as an unrelated sales message.',
+    closing: "The CTA should support the page's purpose rather than appear as an unrelated sales message.",
   },
   {
-    number: '07',
     title: 'Keep the Voice Consistent Across the Site',
-    body: [
-      'A website should feel like one brand.',
-      'We review terminology, tone, messaging, and positioning across pages so that the homepage does not promise something the service pages describe differently.',
-    ],
-    note: 'This becomes especially important during full-site rewrites and website redesign projects.',
-  },
-  {
-    number: '08',
-    title: 'Page Purpose Drives the Structure',
-    body: [
-      'Once purpose, audience, evidence, and next step are clear, the page structure follows. Sections are ordered to match how visitors actually read rather than to match a fixed template.',
-    ],
+    icon: BookOpen,
+    intro: 'A website should feel like one brand. We review terminology, tone, messaging, and positioning across pages so that the homepage does not promise something the service pages describe differently.',
+    closing: 'This becomes especially important during full-site rewrites and website redesign projects.',
   },
 ]
 
 export default function Approach() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="approach"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Writing method" title="How We Write Website Content That Works">
-          Website content is planned around the business, the audience, and the job each page needs to do.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How We Write Website Content That Works
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {step.number}
-                </span>
-                <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                  {step.title}
-                </h3>
-                {step.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                  ><AutoLinks currentPath="/services/content-writing/website-content" allowed={["/services/website-design-development/redesign"]}>
-                    {paragraph}
-                  </AutoLinks></p>
-                ))}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {principles.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
 
-                {step.bullets && (
-                  <ul className="mt-4 space-y-2">
-                    {step.bullets.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                      >
-                        <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                          &bull;
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
 
-                {step.pairs && (
-                  <ul className="mt-4 space-y-2">
-                    {step.pairs.map((item) => (
-                      <li
-                        key={item}
-                        className="border-t border-white/[0.08]/60 pt-2 text-sm font-medium leading-relaxed text-[#FAFAFA] first:border-t-0 first:pt-0"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.intro}
+                  </p>
 
-              {step.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.note}
-                </p>
-              )}
-            </article>
-          ))}
+                  {item.items && (
+                    <div className="mt-4">
+                      <p className="font-mono text-xs text-zinc-400">{item.listHeading}</p>
+                      <ul className="mt-2.5 space-y-2 border-t border-white/[0.06] pt-3">
+                        {item.items.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-200">
+                            <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                            <span className="leading-snug">{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {item.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
+                      {item.closing}
+                    </p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -12,6 +12,7 @@ import { getStudioExtended } from '../../../../data/studioExtended'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
+import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 import StudioBookingForm from '../../StudioBookingForm'
 
 const marqueeItems = [
@@ -27,16 +28,23 @@ const marqueeItems = [
 
 export default function SocialMediaVideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
       <VideoPortfolioPreview
         category="short"
-        eyebrow="Studio Deployments"
         title="Social Media Video Portfolio & Reels"
         description="Vertical short-form video reels, product teasers, and creator shorts engineered for high retention across Instagram Reels, TikTok, and YouTube Shorts."
         buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#short-video-work"
+      />
+      <WritingPortfolioPreview
+        type="video"
+        category="Shorts"
+        title="Short-Form Video Script Portfolio"
+        description="Hook-first vertical video scripts written for Reels, TikTok, and YouTube Shorts."
+        archiveHref="/projects#writing-work"
+        archiveLabel="Browse Script Archive"
       />
       <AtGlance />
       <TypesOfVideo />

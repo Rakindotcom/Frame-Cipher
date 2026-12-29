@@ -1,163 +1,90 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Users,
+  Clapperboard,
+  PlayCircle,
+  Layers,
+  Share2,
+  Globe,
+} from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
 
 const advantages = [
   {
-    num: '01',
+    icon: Users,
     title: 'One In-House Creative Team',
-    desc: 'Concept writers, directors, cinematographers, sound designers, and thumbnail artists stay connected from briefing to final upload.'
+    desc: 'Concept, filming, editing, design, and delivery stay connected through one in-house team.',
   },
   {
-    num: '02',
-    title: 'Planned Around the Final Edit',
-    desc: 'We shoot with the edit timeline in mind. Necessary camera angles, B-roll pauses, graphics inserts, and thumbnail poses are captured deliberately.'
+    icon: Clapperboard,
+    title: 'Production Planned Around the Final Edit',
+    desc: 'We plan the shoot with the finished video in mind. Required camera coverage, B-roll, audio, graphics, and supporting visuals are considered before filming begins.',
   },
   {
-    num: '03',
-    title: 'YouTube-Native Long-Form Workflow',
-    desc: 'Engineered specifically for YouTube audience retention, average view duration (AVD), and click-through rates (CTR), not repurposed television commercials.'
+    icon: PlayCircle,
+    title: 'YouTube-Focused Long-Form Workflow',
+    desc: 'The production process is designed around YouTube content rather than treating YouTube as an afterthought for a generic corporate video.',
   },
   {
-    num: '04',
-    title: 'Batch Production Agility',
-    desc: 'Produce 4 to 8 long-form videos in a single coordinated monthly shoot day, optimizing studio costs, presenter time, and content consistency.'
+    icon: Layers,
+    title: 'Batch Production Capability',
+    desc: 'Businesses producing content regularly can plan multiple videos around one production session where the format allows it.',
   },
   {
-    num: '05',
-    title: 'Multi-Platform Content Repurposing',
-    desc: 'Every production session seamlessly generates high-converting YouTube Shorts, Reels, TikTok cutdowns, and promotional teasers.'
+    icon: Share2,
+    title: 'Multi-Platform Content Capability',
+    desc: 'The same production can support long-form YouTube content alongside Shorts, Reels, TikTok clips, and promotional assets.',
   },
   {
-    num: '06',
-    title: 'Bangladesh-Based, Internationally Minded',
-    desc: 'Providing high-caliber 4K cinema production for Bangladeshi brands and remote editing, graphics, and thumbnail support for US, UK, AU, CA, and UAE clients.'
-  }
-]
-
-const portfolioCategories = [
-  'Founder & Expert Videos',
-  'Talking-Head & Masterclasses',
-  'Product Demonstrations',
-  'Educational & Tutorial Series',
-  'Multi-Camera Interviews',
-  'Corporate YouTube Content',
-  'Documentary & Story Films'
+    icon: Globe,
+    title: 'Bangladesh-Based, Built for International Audiences',
+    desc: 'Framecipher is based in Bangladesh and works with businesses targeting both local and international audiences.',
+  },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="why-choose"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="The Framecipher Advantage"
-          title="Why Choose Framecipher for YouTube Video Production"
-        >
-          We bridge the gap between cinema-grade production standards and modern YouTube audience psychology.
-        </SectionIntro>
-
-        {/* 6 ADVANTAGES GRID */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {advantages.map((item) => (
-            <div key={item.num} className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between">
-              <div>
-                <span className="font-mono text-xs font-black text-[#A855F7]">
-                  Advantage {item.num}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <PosterButton href="/contact">
-            Talk to Our YouTube Production Team &rarr;
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Why Choose Framecipher for YouTube Video Production
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              In-house production discipline built specifically for long-form YouTube clarity, audio consistency, and repeatable output.
+            </p>
+          </div>
+          <PosterButton href="/contact" variant="primary" className="min-h-[48px] shrink-0">
+            Talk to Our YouTube Production Team
           </PosterButton>
         </div>
 
-        {/* SERVICE DISTINCTION: PRODUCTION VS VIDEO EDITING */}
-        <div className="mt-20 border border-white/[0.08] bg-[#121214] p-6 md:p-10">
-          <div className="max-w-3xl">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Service Clarity
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              YouTube Video Production vs. Video Editing
-            </h3>
-            <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-              YouTube Video Production and YouTube Video Editing are two different scopes of work depending on your existing assets.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="border border-white/[0.08] bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                Full Video Production
-              </span>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#FAFAFA]">
-                Covers creation from zero: scripting, studio/location setup, cinema lighting, directional audio, presenter coaching, camera shooting, editing, motion graphics, and thumbnail design.
-              </p>
-              <span className="mt-4 inline-block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                Best when: You need new content planned, filmed, and finished.
-              </span>
-            </div>
-
-            <div className="border border-white/[0.08] bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-wider text-[#A1A1AA]">
-                Video Editing Only
-              </span>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-                Starts with footage you already recorded and focuses purely on post-production: pacing cuts, dialogue sweetening, B-roll overlay, color grading, animations, and thumbnail packaging.
-              </p>
-              <span className="mt-4 inline-block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                Best when: You already have raw footage ready for assembly.
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row">
-            <p className="text-xs font-medium text-[#FAFAFA]">
-              Unsure which engagement model matches your current assets? We’ll evaluate your footage during the discovery call.
-            </p>
-            <PosterButton href="/contact" variant="outline" className="shrink-0 text-xs">
-              Not Sure Which Service You Need? Talk to Our Team &rarr;
-            </PosterButton>
-          </div>
-        </div>
-
-        {/* SELECTED WORK / PORTFOLIO PREVIEW */}
-        <div className="mt-20 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 md:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b-2 border-[#A855F7]/30 pb-6">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Proof of Performance
-              </span>
-              <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                Selected YouTube Video Production Work
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-                Explore our catalog of verified long-form productions, founder interviews, and high-retention educational videos.
-              </p>
-            </div>
-            <PosterButton href="/projects#video-work" variant="outline" className="shrink-0">
-              View Our YouTube Video Portfolio &rarr;
-            </PosterButton>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {portfolioCategories.map((cat, idx) => (
-              <span
-                key={idx}
-                className="border border-white/[0.08] bg-[#121214] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FAFAFA]"
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {advantages.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
               >
-                {cat}
-              </span>
-            ))}
-          </div>
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.desc}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

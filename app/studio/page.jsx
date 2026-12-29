@@ -1,5 +1,7 @@
 import StudioPage from '../../src/views/StudioPage'
 import { JsonLd } from '../../src/components/seo/JsonLd'
+import ImageGalleryJsonLd from '../../src/components/seo/ImageGalleryJsonLd'
+import { getImagesByCategory } from '../../src/data/imageSeoCatalog'
 import { siteUrl, contact } from '../../src/data/agency'
 
 export const metadata = {
@@ -218,6 +220,12 @@ export default function Page() {
   return (
     <>
       <JsonLd data={studioSchema} />
+      <ImageGalleryJsonLd
+        name="Frame Cipher Dhaka Podcast & Video Studio Gallery"
+        description="Interior photographs of Frame Cipher's acoustic podcast suite, 4K cinema camera rigs, and commercial production sets in Matikata ECB Chattar, Dhaka."
+        pageUrl="/studio"
+        images={getImagesByCategory('studio')}
+      />
       <StudioPage />
     </>
   )

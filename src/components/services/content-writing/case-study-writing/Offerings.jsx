@@ -1,10 +1,24 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Check,
+  Mic,
+  Compass,
+  FileText,
+  BarChart3,
+  MessageSquareQuote,
+  Layers,
+} from 'lucide-react'
+
+const offerings = [
   {
-    number: '01',
+    num: '01',
+    icon: Mic,
     title: 'Client Interviews & Research',
-    lead: 'A credible case study starts with research. The strongest details often come from a real conversation, so we structure interviews to uncover information that generic questionnaires often miss. What we cover:',
+    intro:
+      'The strongest details often come from a real conversation. We structure interviews to uncover information that generic questionnaires often miss.',
+    lead: 'What we cover:',
     items: [
       'Customer interview preparation',
       'Client interview coordination',
@@ -15,12 +29,16 @@ const blocks = [
       'Timeline and milestone research',
       'Quote identification and selection',
     ],
-    note: 'The goal is to understand what actually happened, not reconstruct the project from marketing language.',
+    closing:
+      'The goal is to understand what actually happened, not reconstruct the project from marketing language.',
   },
   {
-    number: '02',
+    num: '02',
+    icon: Compass,
     title: 'Case Study Strategy & Story Selection',
-    lead: 'Not every successful project makes a strong case study. We help identify stories that have a clear result, a relevant customer problem, and enough detail to support a credible narrative. We can evaluate potential stories based on:',
+    intro:
+      'Not every successful project makes a strong case study. We help identify stories that have a clear result, a relevant customer problem, and enough detail to support a credible narrative.',
+    lead: 'We can evaluate potential stories based on:',
     items: [
       'Relevance to your target market',
       'Strength of the customer outcome',
@@ -31,12 +49,15 @@ const blocks = [
       'Industry or use-case relevance',
       'Potential for future content repurposing',
     ],
-    note: 'This helps you build case studies that support your sales priorities rather than simply documenting whichever project finished most recently.',
+    closing:
+      'This helps you build case studies that support your sales priorities rather than simply documenting whichever project finished most recently.',
   },
   {
-    number: '03',
+    num: '03',
+    icon: FileText,
     title: 'Problem, Solution & Process Narrative',
-    lead: 'We turn research into a structured story that readers can follow. The narrative typically covers:',
+    intro: 'We turn research into a structured story that readers can follow.',
+    lead: 'The narrative typically covers:',
     items: [
       'The challenge: What problem was the customer facing?',
       'The context: Why did the problem matter?',
@@ -44,12 +65,15 @@ const blocks = [
       'The process: What actually happened during the engagement?',
       'The result: What changed, and how was that change measured?',
     ],
-    note: 'The process matters because a result without context can be difficult for a skeptical reader to evaluate.',
+    closing:
+      'The process matters because a result without context can be difficult for a skeptical reader to evaluate.',
   },
   {
-    number: '04',
+    num: '04',
+    icon: BarChart3,
     title: 'Results, Metrics & Proof',
-    lead: 'Specific evidence gives the story weight. Depending on the project, relevant metrics may include:',
+    intro: 'Specific evidence gives the story weight.',
+    lead: 'Depending on the project, relevant metrics may include:',
     items: [
       'Revenue growth',
       'Lead generation',
@@ -65,12 +89,16 @@ const blocks = [
       'Project completion improvements',
       'Other measurable business outcomes',
     ],
-    note: 'We present available results with appropriate context rather than forcing every project into the same metric structure.',
+    closing:
+      'We present available results with appropriate context rather than forcing every project into the same metric structure.',
   },
   {
-    number: '05',
+    num: '05',
+    icon: MessageSquareQuote,
     title: 'Customer Quotes & Approval Coordination',
-    lead: 'A customer quote can add a perspective that company-written copy cannot replicate. We help identify useful quotes from interviews or approved customer feedback and integrate them naturally into the narrative. We also coordinate the review process so the customer can verify:',
+    intro:
+      'A customer quote can add a perspective that company-written copy cannot replicate. We help identify useful quotes from interviews or approved customer feedback and integrate them naturally into the narrative.',
+    lead: 'We also coordinate the review process so the customer can verify:',
     items: [
       'Their statements',
       'Company information',
@@ -79,12 +107,16 @@ const blocks = [
       'Approved terminology',
       'Publication permissions',
     ],
-    note: "Nothing should be presented as a customer's statement or result without appropriate confirmation.",
+    closing:
+      "Nothing should be presented as a customer's statement or result without appropriate confirmation.",
   },
   {
-    number: '06',
+    num: '06',
+    icon: Layers,
     title: 'Multi-Format Case Study Content',
-    lead: 'The research behind one customer story can support several marketing assets. Depending on your requirements, we can adapt the core story into:',
+    intro:
+      'The research behind one customer story can support several marketing assets.',
+    lead: 'Depending on your requirements, we can adapt the core story into:',
     items: [
       'Full-length case study',
       'Short case study summary',
@@ -96,63 +128,82 @@ const blocks = [
       'Email or newsletter content',
       'Customer quote extracts',
     ],
-    note: 'This allows your original interview and research effort to continue creating value beyond a single published page.',
+    closing:
+      'This allows your original interview and research effort to continue creating value beyond a single published page.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Capabilities & scope" title="What Our Case Study Writing Service Includes">
-          Writing comes after we understand the customer, the problem, the work performed, and the outcome.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {block.lead}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Case Study Writing Service Includes
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            A credible case study starts with research. Writing comes after we understand
+            the customer, the problem, the work performed, and the outcome.
+          </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Not sure which customer story is worth documenting first? Start with the result you most need to prove.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Get a Custom Quote &rarr;</PosterButton>
-          </div>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {item.num}
+                  </span>
+                </div>
+
+                <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.intro}
+                </p>
+
+                <div className="mt-5 border-t border-white/[0.06] pt-5 flex-1">
+                  <p className="text-xs font-medium text-white mb-3">
+                    {item.lead}
+                  </p>
+                  <ul className="space-y-2">
+                    {item.items.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                      >
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.closing}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

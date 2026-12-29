@@ -38,12 +38,12 @@ export default function StudioServiceLayout({
       <StudioSubHero service={currentService} />
 
       {/* 2. Primary Deep-Dive Content Section */}
-      <section className="border-b-2 border-frame-border bg-frame-bg px-4 py-16 md:px-8 md:py-24">
+      <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-12">
               {/* Introduction & Value Proposition */}
-              <div className="border-2 border-frame-border bg-frame-muted/10 p-6 md:p-10">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-10">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="h-2 w-2 bg-frame-accent rounded-full animate-pulse" />
                   <span className="text-xs md:text-sm font-black uppercase tracking-[0.28em] text-frame-accent">
@@ -65,7 +65,7 @@ export default function StudioServiceLayout({
 
               {/* What Is Included */}
               {whatIncluded && whatIncluded.length > 0 && (
-                <div className="border-2 border-frame-border bg-frame-bg p-6 md:p-8">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
                   <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-frame-fg mb-6 flex items-center gap-2">
                     <span className="text-frame-accent">◆</span> What This Service Includes
                   </h3>
@@ -85,7 +85,7 @@ export default function StudioServiceLayout({
 
               {/* Types of Content / Sub-Services */}
               {serviceTypes && serviceTypes.length > 0 && (
-                <div className="border-2 border-frame-border bg-frame-bg p-6 md:p-8">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
                   <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-frame-fg mb-6 flex items-center gap-2">
                     <span className="text-frame-accent">◆</span> Types We Produce & Deliver
                   </h3>
@@ -129,7 +129,7 @@ export default function StudioServiceLayout({
 
               {/* How a Project Runs */}
               {howRuns && howRuns.length > 0 && (
-                <div className="border-2 border-frame-border bg-frame-bg p-6 md:p-8">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
                   <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight text-frame-fg mb-6 flex items-center gap-2">
                     <span className="text-frame-accent">◆</span> How a Project Runs
                   </h3>
@@ -150,7 +150,7 @@ export default function StudioServiceLayout({
               )}
 
               {/* In-Depth Technical & Production Standards (E-E-A-T Depth) */}
-              <div className="border-2 border-frame-border bg-frame-bg p-6 md:p-8 space-y-8">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8 space-y-8">
                 <div>
                   <span className="text-xs font-black uppercase tracking-widest text-frame-accent">
                     Production Engineering & Standards
@@ -208,7 +208,7 @@ export default function StudioServiceLayout({
                   </h4>
                   <div className="overflow-x-auto border-2 border-frame-border">
                     <table className="w-full text-left text-xs">
-                      <thead className="border-b-2 border-frame-border bg-frame-muted/30 text-frame-accent font-mono uppercase">
+                      <thead className="border-b border-white/[0.08] bg-[#09090B] text-frame-accent font-mono uppercase">
                         <tr>
                           <th className="px-4 py-3 font-bold">Engagement Level</th>
                           <th className="px-4 py-3 font-bold">Scope & Deliverables</th>
@@ -248,7 +248,7 @@ export default function StudioServiceLayout({
             {/* Sidebar with Location, Rapid Booking & Internal Linking */}
             <div className="lg:col-span-4 space-y-6">
               {/* Studio Location Badge */}
-              <div className="border-2 border-frame-border bg-frame-bg p-6">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
                 <div className="flex items-center gap-2 text-frame-accent mb-3">
                   <MapPin className="h-5 w-5" />
                   <span className="text-xs font-black uppercase tracking-wider">
@@ -295,7 +295,7 @@ export default function StudioServiceLayout({
 
               {/* What Affects Price */}
               {costFactors && costFactors.length > 0 && (
-                <div className="border-2 border-frame-border bg-frame-muted/10 p-6">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
                   <h4 className="font-heading text-sm font-bold tracking-wider text-frame-fg mb-4 flex items-center gap-2">
                     <span className="text-frame-accent">◆</span> Pricing Factors
                   </h4>
@@ -315,7 +315,7 @@ export default function StudioServiceLayout({
 
               {/* Related Cluster Links (Links Out) */}
               {linksOut && linksOut.length > 0 && (
-                <div className="border-2 border-frame-border bg-frame-bg p-6">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6">
                   <h4 className="font-heading text-xs font-black tracking-widest text-frame-accent mb-4">
                     Related Studio Services
                   </h4>
@@ -324,7 +324,7 @@ export default function StudioServiceLayout({
                       <Link
                         key={idx}
                         href={link.href}
-                        className="group flex items-center justify-between border border-frame-border/80 bg-frame-muted/10 px-3 py-2 text-xs font-semibold text-frame-fg hover:border-frame-accent hover:text-frame-accent transition-all"
+                        className="group flex items-center justify-between border border-frame-border/80 bg-frame-muted/10 px-3 py-2 text-xs font-semibold text-frame-fg hover:border-frame-accent hover:text-frame-accent transition-colors duration-200"
                       >
                         <span>{link.label}</span>
                         <ArrowRight className="h-3 w-3 text-frame-muted-fg group-hover:text-frame-accent transition-colors" />
@@ -340,7 +340,7 @@ export default function StudioServiceLayout({
 
       {/* Extra Custom Injected Content / Groupings */}
       {extraSections && (
-        <section className="border-b-2 border-frame-border bg-frame-bg px-4 py-12 md:px-8">
+        <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-12 md:px-8">
           <div className="mx-auto max-w-7xl">{extraSections}</div>
         </section>
       )}

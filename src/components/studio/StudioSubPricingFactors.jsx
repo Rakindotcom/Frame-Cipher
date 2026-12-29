@@ -98,7 +98,7 @@ function SubPricingTerms() {
 
 export default function StudioSubPricingFactors({ service }) {
   return (
-    <section className="border-b-2 border-frame-border bg-frame-bg px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Investment structure" title="Packages, rates & scope factors." index="05">
           Fixed-scope BDT packages with itemised crew, studio time and deliverables, quoted in writing within 48
@@ -107,7 +107,7 @@ export default function StudioSubPricingFactors({ service }) {
         <SubPackageTiers service={service} />
         <SubPricingFactors service={service} />
         <SubPricingTerms />
-        <div className="mt-8 flex flex-col items-center justify-between gap-6 border-2 border-frame-border bg-frame-bg p-6 sm:flex-row md:p-8">
+        <div className="mt-8 flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:flex-row md:p-8">
           <div className="flex items-center gap-3">
             <AlertCircle className="h-6 w-6 shrink-0 text-frame-accent" />
             <p className="text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">

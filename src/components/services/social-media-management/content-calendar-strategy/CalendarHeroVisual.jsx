@@ -109,7 +109,7 @@ const calendarDays = [
     time: '10:00 AM',
     platform: 'youtube',
     title: 'Long-Form Product Guide',
-    thumb: '/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
+    thumb: '/images/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
     status: 'Published',
   },
   {
@@ -118,7 +118,7 @@ const calendarDays = [
     time: '11:30 AM',
     platform: 'linkedin',
     title: 'Founder B2B Insight',
-    thumb: '/studio/studio-02-wide.jpg',
+    thumb: '/images/studio/studio-02-wide.jpg',
     status: 'Published',
   },
   {
@@ -127,7 +127,7 @@ const calendarDays = [
     time: '6:00 PM',
     platform: 'instagram',
     title: '5-Slide Carousel + Reel',
-    thumb: '/studio/studio-01-camera.jpg',
+    thumb: '/images/studio/studio-01-camera.jpg',
     status: 'Scheduled',
   },
   {
@@ -136,7 +136,7 @@ const calendarDays = [
     time: '7:30 PM',
     platform: 'tiktok',
     title: '45s Search-Aware Demo',
-    thumb: '/studio/studio-02-podcast.jpg',
+    thumb: '/images/studio/studio-02-podcast.jpg',
     status: 'Approved',
   },
   {
@@ -145,7 +145,7 @@ const calendarDays = [
     time: '4:00 PM',
     platform: 'facebook',
     title: 'Community FAQ Post',
-    thumb: '/studio/studio-01-set.jpg',
+    thumb: '/images/studio/studio-01-set.jpg',
     status: 'Scheduled',
   },
   {
@@ -154,7 +154,7 @@ const calendarDays = [
     time: '8:00 PM',
     platform: 'youtube',
     title: 'YouTube Shorts Cutdown',
-    thumb: '/studio/studio-01-camera.jpg',
+    thumb: '/images/studio/studio-01-camera.jpg',
     status: 'In Review',
   },
 ]
@@ -321,7 +321,7 @@ export default function CalendarHeroVisual() {
               {/* Source Asset Card */}
               <div className="flex items-center gap-3 rounded-xl border border-purple-600/40 bg-[#18181B] p-2.5">
                 <img
-                  src="/studio/studio-02-podcast.jpg"
+                  src="/images/studio/studio-02-podcast.jpg"
                   alt="Core Source Video"
                   className="h-12 w-20 shrink-0 rounded-lg object-cover border border-white/10"
                 />

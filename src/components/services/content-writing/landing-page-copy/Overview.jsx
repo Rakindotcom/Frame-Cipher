@@ -1,10 +1,13 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const criteria = [
+import React from 'react'
+import { Target, Check } from 'lucide-react'
+
+const focusAreas = [
   'A clear offer and value proposition',
   'Audience-specific messaging',
   'One primary conversion goal',
-  'A strong headline and hero copy',
+  'Strong headline and hero copy',
   'Benefit-led sections',
   'Relevant proof and trust signals',
   'Objection handling',
@@ -17,48 +20,59 @@ const criteria = [
 
 export default function Overview() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="overview"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Conversion focus"
-          title="Landing Page Copy Built Around One Primary Conversion Goal"
-        >
-          A landing page is not a general marketing page. It is written for a specific audience, a specific offer,
-          and one main action.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-5 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Landing Page Copy Built Around One Primary Conversion Goal
+            </h2>
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
-          <div className="space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-            <p>
-              A landing page has a more focused job than a typical website page. Visitors usually arrive from a
-              specific campaign, advertisement, search, email, or promotion, and they came with a particular
-              question in mind.
-            </p>
-            <p>
-              Effective landing page copy answers that question quickly, communicates the value of the offer in
-              language the audience understands, reduces uncertainty, and makes the next step obvious.
-            </p>
-            <p>
-              The goal is not to make the page sound persuasive for its own sake. The goal is to help the right
-              visitor understand the offer, trust it, and know what to do next.
-            </p>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p className="text-white font-medium">
+                A landing page should have a clear reason for existing.
+              </p>
+              <p>
+                That reason might be a form submission, purchase, booking, registration, demo request, free trial, phone call, or another defined action. The copy should support that action from the first headline to the final CTA.
+              </p>
+              <p className="text-zinc-300">
+                The goal is not to make the page sound persuasive for its own sake. The goal is to help the right visitor understand the offer, trust it, and know what to do next.
+              </p>
+            </div>
           </div>
 
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-8">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Strong landing page copy
-            </span>
-            <ul className="mt-5 space-y-2.5">
-              {criteria.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          {/* Right Column */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <Target className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">12 Focus Areas</span>
+              </div>
+
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                Our landing page copywriting focuses on:
+              </h3>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 border-t border-white/[0.06] pt-6">
+                {focusAreas.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

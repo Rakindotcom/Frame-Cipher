@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function PostProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function PostProductionService({ service }) {
         title="Post-Production Portfolio"
         description="Colour grading, sound design, motion graphics, and finishing work delivered from our DaVinci Resolve suite."
         buttonText="Explore Finished Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#short-video-work"
       />
 
       <AtGlance />

@@ -1,6 +1,8 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const checks = [
+import { Check, X, ShieldCheck, AlertCircle } from 'lucide-react'
+
+const qualityChecks = [
   'Accuracy',
   'Audience relevance',
   'Brand voice',
@@ -16,7 +18,7 @@ const checks = [
   'Formatting',
 ]
 
-const nonGuarantees = [
+const noGuarantees = [
   'A specific open rate',
   'A specific click-through rate',
   'A specific conversion rate',
@@ -24,87 +26,84 @@ const nonGuarantees = [
   'A specific sales volume',
 ]
 
-const externalFactors = [
-  'Audience quality',
-  'Sender reputation',
-  'Authentication',
-  'Deliverability',
-  'Offer strength',
-  'Timing',
-  'List segmentation',
-  'Platform configuration',
-  'Market conditions',
-]
-
 export default function QualityCommitments() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Quality standard"
-          title="Quality Commitments &amp; Performance Expectations"
-        >
-          Every project goes through a quality review before final delivery.
-        </SectionIntro>
+    <section
+      id="quality-commitments"
+      className="border-t border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mb-14">
+          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.08]">
+            Quality Commitments &amp; Performance Expectations
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400">
+            Every project goes through a quality review before final delivery.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          <article className="bg-[#A855F7]/10 p-7 md:p-8">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              We Check For
-            </h3>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {checks.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#A855F7]">
-                    ✓
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="h-7 w-7 text-purple-600 shrink-0" />
+                  <h3 className="text-xl font-medium tracking-tight text-white">
+                    We Check For
+                  </h3>
+                </div>
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  QUALITY REVIEW
+                </span>
+              </div>
 
-            <p className="mt-7 border-l-2 border-[#A855F7]/40 bg-[#09090B] p-4 text-sm font-semibold leading-relaxed text-[#FAFAFA]">
-              Our commitment is to provide clear, audience-relevant, strategically structured email copy within the
-              agreed scope.
-            </p>
-          </article>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {qualityChecks.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-zinc-300"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+          </div>
 
-          <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              What We Don&rsquo;t Guarantee
-            </h3>
-            <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              We do not guarantee:
-            </p>
-            <ul className="mt-4 space-y-3">
-              {nonGuarantees.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 border-b border-white/[0.06] pb-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] last:border-b-0 md:text-base"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-[#121214]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3">
+                  <AlertCircle className="h-7 w-7 text-purple-600 shrink-0" />
+                  <h3 className="text-xl font-medium tracking-tight text-white">
+                    What We Don&apos;t Guarantee
+                  </h3>
+                </div>
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  HONEST SCOPE
+                </span>
+              </div>
 
-            <p className="mt-7 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              Email performance depends on more than copy. It can also be affected by:
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {externalFactors.map((item) => (
-                <li
-                  key={item}
-                  className="border border-white/[0.08] bg-[#121214] px-2.5 py-1 text-[11px] font-semibold text-[#FAFAFA]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
+              <p className="text-sm leading-relaxed text-zinc-400 mb-5">
+                We do not guarantee:
+              </p>
+
+              <ul className="space-y-3">
+                {noGuarantees.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-zinc-300"
+                  >
+                    <X
+                      className="h-4 w-4 text-rose-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+          </div>
         </div>
       </div>
     </section>

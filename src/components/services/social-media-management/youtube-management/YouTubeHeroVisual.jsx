@@ -134,7 +134,7 @@ export default function YouTubeHeroVisual() {
             {/* SLIDE 1: AUTHENTIC YOUTUBE CHANNEL HOME */}
             <div className="w-full shrink-0 bg-[#0F0F0F] p-3.5 sm:p-4 space-y-3">
               <div className="h-20 w-full overflow-hidden rounded-xl bg-[#212121]">
-                <img src="/studio/studio-02-wide.jpg" alt="Channel Banner" className="h-full w-full object-cover" />
+                <img src="/images/studio/studio-02-wide.jpg" alt="Channel Banner" className="h-full w-full object-cover" />
               </div>
 
               <div className="flex items-center justify-between gap-3">
@@ -169,13 +169,13 @@ export default function YouTubeHeroVisual() {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   {
-                    img: '/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
+                    img: '/images/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
                     title: 'High-CTR Thumbnail & Long-Form Packaging System',
                     meta: '24K views · 5 days ago',
                     duration: '14:28',
                   },
                   {
-                    img: '/studio/studio-01-camera.jpg',
+                    img: '/images/studio/studio-01-camera.jpg',
                     title: 'YouTube Search SEO & Retention Architecture',
                     meta: '18.2K views · 2 weeks ago',
                     duration: '09:42',
@@ -205,7 +205,7 @@ export default function YouTubeHeroVisual() {
                   aria-hidden="true"
                 />
                 <div className="relative aspect-[16/8.5] w-full overflow-hidden rounded-xl bg-black">
-                  <img src="/studio/studio-02-podcast.jpg" alt="YouTube Player" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-02-podcast.jpg" alt="YouTube Player" className="h-full w-full object-cover" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-2 pt-5">
                     <div className="h-1 w-full rounded-full bg-white/30">
                       <div className="h-full w-2/5 rounded-full bg-[#FF0000]" />
@@ -261,7 +261,7 @@ export default function YouTubeHeroVisual() {
             <div className="w-full shrink-0 bg-[#0F0F0F] p-3.5 sm:p-4">
               <div className="grid grid-cols-12 gap-3.5 items-stretch">
                 <div className="relative col-span-6 aspect-[9/14] overflow-hidden rounded-xl border border-white/[0.10] bg-black">
-                  <img src="/studio/studio-01-camera.jpg" alt="YouTube Short" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-01-camera.jpg" alt="YouTube Short" className="h-full w-full object-cover" />
                   <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-md bg-[#FF0000] px-2 py-0.5 text-[10px] font-semibold text-white">
                     <Clapperboard className="h-3 w-3" aria-hidden="true" /> Shorts
                   </div>

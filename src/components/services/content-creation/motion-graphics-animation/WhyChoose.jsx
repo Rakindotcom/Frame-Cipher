@@ -1,129 +1,103 @@
-import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { Users, Compass, Palette, Globe, Layers, Check } from 'lucide-react'
 
-const pillars = [
+const reasons = [
   {
-    num: '01',
+    icon: Users,
     title: 'One In-House Creative Team',
-    desc: 'Strategy, design, vector illustration, 2D/3D keyframing, audio editing, and sound design stay within one synchronized team. No disjointed vendor handoffs or fractured communication.'
+    desc: 'Motion graphics can involve strategy, design, illustration, animation, editing, sound, and content coordination. Framecipher keeps these capabilities within one in-house creative workflow instead of treating every production stage as a separate vendor handoff.',
   },
   {
-    num: '02',
+    icon: Compass,
     title: 'Animation Planned Around the Message',
-    desc: 'We do not pick an animation trend and force your product into it. We analyze what your audience needs to understand, then craft the visual hierarchy, pacing, and motion to deliver that clarity.'
+    desc: 'We do not start with an animation style and force the message into it. We start with what needs to be communicated, then select the visual treatment that supports it.',
   },
   {
-    num: '03',
-    title: 'Brand-Consistent Motion Language',
-    desc: 'Your motion assets will look seamlessly connected to your brand. We adapt typography, color codes, vector style, easing curves, and UI patterns directly from your brand guidelines.'
+    icon: Palette,
+    title: 'Brand-Consistent Motion',
+    desc: 'Your animation should look like it belongs to your brand. Typography, colour, illustration, transitions, logo treatment, and motion behaviour can be developed around your existing visual identity.',
   },
   {
-    num: '04',
-    title: 'Built for Bangladesh & Global Markets',
-    desc: 'Bilingual Bangla-English capability for local enterprise campaigns, plus world-class visual aesthetics and standards for international clients across the US, UK, Australia, Canada, and UAE.'
+    icon: Globe,
+    title: 'Built for Bangladesh & International Audiences',
+    desc: 'We work with businesses in Bangladesh as well as clients targeting international markets — incorporating Bangla-English content where appropriate for local audiences, and structuring international projects around the intended market, language, and platform.',
   },
   {
-    num: '05',
-    title: 'Integrated Creative Coordination',
-    desc: 'Motion graphics works side-by-side with our live-action video, paid media, and copywriting teams, ensuring unified messaging across all digital touchpoints.'
-  }
-]
-
-const relatedServices = [
-  { name: 'Video Production', path: '/services/content-creation/video-production' },
-  { name: 'YouTube Video Production', path: '/services/content-creation/youtube-videos' },
-  { name: 'Graphic Design', path: '/services/content-creation/graphic-design' },
-  { name: 'Branding', path: '/services/content-creation/branding' },
-  { name: 'Logo Design', path: '/services/content-creation/logo-design' },
-  { name: 'Paid Advertising', path: '/services/paid-advertising' },
-  { name: 'Content Writing', path: '/services/content-writing' }
+    icon: Layers,
+    title: 'Coordinated With Other Creative Services',
+    desc: 'Motion graphics often works alongside other content formats so related assets follow one visual direction instead of being produced independently.',
+    coordinated: [
+      'Video Production',
+      'YouTube Video Production',
+      'Graphic Design',
+      'Branding',
+      'Logo Design',
+      'Paid Advertising',
+      'Content Writing',
+    ],
+  },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="why-choose"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="The Framecipher Difference"
-          title="Why Choose Framecipher for Motion Graphics & Animation"
-        >
-          We treat motion graphics not as visual decoration, but as an indispensable engineering tool for commercial clarity and audience action.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Why Choose Framecipher for Motion Graphics &amp; Animation
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Purpose-built motion design connected to your brand identity and wider marketing system.
+          </p>
+        </div>
 
-        {/* 5 PILLARS */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((item, idx) => (
-            <div
-              key={item.num}
-              className={`bg-[#09090B] p-6 md:p-8 flex flex-col justify-between ${
-                idx === 4 ? 'sm:col-span-2 lg:col-span-2' : ''
-              }`}
-            >
-              <div>
-                <span className="font-mono text-xs font-black text-[#A855F7]">
-                  Standard {item.num}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {reasons.map((item, idx) => {
+            const Icon = item.icon
+            const isFull = idx === reasons.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isFull ? 'md:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
+                <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
                   {item.desc}
                 </p>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* CROSS-SERVICE COORDINATION */}
-        <div className="mt-16 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-            Cross-Service Ecosystem
-          </span>
-          <h4 className="mt-2 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-            Coordinated With Other Creative Services
-          </h4>
-          <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] max-w-3xl wide:text-lg">
-            Where your campaign demands live-action integration, paid ad management, or full brand identity design, motion graphics connects seamlessly across our in-house departments:
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {relatedServices.map((svc, idx) => (
-              <Link
-                key={idx}
-                href={svc.path}
-                className="border border-white/[0.08] bg-[#09090B] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#FAFAFA] transition-colors hover:border-[#A855F7]/40 hover:text-[#A855F7]"
-              >
-                {svc.name} &rarr;
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* PORTFOLIO SHOWCASE */}
-        <div className="mt-16 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 md:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b-2 border-[#A855F7]/30 pb-6">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Verified Portfolio
-              </span>
-              <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                Selected Motion Graphics & Animation Work
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] max-w-2xl wide:text-lg">
-                Explore real Framecipher client productions across 2D explainers, 3D product visualizations, kinetic typography, and SaaS interface animations.
-              </p>
-            </div>
-            <PosterButton href="/projects#animation-work" variant="outline" className="shrink-0">
-              View Our Motion Graphics Portfolio &rarr;
-            </PosterButton>
-          </div>
-
-          <div className="mt-6 grid gap-2 sm:grid-cols-2 md:grid-cols-4 text-xs font-bold uppercase tracking-wider text-[#FAFAFA] text-center">
-            <div className="border border-white/[0.08] bg-[#121214] p-3">SaaS & Tech Explainers</div>
-            <div className="border border-white/[0.08] bg-[#121214] p-3">3D Product Visuals</div>
-            <div className="border border-white/[0.08] bg-[#121214] p-3">Brand Motion & Stings</div>
-            <div className="border border-white/[0.08] bg-[#121214] p-3">Data & Metric Graphics</div>
-          </div>
+                {item.coordinated && (
+                  <ul className="mt-5 grid gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {item.coordinated.map((svc) => (
+                      <li key={svc} className="flex items-start gap-2 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span>{svc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

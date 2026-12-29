@@ -4,46 +4,34 @@ import WhoNeedsBranding from './WhoNeedsBranding'
 import Offerings from './Offerings'
 import RealWorldApplications from './RealWorldApplications'
 import Deliverables from './Deliverables'
+import Process from './Process'
 import BrandComparisonTable from './BrandComparisonTable'
 import WhyChoose from './WhyChoose'
-import Process from './Process'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import DesignPortfolioPreview from '../../../projects/DesignPortfolioPreview'
-
-const marqueeItems = [
-  "Strategic Market Positioning",
-  "Visual Identity Systems",
-  "Brand Voice & Messaging Frameworks",
-  "Actionable Brand Guidelines",
-  "Omnichannel Design Governance",
-  "Bilingual Bangla-English Adaptation",
-  "Enterprise Rebranding Rigor"
-]
 
 export default function ContentCreationBrandingService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
+      <ServiceEcosystem service={service} />
+      <WhoNeedsBranding service={service} />
+      <Offerings service={service} />
+      <RealWorldApplications service={service} />
+      <Deliverables service={service} />
+      <Process service={service} />
+      <BrandComparisonTable service={service} />
+      <WhyChoose service={service} />
       <DesignPortfolioPreview
-        startIndex={0}
-        eyebrow="Selected brand work"
-        title="Brand identity portfolio."
-        description="Identity systems, logotypes, and usage guidelines built to keep a brand consistent across every touchpoint."
-        buttonText="View Creative Archive →"
+        category="logo"
+        limit={4}
+        title="Selected Branding Work"
+        description="See how Framecipher approaches brand strategy, visual identity, guidelines, and practical brand applications across different business requirements."
+        buttonText="View Branding Portfolio"
         buttonHref="/projects#branding-work"
       />
-      <ServiceEcosystem />
-      <WhoNeedsBranding />
-      <Offerings service={service} />
-      <RealWorldApplications />
-      <Deliverables />
-      <BrandComparisonTable />
-      <WhyChoose />
-      <Process service={service} />
       <Pricing service={service} />
       <FAQ service={service} />
       <CTA service={service} />
@@ -58,10 +46,10 @@ export {
   Offerings,
   RealWorldApplications,
   Deliverables,
+  Process,
   BrandComparisonTable,
   WhyChoose,
-  Process,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

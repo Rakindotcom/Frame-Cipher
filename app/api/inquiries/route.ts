@@ -238,11 +238,12 @@ export async function GET(req: Request) {
       );
     }
 
+    const MAX_LEADS_PER_COLLECTION = 100;
     const [bookingsSnap, contactLeadsSnap, contactsSnap, messagesSnap] = await Promise.all([
-      firestore.collection("studio_bookings").get().catch(() => ({ docs: [] })),
-      firestore.collection("contact_leads").get().catch(() => ({ docs: [] })),
-      firestore.collection("contacts").get().catch(() => ({ docs: [] })),
-      firestore.collection("contact_messages").get().catch(() => ({ docs: [] })),
+      firestore.collection("studio_bookings").limit(MAX_LEADS_PER_COLLECTION).get().catch(() => ({ docs: [] })),
+      firestore.collection("contact_leads").limit(MAX_LEADS_PER_COLLECTION).get().catch(() => ({ docs: [] })),
+      firestore.collection("contacts").limit(MAX_LEADS_PER_COLLECTION).get().catch(() => ({ docs: [] })),
+      firestore.collection("contact_messages").limit(MAX_LEADS_PER_COLLECTION).get().catch(() => ({ docs: [] })),
     ]);
 
     const leadsMap = new Map<string, any>();

@@ -3,45 +3,33 @@ import ServiceEcosystem from './ServiceEcosystem'
 import WhatMakesALogoWork from './WhatMakesALogoWork'
 import Offerings from './Offerings'
 import Deliverables from './Deliverables'
+import Process from './Process'
 import RedesignVsNew from './RedesignVsNew'
 import WhyChoose from './WhyChoose'
-import Process from './Process'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import DesignPortfolioPreview from '../../../projects/DesignPortfolioPreview'
-
-const marqueeItems = [
-  "Distinctive Visual Marks",
-  "Scalable Master Vectors",
-  "Wordmarks & Symbol Lockups",
-  "Monochrome & Reversed Performance",
-  "Favicon & App Icon Suites",
-  "Clear Usage Guidelines",
-  "Brand Architecture Rigor"
-]
 
 export default function ContentCreationLogoDesignService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
+      <ServiceEcosystem service={service} />
+      <WhatMakesALogoWork service={service} />
+      <Offerings service={service} />
+      <Deliverables service={service} />
+      <Process service={service} />
+      <RedesignVsNew service={service} />
+      <WhyChoose service={service} />
       <DesignPortfolioPreview
-        startIndex={8}
-        eyebrow="Selected logo work"
-        title="Logo design portfolio."
-        description="Distinctive marks, wordmarks, and scalable master vectors that hold up across print, screen, and favicon sizes."
-        buttonText="View Creative Archive →"
+        category="logo"
+        limit={4}
+        title="Selected Logo Design Work"
+        description="Explore selected logo design and visual identity work developed for businesses, product brands, and digital platforms."
+        buttonText="View Logo Design Portfolio"
         buttonHref="/projects#branding-work"
       />
-      <ServiceEcosystem />
-      <WhatMakesALogoWork />
-      <Offerings service={service} />
-      <Deliverables />
-      <RedesignVsNew />
-      <WhyChoose />
-      <Process service={service} />
       <Pricing service={service} />
       <FAQ service={service} />
       <CTA service={service} />
@@ -55,10 +43,10 @@ export {
   WhatMakesALogoWork,
   Offerings,
   Deliverables,
+  Process,
   RedesignVsNew,
   WhyChoose,
-  Process,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

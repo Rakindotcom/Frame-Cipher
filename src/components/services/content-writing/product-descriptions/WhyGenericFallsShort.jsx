@@ -1,6 +1,9 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const results = [
+import React from 'react'
+import { AlertCircle, X } from 'lucide-react'
+
+const problems = [
   'Little differentiation between competing product pages',
   'Copy that does not reflect your target customer',
   'Missed opportunities to explain product benefits',
@@ -11,50 +14,50 @@ const results = [
 
 export default function WhyGenericFallsShort() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="why-generic"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="The manufacturer-copy problem"
-          title="Why Generic Manufacturer Copy Falls Short"
-        >
-          Many ecommerce stores start with the product information supplied by a manufacturer. That information
-          can be useful as a factual source. The problem begins when the same description is published unchanged
-          across multiple retailer websites.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Why Generic Manufacturer Copy Falls Short
+            </h2>
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-12 lg:grid-cols-2 lg:gap-8">
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-8">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              The result can be
-            </span>
-            <ul className="mt-5 space-y-2.5">
-              {results.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-1 shrink-0 font-bold text-[#A855F7]">
-                    &times;
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p>
+                Many ecommerce stores start with the product information supplied by a manufacturer. That information can be useful as a factual source. The problem begins when the same description is published unchanged across multiple retailer websites.
+              </p>
+              <p className="text-zinc-300">
+                This does not mean Google automatically applies a &ldquo;duplicate content penalty.&rdquo; Similar or syndicated content can exist without triggering a manual penalty. The stronger concern is whether your page provides enough unique value and relevance for search engines and shoppers to choose it over competing pages.
+              </p>
+              <p className="text-white font-medium">
+                That is why we do not simply replace words with synonyms. We research the product, understand the intended buyer, and build original messaging around the verified product information.
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-            <p>
-              This does not mean Google automatically applies a &ldquo;duplicate content penalty.&rdquo; Similar
-              or syndicated content can exist without triggering a manual penalty.
-            </p>
-            <p>
-              The stronger concern is whether your page provides enough unique value and relevance for search
-              engines and shoppers to choose it over competing pages.
-            </p>
-            <p>
-              That is why we do not simply replace words with synonyms. We research the product, understand the
-              intended buyer, and build original messaging around the verified product information.
-            </p>
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <AlertCircle className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">6 Common Gaps</span>
+              </div>
+
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                The result can be:
+              </h3>
+
+              <ul className="mt-6 space-y-3 border-t border-white/[0.06] pt-6">
+                {problems.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-200">
+                    <X className="h-4 w-4 text-rose-400 shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

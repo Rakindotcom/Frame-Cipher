@@ -12,6 +12,7 @@ import { getStudioExtended } from '../../../../data/studioExtended'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
+import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 
 import StudioBookingForm from '../../StudioBookingForm'
 
@@ -28,17 +29,25 @@ const marqueeItems = [
 
 export default function DocumentaryProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
       <VideoPortfolioPreview
         category="documentary"
-        eyebrow="Studio Deployments"
         title="Documentary Film Portfolio"
         description="Brand documentaries and story-led films that capture heritage, operations, and human perspective."
         buttonText="Explore Film Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
+      />
+
+      <WritingPortfolioPreview
+        type="video"
+        category="Documentary & YouTube"
+        title="Documentary Script Portfolio"
+        description="Long-form documentary narratives written and structured for YouTube and story-led productions."
+        archiveHref="/projects#writing-work"
+        archiveLabel="Browse Script Archive"
       />
 
       <AtGlance />

@@ -10,6 +10,23 @@ import { WordPressEditor } from "@/components/admin/cms/WordPressEditor";
 import { revalidateSitemaps } from "@/lib/actions/revalidateSitemap";
 import { getAdminBlogPostsFromFirestore, saveBlogPostToFirestore, deleteBlogPostFromFirestore } from "@/lib/firebase";
 import {
+  PageContainer,
+  StatCard,
+  Card,
+  Tabs,
+  SearchInput,
+  Button,
+  IconButton,
+  Badge,
+  EmptyState,
+  tableClass,
+  theadClass,
+  thClass,
+  tdClass,
+  trClass,
+  cx,
+} from "@/components/admin/ui";
+import {
   FileText,
   Plus,
   Edit,
@@ -19,15 +36,11 @@ import {
   AlertTriangle,
   Sparkles,
   Image as ImageIcon,
-  Layers,
   Search,
-  ExternalLink,
-  Sliders,
-  Calendar,
-  User,
   CheckSquare,
   Square,
-  Check,
+  Award,
+  BookOpen,
 } from "lucide-react";
 
 function escapeHtml(value: string): string {
@@ -291,447 +304,410 @@ export default function BlogCmsPage() {
   const isAllSelected =
     filteredPosts.length > 0 && selectedPostIds.size === filteredPosts.length;
 
+  const publishedCount = posts.filter((p) => p.status === "published").length;
+  const draftCount = posts.filter((p) => p.status === "draft").length;
+  const altCompliancePct = Math.round(
+    (posts.filter((p) => p.featuredImage?.hasAlt).length / (posts.length || 1)) * 100
+  );
+  const scoredPosts = posts.filter((p) => typeof p.seoScore === "number");
+  const avgSeoScore = scoredPosts.length
+    ? Math.round(
+        scoredPosts.reduce((sum, p) => sum + (p.seoScore || 0), 0) / scoredPosts.length
+      )
+    : null;
+  const avgWordCount = posts.length
+    ? Math.round(posts.reduce((sum, p) => sum + (p.wordCount || 0), 0) / posts.length)
+    : 0;
+
+  const tabItems: Array<{ id: "all" | "published" | "draft"; label: string; count: number }> = [
+    { id: "all", label: "All", count: posts.length },
+    { id: "published", label: "Published", count: publishedCount },
+    { id: "draft", label: "Drafts", count: draftCount },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-body relative overflow-x-hidden pb-16">
+    <div>
       <AdminHeader
-        title="Blog CMS & Insights Articles"
-        subtitle="Manage strategic growth playbooks, SEO parameters, and auto-suggested service conversion funnels"
+        title="Blog CMS"
+        subtitle="Manage strategic growth playbooks, SEO parameters, and article publishing"
+        actions={
+          <Button variant="primary" size="md" icon={Plus} onClick={handleOpenNew}>
+            New guide
+          </Button>
+        }
       />
 
-      <div className="px-4 sm:px-6 lg:px-8 pt-6 space-y-6 relative z-10 max-w-7xl mx-auto">
+      <PageContainer>
         {saveError && (
           <div
             role="alert"
-            className="rounded-2xl border border-red-300 bg-red-50 p-4 shadow-xs flex items-start justify-between gap-4"
+            className="flex items-start justify-between gap-4 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4"
           >
-            <div>
-              <p className="text-sm font-heading font-bold text-red-800">
-                Changes were not saved to the server
-              </p>
-              <p className="text-sm text-red-700 mt-1 break-words">{saveError}</p>
+            <div className="flex items-start gap-2.5 min-w-0">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-[#991B1B]">
+                  Changes were not saved to the server
+                </p>
+                <p className="mt-0.5 break-words text-sm text-[#B91C1C]">{saveError}</p>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setSaveError(null)}
-              className="shrink-0 text-sm font-bold text-red-700 hover:text-red-900"
-            >
+            <Button variant="ghost" size="sm" onClick={() => setSaveError(null)} className="text-[#991B1B] hover:bg-[#FEE2E2]">
               Dismiss
-            </button>
+            </Button>
           </div>
         )}
 
-        {/* Top 4 KPI Cards - High Contrast Light Theme */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#64748B]">Published Guides</span>
-            <div className="my-1.5">
-              <div className="text-3xl font-heading font-bold text-[#0F172A] tracking-tight">
-                {posts.filter((p) => p.status === "published").length}
-              </div>
-            </div>
-            <span className="text-xs font-bold text-[#16A34A] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full self-start">
-              {posts.length} Total in Library
-            </span>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#64748B]">Image SEO Compliance</span>
-            <div className="my-1.5">
-              <div className="text-3xl font-heading font-bold text-[#0F172A] tracking-tight">
-                {Math.round(
-                  (posts.filter((p) => p.featuredImage?.hasAlt).length / (posts.length || 1)) *
-                    100
-                )}
-                %
-              </div>
-            </div>
-            <span className="text-xs font-bold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-0.5 rounded-full self-start">
-              Google Image Search
-            </span>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#64748B]">Average SEO Score</span>
-            <div className="my-1.5">
-              <div className="text-3xl font-heading font-bold text-[#0F172A] tracking-tight">96 / 100</div>
-            </div>
-            <span className="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-0.5 rounded-full self-start">
-              High Search Equity
-            </span>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#64748B]">Content Standard</span>
-            <div className="my-1.5">
-              <div className="text-3xl font-heading font-bold text-[#0F172A] tracking-tight">2,480 w</div>
-            </div>
-            <span className="text-xs font-bold text-[#16A34A] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full self-start">
-              Zero Thin Content
-            </span>
-          </div>
+        {/* Top 4 KPI Cards */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label="Published guides"
+            value={publishedCount}
+            icon={FileText}
+            hint={`${posts.length} total in library`}
+          />
+          <StatCard
+            label="Image alt SEO"
+            value={`${altCompliancePct}%`}
+            icon={ImageIcon}
+            hint="Compliant cover alt text"
+          />
+          <StatCard
+            label="Average SEO score"
+            value={avgSeoScore !== null ? `${avgSeoScore} / 100` : "—"}
+            icon={Award}
+            hint={
+              scoredPosts.length
+                ? `Across ${scoredPosts.length} analysed posts`
+                : "No scored posts yet"
+            }
+          />
+          <StatCard
+            label="Avg article length"
+            value={posts.length ? `${avgWordCount.toLocaleString()} w` : "—"}
+            icon={BookOpen}
+            hint="Average words per post"
+          />
         </div>
 
         {/* Action Toolbar & Filters */}
-        <div className="p-4 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 min-w-0">
-            {/* Tabs */}
-            <div className="flex items-center p-1 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0] shrink-0 overflow-x-auto">
-              <button
-                onClick={() => setActiveTab("all")}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                  activeTab === "all"
-                    ? "bg-white text-[#1D4ED8] shadow-xs"
-                    : "text-[#64748B]"
-                }`}
-              >
-                All ({posts.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("published")}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                  activeTab === "published"
-                    ? "bg-white text-[#1D4ED8] shadow-xs"
-                    : "text-[#64748B]"
-                }`}
-              >
-                Published ({posts.filter((p) => p.status === "published").length})
-              </button>
-              <button
-                onClick={() => setActiveTab("draft")}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                  activeTab === "draft"
-                    ? "bg-white text-[#1D4ED8] shadow-xs"
-                    : "text-[#64748B]"
-                }`}
-              >
-                Drafts ({posts.filter((p) => p.status === "draft").length})
-              </button>
-            </div>
-
-            {/* Search */}
-            <div className="relative flex-1 max-w-sm">
-              <Search className="h-4 w-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
+        <Card className="p-3.5 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:flex-1">
+              <div className="overflow-x-auto">
+                <Tabs tabs={tabItems} value={activeTab} onChange={setActiveTab as (id: string) => void} />
+              </div>
+              <SearchInput
+                icon={Search}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search articles or categories..."
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-medium text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#1D4ED8] focus:bg-white"
+                className="w-full sm:max-w-xs"
               />
             </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant={isAllSelected ? "subtle" : "secondary"}
+                size="sm"
+                icon={isAllSelected ? CheckSquare : Square}
+                onClick={toggleSelectAll}
+              >
+                {isAllSelected ? "Deselect all" : "Select all"}
+              </Button>
+            </div>
           </div>
+        </Card>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Select All Toggle Button */}
-            <button
-              onClick={toggleSelectAll}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                isAllSelected
-                  ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8]"
-                  : "bg-white border-[#CBD5E1] text-[#475569]"
-              }`}
-            >
-              {isAllSelected ? (
-                <CheckSquare className="h-4 w-4 text-[#1D4ED8]" />
-              ) : (
-                <Square className="h-4 w-4 text-[#94A3B8]" />
-              )}
-              <span>{isAllSelected ? "Deselect All" : "Select All"}</span>
-            </button>
-
-            <button
-              onClick={handleOpenNew}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-xs transition-colors shrink-0"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Write New Guide</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Floating / Sticky Bulk Actions Bar */}
+        {/* Bulk Actions Bar */}
         {selectedPostIds.size > 0 && (
-          <div className="p-3.5 px-5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] shadow-md flex items-center justify-between text-xs animate-in fade-in duration-200">
-            <div className="flex items-center gap-2.5 text-[#1D4ED8] font-heading font-bold uppercase tracking-wider">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDD6FE] bg-[#F5F3FF] px-4 py-3 text-sm">
+            <div className="flex items-center gap-2 font-medium text-[#6D28D9]">
               <CheckSquare className="h-4 w-4" />
-              <span>{selectedPostIds.size} {selectedPostIds.size === 1 ? "article" : "articles"} selected</span>
+              <span className="adm-num">
+                {selectedPostIds.size} {selectedPostIds.size === 1 ? "article" : "articles"} selected
+              </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => setSelectedPostIds(new Set())}
-                className="px-3.5 py-1.5 rounded-xl bg-white border border-[#CBD5E1] text-[#475569] text-xs font-semibold"
-              >
+              <Button variant="secondary" size="sm" onClick={() => setSelectedPostIds(new Set())}>
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                icon={Trash2}
                 onClick={handleBulkDelete}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-heading font-bold uppercase tracking-wider shadow-xs transition-colors"
+                className="bg-[#DC2626] text-white border-[#DC2626] hover:bg-[#B91C1C]"
               >
-                <Trash2 className="h-3.5 w-3.5" />
-                <span>Delete Selected ({selectedPostIds.size})</span>
-              </button>
+                Delete ({selectedPostIds.size})
+              </Button>
             </div>
           </div>
         )}
 
-        {/* Mobile / Small-device Card List (< md) - Fully Touch-friendly */}
-        <div className="md:hidden space-y-3">
-          {filteredPosts.map((post) => {
-            const isChecked = selectedPostIds.has(post.id);
-            return (
-              <div
-                key={post.id}
-                className={`rounded-2xl border p-4 space-y-3 transition-colors ${
-                  isChecked
-                    ? "bg-[#EFF6FF] border-[#BFDBFE] shadow-xs"
-                    : "bg-white border-[#E2E8F0] shadow-xs"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 min-w-0">
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => toggleSelectOne(post.id)}
-                      className="rounded border-[#CBD5E1] text-[#1D4ED8] focus:ring-[#1D4ED8] mt-1 cursor-pointer"
-                    />
-                    <div className="min-w-0">
-                      <div className="font-bold text-[#0F172A] text-sm leading-snug line-clamp-2">
-                        {post.title}
+        {/* Mobile Card List (< md) */}
+        <div className="space-y-3 md:hidden">
+          {filteredPosts.length === 0 ? (
+            <Card>
+              <EmptyState
+                icon={FileText}
+                title="No articles found"
+                description="Try adjusting your search or filter, or write a new guide."
+              />
+            </Card>
+          ) : (
+            filteredPosts.map((post) => {
+              const isChecked = selectedPostIds.has(post.id);
+              return (
+                <Card
+                  key={post.id}
+                  className={cx("space-y-3 p-4", isChecked && "border-[#DDD6FE] bg-[#F5F3FF]/60")}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleSelectOne(post.id)}
+                        className="mt-1 h-4 w-4 rounded border-[#D4D4D8] cursor-pointer"
+                      />
+                      <div className="min-w-0">
+                        <div className="line-clamp-2 text-sm font-semibold leading-snug text-[#09090B]">
+                          {post.title}
+                        </div>
+                        <div className="mt-0.5 truncate font-mono text-xs text-[#71717A]">
+                          /blog/{post.slug}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-[#64748B] font-mono truncate mt-0.5">
-                        /blog/{post.slug}
-                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-0.5">
+                      <IconButton icon={Edit} label="Edit article" size="sm" onClick={() => handleEditPost(post)} />
+                      <a
+                        href={`/blog/${post.slug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-[#F4F4F5] hover:text-[#09090B]"
+                        title="View live"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </a>
+                      <IconButton
+                        icon={Trash2}
+                        label="Delete article"
+                        size="sm"
+                        onClick={() => handleDeletePost(post.id)}
+                        className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                      />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[#F4F4F5] pt-3">
+                    <Badge tone="accent">{post.category}</Badge>
+                    <Badge tone={post.status === "published" ? "success" : "neutral"} dot>
+                      {post.status}
+                    </Badge>
                     <button
-                      onClick={() => handleEditPost(post)}
-                      className="p-2 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] transition-colors"
-                      title="Edit"
+                      type="button"
+                      onClick={() => handleToggleFeatured(post)}
+                      className={cx(
+                        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium transition-colors",
+                        post.isFeatured
+                          ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
+                          : "border-[#E4E4E7] bg-white text-[#71717A] hover:text-[#09090B]"
+                      )}
                     >
-                      <Edit className="h-4 w-4" />
+                      <Sparkles className={cx("h-3 w-3", post.isFeatured && "fill-[#F59E0B] text-[#F59E0B]")} />
+                      <span>{post.isFeatured ? "Featured" : "Pin"}</span>
                     </button>
-                    <a
-                      href={`/blog/${post.slug}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2 rounded-lg bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] transition-colors"
-                      title="View Live"
-                    >
-                      <Eye className="h-4 w-4" />
-                    </a>
-                    <button
-                      onClick={() => handleDeletePost(post.id)}
-                      className="p-2 rounded-lg bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
-                      title="Delete"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    {post.seoScore === null ? (
+                      <Badge tone="neutral">SEO: —</Badge>
+                    ) : (
+                      <Badge tone="success">SEO: {post.seoScore}/100</Badge>
+                    )}
+                    <span className="adm-num ml-auto text-xs text-[#71717A]">
+                      {post.wordCount.toLocaleString()} words
+                    </span>
                   </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between text-xs pt-2.5 border-t border-[#F1F5F9] gap-2">
-                  <span className="text-[11px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-0.5 rounded-full border border-[#BFDBFE]">
-                    {post.category}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => handleToggleFeatured(post)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-heading font-bold uppercase transition-all ${
-                      post.isFeatured
-                        ? "bg-amber-100 text-amber-900 border border-amber-300 shadow-xs"
-                        : "bg-[#F8FAFC] text-[#64748B] border border-[#CBD5E1]"
-                    }`}
-                  >
-                    <Sparkles className={`h-3 w-3 ${post.isFeatured ? "text-amber-500 fill-amber-400" : "text-[#94A3B8]"}`} />
-                    <span>{post.isFeatured ? "★ Featured" : "Pin Featured"}</span>
-                  </button>
-
-                  {post.seoScore === null ? (
-                    <span className="font-mono text-[11px] text-[#94A3B8] font-bold bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
-                      SEO: not analysed
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[11px] text-[#16A34A] font-bold bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#BBF7D0]">
-                      SEO: {post.seoScore}/100
-                    </span>
-                  )}
-                  <span className="font-mono text-xs font-semibold text-[#64748B]">
-                    {post.wordCount.toLocaleString()} words
-                  </span>
-                  <span
-                    className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
-                      post.status === "published"
-                        ? "bg-[#DCFCE7] text-[#16A34A] border border-[#BBF7D0]"
-                        : "bg-[#F1F5F9] text-[#64748B] border border-[#E2E8F0]"
-                    }`}
-                  >
-                    {post.status}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+                </Card>
+              );
+            })
+          )}
         </div>
 
-        {/* Desktop Posts Table (>= md) */}
-        <div className="hidden md:block rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs min-w-[900px]">
-              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] font-heading font-bold uppercase tracking-wider text-[11px]">
-                <tr>
-                  <th className="py-3.5 px-4 w-10">
-                    <input
-                      type="checkbox"
-                      checked={isAllSelected}
-                      onChange={toggleSelectAll}
-                      className="rounded border-[#CBD5E1] text-[#1D4ED8] focus:ring-[#1D4ED8] cursor-pointer"
-                    />
-                  </th>
-                  <th className="py-3.5 px-4 min-w-[260px]">Title & Permalink</th>
-                  <th className="py-3.5 px-4 min-w-[130px]">Author</th>
-                  <th className="py-3.5 px-4 min-w-[150px]">Category</th>
-                  <th className="py-3.5 px-4 text-center min-w-[110px]">Featured</th>
-                  <th className="py-3.5 px-4 text-center min-w-[120px]">Image Alt SEO</th>
-                  <th className="py-3.5 px-4 text-center min-w-[110px]">Length</th>
-                  <th className="py-3.5 px-4 text-center min-w-[110px]">SEO Score</th>
-                  <th className="py-3.5 px-4 text-center min-w-[100px]">Status</th>
-                  <th className="py-3.5 px-4 text-right min-w-[110px]">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
-                {filteredPosts.map((post) => {
-                  const isChecked = selectedPostIds.has(post.id);
+        {/* Desktop Posts Table (>= md) — Fits cleanly with zero horizontal overflow */}
+        <Card padded={false} className="hidden overflow-hidden md:block">
+          {filteredPosts.length === 0 ? (
+            <EmptyState
+              icon={FileText}
+              title="No articles found"
+              description="Try adjusting your search or filter, or create a new guide."
+              action={
+                <Button variant="primary" size="sm" icon={Plus} onClick={handleOpenNew}>
+                  New guide
+                </Button>
+              }
+            />
+          ) : (
+            <div className="w-full overflow-x-auto">
+              <table className={cx(tableClass, "table-fixed")}>
+                <thead className={theadClass}>
+                  <tr>
+                    <th className="w-11 px-4 py-3">
+                      <input
+                        type="checkbox"
+                        checked={isAllSelected}
+                        onChange={toggleSelectAll}
+                        aria-label="Select all articles"
+                        className="h-4 w-4 cursor-pointer rounded border-[#D4D4D8]"
+                      />
+                    </th>
+                    <th className={cx(thClass, "w-[44%]")}>Article</th>
+                    <th className={cx(thClass, "w-[16%]")}>Category</th>
+                    <th className={cx(thClass, "w-[14%]")}>SEO &amp; alt</th>
+                    <th className={cx(thClass, "w-[14%]")}>Status</th>
+                    <th className={cx(thClass, "w-[12%] text-right")}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredPosts.map((post) => {
+                    const isChecked = selectedPostIds.has(post.id);
+                    return (
+                      <tr
+                        key={post.id}
+                        className={cx(trClass, isChecked && "bg-[#F5F3FF]/60 hover:bg-[#F5F3FF]")}
+                      >
+                        <td className="px-4 py-3.5 align-middle">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleSelectOne(post.id)}
+                            aria-label={`Select ${post.title}`}
+                            className="h-4 w-4 cursor-pointer rounded border-[#D4D4D8]"
+                          />
+                        </td>
 
-                  return (
-                    <tr
-                      key={post.id}
-                      className={`transition-colors ${
-                        isChecked ? "bg-[#EFF6FF]" : ""
-                      }`}
-                    >
-                      <td className="py-3.5 px-4">
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => toggleSelectOne(post.id)}
-                          className="rounded border-[#CBD5E1] text-[#1D4ED8] focus:ring-[#1D4ED8] cursor-pointer"
-                        />
-                      </td>
+                        <td className={cx(tdClass, "min-w-0 py-3.5")}>
+                          <div className="flex min-w-0 items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleEditPost(post)}
+                              className="truncate text-left text-sm font-semibold text-[#09090B] transition-colors hover:text-[#7C3AED]"
+                              title={post.title}
+                            >
+                              {post.title}
+                            </button>
+                            {post.isFeatured && (
+                              <span
+                                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]"
+                                title="Featured article"
+                              >
+                                <Sparkles className="h-3 w-3 fill-[#F59E0B] text-[#F59E0B]" />
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-1 flex min-w-0 items-center gap-2 text-xs text-[#71717A]">
+                            <span className="truncate font-mono">/blog/{post.slug}</span>
+                            <span className="shrink-0" aria-hidden="true">·</span>
+                            <span className="adm-num shrink-0 whitespace-nowrap">
+                              {post.wordCount.toLocaleString()} words
+                            </span>
+                            {post.author && (
+                              <>
+                                <span className="hidden shrink-0 xl:inline" aria-hidden="true">·</span>
+                                <span className="hidden shrink-0 whitespace-nowrap xl:inline">
+                                  {post.author}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </td>
 
-                      <td className="py-3.5 px-4 max-w-xs lg:max-w-sm">
-                        <div className="font-bold text-[#0F172A] truncate text-xs sm:text-sm">
-                          {post.title}
-                        </div>
-                        <div className="text-[11px] text-[#64748B] font-mono truncate">
-                          /blog/{post.slug}
-                        </div>
-                      </td>
+                        <td className={cx(tdClass, "py-3.5")}>
+                          <Badge tone="accent" className="max-w-full truncate">
+                            {post.category}
+                          </Badge>
+                        </td>
 
-                      <td className="py-3.5 px-4 text-[#334155] font-semibold whitespace-nowrap">
-                        {post.author}
-                      </td>
+                        <td className={cx(tdClass, "py-3.5")}>
+                          <div className="flex flex-col items-start gap-1">
+                            {post.seoScore === null ? (
+                              <span className="adm-num text-xs font-medium text-[#71717A]">
+                                Not analysed
+                              </span>
+                            ) : (
+                              <span className="adm-num text-xs font-semibold text-[#15803D]">
+                                {post.seoScore}/100 SEO
+                              </span>
+                            )}
+                            {post.featuredImage?.hasAlt ? (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-[#15803D]">
+                                <CheckCircle2 className="h-3 w-3" />
+                                Alt OK
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-[#B45309]">
+                                <AlertTriangle className="h-3 w-3" />
+                                Missing alt
+                              </span>
+                            )}
+                          </div>
+                        </td>
 
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="text-[11px] font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-0.5 rounded-full border border-[#BFDBFE]">
-                          {post.category}
-                        </span>
-                      </td>
+                        <td className={cx(tdClass, "py-3.5")}>
+                          <div className="flex items-center gap-1.5">
+                            <Badge tone={post.status === "published" ? "success" : "neutral"} dot>
+                              {post.status === "published" ? "Published" : "Draft"}
+                            </Badge>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleFeatured(post)}
+                              className={cx(
+                                "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors",
+                                post.isFeatured
+                                  ? "border-[#FDE68A] bg-[#FFFBEB] text-[#D97706] hover:bg-[#FEF3C7]"
+                                  : "border-transparent text-[#A1A1AA] hover:border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#3F3F46]"
+                              )}
+                              title={post.isFeatured ? "Unpin featured" : "Pin as featured"}
+                              aria-label={post.isFeatured ? "Unpin featured" : "Pin as featured"}
+                            >
+                              <Sparkles className={cx("h-3.5 w-3.5", post.isFeatured && "fill-[#F59E0B]")} />
+                            </button>
+                          </div>
+                        </td>
 
-                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleFeatured(post)}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-heading font-bold uppercase transition-all ${
-                            post.isFeatured
-                              ? "bg-amber-100 text-amber-900 border border-amber-300 shadow-xs hover:bg-amber-200"
-                              : "bg-[#F8FAFC] text-[#64748B] border border-[#CBD5E1] hover:bg-white hover:text-[#0F172A]"
-                          }`}
-                          title={post.isFeatured ? "Featured Blueprint (Click to Unpin)" : "Click to Set as Featured Blueprint"}
-                        >
-                          <Sparkles className={`h-3.5 w-3.5 ${post.isFeatured ? "text-amber-500 fill-amber-400" : "text-[#94A3B8]"}`} />
-                          <span>{post.isFeatured ? "Featured" : "Pin"}</span>
-                        </button>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                        {post.featuredImage?.hasAlt ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#16A34A] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#BBF7D0]">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            <span>Alt Tag OK</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#D97706] bg-[#FEF3C7] px-2.5 py-0.5 rounded-full border border-[#FDE68A]">
-                            <AlertTriangle className="h-3.5 w-3.5" />
-                            <span>Missing Alt</span>
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center font-mono font-semibold text-[#475569] whitespace-nowrap">
-                        {post.wordCount.toLocaleString()} words
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                        {post.seoScore === null ? (
-                          <span className="inline-block font-mono font-bold text-[11px] text-[#94A3B8] bg-[#F8FAFC] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
-                            not analysed
-                          </span>
-                        ) : (
-                          <span className="inline-block font-mono font-bold text-xs text-[#16A34A] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#BBF7D0]">
-                            {post.seoScore} / 100
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                        <span
-                          className={`inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
-                            post.status === "published"
-                              ? "bg-[#DCFCE7] text-[#16A34A] border border-[#BBF7D0]"
-                              : "bg-[#F1F5F9] text-[#64748B] border border-[#E2E8F0]"
-                          }`}
-                        >
-                          {post.status}
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        <button
-                          onClick={() => handleEditPost(post)}
-                          className="p-1.5 rounded-lg text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors"
-                          title="Edit Guide"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </button>
-                        <a
-                          href={`/blog/${post.slug}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-block p-1.5 rounded-lg text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors"
-                          title="View Live Guide"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </a>
-                        <button
-                          onClick={() => handleDeletePost(post.id)}
-                          className="p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
-                          title="Delete Guide"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+                        <td className={cx(tdClass, "py-3.5 text-right")}>
+                          <div className="inline-flex items-center justify-end gap-0.5">
+                            <IconButton icon={Edit} label="Edit guide" size="sm" onClick={() => handleEditPost(post)} />
+                            <a
+                              href={`/blog/${post.slug}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-[#F4F4F5] hover:text-[#09090B]"
+                              title="View live guide"
+                              aria-label="View live guide"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </a>
+                            <IconButton
+                              icon={Trash2}
+                              label="Delete guide"
+                              size="sm"
+                              onClick={() => handleDeletePost(post.id)}
+                              className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+      </PageContainer>
 
       {/* Full-Screen WordPress Visual Block Editor Modal */}
       {isEditorOpen && editingPost && (

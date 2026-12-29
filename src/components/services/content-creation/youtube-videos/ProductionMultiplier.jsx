@@ -1,180 +1,78 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { PlayCircle, Smartphone, Share2, Film, Image as ImageIcon } from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
 
-const assets = [
+const outputs = [
   {
-    num: '01',
-    name: 'Main YouTube Video',
-    format: '16:9 4K Master',
-    desc: 'The complete, polished long-form episode or masterclass with color grading, balanced audio, and motion graphics.'
+    icon: PlayCircle,
+    title: 'Main YouTube Video',
+    description: 'The full long-form interview, presentation, or educational episode.',
   },
   {
-    num: '02',
-    name: 'YouTube Shorts',
-    format: '9:16 Vertical Cuts',
-    desc: 'Selected high-impact moments, punchy quotes, and quick tips formatted for YouTube Shorts discovery.'
+    icon: Smartphone,
+    title: 'YouTube Shorts',
+    description: 'Selected moments adapted into vertical videos for discovery.',
   },
   {
-    num: '03',
-    name: 'Reels & TikTok Clips',
-    format: '9:16 Social Edits',
-    desc: 'Bespoke vertical cutdowns featuring mobile captions, animated subtitles, and platform-native pacing.'
+    icon: Share2,
+    title: 'Instagram Reels & TikTok Clips',
+    description: 'Additional short-form versions tailored for social platforms.',
   },
   {
-    num: '04',
-    name: 'Promotional Clips',
-    format: 'Teasers & Ads',
-    desc: '15-to-30-second teaser cuts designed for paid social ads, newsletter embeds, and LinkedIn announcements.'
+    icon: Film,
+    title: 'Promotional Clips',
+    description: 'Short excerpts that can promote the full video across channels.',
   },
   {
-    num: '05',
-    name: 'Thumbnail Photography',
-    format: 'High-Res Stills',
-    desc: 'High-resolution still captures and studio portraits shot during filming, custom-designed into click-worthy thumbnails.'
-  }
+    icon: ImageIcon,
+    title: 'Thumbnail Assets',
+    description: 'Photography captured during the production for the final thumbnail.',
+  },
 ]
-
-const deliverables = [
-  {
-    category: 'Creative Deliverables',
-    items: [
-      'Comprehensive video concept & structural flow',
-      'Full script, outline, or talking-point frameworks',
-      'Structured interview questions & talking guidance',
-      'Director treatment & visual style references',
-      'Scene shot lists & on-set call sheets'
-    ]
-  },
-  {
-    category: 'Production Deliverables',
-    items: [
-      'Single or multi-camera 4K cinema filming',
-      'Multi-point broadcast lighting setup',
-      'Clean multi-track wireless audio capture',
-      'On-set presenter & interview direction',
-      'Contextual B-roll, product shots & workplace footage'
-    ]
-  },
-  {
-    category: 'Post-Production Deliverables',
-    items: [
-      'Full retention-focused long-form video edit',
-      'Cinematic color correction & grading',
-      'Broadcast-level audio mixing & cleanup',
-      'Contextual B-roll & screen demo integration',
-      'Custom on-screen typography, lower-thirds & motion elements'
-    ]
-  },
-  {
-    category: 'YouTube Assets',
-    items: [
-      'Master YouTube video file (4K / 1080p high bitrate)',
-      'High-CTR custom YouTube thumbnail graphic',
-      'Supporting title card & end screen graphics',
-      'Agreed vertical Shorts / social cutdowns',
-      'Closed captions or burnt-in subtitle files'
-    ]
-  }
-]
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 export default function ProductionMultiplier() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="one-shoot-multiple-assets"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Asset Multiplication"
-          title="One Shoot, Multiple YouTube & Social Assets"
-        >
-          A well-planned production session creates far more than one isolated video. We structure every shoot to yield weeks of multi-channel brand assets.
-        </SectionIntro>
-
-        {/* ASSET MULTIPLIER PIPELINE */}
-        <div className="mt-12 border-2 border-[#A855F7]/40 bg-[#A855F7]/[0.05] p-6 md:p-10">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b-2 border-[#A855F7]/30 pb-4">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Shoot Architecture Example: Founder or Expert Interview
-            </span>
-            <span className="rounded bg-frame-accent px-2.5 py-1 text-[11px] font-black uppercase text-frame-bg">
-              1 Shoot &rarr; 5+ Outputs
-            </span>
-          </div>
-
-          <div className="mt-8 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-5">
-            {assets.map((item) => (
-              <div key={item.num} className="bg-[#09090B] p-5 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-black text-[#A855F7]">
-                      {item.num}
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                      {item.format}
-                    </span>
-                  </div>
-                  <h4 className="mt-3 font-heading text-base font-bold tracking-tight text-[#FAFAFA]">
-                    {item.name}
-                  </h4>
-                  <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-xs sm:text-sm font-medium text-[#FAFAFA]">
-              Batch production maximizes your return on crew setup time, presenter availability, and studio staging.
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              One Shoot, Multiple YouTube &amp; Social Assets
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              A well-planned production session can create more than one finished asset. For example, a founder interview can produce your primary long-form video alongside vertical clips and thumbnail stills — making recurring content production more efficient while keeping the original long-form video as the primary asset.
             </p>
-            <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-              Plan a Multi-Video Production Session &rarr;
-            </PosterButton>
           </div>
+          <PosterButton href="/contact" variant="primary" className="min-h-[48px] shrink-0">
+            Plan a Multi-Video Production Session
+          </PosterButton>
         </div>
 
-        {/* DELIVERABLES BREAKDOWN: WHAT YOU RECEIVE */}
-        <div className="mt-20">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-              Comprehensive Output
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-              What You Receive
-            </h3>
-            <p className="mt-3 text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-              Your exact deliverable scope is customized and confirmed before production begins, ensuring zero surprises upon project completion.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-            {deliverables.map((col, idx) => (
-              <div key={idx} className="bg-[#09090B] p-6 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                    Category 0{idx + 1}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {outputs.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h4 className="mt-2 font-heading text-base md:text-lg font-bold tracking-tight text-[#FAFAFA]">
-                    {col.category}
-                  </h4>
-                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs font-medium text-zinc-200">
-                    {col.items.map((it, iIdx) => (
-                      <li key={iIdx} className="flex items-start gap-2">
-                        <CheckIcon />
-                        <span>{it}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-              </div>
-            ))}
-          </div>
+                <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.description}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

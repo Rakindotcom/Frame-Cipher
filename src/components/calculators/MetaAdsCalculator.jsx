@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   COUNTRIES,
@@ -10,84 +10,52 @@ import {
   COMPETITION_LEVELS,
   SEASONS,
   CURRENCIES,
+  ASSUMPTIONS_META,
 } from '@/data/calculators/metaAdsData'
+import {
+  FX_ASSUMPTION_DATE,
+  validateMoney,
+  validateMargin,
+  validatePercent,
+  validateDays,
+  parseInputNumber,
+  reverseBudget,
+  funnelProjection,
+  convertCurrency,
+  getUsdRate,
+  formatCurrency,
+  formatCurrencyPdf,
+  formatNumber,
+  formatPercent,
+} from '@/lib/calculators/metrics'
 import {
   ArrowRight,
   Download,
   Sparkles,
-  ShieldCheck,
   CheckCircle2,
-  TrendingUp,
   RotateCcw,
-  BarChart3,
-  Sliders,
   AlertCircle,
-  HelpCircle,
+  Check,
 } from 'lucide-react'
+import { MetricHelp } from './MetricExplainer'
+import PosterButton from '@/components/home/PosterButton'
 
 const STEPS = [
   { id: 1, label: 'Market & Industry' },
-  { id: 2, label: 'Campaign Architecture' },
-  { id: 3, label: 'Revenue & Unit Economics' },
-  { id: 4, label: 'Advanced Overrides' },
-  { id: 5, label: 'Performance Forecast' },
+  { id: 2, label: 'Campaign Setup' },
+  { id: 3, label: 'Goal & Margin' },
+  { id: 4, label: 'Assumptions Override' },
+  { id: 5, label: 'Forecast' },
 ]
 
-function fmtMoney(n, currency) {
-  if (!isFinite(n)) return 'N/A'
-  const sym = CURRENCIES[currency]?.symbol ?? '$'
-  const rounded = Math.round(n * 100) / 100
-  return `${sym}${rounded.toLocaleString('en-US', {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: rounded % 1 === 0 ? 0 : 2,
-  })}`
-}
-
-function fmtMoneyPdf(n, currency) {
-  const rounded = Math.round(n * 100) / 100
-  const formatted = rounded.toLocaleString('en-US', {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: rounded % 1 === 0 ? 0 : 2,
-  })
-  if (!isFinite(n)) return 'N/A'
-  if (currency === 'BDT') return `BDT ${formatted}`
-  return fmtMoney(n, currency)
-}
-
-function fmtNum(n, decimals = 0) {
-  if (!isFinite(n)) return 'N/A'
-  return Number(n.toFixed(decimals)).toLocaleString('en-US', { maximumFractionDigits: decimals })
-}
-
-function fmtPct(n, decimals = 1) {
-  if (!isFinite(n)) return 'N/A'
-  return `${n.toFixed(decimals)}%`
-}
-
-function convertFromUsd(usdValue, currency) {
-  const rate = CURRENCIES[currency]?.usdRate ?? 1
-  return usdValue * rate
-}
-
-function valueLabel(objective) {
-  switch (objective.id) {
-    case 'app-promotion':
-      return 'Value per install (LTV)'
-    case 'leads':
-      return 'Value per lead'
-    case 'engagement':
-      return 'Value per engagement'
-    default:
-      return 'Average order value (AOV)'
-  }
-}
-
-export default function MetaAdsCalculator({ onLeadSubmit }) {
+export default function MetaAdsCalculator() {
+  const uid = useId()
   const [step, setStep] = useState(1)
 
   // Step 1
   const [countryId, setCountryId] = useState('BD')
   const [currency, setCurrency] = useState('BDT')
+  const [fxBdtPerUsd, setFxBdtPerUsd] = useState('118')
   const [industryId, setIndustryId] = useState('ecommerce')
 
   // Step 2
@@ -98,26 +66,50 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
 
   // Step 3
   const [revenueGoal, setRevenueGoal] = useState('150000')
+  const [targetResults, setTargetResults] = useState('100')
   const [aov, setAov] = useState('1800')
   const [profitMargin, setProfitMargin] = useState('35')
   const [days, setDays] = useState('30')
 
-  // Step 4: Overrides
+  // Step 4: Overrides & explicit retention
   const [cpmOverride, setCpmOverride] = useState('')
   const [ctrOverride, setCtrOverride] = useState('')
   const [cvrOverride, setCvrOverride] = useState('')
+  const [retentionPct, setRetentionPct] = useState('94')
   const [freqOverride, setFreqOverride] = useState('')
-
-  // Report & Lead Capture
-  const [clientName, _setClientName] = useState('')
-  const [preparedBy, _setPreparedBy] = useState('Frame Cipher Media Team')
-  const [lead, _setLead] = useState({ name: '', email: '', phone: '', company: '' })
-  const [_leadSubmitted, setLeadSubmitted] = useState(false)
+  const [clientName, setClientName] = useState('')
   const [downloading, setDownloading] = useState(false)
 
-  const n = (v) => {
-    const f = parseFloat(v)
-    return isFinite(f) ? f : 0
+  const fxRate = Number(fxBdtPerUsd) > 0 ? Number(fxBdtPerUsd) : 118
+  const isRevenueObjective = objectiveId === 'sales'
+
+  const convertMoneyFields = (fromCurr, toCurr) => {
+    if (fromCurr === toCurr) return
+    const conv = (raw) => {
+      if (String(raw).trim() === '') return raw
+      const num = Number(String(raw).replace(/,/g, ''))
+      if (!Number.isFinite(num)) return raw
+      const out = convertCurrency(num, fromCurr, toCurr, fxRate)
+      if (out === null) return raw
+      return toCurr === 'BDT' ? String(Math.round(out)) : String(Number(out.toFixed(2)))
+    }
+    setRevenueGoal((v) => conv(v))
+    setAov((v) => conv(v))
+    setCpmOverride((v) => conv(v))
+  }
+
+  const handleCountryChange = (nextCountryId) => {
+    setCountryId(nextCountryId)
+    const nextCountry = COUNTRIES.find((c) => c.id === nextCountryId)
+    if (nextCountry && nextCountry.currency && nextCountry.currency !== currency) {
+      convertMoneyFields(currency, nextCountry.currency)
+      setCurrency(nextCountry.currency)
+    }
+  }
+
+  const handleCurrencyChange = (nextCurrency) => {
+    convertMoneyFields(currency, nextCurrency)
+    setCurrency(nextCurrency)
   }
 
   const country = COUNTRIES.find((c) => c.id === countryId) ?? COUNTRIES[0]
@@ -127,330 +119,306 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
   const competition = COMPETITION_LEVELS.find((c) => c.id === competitionId) ?? COMPETITION_LEVELS[1]
   const season = SEASONS.find((s) => s.id === seasonId) ?? SEASONS[0]
 
+  // Validations
+  const vGoal = isRevenueObjective
+    ? validateMoney(revenueGoal, { allowZero: false, label: 'Target revenue' })
+    : validateMoney(targetResults, { allowZero: false, label: `Target ${objective.conversionLabel}` })
+  const vAov = isRevenueObjective
+    ? validateMoney(aov, { allowZero: false, label: 'Average order value' })
+    : { value: 1, error: null }
+  const vMargin = isRevenueObjective ? validateMargin(profitMargin) : { value: 50, error: null }
+  const vDays = validateDays(days)
+  const vRetention = validatePercent(retentionPct, { min: 10, max: 100, allowZero: false, label: 'LP retention %' })
+  const vCpmOv = cpmOverride.trim() === '' ? { value: null, error: null } : validateMoney(cpmOverride, { allowZero: false, label: 'Custom CPM' })
+  const vCtrOv = ctrOverride.trim() === '' ? { value: null, error: null } : validatePercent(ctrOverride, { min: 0.05, max: 100, allowZero: false, label: 'Custom CTR' })
+  const vCvrOv = cvrOverride.trim() === '' ? { value: null, error: null } : validatePercent(cvrOverride, { min: 0.05, max: 100, allowZero: false, label: 'Custom CVR' })
+  const vFreqOv = freqOverride.trim() === '' ? { value: null, error: null } : (() => {
+    const p = parseInputNumber(freqOverride)
+    if (p.error || p.value <= 0) return { value: null, error: 'INVALID', message: 'Frequency must be > 0' }
+    return p
+  })()
+
+  const hasError = Boolean(
+    vGoal.error || vAov.error || vMargin.error || vDays.error || vRetention.error ||
+    vCpmOv.error || vCtrOv.error || vCvrOv.error || vFreqOv.error
+  )
+
+  const baseCpmUsd =
+    industry.cpm * country.cpmMultiplier * placement.cpmMult * competition.cpmMult * season.cpmMult
+  const baseCpmInCurrency = baseCpmUsd * getUsdRate(currency, fxRate)
+  const baseCtr = industry.ctr * objective.ctrMult
+  const baseCvr = industry.cvr * objective.cvrMult
+  const baseFreq = industry.freq
+
   const calc = useMemo(() => {
-    const baseCpmUsd =
-      industry.cpm *
-      country.cpmMultiplier *
-      placement.cpmMult *
-      competition.cpmMult *
-      season.cpmMult
+    if (hasError) return null
 
-    const baseCtr = industry.ctr * objective.ctrMult
-    const baseCvr = industry.cvr * objective.cvrMult
-    const baseFreq = industry.freq
+    const effectiveCpm = vCpmOv.value ?? baseCpmInCurrency
+    const effectiveCtr = vCtrOv.value ?? baseCtr
+    const effectiveCvr = vCvrOv.value ?? baseCvr
+    const effectiveFreq = vFreqOv.value ?? baseFreq
+    const retention = vRetention.value / 100
 
-    const effectiveCpm = cpmOverride !== '' ? n(cpmOverride) : convertFromUsd(baseCpmUsd, currency)
-    const effectiveCtr = ctrOverride !== '' ? n(ctrOverride) : baseCtr
-    const effectiveCvr = cvrOverride !== '' ? n(cvrOverride) : baseCvr
-    const effectiveFreq = freqOverride !== '' ? n(freqOverride) : baseFreq
+    const rev = reverseBudget({
+      revenueGoal: isRevenueObjective ? vGoal.value : 0,
+      targetResults: isRevenueObjective ? 0 : vGoal.value,
+      aov: vAov.value,
+      cpm: effectiveCpm,
+      ctrPct: effectiveCtr,
+      cvrPct: effectiveCvr,
+      retention,
+      days: vDays.value,
+      isRevenueObjective,
+    })
+    if (rev.error) return null
 
-    const AOV = n(aov)
-    const MARGIN = n(profitMargin)
-    const COGS = 100 - MARGIN
-    const DAYS = n(days) || 1
-    const REVENUE_GOAL = n(revenueGoal)
+    const mainRes = funnelProjection({
+      budget: rev.value.recommendedBudget,
+      cpm: effectiveCpm,
+      ctrPct: effectiveCtr,
+      cvrPct: effectiveCvr,
+      retention,
+      aov: vAov.value,
+      marginPct: vMargin.value,
+      frequency: effectiveFreq,
+      isRevenueObjective,
+    })
+    if (mainRes.error) return null
 
-    const effectiveCpc = effectiveCtr > 0 ? effectiveCpm / (10 * effectiveCtr) : 0
-    const costPerConversion = effectiveCvr > 0 ? (effectiveCpc / (effectiveCvr / 100)) / 0.94 : 0
+    const main = mainRes.value
 
-    const targetConversions = AOV > 0 ? REVENUE_GOAL / AOV : 0
-    const recommendedBudget = targetConversions * costPerConversion
-    const dailyBudget = recommendedBudget / DAYS
-
-    const computeFunnel = (usedBudget) => {
-      const impressions = effectiveCpm > 0 ? (usedBudget / effectiveCpm) * 1000 : 0
-      const reach = effectiveFreq > 0 ? impressions / effectiveFreq : impressions
-      const clicks = effectiveCpc > 0 ? usedBudget / effectiveCpc : 0
-      const landingPageVisits = clicks * 0.94
-      const conversions = landingPageVisits * (effectiveCvr / 100)
-      const cpa = conversions > 0 ? usedBudget / conversions : 0
-      const revenue = conversions * AOV
-      const roas = usedBudget > 0 ? revenue / usedBudget : 0
-      const cogsAmount = revenue * (COGS / 100)
-      const grossProfit = revenue - usedBudget - cogsAmount
-      const profitMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0
-      const roi = usedBudget > 0 ? (grossProfit / usedBudget) * 100 : 0
-      const breakEvenROAS = COGS < 100 ? 1 / (1 - COGS / 100) : Infinity
-      const breakEvenCPA = AOV * (1 - COGS / 100)
-
-      return {
-        usedBudget,
-        impressions,
-        reach,
-        clicks,
-        landingPageVisits,
-        conversions,
-        cpa,
-        revenue,
-        roas,
-        cogsAmount,
-        grossProfit,
-        profitMarginPct,
-        roi,
-        breakEvenROAS,
-        breakEvenCPA,
-      }
-    }
-
-    const main = computeFunnel(recommendedBudget)
-
-    const lowMult = competition.id === 'low' ? 0.6 : competition.id === 'medium' ? 0.7 : 0.8
-    const aggressiveMult = competition.id === 'very-high' ? 2.1 : competition.id === 'high' ? 1.8 : 1.5
-
-    const scenarioDefs = [
-      { id: 'low', label: 'Conservative Testing', mult: lowMult, note: 'Safe sandbox testing budget to validate hook rates & CVR.' },
-      { id: 'recommended', label: 'Target Trajectory', mult: 1.0, note: 'Engineered directly to hit your specific revenue target.' },
-      { id: 'aggressive', label: 'Aggressive Scale', mult: aggressiveMult, note: 'Outbids category rivals and unlocks rapid volume expansion.' },
+    const spendMultipliers = [
+      { id: 'low', label: '0.7× Spend Level', mult: 0.7, note: '70% of target budget at the same CPM/CTR/CVR assumptions.' },
+      { id: 'recommended', label: '1.0× Target Spend', mult: 1.0, note: 'Budget calibrated to reach your target goal.' },
+      { id: 'high', label: '1.5× Spend Level', mult: 1.5, note: '150% spend holding efficiency constant (real scale can increase CPM).' },
     ]
 
-    const scenarios = scenarioDefs.map((s) => {
-      const scenarioBudget = recommendedBudget * s.mult
-      const f = computeFunnel(scenarioBudget)
-      return { ...s, budget: scenarioBudget, ...f }
+    const scenarios = spendMultipliers.map((s) => {
+      const f = funnelProjection({
+        budget: main.budget * s.mult,
+        cpm: effectiveCpm,
+        ctrPct: effectiveCtr,
+        cvrPct: effectiveCvr,
+        retention,
+        aov: vAov.value,
+        marginPct: vMargin.value,
+        frequency: effectiveFreq,
+        isRevenueObjective,
+      }).value
+      return {
+        id: s.id,
+        label: s.label,
+        note: s.note,
+        ...f,
+      }
     })
 
-    // Strategic Diagnostic Recommendations
     const recommendations = []
-    if (effectiveCtr < industry.ctr * 0.85) {
-      recommendations.push(
-        `Projected CTR (${effectiveCtr.toFixed(2)}%) is below the ${industry.label} benchmark (${industry.ctr}%). The first 3 seconds of your video or headline hook is losing user attention. Test 3 new hook angles immediately.`
-      )
+    if (isRevenueObjective) {
+      if (main.roas < main.breakEvenRoas) {
+        recommendations.push(
+          `Projected ROAS (${main.roas.toFixed(2)}x) is below your break-even ROAS (${main.breakEvenRoas.toFixed(2)}x). Improve creative CTR, raise AOV, or lift landing page CVR before scaling.`
+        )
+      } else {
+        recommendations.push(
+          `Projected ROAS (${main.roas.toFixed(2)}x) clears your break-even hurdle (${main.breakEvenRoas.toFixed(2)}x), leaving ${formatCurrency(main.contributionAfterAds, currency)} contribution after ads (before overhead).`
+        )
+      }
     } else {
       recommendations.push(
-        `Projected CTR (${effectiveCtr.toFixed(2)}%) is at or above industry benchmark. Your creative messaging has strong stopping power.`
+        `Estimated ${objective.costLabel} is ${formatCurrency(main.cpa, currency)} to deliver ~${formatNumber(main.conversions, 1)} ${objective.conversionLabel.toLowerCase()}.`
       )
     }
-
-    if (effectiveCvr < industry.cvr * 0.85) {
-      recommendations.push(
-        `Projected conversion rate (${effectiveCvr.toFixed(2)}%) sits under benchmark (${industry.cvr}%). Optimize your mobile checkout friction, review page speed, or introduce one-click payment options.`
-      )
-    } else {
-      recommendations.push(
-        `On-site conversion rate assumption (${effectiveCvr.toFixed(2)}%) is healthy. Focus on maintaining offer clarity as spend scales.`
-      )
-    }
-
     recommendations.push(
-      `Your product unit economics require a minimum ${main.breakEvenROAS.toFixed(2)}x ROAS just to break even. Aim for at least ${(main.breakEvenROAS * 1.35).toFixed(2)}x for solid bottom-line EBITDA.`
+      `Landing page retention is set to ${vRetention.value}%. Faster mobile page load times directly reduce your cost per ${objective.conversionLabel.toLowerCase()}.`
+    )
+    recommendations.push(
+      `Replace the default CPM (${formatCurrency(effectiveCpm, currency)}), CTR (${effectiveCtr.toFixed(2)}%), and CVR (${effectiveCvr.toFixed(2)}%) with your real Meta Ads Manager data as soon as you have live spend.`
     )
 
-    if (main.roas >= main.breakEvenROAS * 1.3) {
-      recommendations.push(
-        `At the target spend, projected ROAS is ${main.roas.toFixed(2)}x, leaving strong margin to aggressively scale spend into the Aggressive scenario.`
-      )
-    } else if (main.roas < main.breakEvenROAS) {
-      recommendations.push(
-        `CRITICAL: Projected ROAS (${main.roas.toFixed(2)}x) is below your break-even threshold (${main.breakEvenROAS.toFixed(2)}x). Do NOT scale ad spend until you lift AOV via bundles or improve conversion rate.`
-      )
-    }
-
-    if (competition.id === 'high' || competition.id === 'very-high') {
-      recommendations.push(
-        `High category competition is inflating CPMs by 25% to 55%. Advantage+ Shopping and broad demographic targeting will prevent audience bidding overlap.`
-      )
-    }
-
-    const summaryParagraph = `To generate ${fmtMoney(REVENUE_GOAL, currency)} in gross revenue at a ${fmtMoney(AOV, currency)} AOV in ${industry.label}, your Meta campaigns must generate approximately ${fmtNum(targetConversions, 1)} ${objective.conversionLabel.toLowerCase()}. At an estimated ${effectiveCtr.toFixed(2)}% CTR and ${effectiveCvr.toFixed(2)}% CVR, this requires roughly ${fmtNum(main.clicks)} clicks from ${fmtNum(main.impressions)} impressions. The recommended ${DAYS}-day media budget is ${fmtMoney(recommendedBudget, currency)} in ${country.label}, delivering a projected ${main.roas.toFixed(2)}x ROAS and ${fmtMoney(main.grossProfit, currency)} gross profit.`
+    const summaryParagraph = isRevenueObjective
+      ? `Based on the assumptions above for ${country.label} (${industry.label}), targeting ${formatCurrencyPdf(main.revenue, currency)} in sales at ${formatCurrencyPdf(vAov.value, currency)} AOV requires ~${formatNumber(main.conversions, 1)} ${objective.conversionLabel.toLowerCase()} and an estimated ${formatCurrencyPdf(main.budget, currency)} budget (${formatCurrencyPdf(rev.value.dailyBudget, currency)}/day) at ${main.roas.toFixed(2)}x ROAS.`
+      : `Based on the assumptions above for ${country.label} (${industry.label}), targeting ${formatNumber(main.conversions, 1)} ${objective.conversionLabel.toLowerCase()} requires an estimated ${formatCurrencyPdf(main.budget, currency)} budget (${formatCurrencyPdf(rev.value.dailyBudget, currency)}/day) at ${formatCurrencyPdf(main.cpa, currency)} per result.`
 
     return {
       effectiveCpm,
       effectiveCtr,
       effectiveCvr,
       effectiveFreq,
-      effectiveCpc,
-      costPerConversion,
-      targetConversions,
-      recommendedBudget,
-      dailyBudget,
+      retentionPct: vRetention.value,
+      recommendedBudget: rev.value.recommendedBudget,
+      dailyBudget: rev.value.dailyBudget,
       main,
       scenarios,
       recommendations,
       summaryParagraph,
     }
   }, [
-    country,
+    hasError,
+    vCpmOv.value,
+    vCtrOv.value,
+    vCvrOv.value,
+    vFreqOv.value,
+    vRetention.value,
+    vGoal.value,
+    vAov.value,
+    vMargin.value,
+    vDays.value,
+    baseCpmInCurrency,
+    baseCtr,
+    baseCvr,
+    baseFreq,
+    isRevenueObjective,
+    country.label,
+    industry.label,
+    objective.conversionLabel,
+    objective.costLabel,
     currency,
-    industry,
-    objective,
-    placement,
-    competition,
-    season,
-    revenueGoal,
-    aov,
-    profitMargin,
-    days,
-    cpmOverride,
-    ctrOverride,
-    cvrOverride,
-    freqOverride,
   ])
 
-  const maxLog = Math.log10(Math.max(calc.main.impressions, 10) + 1)
+  const maxLog = calc
+    ? Math.log10(Math.max(calc.main.impressions, 1) + 1)
+    : 1
 
   const handleDownloadPdf = async () => {
+    if (!calc) return
     setDownloading(true)
     try {
-      const { default: jsPDF } = await import('jspdf')
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' })
-      const pageWidth = pdf.internal.pageSize.getWidth()
-      const pageHeight = pdf.internal.pageSize.getHeight()
-      const marginX = 40
-      const _contentWidth = pageWidth - marginX * 2
-      let y = 60
+      const { generateBrandedPdfReport } = await import('@/lib/pdf/generateBrandedReport')
+      const summaryRows = isRevenueObjective
+        ? [
+            ['Recommended Budget', formatCurrencyPdf(calc.recommendedBudget, currency)],
+            ['Daily Budget Pacing', `${formatCurrencyPdf(calc.dailyBudget, currency)} / day`],
+            ['Projected Revenue', formatCurrencyPdf(calc.main.revenue, currency)],
+            ['Projected ROAS', `${calc.main.roas.toFixed(2)}x`],
+            ['Break-Even ROAS', `${calc.main.breakEvenRoas.toFixed(2)}x`],
+            [`Estimated ${objective.costLabel}`, formatCurrencyPdf(calc.main.cpa, currency)],
+            ['Contribution After Ads (Before Overhead)', formatCurrencyPdf(calc.main.contributionAfterAds, currency)],
+          ]
+        : [
+            ['Recommended Budget', formatCurrencyPdf(calc.recommendedBudget, currency)],
+            ['Daily Budget Pacing', `${formatCurrencyPdf(calc.dailyBudget, currency)} / day`],
+            [`Target ${objective.conversionLabel}`, formatNumber(calc.main.conversions, 1)],
+            [`Estimated ${objective.costLabel}`, formatCurrencyPdf(calc.main.cpa, currency)],
+            ['Estimated CPC', formatCurrencyPdf(calc.main.effectiveCpc, currency)],
+          ]
 
-      pdf.setFillColor('#0A0A0A')
-      pdf.rect(0, 0, pageWidth, pageHeight, 'F')
-
-      pdf.setFont('helvetica', 'bold')
-      pdf.setFontSize(18)
-      pdf.setTextColor('#A855F7')
-      pdf.text('FRAME CIPHER // PERFORMANCE FORECAST', marginX, y)
-      y += 24
-
-      pdf.setFontSize(11)
-      pdf.setTextColor('#EDEDED')
-      pdf.text(`Prepared for: ${clientName || 'Confidential Client'}  |  Author: ${preparedBy}`, marginX, y)
-      y += 18
-      pdf.text(`Market: ${country.label} (${currency})  |  Industry: ${industry.label}  |  Objective: ${objective.label}`, marginX, y)
-      y += 30
-
-      pdf.setDrawColor('#262626')
-      pdf.line(marginX, y, pageWidth - marginX, y)
-      y += 20
-
-      // Financial Metrics
-      pdf.setFontSize(14)
-      pdf.setTextColor('#A855F7')
-      pdf.text('KEY FINANCIAL FORECAST', marginX, y)
-      y += 20
-
-      const drawPdfRow = (k, v) => {
-        pdf.setFont('helvetica', 'normal')
-        pdf.setFontSize(10)
-        pdf.setTextColor('#A1A1AA')
-        pdf.text(k, marginX + 10, y)
-        pdf.setFont('helvetica', 'bold')
-        pdf.setTextColor('#FFFFFF')
-        pdf.text(String(v), marginX + 260, y)
-        y += 18
-      }
-
-      drawPdfRow('Recommended Ad Budget', fmtMoneyPdf(calc.recommendedBudget, currency))
-      drawPdfRow('Daily Spend Pacing', fmtMoneyPdf(calc.dailyBudget, currency))
-      drawPdfRow('Projected Revenue', fmtMoneyPdf(calc.main.revenue, currency))
-      drawPdfRow('Projected ROAS', `${calc.main.roas.toFixed(2)}x`)
-      drawPdfRow('Estimated Cost Per Acquisition (CPA)', fmtMoneyPdf(calc.main.cpa, currency))
-      drawPdfRow('Break-Even ROAS Hurdle', `${calc.main.breakEvenROAS.toFixed(2)}x`)
-      drawPdfRow('Projected Gross Profit (after COGS & Ads)', fmtMoneyPdf(calc.main.grossProfit, currency))
-      drawPdfRow('Return on Investment (ROI)', fmtPct(calc.main.roi))
-
-      y += 15
-      pdf.setDrawColor('#262626')
-      pdf.line(marginX, y, pageWidth - marginX, y)
-      y += 20
-
-      pdf.setFontSize(14)
-      pdf.setTextColor('#A855F7')
-      pdf.text('FUNNEL PROJECTION METRICS', marginX, y)
-      y += 20
-
-      drawPdfRow('Ad Impressions', fmtNum(calc.main.impressions))
-      drawPdfRow('Unique Audience Reach', fmtNum(calc.main.reach))
-      drawPdfRow('Link Clicks', fmtNum(calc.main.clicks))
-      drawPdfRow('Landing Page Visits (94% retention)', fmtNum(calc.main.landingPageVisits))
-      drawPdfRow(`Target Conversions (${objective.conversionLabel})`, fmtNum(calc.main.conversions, 1))
-      drawPdfRow('Effective CPM', fmtMoneyPdf(calc.effectiveCpm, currency))
-      drawPdfRow('Effective CPC', fmtMoneyPdf(calc.effectiveCpc, currency))
-
-      y += 25
-      pdf.setFontSize(10)
-      pdf.setTextColor('#71717A')
-      pdf.text('Generated by Frame Cipher Growth Intelligence Suite | https://framecipher.info', marginX, pageHeight - 30)
-
-      pdf.save(`frame-cipher-meta-forecast-${Date.now()}.pdf`)
-    } catch (err) {
-      console.error('PDF generation error:', err)
-      alert('PDF generation could not complete. Check console log.')
+      await generateBrandedPdfReport({
+        reportTitle: `Meta Ads Estimate (${objective.label})`,
+        platformName: 'Meta Ads (Facebook & Instagram)',
+        clientName: clientName || 'Confidential Client',
+        preparedBy: 'Frame Cipher Media Team',
+        currency,
+        country: country.label,
+        industry: industry.label,
+        fxRateNote: `FX assumption (${FX_ASSUMPTION_DATE}): 1 USD = ${fxRate} BDT (editable)`,
+        inputsRows: [
+          ['Objective', objective.label],
+          ['Placement', placement.label],
+          [isRevenueObjective ? 'Target Revenue' : `Target ${objective.conversionLabel}`, isRevenueObjective ? formatCurrencyPdf(vGoal.value, currency) : formatNumber(vGoal.value)],
+          ...(isRevenueObjective
+            ? [
+                ['Average Order Value (AOV)', formatCurrencyPdf(vAov.value, currency)],
+                ['Gross Margin (after COGS)', `${vMargin.value}%`],
+              ]
+            : []),
+          ['Campaign Duration', `${vDays.value} days`],
+          ['Effective CPM (assumption/override)', formatCurrencyPdf(calc.effectiveCpm, currency)],
+          ['Effective CTR', `${calc.effectiveCtr.toFixed(2)}%`],
+          ['Effective CVR', `${calc.effectiveCvr.toFixed(2)}%`],
+          ['Landing Page Retention', `${calc.retentionPct}%`],
+        ],
+        assumptionsList: [
+          ASSUMPTIONS_META.label,
+          'Spend levels (0.7× / 1.0× / 1.5×) hold CPM, CTR, and CVR constant.',
+          'Contribution after ads excludes shipping, payment fees, returns, and overhead unless included in margin.',
+        ],
+        summaryRows,
+        funnelRows: [
+          ['Ad Impressions', formatNumber(calc.main.impressions)],
+          ['Estimated Reach', formatNumber(calc.main.reach)],
+          ['Link Clicks', formatNumber(calc.main.clicks)],
+          ['Landing Page Visits', formatNumber(calc.main.landingPageVisits)],
+          [objective.conversionLabel, formatNumber(calc.main.conversions, 1)],
+        ],
+        scenarios: calc.scenarios.map((sc) => ({
+          label: sc.label,
+          budgetFormatted: formatCurrencyPdf(sc.budget, currency),
+          conversions: formatNumber(sc.conversions, 1),
+          revenueFormatted: isRevenueObjective ? formatCurrencyPdf(sc.revenue, currency) : null,
+          roas: isRevenueObjective ? sc.roas.toFixed(2) : null,
+          profitFormatted: isRevenueObjective ? formatCurrencyPdf(sc.contributionAfterAds, currency) : null,
+          cpaFormatted: formatCurrencyPdf(sc.cpa, currency),
+        })),
+        recommendations: calc.recommendations,
+        summaryParagraph: calc.summaryParagraph,
+      })
     } finally {
       setDownloading(false)
     }
   }
 
-  const _handleLead = (e) => {
-    e.preventDefault()
-    if (onLeadSubmit) {
-      onLeadSubmit({
-        platform: 'Meta Ads',
-        currency,
-        recommendedBudget: calc.recommendedBudget,
-        revenueGoal,
-        industry: industry.label,
-        country: country.label,
-        ...lead,
-      })
-    }
-    setLeadSubmitted(true)
-  }
+  const isProfitable =
+    calc && isRevenueObjective
+      ? calc.main.contributionAfterAds >= 0 && calc.main.roas >= calc.main.breakEvenRoas
+      : true
+  const isTight =
+    calc && isRevenueObjective && isProfitable && calc.main.roas < calc.main.breakEvenRoas * 1.25
 
   return (
-    <div className="w-full min-w-0 max-w-full overflow-hidden space-y-10">
-      {/* Wizard Step Navigation */}
-      <div className="w-full min-w-0 max-w-full flex items-center gap-2 overflow-x-auto border-b border-frame-border pb-4 no-scrollbar">
-        {STEPS.map((s, idx) => (
-          <div key={s.id} className="flex items-center gap-2 shrink-0">
+    <div className="w-full min-w-0 max-w-full rounded-2xl border border-white/[0.1] bg-[#121214] p-5 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.35)] space-y-8">
+      {/* Interactive Pill Stepper */}
+      <div className="flex items-center gap-2 overflow-x-auto border-b border-white/[0.08] pb-5 no-scrollbar" role="tablist" aria-label="Meta Ads calculator steps">
+        {STEPS.map((s) => {
+          const isActive = s.id === step
+          const isDone = s.id < step
+          return (
             <button
-              onClick={() => s.id < step && setStep(s.id)}
-              disabled={s.id > step}
-              className={`flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center text-xs font-mono font-bold transition-all ${
-                s.id === step
-                  ? 'border-2 border-frame-accent bg-frame-accent text-frame-accent-fg'
-                  : s.id < step
-                  ? 'border border-frame-accent/40 bg-frame-accent/10 text-frame-accent'
-                  : 'border border-frame-border bg-frame-muted/10 text-frame-muted-fg'
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setStep(s.id)}
+              className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+                isActive
+                  ? 'border-purple-600 bg-purple-600 text-white'
+                  : isDone
+                    ? 'border-purple-600/40 bg-purple-600/10 text-purple-300 hover:border-purple-600/70'
+                    : 'border-white/[0.08] bg-[#18181B] text-zinc-400 hover:border-white/[0.18] hover:text-white'
               }`}
             >
-              0{s.id}
+              <span className="font-mono text-[11px] tabular-nums">0{s.id}</span>
+              <span>{s.label}</span>
             </button>
-            <span
-              className={`text-xs font-bold uppercase tracking-wider ${
-                s.id === step ? 'text-frame-fg' : 'text-frame-muted-fg'
-              }`}
-            >
-              {s.label}
-            </span>
-            {idx < STEPS.length - 1 && <span className="mx-2 h-px w-6 bg-frame-border" />}
-          </div>
-        ))}
+          )
+        })}
       </div>
 
-      {/* STEP 1: Market & Industry */}
+      {/* STEP 1 */}
       {step === 1 && (
         <div className="space-y-6">
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-              Phase 01 // Geography & Market Selection
-            </div>
-            <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-frame-fg">
-              Where Are You Advertising & In What Industry?
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+              Where Are You Advertising &amp; In What Industry?
             </h3>
-            <p className="mt-1 text-sm text-frame-muted-fg wide:text-lg">
-              This initializes baseline CPM, CTR, and Conversion Rate benchmarks based on verified regional and vertical medians.
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              {ASSUMPTIONS_META.label} (updated {ASSUMPTIONS_META.updatedAt}).
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
+              <label htmlFor={`${uid}-country`} className="block text-sm font-medium text-white">
                 Target Country
               </label>
               <select
+                id={`${uid}-country`}
                 value={countryId}
-                onChange={(e) => setCountryId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                onChange={(e) => handleCountryChange(e.target.value)}
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {COUNTRIES.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-frame-bg text-frame-fg">
+                  <option key={c.id} value={c.id} className="bg-[#18181B] text-white">
                     {c.label} ({c.currency})
                   </option>
                 ))}
@@ -458,16 +426,17 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Accounting Currency
+              <label htmlFor={`${uid}-currency`} className="block text-sm font-medium text-white">
+                Currency (auto-converts inputs)
               </label>
               <select
+                id={`${uid}-currency`}
                 value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                onChange={(e) => handleCurrencyChange(e.target.value)}
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {Object.entries(CURRENCIES).map(([k, v]) => (
-                  <option key={k} value={k} className="bg-frame-bg text-frame-fg">
+                  <option key={k} value={k} className="bg-[#18181B] text-white">
                     {v.label}
                   </option>
                 ))}
@@ -475,16 +444,17 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
+              <label htmlFor={`${uid}-industry`} className="block text-sm font-medium text-white">
                 Industry Vertical
               </label>
               <select
+                id={`${uid}-industry`}
                 value={industryId}
                 onChange={(e) => setIndustryId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {INDUSTRIES.map((i) => (
-                  <option key={i.id} value={i.id} className="bg-frame-bg text-frame-fg">
+                  <option key={i.id} value={i.id} className="bg-[#18181B] text-white">
                     {i.label}
                   </option>
                 ))}
@@ -492,69 +462,89 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
           </div>
 
-          {/* Industry Baseline Card */}
-          <div className="border border-frame-border bg-frame-muted/10 p-5">
-            <div className="text-xs font-mono font-bold uppercase tracking-wider text-frame-accent">
-              {industry.label} Baseline Reference (US Normal)
+          <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+            <label htmlFor={`${uid}-fx`} className="flex items-center gap-2">
+              <span>Editable FX assumption ({FX_ASSUMPTION_DATE}): 1 USD =</span>
+              <input
+                id={`${uid}-fx`}
+                type="number"
+                min="1"
+                value={fxBdtPerUsd}
+                onChange={(e) => setFxBdtPerUsd(e.target.value)}
+                className="h-8 w-20 rounded-lg border border-white/[0.12] bg-[#18181B] px-2 font-mono text-xs text-white tabular-nums focus:border-purple-600 focus:outline-none"
+              />
+              <span>BDT</span>
+            </label>
+          </div>
+
+          {/* Planning Assumptions Reference */}
+          <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+            <div className="text-xs font-medium text-zinc-400">
+              {industry.label} — Planning assumptions (edit with your account data in Step 4)
             </div>
-            <div className="mt-3 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 text-center sm:grid-cols-4">
-              <div className="border-r border-frame-border pr-2">
-                <span className="text-[10px] uppercase font-bold text-frame-muted-fg">Base CPM</span>
-                <p className="font-mono text-lg font-bold text-frame-fg">${industry.cpm}</p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-lg border border-white/[0.06] bg-[#121214] p-3.5">
+                <span className="flex items-center gap-1 text-xs text-zinc-400">
+                  <span>Starting CPM ({currency})</span>
+                  <MetricHelp metricKey="CPM" />
+                </span>
+                <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-white">
+                  {formatCurrency(baseCpmInCurrency, currency)}
+                </p>
               </div>
-              <div className="border-r border-frame-border pr-2">
-                <span className="text-[10px] uppercase font-bold text-frame-muted-fg">Base CTR</span>
-                <p className="font-mono text-lg font-bold text-frame-fg">{industry.ctr}%</p>
+              <div className="rounded-lg border border-white/[0.06] bg-[#121214] p-3.5">
+                <span className="flex items-center gap-1 text-xs text-zinc-400">
+                  <span>Starting CTR</span>
+                  <MetricHelp metricKey="CTR" />
+                </span>
+                <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-white">{baseCtr.toFixed(2)}%</p>
               </div>
-              <div className="border-r border-frame-border pr-2">
-                <span className="text-[10px] uppercase font-bold text-frame-muted-fg">Base CVR</span>
-                <p className="font-mono text-lg font-bold text-frame-fg">{industry.cvr}%</p>
-              </div>
-              <div>
-                <span className="text-[10px] uppercase font-bold text-frame-muted-fg">Ref ROAS</span>
-                <p className="font-mono text-lg font-bold text-frame-accent">{industry.roas}x</p>
+              <div className="rounded-lg border border-white/[0.06] bg-[#121214] p-3.5">
+                <span className="flex items-center gap-1 text-xs text-zinc-400">
+                  <span>Starting CVR</span>
+                  <MetricHelp metricKey="CVR" />
+                </span>
+                <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-white">{baseCvr.toFixed(2)}%</p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-end">
+          <div className="flex justify-end pt-2">
             <button
+              type="button"
               onClick={() => setStep(2)}
-              className="flex w-full items-center justify-center gap-2 border-2 border-frame-accent bg-frame-accent px-6 py-3 text-xs font-black uppercase tracking-wider text-frame-accent-fg transition hover:bg-transparent hover:text-frame-fg sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-purple-600 px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-purple-700 cursor-pointer sm:w-auto"
             >
-              Continue to Campaign Setup <ArrowRight className="h-4 w-4" />
+              <span>Continue to Campaign Setup</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* STEP 2: Campaign Architecture */}
+      {/* STEP 2 */}
       {step === 2 && (
         <div className="space-y-6">
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-              Phase 02 // Campaign Architecture & Auction Dynamics
-            </div>
-            <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-frame-fg">
-              Campaign Objective & Placement Surface
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+              Campaign Objective &amp; Placement Surface
             </h3>
-            <p className="mt-1 text-sm text-frame-muted-fg wide:text-lg">
-              Placement choice and seasonal market demand shift auction CPMs significantly.
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              Non-sales objectives (Leads, Traffic, Engagement, App Installs, Awareness) automatically switch to cost-per-result math instead of revenue/ROAS.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Campaign Objective
-              </label>
+              <label htmlFor={`${uid}-obj`} className="block text-sm font-medium text-white">Campaign Objective</label>
               <select
+                id={`${uid}-obj`}
                 value={objectiveId}
                 onChange={(e) => setObjectiveId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {OBJECTIVES.map((o) => (
-                  <option key={o.id} value={o.id} className="bg-frame-bg text-frame-fg">
+                  <option key={o.id} value={o.id} className="bg-[#18181B] text-white">
                     {o.label}: {o.note}
                   </option>
                 ))}
@@ -562,16 +552,15 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Placement Strategy
-              </label>
+              <label htmlFor={`${uid}-place`} className="block text-sm font-medium text-white">Placement Strategy</label>
               <select
+                id={`${uid}-place`}
                 value={placementId}
                 onChange={(e) => setPlacementId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {PLACEMENTS.map((p) => (
-                  <option key={p.id} value={p.id} className="bg-frame-bg text-frame-fg">
+                  <option key={p.id} value={p.id} className="bg-[#18181B] text-white">
                     {p.label}
                   </option>
                 ))}
@@ -579,16 +568,15 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Market Competition Level
-              </label>
+              <label htmlFor={`${uid}-comp`} className="block text-sm font-medium text-white">Market Competition Level</label>
               <select
+                id={`${uid}-comp`}
                 value={competitionId}
                 onChange={(e) => setCompetitionId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {COMPETITION_LEVELS.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-frame-bg text-frame-fg">
+                  <option key={c.id} value={c.id} className="bg-[#18181B] text-white">
                     {c.label}
                   </option>
                 ))}
@@ -596,16 +584,15 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Seasonality / Auction Load
-              </label>
+              <label htmlFor={`${uid}-season`} className="block text-sm font-medium text-white">Seasonality / Auction Load</label>
               <select
+                id={`${uid}-season`}
                 value={seasonId}
                 onChange={(e) => setSeasonId(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 text-sm font-semibold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm font-medium text-white outline-none focus:border-purple-600"
               >
                 {SEASONS.map((s) => (
-                  <option key={s.id} value={s.id} className="bg-frame-bg text-frame-fg">
+                  <option key={s.id} value={s.id} className="bg-[#18181B] text-white">
                     {s.label}
                   </option>
                 ))}
@@ -613,474 +600,589 @@ export default function MetaAdsCalculator({ onLeadSubmit }) {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <button
+              type="button"
               onClick={() => setStep(1)}
-              className="w-full justify-center border border-frame-border px-5 py-3 text-xs font-bold uppercase tracking-wider text-frame-muted-fg hover:text-frame-fg hover:border-frame-fg"
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 hover:border-white/[0.28] hover:text-white cursor-pointer sm:w-auto"
             >
               Back
             </button>
             <button
+              type="button"
               onClick={() => setStep(3)}
-              className="flex w-full items-center justify-center gap-2 border-2 border-frame-accent bg-frame-accent px-6 py-3 text-xs font-black uppercase tracking-wider text-frame-accent-fg transition hover:bg-transparent hover:text-frame-fg sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-purple-600 px-6 text-sm font-semibold text-white hover:bg-purple-700 cursor-pointer sm:w-auto"
             >
-              Continue to Financial Goals <ArrowRight className="h-4 w-4" />
+              <span>Continue to Goals</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* STEP 3: Goals & Unit Economics */}
+      {/* STEP 3 */}
       {step === 3 && (
         <div className="space-y-6">
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-              Phase 03 // Financial Goals & Unit Economics
-            </div>
-            <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-frame-fg">
-              Revenue Goal & Margin Assumptions
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+              {isRevenueObjective ? 'Revenue Goal & Profit Margin' : `Target ${objective.conversionLabel} & Duration`}
             </h3>
-            <p className="mt-1 text-sm text-frame-muted-fg wide:text-lg">
-              Your profit margin directly dictates your Break-Even ROAS and maximum allowable acquisition cost.
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              {isRevenueObjective
+                ? 'Gross margin % after product cost (COGS). Shipping, fees, and returns are separate inputs in Advanced.'
+                : `For ${objective.label}, we compute required ad budget and cost per ${objective.conversionLabel.toLowerCase()} without inventing AOV/ROAS.`}
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Target Revenue Goal ({currency})
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={revenueGoal}
-                onChange={(e) => setRevenueGoal(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-base font-bold text-frame-fg outline-none focus:border-frame-accent"
-              />
-              <span className="text-[11px] text-frame-muted-fg">Expected gross sales target</span>
-            </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {isRevenueObjective ? (
+              <>
+                <div>
+                  <label htmlFor={`${uid}-rev`} className="block text-sm font-medium text-white">
+                    Target Revenue ({currency})
+                  </label>
+                  <input
+                    id={`${uid}-rev`}
+                    type="number"
+                    min="1"
+                    value={revenueGoal}
+                    onChange={(e) => setRevenueGoal(e.target.value)}
+                    className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
+                  />
+                  {vGoal.error && <p className="mt-1 text-xs text-rose-400">{vGoal.message}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor={`${uid}-aov`} className="flex items-center gap-1.5 text-sm font-medium text-white">
+                    <span>Average Order Value ({currency})</span>
+                    <MetricHelp metricKey="AOV" />
+                  </label>
+                  <input
+                    id={`${uid}-aov`}
+                    type="number"
+                    min="1"
+                    value={aov}
+                    onChange={(e) => setAov(e.target.value)}
+                    className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
+                  />
+                  {vAov.error && <p className="mt-1 text-xs text-rose-400">{vAov.message}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor={`${uid}-margin`} className="flex items-center gap-1.5 text-sm font-medium text-white">
+                    <span>Gross Margin % (after COGS)</span>
+                    <MetricHelp metricKey="MARGIN" />
+                  </label>
+                  <input
+                    id={`${uid}-margin`}
+                    type="number"
+                    min="1"
+                    max="99"
+                    value={profitMargin}
+                    onChange={(e) => setProfitMargin(e.target.value)}
+                    className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
+                  />
+                  {vMargin.error && <p className="mt-1 text-xs text-rose-400">{vMargin.message}</p>}
+                </div>
+              </>
+            ) : (
+              <div className="sm:col-span-2">
+                <label htmlFor={`${uid}-results`} className="block text-sm font-medium text-white">
+                  Target {objective.conversionLabel}
+                </label>
+                <input
+                  id={`${uid}-results`}
+                  type="number"
+                  min="1"
+                  value={targetResults}
+                  onChange={(e) => setTargetResults(e.target.value)}
+                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
+                />
+                {vGoal.error && <p className="mt-1 text-xs text-rose-400">{vGoal.message}</p>}
+              </div>
+            )}
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                {valueLabel(objective)} ({currency})
+              <label htmlFor={`${uid}-days`} className="block text-sm font-medium text-white">
+                Duration (Days)
               </label>
               <input
+                id={`${uid}-days`}
                 type="number"
                 min="1"
-                value={aov}
-                onChange={(e) => setAov(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-base font-bold text-frame-fg outline-none focus:border-frame-accent"
-              />
-              <span className="text-[11px] text-frame-muted-fg">Average cart / transaction size</span>
-            </div>
-
-            <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Gross Profit Margin (%)
-              </label>
-              <input
-                type="number"
-                min="1"
-                max="99"
-                value={profitMargin}
-                onChange={(e) => setProfitMargin(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-base font-bold text-frame-fg outline-none focus:border-frame-accent"
-              />
-              <span className="text-[11px] text-frame-muted-fg">Margin remaining after COGS & shipping</span>
-            </div>
-
-            <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Campaign Flight Duration (Days)
-              </label>
-              <input
-                type="number"
-                min="1"
+                max="366"
                 value={days}
                 onChange={(e) => setDays(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-base font-bold text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
               />
-              <span className="text-[11px] text-frame-muted-fg">Typical: 30 days for monthly planning</span>
+              {vDays.error && <p className="mt-1 text-xs text-rose-400">{vDays.message}</p>}
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <button
+              type="button"
               onClick={() => setStep(2)}
-              className="w-full justify-center border border-frame-border px-5 py-3 text-xs font-bold uppercase tracking-wider text-frame-muted-fg hover:text-frame-fg hover:border-frame-fg"
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 hover:border-white/[0.28] hover:text-white cursor-pointer sm:w-auto"
             >
               Back
             </button>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
+                type="button"
                 onClick={() => setStep(4)}
-                className="w-full justify-center border border-frame-border px-5 py-3 text-xs font-bold uppercase tracking-wider text-frame-muted-fg hover:text-frame-fg hover:border-frame-fg"
+                className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 hover:border-white/[0.28] hover:text-white cursor-pointer sm:w-auto"
               >
-                Optional Overrides
+                Edit Assumptions
               </button>
               <button
+                type="button"
                 onClick={() => setStep(5)}
-                className="flex w-full items-center justify-center gap-2 border-2 border-frame-accent bg-frame-accent px-6 py-3 text-xs font-black uppercase tracking-wider text-frame-accent-fg transition hover:bg-transparent hover:text-frame-fg sm:w-auto"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-purple-600 px-6 text-sm font-semibold text-white hover:bg-purple-700 cursor-pointer sm:w-auto"
               >
-                Calculate Results <ArrowRight className="h-4 w-4" />
+                <span>View Forecast</span>
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* STEP 4: Advanced Overrides */}
+      {/* STEP 4 */}
       {step === 4 && (
         <div className="space-y-6">
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-              Phase 04 // Custom Account Overrides (Optional)
-            </div>
-            <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-frame-fg">
-              Have Historical Account Data?
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+              Planning Assumptions — Edit With Your Account Data
             </h3>
-            <p className="mt-1 text-sm text-frame-muted-fg wide:text-lg">
-              Leave blank to use our empirical industry benchmarks, or enter your verified historical figures.
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              Leave blank to use starting assumptions, or enter real numbers from Meta Ads Manager.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Custom CPM ({currency})
+              <label htmlFor={`${uid}-cpm`} className="flex items-center gap-1.5 text-sm font-medium text-white">
+                <span>Custom CPM ({currency})</span>
+                <MetricHelp metricKey="CPM" />
               </label>
               <input
+                id={`${uid}-cpm`}
                 type="number"
                 step="any"
-                placeholder={`Benchmark: ${fmtMoney(calc.effectiveCpm, currency)}`}
+                placeholder={`Assumption: ${formatCurrency(baseCpmInCurrency, currency)}`}
                 value={cpmOverride}
                 onChange={(e) => setCpmOverride(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-sm text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white placeholder:text-zinc-500 tabular-nums outline-none focus:border-purple-600"
               />
+              {vCpmOv.error && <p className="mt-1 text-xs text-rose-400">{vCpmOv.message}</p>}
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Custom CTR (%)
+              <label htmlFor={`${uid}-ctr`} className="flex items-center gap-1.5 text-sm font-medium text-white">
+                <span>Custom CTR (%)</span>
+                <MetricHelp metricKey="CTR" />
               </label>
               <input
+                id={`${uid}-ctr`}
                 type="number"
                 step="0.1"
-                placeholder={`Benchmark: ${calc.effectiveCtr.toFixed(2)}%`}
+                placeholder={`Assumption: ${baseCtr.toFixed(2)}%`}
                 value={ctrOverride}
                 onChange={(e) => setCtrOverride(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-sm text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white placeholder:text-zinc-500 tabular-nums outline-none focus:border-purple-600"
               />
+              {vCtrOv.error && <p className="mt-1 text-xs text-rose-400">{vCtrOv.message}</p>}
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
-                Custom CVR (%)
+              <label htmlFor={`${uid}-cvr`} className="flex items-center gap-1.5 text-sm font-medium text-white">
+                <span>Custom CVR (%)</span>
+                <MetricHelp metricKey="CVR" />
               </label>
               <input
+                id={`${uid}-cvr`}
                 type="number"
                 step="0.1"
-                placeholder={`Benchmark: ${calc.effectiveCvr.toFixed(2)}%`}
+                placeholder={`Assumption: ${baseCvr.toFixed(2)}%`}
                 value={cvrOverride}
                 onChange={(e) => setCvrOverride(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-sm text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white placeholder:text-zinc-500 tabular-nums outline-none focus:border-purple-600"
               />
+              {vCvrOv.error && <p className="mt-1 text-xs text-rose-400">{vCvrOv.message}</p>}
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-frame-muted-fg block">
+              <label htmlFor={`${uid}-ret`} className="block text-sm font-medium text-white">
+                Landing Page Retention (%)
+              </label>
+              <input
+                id={`${uid}-ret`}
+                type="number"
+                min="10"
+                max="100"
+                value={retentionPct}
+                onChange={(e) => setRetentionPct(e.target.value)}
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white tabular-nums outline-none focus:border-purple-600"
+              />
+              {vRetention.error ? (
+                <p className="mt-1 text-xs text-rose-400">{vRetention.message}</p>
+              ) : (
+                <p className="mt-1 text-xs text-zinc-400">Clicks that finish loading your page (set 100% for no drop-off).</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor={`${uid}-freq`} className="block text-sm font-medium text-white">
                 Custom Frequency
               </label>
               <input
+                id={`${uid}-freq`}
                 type="number"
                 step="0.1"
-                placeholder={`Benchmark: ${calc.effectiveFreq.toFixed(1)}`}
+                placeholder={`Assumption: ${baseFreq.toFixed(1)}`}
                 value={freqOverride}
                 onChange={(e) => setFreqOverride(e.target.value)}
-                className="mt-2 w-full border border-frame-border bg-frame-bg px-4 py-3 font-mono text-sm text-frame-fg outline-none focus:border-frame-accent"
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 font-mono text-sm text-white placeholder:text-zinc-500 tabular-nums outline-none focus:border-purple-600"
+              />
+              {vFreqOv.error && <p className="mt-1 text-xs text-rose-400">{vFreqOv.message}</p>}
+            </div>
+
+            <div>
+              <label htmlFor={`${uid}-client`} className="block text-sm font-medium text-white">
+                Client / Brand Name (PDF)
+              </label>
+              <input
+                id={`${uid}-client`}
+                type="text"
+                placeholder="Optional — shown on PDF"
+                value={clientName}
+                onChange={(e) => setClientName(e.target.value)}
+                className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#18181B] px-3.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-purple-600"
               />
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <button
+              type="button"
               onClick={() => setStep(3)}
-              className="w-full justify-center border border-frame-border px-5 py-3 text-xs font-bold uppercase tracking-wider text-frame-muted-fg hover:text-frame-fg hover:border-frame-fg"
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 hover:border-white/[0.28] hover:text-white cursor-pointer sm:w-auto"
             >
               Back
             </button>
             <button
+              type="button"
               onClick={() => setStep(5)}
-              className="flex w-full items-center justify-center gap-2 border-2 border-frame-accent bg-frame-accent px-6 py-3 text-xs font-black uppercase tracking-wider text-frame-accent-fg transition hover:bg-transparent hover:text-frame-fg sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-purple-600 px-6 text-sm font-semibold text-white hover:bg-purple-700 cursor-pointer sm:w-auto"
             >
-              View Results Forecast <ArrowRight className="h-4 w-4" />
+              <span>View Forecast</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* STEP 5: Results & Full Forecast */}
+      {/* STEP 5 */}
       {step === 5 && (
-        <div className="space-y-10">
-          {/* Header Summary */}
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-frame-border pb-6">
+        <div aria-live="polite" className="space-y-8">
+          <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">
-                  Simulation Computed Successfully
-                </span>
-              </div>
-              <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-frame-fg">
-                Meta Ads Performance Blueprint
+              <h3 className="font-heading text-2xl font-medium tracking-tight text-white md:text-3xl">
+                Meta Ads Planning Estimate
               </h3>
+              <p className="mt-1 text-sm text-zinc-400">
+                {country.label} ({currency}) · {industry.label} · {objective.label} ({days} days)
+              </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <button
+                type="button"
                 onClick={() => setStep(1)}
-                className="flex items-center gap-2 border border-frame-border px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-frame-muted-fg hover:text-frame-fg hover:border-frame-fg"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.14] bg-[#18181B] px-4 text-xs font-medium text-zinc-200 hover:border-white/[0.28] hover:text-white cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Adjust Parameters
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Adjust Inputs</span>
               </button>
               <button
+                type="button"
                 onClick={handleDownloadPdf}
-                disabled={downloading}
-                className="flex items-center gap-2 border border-frame-accent bg-frame-accent/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-frame-accent hover:bg-frame-accent hover:text-frame-accent-fg transition"
+                disabled={downloading || !calc}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-purple-600 px-5 text-xs font-semibold text-white hover:bg-purple-700 disabled:opacity-50 cursor-pointer"
               >
-                <Download className="h-3.5 w-3.5" /> {downloading ? 'Compiling PDF...' : 'Export Client PDF'}
+                <Download className="h-3.5 w-3.5" />
+                <span>{downloading ? 'Compiling PDF...' : 'Export PDF Estimate'}</span>
               </button>
             </div>
           </div>
 
-          {/* Primary Financial KPI Grid */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border border-frame-border bg-frame-bg p-5">
-              <div className="text-[11px] font-black uppercase tracking-widest text-frame-muted-fg">
-                Recommended Budget
-              </div>
-              <div className="mt-2 font-mono text-2xl md:text-3xl font-black text-frame-fg">
-                {fmtMoney(calc.recommendedBudget, currency)}
-              </div>
-              <div className="mt-1 text-xs text-frame-muted-fg">
-                {fmtMoney(calc.dailyBudget, currency)} / day pacing
-              </div>
-            </div>
-
-            <div className="border border-frame-border bg-frame-bg p-5">
-              <div className="text-[11px] font-black uppercase tracking-widest text-frame-muted-fg">
-                Target ROAS
-              </div>
-              <div className="mt-2 font-mono text-2xl md:text-3xl font-black text-frame-accent">
-                {calc.main.roas.toFixed(2)}x
-              </div>
-              <div className="mt-1 text-xs text-frame-muted-fg">
-                Break-even: <span className="text-amber-400 font-bold">{calc.main.breakEvenROAS.toFixed(2)}x</span>
-              </div>
-            </div>
-
-            <div className="border border-frame-border bg-frame-bg p-5">
-              <div className="text-[11px] font-black uppercase tracking-widest text-frame-muted-fg">
-                Projected Gross Profit
-              </div>
-              <div className={`mt-2 font-mono text-2xl md:text-3xl font-black ${calc.main.grossProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {fmtMoney(calc.main.grossProfit, currency)}
-              </div>
-              <div className="mt-1 text-xs text-frame-muted-fg">
-                ROI: {fmtPct(calc.main.roi)}
-              </div>
-            </div>
-
-            <div className="border border-frame-border bg-frame-bg p-5">
-              <div className="text-[11px] font-black uppercase tracking-widest text-frame-muted-fg">
-                Cost Per {objective.conversionLabel}
-              </div>
-              <div className="mt-2 font-mono text-2xl md:text-3xl font-black text-frame-fg">
-                {fmtMoney(calc.main.cpa, currency)}
-              </div>
-              <div className="mt-1 text-xs text-frame-muted-fg">
-                Max allowable: {fmtMoney(calc.main.breakEvenCPA, currency)}
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Conversion Funnel Bar */}
-          <div className="border border-frame-border bg-frame-bg p-4 sm:p-6 md:p-8">
-            <div className="flex items-center justify-between border-b border-frame-border pb-4">
+          {!calc ? (
+            <div className="flex items-start gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-zinc-200">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
               <div>
-                <h4 className="font-heading text-lg font-bold tracking-tight text-frame-fg">
-                  Funnel Drop-Off & Delivery Velocity
-                </h4>
-                <p className="text-xs text-frame-muted-fg">
-                  Logarithmic throughput visualization from ad impressions down to revenue realization.
-                </p>
+                <strong className="font-semibold text-white">Invalid input values.</strong> Go back to Step 3 or Step 4 and fix the highlighted fields.
               </div>
-              <span className="font-mono text-xs text-frame-accent">94% LP retention modeled</span>
             </div>
-
-            <div className="mt-6 space-y-4">
-              {[
-                { label: 'Ad Impressions', val: calc.main.impressions, display: fmtNum(calc.main.impressions), color: 'bg-zinc-600' },
-                { label: 'Audience Reach', val: calc.main.reach, display: fmtNum(calc.main.reach), color: 'bg-zinc-500' },
-                { label: 'Link Clicks', val: calc.main.clicks, display: fmtNum(calc.main.clicks), color: 'bg-purple-600' },
-                { label: 'Landing Page Visits', val: calc.main.landingPageVisits, display: fmtNum(calc.main.landingPageVisits), color: 'bg-purple-500' },
-                { label: `${objective.conversionLabel} Completed`, val: calc.main.conversions, display: fmtNum(calc.main.conversions, 1), color: 'bg-emerald-500' },
-              ].map((stepItem, idx) => {
-                const logVal = Math.log10(Math.max(stepItem.val, 1) + 1)
-                const widthPct = Math.max(10, Math.min(100, (logVal / maxLog) * 100))
-                return (
-                  <div key={idx}>
-                    <div className="flex items-baseline justify-between text-xs mb-1">
-                      <span className="font-medium text-frame-muted-fg">{stepItem.label}</span>
-                      <span className="font-mono font-bold text-frame-fg">{stepItem.display}</span>
-                    </div>
-                    <div className="h-2.5 w-full bg-frame-muted/20">
-                      <div className={`h-full ${stepItem.color}`} style={{ width: `${widthPct}%` }} />
-                    </div>
+          ) : (
+            <>
+              {isRevenueObjective && (
+                <div
+                  className={`flex items-start gap-3 rounded-xl border p-4 ${
+                    !isProfitable
+                      ? 'border-rose-500/30 bg-rose-500/10'
+                      : isTight
+                        ? 'border-amber-500/30 bg-amber-500/10'
+                        : 'border-emerald-500/30 bg-emerald-500/10'
+                  }`}
+                >
+                  {isProfitable && !isTight ? (
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertCircle className={`mt-0.5 h-5 w-5 shrink-0 ${isTight ? 'text-amber-400' : 'text-rose-400'}`} />
+                  )}
+                  <div className="text-sm leading-relaxed text-zinc-200">
+                    <strong className="font-semibold text-white">
+                      {!isProfitable
+                        ? 'Unprofitable at current assumptions: '
+                        : isTight
+                          ? 'Profitable with a tight buffer: '
+                          : 'Positive contribution projected: '}
+                    </strong>
+                    {!isProfitable
+                      ? `Projected ROAS (${calc.main.roas.toFixed(2)}x) is below break-even (${calc.main.breakEvenRoas.toFixed(2)}x).`
+                      : `Projected contribution after ads is ${formatCurrency(calc.main.contributionAfterAds, currency)} (before overhead) at ${calc.main.roas.toFixed(2)}x ROAS.`}
                   </div>
-                )
-              })}
-            </div>
-          </div>
+                </div>
+              )}
 
-          {/* 3 Scaling Scenarios */}
-          <div>
-            <div className="mb-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-                Execution Playbooks
-              </span>
-              <h4 className="mt-1 font-heading text-xl md:text-2xl font-bold tracking-tight text-frame-fg">
-                3 Scenarios for Your Media Plan
-              </h4>
-            </div>
+              {/* Primary KPI Grid */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                  <div className="text-xs font-medium text-zinc-400">Recommended Budget</div>
+                  <div className="mt-2 font-heading text-2xl font-semibold text-white tabular-nums md:text-3xl">
+                    {formatCurrency(calc.recommendedBudget, currency)}
+                  </div>
+                  <div className="mt-1 text-xs text-zinc-400 tabular-nums">
+                    {formatCurrency(calc.dailyBudget, currency)} / day
+                  </div>
+                </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {calc.scenarios.map((sc) => {
-                const isTarget = sc.id === 'recommended'
-                return (
-                  <div
-                    key={sc.id}
-                    className={`flex flex-col justify-between border-2 p-6 transition-all ${
-                      isTarget
-                        ? 'border-frame-accent bg-frame-accent/5'
-                        : 'border-frame-border bg-frame-bg hover:border-frame-fg/40'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className={`text-[10px] font-black uppercase tracking-widest ${isTarget ? 'text-frame-accent' : 'text-frame-muted-fg'}`}>
-                          {sc.label}
-                        </span>
-                        {isTarget && (
-                          <span className="border border-frame-accent bg-frame-accent/20 px-2 py-0.5 text-[9px] font-black uppercase text-frame-accent">
-                            Recommended
-                          </span>
-                        )}
+                {isRevenueObjective ? (
+                  <>
+                    <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                      <div className="flex items-center gap-1 text-xs font-medium text-zinc-400">
+                        <span>Projected ROAS</span>
+                        <MetricHelp metricKey="ROAS" />
                       </div>
-                      <div className="mt-3 font-mono text-2xl font-black text-frame-fg">
-                        {fmtMoney(sc.budget, currency)}
+                      <div className="mt-2 font-heading text-2xl font-semibold text-purple-400 tabular-nums md:text-3xl">
+                        {calc.main.roas.toFixed(2)}x
                       </div>
-                      <p className="mt-2 text-xs text-frame-muted-fg leading-relaxed">
-                        {sc.note}
-                      </p>
-
-                      <div className="mt-5 space-y-2 border-t border-frame-border pt-4 text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-frame-muted-fg">{objective.conversionLabel}:</span>
-                          <span className="font-mono font-bold text-frame-fg">{fmtNum(sc.conversions, 1)}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-frame-muted-fg">Revenue:</span>
-                          <span className="font-mono font-bold text-frame-fg">{fmtMoney(sc.revenue, currency)}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-frame-muted-fg">Projected ROAS:</span>
-                          <span className="font-mono font-bold text-frame-accent">{sc.roas.toFixed(2)}x</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-frame-muted-fg">Gross Profit:</span>
-                          <span className={`font-mono font-bold ${sc.grossProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                            {fmtMoney(sc.grossProfit, currency)}
-                          </span>
-                        </div>
+                      <div className="mt-1 text-xs text-zinc-400 tabular-nums">
+                        Break-even: <span className="text-amber-400">{calc.main.breakEvenRoas.toFixed(2)}x</span>
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-frame-border">
-                      <Link
-                        href={`/contact?plan=${sc.id}&budget=${Math.round(sc.budget)}&platform=meta`}
-                        className={`block w-full text-center py-2.5 text-xs font-black uppercase tracking-wider transition ${
-                          isTarget
-                            ? 'border border-frame-accent bg-frame-accent text-frame-accent-fg hover:bg-transparent hover:text-frame-fg'
-                            : 'border border-frame-border hover:border-frame-fg text-frame-fg'
+                    <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                      <div className="text-xs font-medium text-zinc-400">Contribution After Ads</div>
+                      <div
+                        className={`mt-2 font-heading text-2xl font-semibold tabular-nums md:text-3xl ${
+                          calc.main.contributionAfterAds >= 0 ? 'text-emerald-400' : 'text-rose-400'
                         }`}
                       >
-                        Deploy This Plan
-                      </Link>
+                        {formatCurrency(calc.main.contributionAfterAds, currency)}
+                      </div>
+                      <div className="mt-1 text-xs text-zinc-400">Before fixed overhead</div>
                     </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                      <div className="text-xs font-medium text-zinc-400">Expected {objective.conversionLabel}</div>
+                      <div className="mt-2 font-heading text-2xl font-semibold text-emerald-400 tabular-nums md:text-3xl">
+                        {formatNumber(calc.main.conversions, 1)}
+                      </div>
+                      <div className="mt-1 text-xs text-zinc-400 tabular-nums">
+                        From {formatNumber(calc.main.clicks)} clicks
+                      </div>
+                    </div>
 
-          {/* AI-Style Strategic Diagnostics */}
-          <div className="border border-frame-border bg-frame-bg p-4 sm:p-6 md:p-8">
-            <div className="flex items-center gap-2 text-frame-accent">
-              <Sparkles className="h-5 w-5" />
-              <h4 className="font-heading text-lg font-bold tracking-tight text-frame-fg">
-                Algorithmic Diagnostics & Action Items
-              </h4>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {calc.recommendations.map((rec, i) => (
-                <div key={i} className="flex gap-3 border border-frame-border/80 bg-frame-muted/10 p-4">
-                  <CheckCircle2 className="h-4 w-4 text-frame-accent shrink-0 mt-0.5" />
-                  <p className="text-xs font-medium text-frame-muted-fg leading-relaxed">
-                    {rec}
+                    <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                      <div className="flex items-center gap-1 text-xs font-medium text-zinc-400">
+                        <span>Estimated CPC</span>
+                        <MetricHelp metricKey="CPC" />
+                      </div>
+                      <div className="mt-2 font-heading text-2xl font-semibold text-purple-400 tabular-nums md:text-3xl">
+                        {formatCurrency(calc.main.effectiveCpc, currency)}
+                      </div>
+                      <div className="mt-1 text-xs text-zinc-400 tabular-nums">
+                        CTR: {formatPercent(calc.effectiveCtr, 2)}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5">
+                  <div className="flex items-center gap-1 text-xs font-medium text-zinc-400">
+                    <span>Cost Per {objective.conversionLabel}</span>
+                    <MetricHelp metricKey="CPA" />
+                  </div>
+                  <div className="mt-2 font-heading text-2xl font-semibold text-white tabular-nums md:text-3xl">
+                    {formatCurrency(calc.main.cpa, currency)}
+                  </div>
+                  <div className="mt-1 text-xs text-zinc-400 tabular-nums">
+                    {isRevenueObjective ? `Break-even CPA: ${formatCurrency(calc.main.breakEvenCpa, currency)}` : `CVR: ${formatPercent(calc.effectiveCvr, 2)}`}
+                  </div>
+                </div>
+              </div>
+
+              {/* Funnel Bar */}
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5 sm:p-6">
+                <div className="flex flex-col gap-1 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h4 className="font-heading text-lg font-medium text-white">Funnel Volume Projection</h4>
+                    <p className="text-xs text-zinc-400">From impressions down to expected {objective.conversionLabel.toLowerCase()}.</p>
+                  </div>
+                  <span className="font-mono text-xs text-purple-400">{calc.retentionPct}% LP retention</span>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  {[
+                    { label: 'Ad Impressions', val: calc.main.impressions, display: formatNumber(calc.main.impressions), color: 'bg-zinc-500' },
+                    { label: 'Estimated Reach', val: calc.main.reach, display: formatNumber(calc.main.reach), color: 'bg-zinc-400' },
+                    { label: 'Link Clicks', val: calc.main.clicks, display: formatNumber(calc.main.clicks), color: 'bg-purple-600' },
+                    { label: 'Landing Page Visits', val: calc.main.landingPageVisits, display: formatNumber(calc.main.landingPageVisits), color: 'bg-purple-500' },
+                    { label: `Expected ${objective.conversionLabel}`, val: calc.main.conversions, display: formatNumber(calc.main.conversions, 1), color: 'bg-emerald-500' },
+                  ].map((item) => {
+                    const logVal = Math.log10(Math.max(item.val, 1) + 1)
+                    const widthPct = Math.max(10, Math.min(100, (logVal / maxLog) * 100))
+                    return (
+                      <div key={item.label}>
+                        <div className="mb-1.5 flex items-baseline justify-between text-sm">
+                          <span className="text-zinc-300">{item.label}</span>
+                          <span className="font-mono font-semibold text-white tabular-nums">{item.display}</span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#121214]">
+                          <div className={`h-full rounded-full ${item.color}`} style={{ width: `${widthPct}%` }} />
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Spend Levels */}
+              <div>
+                <div className="mb-4">
+                  <h4 className="font-heading text-xl font-medium text-white">Spend Levels (Same Efficiency Assumptions)</h4>
+                  <p className="mt-1 text-xs text-zinc-400">
+                    Illustrative 0.7×, 1.0×, and 1.5× budget tiers holding CPM, CTR, and CVR constant.
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Summary Narrative */}
-          <div className="border-l-2 border-frame-accent bg-frame-muted/20 p-4 text-sm leading-relaxed text-frame-fg sm:p-6">
-            <span className="font-bold text-frame-accent uppercase tracking-wider block text-xs mb-2">
-              Executive Synthesis
-            </span>
-            {calc.summaryParagraph}
-          </div>
+                <div className="grid gap-5 md:grid-cols-3">
+                  {calc.scenarios.map((sc) => {
+                    const isTarget = sc.id === 'recommended'
+                    return (
+                      <div
+                        key={sc.id}
+                        className={`flex flex-col justify-between rounded-2xl border p-6 ${
+                          isTarget ? 'border-purple-600/60 bg-purple-600/[0.06]' : 'border-white/[0.08] bg-[#18181B]'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-heading text-base font-medium text-white">{sc.label}</span>
+                          </div>
+                          <div className="mt-3 font-heading text-2xl font-semibold text-white tabular-nums">
+                            {formatCurrency(sc.budget, currency)}
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-zinc-400">{sc.note}</p>
 
-          {/* Two-Way Service Link: Meta Ads Service & Audit */}
-          <div className="border-2 border-frame-accent/40 bg-frame-muted/10 p-4 sm:p-6 md:p-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-                  Execution Pathway
-                </span>
-                <h4 className="mt-1 font-heading text-xl md:text-2xl font-bold tracking-tight text-frame-fg">
-                  Ready to Turn This Model into Real Revenue?
-                </h4>
-                <p className="mt-1 max-w-xl text-xs md:text-sm text-frame-muted-fg wide:text-lg">
-                  Frame Cipher runs full-funnel Meta advertising sprints: creative direction, video editing, pixel & CAPI integration, Advantage+ scaling, and weekly profit reconciliation.
-                </p>
+                          <div className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-zinc-400">{objective.conversionLabel}</span>
+                              <span className="font-mono font-medium text-white tabular-nums">{formatNumber(sc.conversions, 1)}</span>
+                            </div>
+                            {isRevenueObjective ? (
+                              <>
+                                <div className="flex justify-between">
+                                  <span className="text-zinc-400">Revenue</span>
+                                  <span className="font-mono font-medium text-white tabular-nums">{formatCurrency(sc.revenue, currency)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-zinc-400">ROAS</span>
+                                  <span className="font-mono font-medium text-purple-400 tabular-nums">{sc.roas.toFixed(2)}x</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-zinc-400">Contribution</span>
+                                  <span className={`font-mono font-semibold tabular-nums ${sc.contributionAfterAds >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                    {formatCurrency(sc.contributionAfterAds, currency)}
+                                  </span>
+                                </div>
+                              </>
+                            ) : (
+                              <div className="flex justify-between">
+                                <span className="text-zinc-400">{objective.costLabel}</span>
+                                <span className="font-mono font-medium text-purple-400 tabular-nums">{formatCurrency(sc.cpa, currency)}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="mt-6 pt-2">
+                          <Link
+                            href={`/contact?plan=${sc.id}&budget=${Math.round(sc.budget)}&platform=meta`}
+                            className={`flex min-h-[44px] w-full items-center justify-center rounded-full text-sm font-medium transition-colors duration-200 ${
+                              isTarget
+                                ? 'bg-purple-600 text-white hover:bg-purple-700'
+                                : 'border border-white/[0.14] bg-white/[0.03] text-zinc-200 hover:border-purple-600 hover:text-white'
+                            }`}
+                          >
+                            Discuss This Budget
+                          </Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/services/paid-advertising/meta-ads"
-                  className="flex w-full items-center justify-center border-2 border-frame-accent bg-frame-accent px-5 py-3 text-center text-xs font-black uppercase tracking-wider text-frame-accent-fg transition hover:bg-transparent hover:text-frame-fg sm:w-auto"
-                >
-                  Explore Meta Ads Service
-                </Link>
-                <Link
-                  href="/services/paid-advertising"
-                  className="flex w-full items-center justify-center border border-frame-border px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-frame-fg transition hover:border-frame-fg sm:w-auto"
-                >
-                  All Paid Media Services
-                </Link>
+
+              {/* Diagnostics */}
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5 sm:p-6">
+                <h4 className="font-heading text-lg font-medium text-white">Diagnostic Notes</h4>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {calc.recommendations.map((rec, i) => (
+                    <li key={i} className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-[#121214] p-4 text-sm leading-relaxed text-zinc-200">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
+                      <span>{rec}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          </div>
+
+              {/* Service CTA */}
+              <div className="rounded-2xl border border-white/[0.08] bg-[#18181B] p-6 sm:p-8">
+                <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                  <div className="max-w-xl">
+                    <h4 className="font-heading text-xl font-medium text-white md:text-2xl">
+                      Ready to Turn This Model into Real Revenue?
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      Frame Cipher runs full-funnel Meta advertising sprints: creative direction, pixel &amp; CAPI setup, testing matrices, and weekly profit reporting.
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <PosterButton href="/services/paid-advertising/meta-ads" variant="primary" className="h-[48px]">
+                      Explore Meta Ads Service
+                    </PosterButton>
+                    <PosterButton href="/services/paid-advertising" variant="outline" className="h-[48px]">
+                      All Paid Media
+                    </PosterButton>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>

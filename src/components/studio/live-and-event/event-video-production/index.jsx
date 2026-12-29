@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function EventVideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function EventVideoProductionService({ service }) {
         title="Event Video Portfolio"
         description="Event recaps, highlight reels, and speaker coverage filmed and edited for corporate and brand moments."
         buttonText="Explore Event Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <AtGlance />

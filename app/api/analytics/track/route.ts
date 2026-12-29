@@ -98,6 +98,16 @@ export async function POST(req: NextRequest) {
     }
 
     const isCalculation = Boolean(body.isCalculation);
+
+    // Page-view analytics are handled by Google Analytics 4 (G-VCCWEYVH74).
+    // Only persist high-value tool/calculator events to Firestore to protect the free Spark write quota.
+    if (!isCalculation) {
+      return NextResponse.json(
+        { success: true, skipped: true, reason: "ga4_handled" },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const device = cleanString(body.device, 32);
     const browser = cleanString(body.browser, 64);
     const os = cleanString(body.os, 64);

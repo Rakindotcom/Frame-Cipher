@@ -2,21 +2,25 @@ import AnimatedCounter from './home/AnimatedCounter'
 import { brandsServed } from '../data/siteMetrics'
 
 const clients = [
-  { name: 'Sonali Bioplastics', logo: '/client01.webp' },
-  { name: 'Spenta', logo: '/client02.webp' },
-  { name: 'Hotel Ashrafee', logo: '/client03.webp' },
-  { name: 'ALFIS Limited', logo: '/client04.webp' },
-  { name: 'UDRIK', logo: '/client05.webp' },
-  { name: 'Freedom Flotilla Coalition', logo: '/client06.webp' },
-  { name: 'Bangladesh Flotilla', logo: '/client07.webp' },
-  { name: 'ERL', logo: '/client08.webp' },
-  { name: 'Coach Kamrul Hasan Network', logo: '/client09.webp' },
-  { name: 'UB', logo: '/client10.webp' },
-  { name: 'Muhsin Mashkur', logo: '/client11.webp' },
-  { name: 'SABCCI', logo: '/Client 12.webp' },
-  { name: 'Thrive Clothing', logo: '/thrive-clothing.webp' },
-  { name: 'Derma Ghor', logo: '/dg-logo.webp' },
-  { name: 'Eastern IT', logo: '/eastern-it.webp' },
+  { name: 'Sonali Bioplastics', logo: '/images/clients/client-01.webp' },
+  { name: 'Spenta', logo: '/images/clients/client-02.webp' },
+  { name: 'Hotel Ashrafee', logo: '/images/clients/client-03.webp' },
+  { name: 'ALFIS Limited', logo: '/images/clients/client-04.webp' },
+  { name: 'UDRIK', logo: '/images/clients/client-05.webp' },
+  { name: 'Freedom Flotilla Coalition', logo: '/images/clients/client-06.webp' },
+  { name: 'Bangladesh Flotilla', logo: '/images/clients/client-07.webp' },
+  { name: 'ERL', logo: '/images/clients/client-08.webp' },
+  { name: 'Coach Kamrul Hasan Network', logo: '/images/clients/client-09.webp' },
+  { name: 'UB', logo: '/images/clients/client-10.webp' },
+  { name: 'Muhsin Mashkur', logo: '/images/clients/client-11.webp' },
+  { name: 'SABCCI', logo: '/images/clients/client-12.webp' },
+  { name: 'Thrive Clothing', logo: '/images/clients/thrive-clothing.webp' },
+  { name: 'Derma Ghor', logo: '/images/clients/derma-ghor.webp' },
+  { name: 'Eastern IT', logo: '/images/clients/eastern-it.webp' },
+  { name: 'Pixc Retouch', logo: '/images/clients/pixc-retouch.webp' },
+  { name: 'Phone Fashion', logo: '/images/clients/phone-fashion.webp' },
+  { name: 'IBP Education Limited', logo: '/images/clients/ibp-education.webp' },
+  { name: 'RPL Consultancy', logo: '/images/clients/rpl-consultancy.webp' },
 ]
 
 // Duplicate list for seamless 50% infinite loop
@@ -54,7 +58,8 @@ export default function Clients() {
               >
                 <img
                   src={client.logo}
-                  alt={client.name}
+                  alt={`${client.name} — Frame Cipher client logo`}
+                  title={`${client.name} — Client partner of Frame Cipher`}
                   className="max-h-10 sm:max-h-12 md:max-h-14 w-auto max-w-[85%] object-contain opacity-100 transition-all duration-300 group-hover:scale-110"
                   loading="lazy"
                 />

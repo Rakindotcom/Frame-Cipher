@@ -12,6 +12,7 @@ import { getStudioExtended } from '../../../../data/studioExtended'
 import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
+import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 import StudioBookingForm from '../../StudioBookingForm'
 
 const marqueeItems = [
@@ -29,16 +30,24 @@ const marqueeItems = [
 
 export default function PromotionalVideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
       <VideoPortfolioPreview
         category="product-promotion"
-        eyebrow="Commercial Deployments"
         title="Our Promotional Video Portfolio"
         description="Real promotional videos, product reveals, and high-converting commercial reels produced for leading consumer and retail brands."
         buttonText="View Promotional Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#short-video-work"
+      />
+      <WritingPortfolioPreview
+        type="video"
+        limit={6}
+        category="Product Video"
+        title="Promotional Product Video Script Portfolio"
+        description="Conversion-focused product promo scripts timed for e-commerce reveals, hooks, and paid social."
+        archiveHref="/projects#writing-work"
+        archiveLabel="Browse Script Archive"
       />
       <AtGlance />
       <TypesOfVideo />

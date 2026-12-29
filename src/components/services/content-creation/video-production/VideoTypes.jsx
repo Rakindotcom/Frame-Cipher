@@ -1,118 +1,197 @@
-
-import { AutoLinks } from '../../../seo/AutoLinks'
 import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Building2,
+  Film,
+  Megaphone,
+  ShoppingBag,
+  Smartphone,
+  PlayCircle,
+  Mic,
+  Clapperboard,
+  GraduationCap,
+  Check,
+  ArrowRight,
+} from 'lucide-react'
 
 const videoTypes = [
   {
-    tag: 'Type 01',
+    icon: Building2,
+    num: '01',
     title: 'Corporate & Company Profile Videos',
-    description: 'Corporate videos communicate who your company is, what you offer, and what makes your organization credible. We combine interviews, workplace footage, team visuals, and supporting b-roll into a structured company story.',
-    supports: 'Company websites, sales presentations, corporate communications, recruitment & investor decks'
+    description:
+      'Communicate who your company is, what you do, and what makes your organization relevant by combining interviews, workplace footage, team visuals, and supporting B-roll.',
+    bullets: [
+      'Company websites, sales presentations & proposals',
+      'Corporate communications, recruitment & investor decks',
+      'Events and business development',
+    ],
   },
   {
-    tag: 'Type 02',
+    icon: Film,
+    num: '02',
     title: 'Brand Films',
-    description: 'Brand films communicate the larger story behind a business. Instead of simply listing features, they articulate your positioning, values, customer experience, and origin story through an emotional cinematic narrative.',
-    supports: 'Homepage hero videos, brand campaigns, flagship presentations & industry showcases'
+    description:
+      'Communicate the larger story behind your business — your positioning, values, customer experience, origin story, or campaign message — through a stronger visual narrative.',
+    bullets: [
+      'Origin stories & brand positioning narratives',
+      'Customer experience & campaign anthems',
+      'High-craft visual storytelling',
+    ],
   },
   {
-    tag: 'Type 03',
+    icon: Megaphone,
+    num: '03',
     title: 'Commercial, TVC & OVC Videos',
-    description: 'Built around specific promotional or campaign objectives. Includes TVC, OVC, digital commercials, campaign videos, and promotional films engineered around viewer action, target placement, and direct ROI.',
-    supports: 'Product launches, seasonal promotions, paid digital advertising & lead generation'
+    description:
+      'Commercial video production built around a specific promotional or campaign objective, including TVC, OVC, digital commercials, and advertising-focused films.',
+    bullets: [
+      'Product launches, promotional & seasonal campaigns',
+      'Service awareness & brand advertising',
+      'Digital marketing & lead generation',
+    ],
   },
   {
-    tag: 'Type 04',
+    icon: ShoppingBag,
+    num: '04',
     title: 'Product & Promotional Videos',
-    description: 'Product videos make features, benefits, and use cases easy to understand visually. We produce product demos, unboxing videos, ecommerce feature reels, and how-to comparisons.',
-    supports: 'Ecommerce listings, product detail pages, social ads & sales enablement'
+    description:
+      'Make features, benefits, and use cases easier to understand visually — focused on the product itself, a presenter, customer use cases, or a combination.',
+    bullets: [
+      'Product demonstrations, feature & launch videos',
+      'Ecommerce product content & how-to demos',
+      'Product comparison content',
+    ],
   },
   {
-    tag: 'Type 05',
+    icon: Smartphone,
+    num: '05',
     title: 'Social Media Videos',
-    description: 'Social videos communicate fast while keeping your brand recognizable. We produce vertical videos, promotional clips, founder moments, and teaser cuts optimized for Instagram, TikTok, and LinkedIn.',
-    supports: 'Instagram Reels, TikTok feeds, YouTube Shorts & paid social ad creatives',
-    link: { href: '/services/content-creation/short-form-video', text: 'Explore Short-Form Video →' }
+    description:
+      'Social-first videos and shorter cut-downs from larger productions designed to communicate quickly while keeping your brand recognizable.',
+    bullets: [
+      'Vertical videos, promotional clips & product clips',
+      'Interview clips, founder videos & educational shorts',
+      'Campaign content & branded short videos',
+    ],
+    linkHref: '/services/content-creation/short-form-video',
+    linkLabel: 'Explore Short-Form Video Production',
   },
   {
-    tag: 'Type 06',
+    icon: PlayCircle,
+    num: '06',
     title: 'YouTube & Long-Form Videos',
-    description: 'Long-form video needs more than extra footage; it requires pacing, narrative structure, audio excellence, and a compelling reason for viewers to stay engaged across minutes.',
-    supports: 'Business YouTube channels, educational deep-dives, podcast formats & company stories',
-    link: { href: '/services/content-creation/youtube-videos', text: 'Explore YouTube Production →' }
+    description:
+      'Structured long-form videos shaped around your audience and viewing platform with strong pacing, narrative continuity, and audio clarity.',
+    bullets: [
+      'Business YouTube videos & educational content',
+      'Interview-led videos & branded episodes',
+      'Company stories & long-form promotional content',
+    ],
+    linkHref: '/services/content-creation/youtube-videos',
+    linkLabel: 'Explore YouTube Video Production',
   },
   {
-    tag: 'Type 07',
+    icon: Mic,
+    num: '07',
     title: 'Interview & Testimonial Videos',
-    description: 'Real people bring context and credibility to your business story. We produce customer testimonials, founder spotlights, executive perspectives, employee culture videos, and case studies.',
-    supports: 'Conversion landing pages, sales presentations, recruitment & trust building'
+    description:
+      'Real people bring context and credibility to a business story, complete with interview direction, B-roll, clean audio recording, graphics, and captions.',
+    bullets: [
+      'Customer testimonials & case studies',
+      'Founder stories, executive & expert interviews',
+      'Employee stories & corporate communications',
+    ],
   },
   {
-    tag: 'Type 08',
+    icon: Clapperboard,
+    num: '08',
     title: 'Documentary-Style Videos',
-    description: 'Documentary-style production works when the story itself is central. We combine interviews, observational field footage, archival assets, b-roll, and score to create a deeper narrative.',
-    supports: 'Anniversary films, impact reports, founder documentaries & brand history'
+    description:
+      'When the story itself is central to the project — combining interviews, observational footage, locations, archival material, B-roll, narration, music, and graphics.',
+    bullets: [
+      'Observational & location-driven storytelling',
+      'Archival integration & narration pacing',
+      'Deep narrative brand & impact documentaries',
+    ],
   },
   {
-    tag: 'Type 09',
+    icon: GraduationCap,
+    num: '09',
     title: 'Training & Internal Communication Videos',
-    description: 'Video ensures your team understands processes, policies, and onboarding material consistently. We structure instructional content around clarity, retention, and practical workplace execution.',
-    supports: 'Employee onboarding, standard operating procedures (SOPs) & leadership updates'
-  }
+    description:
+      'Explain processes, train teams, onboard employees, and communicate important information consistently in a format your team can reuse.',
+    bullets: [
+      'Employee onboarding & SOP walkthroughs',
+      'Process training & instructional modules',
+      'Internal leadership & company updates',
+    ],
+  },
 ]
 
 export default function VideoTypes() {
   return (
-    <section id="types" className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Specialized Formats"
-          title="Types of Video We Produce"
-          index="02"
-        >
-          Different business objectives require different video formats. We build production setups tailored to your specific commercial goal and target audience.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Types of Video We Produce
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            Different business objectives require different video formats.
+          </p>
+        </div>
 
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
-          {videoTypes.map((type, idx) => (
-            <div
-              key={idx}
-              className="bg-[#09090B] p-7 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  {type.tag}
-                </span>
-                <h3 className="mt-3 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                  {type.title}
-                </h3>
-                <p className="mt-3 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"><AutoLinks currentPath="/services/content-creation/video-production" allowed={["/services/website-design-development/landing-pages"]}>
-                  {type.description}
-                </AutoLinks></p>
-
-                <div className="mt-6 border-t border-white/[0.08]/60 pt-4">
-                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                    Primary Use Cases
-                  </span>
-                  <span className="text-xs font-semibold text-[#FAFAFA] leading-relaxed">
-                    {type.supports}
-                  </span>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {videoTypes.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {item.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                    {item.description}
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
 
-              {type.link && (
-                <div className="mt-6 pt-4 border-t border-white/[0.06]">
-                  <Link
-                    href={type.link.href}
-                    className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-[0.18em] text-[#A855F7] hover:underline"
-                  >
-                    <span>{type.link.text}</span>
-                  </Link>
-                </div>
-              )}
-            </div>
-          ))}
+                {item.linkHref && (
+                  <div className="mt-6 pt-2">
+                    <Link
+                      href={item.linkHref}
+                      className="inline-flex min-h-[44px] w-full items-center justify-between rounded-full border border-white/[0.14] bg-white/[0.03] px-4 text-xs font-medium text-white transition-colors duration-200 hover:border-purple-600 hover:bg-purple-600"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </Link>
+                  </div>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

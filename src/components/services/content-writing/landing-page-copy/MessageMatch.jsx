@@ -1,78 +1,78 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const reviewed = [
-  'The ad or campaign message',
-  'The audience segment being targeted',
-  'The specific promise or offer in the ad',
-  'Search intent, if the traffic is search-based',
-  'The keywords or phrases used in the ad',
-  'The landing page headline',
-  'The landing page subheadline',
-  'The offer description on the page',
-  'The primary call to action on the page',
-]
+import React from 'react'
+import { Link2, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
-const related = [
-  { label: 'Explore Google Ads Management', href: '/services/paid-advertising/google-ads' },
-  { label: 'Explore Meta Ads Management', href: '/services/paid-advertising/meta-ads' },
+const sources = [
+  'Google Ads copy',
+  'Meta Ads copy',
+  'LinkedIn Ads copy',
+  'TikTok Ads copy',
+  'Email campaigns',
+  'Promotional messages',
+  'Social posts',
+  'Referral sources',
+  'Search intent',
 ]
 
 export default function MessageMatch() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="message-match"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Message match"
-          title="Message Match: Connecting Your Ads to Your Landing Page"
-        >
-          When someone clicks an ad, they expect to arrive somewhere that continues the same conversation. The
-          landing page should deliver that.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Message Match: Connecting Your Ads to Your Landing Page
+            </h2>
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-          <div className="space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-            <p>
-              A mismatch between the ad and the landing page often creates confusion, and confusion reduces the
-              chance of conversion.
-            </p>
-            <p>
-              We review the following before writing, so the page can continue the promise made in the
-              campaign.
-            </p>
-            <p>
-              If your landing page does not match the ad, you may still get clicks, but the visit is less likely
-              to lead anywhere.
-            </p>
-          </div>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p className="text-white font-medium">
+                A landing page should continue the conversation started by the campaign.
+              </p>
+              <p>
+                For example, if an advertisement promotes a specific service package, the landing page should immediately confirm that offer rather than sending the visitor through generic company messaging first.
+              </p>
+              <p className="text-zinc-300">
+                This allows the page to continue the visitor&apos;s journey instead of making them reconstruct the reason they clicked. For businesses using Framecipher for paid advertising, landing page messaging can also be coordinated with the campaign strategy.
+              </p>
+            </div>
 
-          <div className="border border-white/[0.08] bg-[#121214] p-7 md:p-8">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Reviewed for message match
-            </span>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {reviewed.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-10 border-t border-white/[0.08] pt-8">
-          <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-            Paid media services
-          </span>
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-            {related.map((item) => (
-              <PosterButton key={item.href} href={item.href} variant="outline">
-                {item.label} &rarr;
+            <div className="pt-2 flex flex-wrap gap-3">
+              <PosterButton href="/services/paid-advertising/google-ads" variant="outline">
+                Explore Google Ads Management
               </PosterButton>
-            ))}
+              <PosterButton href="/services/paid-advertising/meta-ads" variant="outline">
+                Explore Meta Ads Management
+              </PosterButton>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <Link2 className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">9 Traffic Sources</span>
+              </div>
+
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                We can review:
+              </h3>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 border-t border-white/[0.06] pt-6">
+                {sources.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm font-normal text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

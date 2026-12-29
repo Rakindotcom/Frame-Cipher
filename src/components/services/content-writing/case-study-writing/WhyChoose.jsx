@@ -1,42 +1,81 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { Search, Users, BarChart3, Globe } from 'lucide-react'
 
 const reasons = [
   {
+    num: '01',
+    icon: Search,
     title: 'Research Before Writing',
-    text: 'We do not start by filling a template. We start by understanding the customer, the problem, the engagement, and the available evidence.',
+    description:
+      'We do not start by filling a template. We start by understanding the customer, the problem, the engagement, and the available evidence.',
   },
   {
+    num: '02',
+    icon: Users,
     title: 'One In-House Team',
-    text: 'Research, interviews, writing, editing, and coordination stay within one team. That keeps the story consistent from the first interview through final delivery.',
+    description:
+      'Research, interviews, writing, editing, and coordination stay within one team. That keeps the story consistent from the first interview through final delivery.',
   },
   {
+    num: '03',
+    icon: BarChart3,
     title: 'Data-First Storytelling',
-    text: 'Good storytelling does not require exaggeration. We use real metrics, customer language, project details, and relevant context to make the story compelling.',
+    description:
+      'Good storytelling does not require exaggeration. We use real metrics, customer language, project details, and relevant context to make the story compelling.',
   },
   {
+    num: '04',
+    icon: Globe,
     title: 'Bangladesh & International Experience',
-    text: 'Framecipher is based in Dhaka and works with businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE. We also account for communication preferences and interview coordination across different markets. For Bangladesh-based projects, interviews can be conducted in the language the customer is most comfortable using when appropriate.',
+    description:
+      'Framecipher is based in Dhaka and works with businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE. We also account for communication preferences and interview coordination across different markets. For Bangladesh-based projects, interviews can be conducted in the language the customer is most comfortable using when appropriate.',
   },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="why-choose"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Why Framecipher" title="Why Choose Framecipher for Case Study Writing">
-          A case study’s entire job is credibility, and credibility comes from detail a marketing team could not
-          simply invent.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Why Choose Framecipher for Case Study Writing
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {reasons.map((reason) => (
-            <article key={reason.title} className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {reason.title}
-              </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">{reason.text}</p>
-            </article>
-          ))}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {reasons.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {item.num}
+                  </span>
+                </div>
+
+                <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.description}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

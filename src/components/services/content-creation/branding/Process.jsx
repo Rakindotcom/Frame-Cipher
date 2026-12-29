@@ -1,141 +1,244 @@
-import { SectionIntro } from '../../../Kinetic'
+import {
+  Search,
+  BarChart3,
+  Compass,
+  Sparkles,
+  Palette,
+  Sliders,
+  BookOpen,
+  Rocket,
+  ShieldCheck,
+  MapPin,
+  Globe,
+  Check,
+} from 'lucide-react'
 
-const processStepsData = [
+const steps = [
   {
     number: '01',
+    icon: Search,
     title: 'Discovery & Brand Audit',
-    description: 'We begin by analyzing your business model, customer segments, industry category, commercial goals, and existing materials. For existing brands, we audit what is currently working and identify valuable brand equity to preserve.'
+    description:
+      'For a new brand, we study the business model, audience, category, competitors, and goals. For an existing brand, we audit what works, where inconsistency exists, and what brand equity to preserve.',
   },
   {
     number: '02',
+    icon: BarChart3,
     title: 'Research & Competitive Review',
-    description: 'We examine direct competitors and category conventions. The objective is not to imitate rivals, but to understand the visual and verbal landscape and uncover opportunities for bold, defensible differentiation.'
+    description:
+      'We examine competitors and category conventions to understand the visual and verbal territory your business is entering and identify meaningful differentiation.',
   },
   {
     number: '03',
+    icon: Compass,
     title: 'Strategy & Positioning',
-    description: 'We synthesize research into an authoritative strategic framework, defining your market positioning statement, audience personas, core values, brand personality attributes, and central messaging pillars.'
+    description:
+      'We translate discovery into positioning, personality, differentiation, values, and messaging pillars.',
   },
   {
     number: '04',
+    icon: Sparkles,
     title: 'Creative Direction',
-    description: 'We translate the strategy into visual and verbal territories, presenting mood boards, typographic explorations, color concepts, and art direction themes to align on the core creative direction before full system buildout.'
+    description:
+      'Strategy becomes a clear visual and verbal territory before expanding into the full identity system.',
   },
   {
     number: '05',
+    icon: Palette,
     title: 'Identity System Development',
-    description: 'We develop the full, interlocking brand system: primary and secondary logo lockups, color palette systems, typographic hierarchies, iconography libraries, photographic art direction, and brand voice frameworks.'
+    description:
+      'The selected direction is developed as a cohesive whole across color, typography, imagery, graphic elements, voice, and agreed components.',
   },
   {
     number: '06',
+    icon: Sliders,
     title: 'Review & Refinement',
-    description: 'Your feedback is integrated across structured review milestones. We pressure-test the identity across digital screens, mobile interfaces, physical print substrates, and packaging to ensure flawless execution.'
+    description:
+      'Your feedback is incorporated at defined stages so the final identity reflects the approved strategic direction and works across applications.',
   },
   {
     number: '07',
+    icon: BookOpen,
     title: 'Guidelines & Handoff',
-    description: 'We document the approved system into a comprehensive Brand Manual. We compile and organize production-ready vector master files, digital assets, and editable templates into a cloud-ready asset library.'
+    description:
+      'The approved system is documented into a practical guideline structure and organized for future use.',
   },
   {
     number: '08',
+    icon: Rocket,
     title: 'Rollout Support',
-    description: 'We advise your executive and marketing teams on rollout sequencing. Ongoing collateral design and content production continue seamlessly through our in-house Graphic Design and Content Writing teams.'
-  }
+    description:
+      'Where included, we help establish how the identity applies to selected business materials, with ongoing production available through our related creative services.',
+  },
 ]
 
-const timelineMatrix = [
-  { stage: 'Discovery & Brand Audit', duration: '2 to 4 business days', scope: 'Stakeholder interviews, legacy audit & brand questionnaire' },
-  { stage: 'Research & Strategy', duration: '3 to 7 business days', scope: 'Competitive review, positioning framework & messaging pillars' },
-  { stage: 'Creative Direction', duration: '3 to 5 business days', scope: 'Exploration of distinct visual & verbal concept directions' },
-  { stage: 'Identity Development', duration: '5 to 10 business days', scope: 'Full color, typography, imagery, voice & layout system engineering' },
-  { stage: 'Review & Refinement', duration: '3 to 5 business days', scope: 'Structured stakeholder feedback integration & real-world testing' },
-  { stage: 'Guidelines & Final Handoff', duration: '2 to 5 business days', scope: 'Brand manual compilation, vector export suite & asset library organization' }
+const timelines = [
+  { stage: 'Discovery & Brand Audit', duration: '2–4 business days' },
+  { stage: 'Research & Strategy', duration: '3–7 business days' },
+  { stage: 'Creative Direction', duration: '3–5 business days' },
+  { stage: 'Identity Development', duration: '5–10 business days' },
+  { stage: 'Review & Refinement', duration: '3–5 business days' },
+  { stage: 'Guidelines & Final Handoff', duration: '2–5 business days' },
 ]
 
-export default function Process({ service }) {
-  const steps = service?.processSteps?.length === 8 ? service.processSteps : processStepsData
+const reviewStages = [
+  'Strategic direction',
+  'Creative direction',
+  'Identity development',
+  'Brand voice',
+  'Guidelines',
+  'Final applications',
+]
 
+const bangladeshSectors = [
+  'Startups, SMEs & ecommerce businesses',
+  'Professional services & established companies',
+  'Product brands & lifestyle brands',
+  'New business divisions, products & sub-brands',
+  'Bangla-English bilingual brand communication',
+]
+
+export default function Process() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Methodical Execution"
-          title="Our Structured Branding Process"
-        >
-          From strategic discovery to comprehensive brand manual handoff, our 8-stage methodology ensures visual and verbal identities are built with commercial intention and cross-platform longevity.
-        </SectionIntro>
-
-        {/* 8-STEP PROCESS GRID */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <div key={index} className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-[#A855F7]">
-                  {step.number || String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* TYPICAL TIMELINES TABLE */}
-        <div className="mt-16">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.08] pb-4">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Production Pace
-              </span>
-              <h3 className="mt-1 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                Typical Branding Project Timeline
-              </h3>
-            </div>
-            <p className="text-xs font-mono font-bold text-[#A1A1AA]">
-              Total Duration: Approximately 4 to 6 weeks
+    <section
+      id="process"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* 8-Stage Process */}
+        <div>
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              How We Approach Branding
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              An eight-stage strategic and creative workflow resolving direction at every milestone before final handoff.
             </p>
           </div>
 
-          <div className="mt-6 overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-            <table className="w-full text-left">
-              <thead className="border-b border-white/[0.08] bg-[#121214]">
-                <tr>
-                  <th className="p-4 md:p-5 text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    Project Stage
-                  </th>
-                  <th className="p-4 md:p-5 text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    Typical Duration
-                  </th>
-                  <th className="p-4 md:p-5 text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    Milestone Deliverables
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y-2 divide-frame-border text-xs sm:text-sm font-medium">
-                {timelineMatrix.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-[#121214]">
-                    <td className="p-4 md:p-5 font-bold uppercase tracking-tight text-[#FAFAFA]">
-                      {item.stage}
-                    </td>
-                    <td className="p-4 md:p-5 font-bold text-[#A855F7] whitespace-nowrap">
-                      {item.duration}
-                    </td>
-                    <td className="p-4 md:p-5 text-[#A1A1AA]">
-                      {item.scope}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step) => {
+              const Icon = step.icon
+              return (
+                <article
+                  key={step.number}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.description}
+                  </p>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Timeline & Quality Review */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+              Typical Branding Project Timeline
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-200">
+              A complete branding project generally takes 4–6 weeks depending on strategy depth, identity components, stakeholder availability, and documentation.
+            </p>
+
+            <div className="mt-8 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] bg-[#18181B]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      <th className="px-6 py-4 font-medium">Stage</th>
+                      <th className="px-6 py-4 font-medium">Typical Timeline</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.06] text-sm text-zinc-300">
+                    {timelines.map((row) => (
+                      <tr key={row.stage} className="transition-colors duration-200 hover:bg-white/[0.02]">
+                        <td className="px-6 py-4 font-heading font-medium text-white">{row.stage}</td>
+                        <td className="px-6 py-4 font-mono text-xs tabular-nums text-zinc-200">
+                          {row.duration}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <p className="mt-4 text-xs font-medium text-[#A1A1AA] leading-relaxed">
-            * Note: A focused Brand Starter project may move faster (3 to 4 weeks), while enterprise rebrands involving multiple stakeholder groups or complex sub-brand architectures may require additional production time.
-          </p>
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 lg:col-span-5 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <ShieldCheck className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Quality, Revisions &amp; Final Handoff
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+              We structure feedback around agreed project stages so major direction is resolved before full identity development. Agreed brand assets are organized at final delivery for effortless team and vendor adoption.
+            </p>
+            <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+              {reviewStages.map((stage) => (
+                <li key={stage} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{stage}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        {/* Bangladesh & International Markets */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <MapPin
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Branding Services in Bangladesh
+            </h3>
+            <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+              {bangladeshSectors.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Globe
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Branding for International Markets
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+              We work remotely with businesses in markets including the US, UK, Australia, and Canada. Branding direction is adapted to the audience and market rather than assuming that the same visual and communication conventions work everywhere.
+            </p>
+          </article>
         </div>
       </div>
     </section>

@@ -1,7 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import { Video, Building2, Clapperboard, Camera, Mic, Sparkles } from 'lucide-react'
 import { SectionIntro } from '../../../Kinetic'
+
+const typeIcons = [Building2, Mic, Clapperboard, Camera, Video, Sparkles]
 
 const videoTypes = [
   {
@@ -44,7 +47,7 @@ const videoTypes = [
 
 export default function TypesOfVideo() {
   return (
-    <section id="video-types" className="border-t-2 border-frame-border bg-frame-bg px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="video-types" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Formats & Use Cases"
@@ -54,27 +57,35 @@ export default function TypesOfVideo() {
           One controlled stage, six production lanes, each scoped around where the video will actually run.
         </SectionIntro>
 
-        <div className="grid border-2 border-frame-border bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
-          {videoTypes.map((type, idx) => (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {videoTypes.map((type, idx) => {
+            const Icon = typeIcons[idx % typeIcons.length]
+            return (
             <Link
               key={idx}
               href={type.href}
-              className="group bg-frame-bg p-7 md:p-8 transition-colors duration-300 hover:bg-frame-muted/30"
+              className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
             >
-              <span className="font-mono text-xs font-bold text-frame-muted-fg">
-                TYPE {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-              </span>
-              <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-frame-fg group-hover:text-frame-accent transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                  </span>
+                </div>
+              <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight text-white group-hover:text-purple-400 transition-colors duration-150">
                 {type.title}
               </h3>
-              <p className="mt-2 text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">{type.desc}</p>
+              <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">{type.desc}</p>
+              </div>
               {type.anchor && (
-                <span className="mt-4 inline-block text-xs font-black uppercase tracking-wider text-frame-accent underline decoration-frame-accent/40 underline-offset-4">
+                <span className="mt-6 border-t border-white/[0.06] pt-4 inline-flex items-center gap-1.5 text-xs font-medium text-purple-400 group-hover:text-white transition-colors duration-150">
                   {type.anchor} &rarr;
                 </span>
               )}
             </Link>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, Mic, Video, Camera, Sparkles } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../home/PosterButton'
 import StudioHeroVisual from './StudioHeroVisual'
 import { TypeMarquee } from '../Kinetic'
@@ -18,16 +18,9 @@ const marqueeItems = [
   'In-House Production Team',
 ]
 
-const ribbon = [
-  { icon: Mic, kicker: 'Podcast Audio', value: 'Multi-Mic Sound Isolation' },
-  { icon: Video, kicker: '4K Multi-Cam', value: 'Studio Lighting & Backdrops' },
-  { icon: Camera, kicker: 'Commercial Photo', value: 'Product & Brand Staging' },
-  { icon: Sparkles, kicker: 'Post-Production', value: 'Color Grading & Short Clips' },
-]
-
 export default function StudioHero() {
   return (
-    <section className="relative isolate border-b border-white/10 bg-[#09090B] pt-28 pb-16 px-4 sm:px-6 md:px-8 text-white">
+    <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] pt-28 pb-16 px-4 sm:px-6 md:px-8 md:pt-36 md:pb-24 text-white">
       <div className="mx-auto max-w-7xl">
         {/* Breadcrumb Navigation Header Row */}
         <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-6">
@@ -44,14 +37,14 @@ export default function StudioHero() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           {/* Left Column */}
           <div className="space-y-6">
-            <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-medium leading-[0.94] tracking-tight text-white">
+            <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.03] tracking-tight text-white">
               Podcast &amp; Video Production{' '}
               <span className="block text-purple-600">
-                Studio in Dhaka.
+                Studio in Dhaka
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 max-w-2xl">
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200 max-w-2xl">
               Your ideas deserve a better frame. <strong className="font-medium text-white">FrameCipher Studio</strong> is
               an in-house podcast, video, and product photography studio at Matikata ECB Chattar, Dhaka. Multi-mic
               recording, 4K multi-camera shoots, studio lighting, and DaVinci Resolve post-production sit under one roof.
@@ -81,30 +74,6 @@ export default function StudioHero() {
       {/* Marquee Ticker */}
       <div className="mt-14 -mx-4 md:-mx-8">
         <TypeMarquee items={marqueeItems} slow />
-      </div>
-
-      {/* 4-Column Architectural Ribbon on #0D0D0F */}
-      <div className="mx-auto max-w-7xl mt-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-xl bg-[#0D0D0F] overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/10 relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-          {ribbon.map((s, i) => {
-            const Icon = s.icon
-            return (
-              <div key={i} className="p-6 flex flex-col justify-between space-y-4 transition-colors hover:bg-[#121214]">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[1.1px] text-purple-400">
-                    {s.kicker}
-                  </span>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-purple-600/20 bg-purple-600/10 text-purple-600">
-                    <Icon className="h-3.5 w-3.5" />
-                  </div>
-                </div>
-                <p className="font-heading text-base font-medium text-white">
-                  {s.value}
-                </p>
-              </div>
-            )
-          })}
-        </div>
       </div>
     </section>
   )

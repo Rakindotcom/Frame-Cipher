@@ -1,13 +1,23 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Home,
+  Building2,
+  Briefcase,
+  MessageSquare,
+  RefreshCw,
+  Layers,
+  Check,
+} from 'lucide-react'
+
+const offerings = [
   {
-    number: '01',
     title: 'Homepage Content Writing',
-    body: [
-      'Your homepage introduces the business and helps visitors understand where they are and what you offer.',
-    ],
-    bullets: [
+    icon: Home,
+    intro: ['Your homepage introduces the business and helps visitors understand where they are and what you offer.'],
+    listHeading: 'We can develop:',
+    items: [
       'Hero headline and supporting copy',
       'Value proposition',
       'Audience positioning',
@@ -19,15 +29,17 @@ const blocks = [
       'Calls to action',
       'FAQ content where appropriate',
     ],
-    note: 'The homepage should give visitors a clear reason to continue exploring the website without trying to explain everything at once.',
+    closing: 'The homepage should give visitors a clear reason to continue exploring the website without trying to explain everything at once.',
   },
   {
-    number: '02',
     title: 'About Page Writing',
-    body: [
-      'An About page should do more than repeat the company’s history. We develop About page content around the information that helps your audience understand and trust the business.',
+    icon: Building2,
+    intro: [
+      "An About page should do more than repeat the company's history.",
+      'We develop About page content around the information that helps your audience understand and trust the business.',
     ],
-    bullets: [
+    listHeading: 'This can include:',
+    items: [
       'Brand story',
       'Company background',
       'Founder or leadership story',
@@ -38,35 +50,33 @@ const blocks = [
       'Team introductions',
       'Relevant credibility signals',
     ],
-    note: 'Where genuine experience, client knowledge, or first-hand information is available, we use it to make the content more specific and credible.',
+    closing: 'Where genuine experience, client knowledge, or first-hand information is available, we use it to make the content more specific and credible.',
   },
   {
-    number: '03',
     title: 'Service Page Writing',
-    body: [
-      'A service page needs to explain a specific offer clearly enough for the visitor to evaluate it.',
-    ],
-    bullets: [
+    icon: Briefcase,
+    intro: ['A service page needs to explain a specific offer clearly enough for the visitor to evaluate it.'],
+    listHeading: 'We can structure service pages around:',
+    items: [
       'What the service is',
       'Who it is for',
       'Problems it addresses',
       'Benefits and outcomes',
-      'What’s included',
+      "What's included",
       'How the process works',
       'Relevant proof or credibility',
       'Common objections',
       'FAQs',
       'Calls to action',
     ],
-    note: 'The objective is to help the right visitor understand the service and take the appropriate next step.',
+    closing: 'The objective is to help the right visitor understand the service and take the appropriate next step.',
   },
   {
-    number: '04',
     title: 'Brand Voice & Messaging',
-    body: [
-      'A website should sound like one business, not a collection of pages written by different people at different times.',
-    ],
-    bullets: [
+    icon: MessageSquare,
+    intro: ['A website should sound like one business, not a collection of pages written by different people at different times.'],
+    listHeading: 'We can help establish or refine:',
+    items: [
       'Voice and tone',
       'Core messaging',
       'Brand terminology',
@@ -76,13 +86,14 @@ const blocks = [
       'Messaging hierarchy',
       'Cross-page consistency',
     ],
-    note: 'This is particularly useful when several pages need to be rewritten or when a business has changed its positioning.',
+    closing: 'This is particularly useful when several pages need to be rewritten or when a business has changed its positioning.',
   },
   {
-    number: '05',
     title: 'Website Rewrites & Content Refresh',
-    body: ['Existing website content does not always need to be replaced completely.'],
-    bullets: [
+    icon: RefreshCw,
+    intro: ['Existing website content does not always need to be replaced completely.'],
+    listHeading: 'We can review existing pages and determine whether they need:',
+    items: [
       'Minor copy improvements',
       'Structural changes',
       'Section rewrites',
@@ -93,13 +104,14 @@ const blocks = [
       'Stronger calls to action',
       'Cross-page consistency improvements',
     ],
-    note: 'The approach depends on the condition and purpose of the existing content.',
+    closing: 'The approach depends on the condition and purpose of the existing content.',
   },
   {
-    number: '06',
     title: 'Supporting Website Pages',
-    body: ['Depending on the project, we can also write or improve supporting pages such as:'],
-    bullets: [
+    icon: Layers,
+    intro: ['Depending on the project, we can also write or improve supporting pages such as:'],
+    listHeading: 'Additional website pages:',
+    items: [
       'Landing pages',
       'Product and category pages',
       'Location pages',
@@ -111,65 +123,83 @@ const blocks = [
       'Team and founder bios',
       'Other business-critical website sections',
     ],
-    note: 'The exact scope is defined during project discovery.',
+    closing: 'The exact scope is defined during project discovery.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Capabilities &amp; scope"
-          title="What Our Website Content Writing Service Includes"
-        >
-          Every website page has a different role. We plan and write the content around that role instead of
-          applying the same template to every page.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Website Content Writing Service Includes
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Every website page has a different role. We plan and write the content around that role instead of applying the same template to every page.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border lg:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                {block.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                  >
-                    {paragraph}
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {offerings.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.intro.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="mt-5 font-mono text-xs text-zinc-400">
+                    {item.listHeading}
                   </p>
-                ))}
 
-                {block.bullets && (
-                  <ul className="mt-4 space-y-2">
-                    {block.bullets.map((item) => (
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2 border-t border-white/[0.06] pt-4">
+                    {item.items.map((bullet) => (
                       <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
+                        key={bullet}
+                        className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200"
                       >
-                        <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                          &bull;
-                        </span>
-                        {item}
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                )}
-              </div>
 
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+                  <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.closing}
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

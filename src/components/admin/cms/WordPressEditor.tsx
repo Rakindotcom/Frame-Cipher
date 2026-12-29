@@ -2744,9 +2744,16 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
       {!isFullscreen && (
         <header className="px-3 sm:px-6 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 sm:py-0 sm:h-14 shrink-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0">
-            {/* FrameCipher Brand Badge */}
-            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-frame-accent items-center justify-center text-white font-heading font-black text-xs shrink-0 shadow-xs">
-              FC
+            {/* FrameCipher Brand Logo */}
+            <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#09090B] p-1.5">
+              <img
+                src="/logo.webp"
+                alt="Frame Cipher"
+                className="h-full w-full object-contain"
+                onError={(e) => {
+                  e.currentTarget.src = "/logo.png";
+                }}
+              />
             </div>
 
             <button
@@ -4247,59 +4254,110 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
                   </div>
 
                   {/* 2. Google Snippet Preview Box */}
-                  <div className="space-y-3 pb-5 border-b border-[#E2E8F0]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold font-heading text-[#0F172A]">
+                  <div className="space-y-3 pb-5 border-b border-[#E4E4E7]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[13px] font-semibold text-[#09090B]">
                         Google search appearance
                       </span>
-                      <div className="flex items-center gap-1">
+                      <div className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-0.5">
                         <button
+                          type="button"
                           onClick={() => setSerpDevice("mobile")}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                             serpDevice === "mobile"
-                              ? "bg-[#1D4ED8] text-white"
-                              : "bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]"
+                              ? "bg-white text-[#6D28D9] shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
+                              : "text-[#71717A] hover:text-[#09090B]"
                           }`}
                         >
-                          <Smartphone className="h-3 w-3" />
+                          <Smartphone className="h-3.5 w-3.5" />
                           <span>Mobile</span>
                         </button>
                         <button
+                          type="button"
                           onClick={() => setSerpDevice("desktop")}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                             serpDevice === "desktop"
-                              ? "bg-[#1D4ED8] text-white"
-                              : "bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]"
+                              ? "bg-white text-[#6D28D9] shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
+                              : "text-[#71717A] hover:text-[#09090B]"
                           }`}
                         >
-                          <Monitor className="h-3 w-3" />
+                          <Monitor className="h-3.5 w-3.5" />
                           <span>Desktop</span>
                         </button>
                       </div>
                     </div>
 
-                    {/* Real Google SERP Card */}
-                    <div className="p-3 sm:p-4 rounded-xl border border-[#CBD5E1] font-sans bg-white shadow-xs">
-                      <div className="flex items-center gap-2 mb-1">
-                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
-                          FC
-                        </div>
-                        <div className="text-[11px] leading-none text-[#202124] min-w-0">
-                          <div className="font-semibold text-xs text-[#202124]">
-                            FrameCipher
+                    {/* Real Google SERP Card (Desktop vs Mobile appearance) */}
+                    {serpDevice === "mobile" ? (
+                      <div className="mx-auto w-full max-w-[360px] rounded-xl border border-[#E4E4E7] bg-white p-3.5 font-sans shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+                        <div className="mb-2 flex items-center gap-2.5">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E4E4E7] bg-[#09090B] p-1">
+                            <img
+                              src="/logo.webp"
+                              alt="Frame Cipher"
+                              className="h-full w-full object-contain"
+                              onError={(e) => {
+                                e.currentTarget.src = "/logo.png";
+                              }}
+                            />
+                          </span>
+                          <div className="min-w-0 leading-tight">
+                            <div className="truncate text-[13px] font-medium text-[#202124]">
+                              Frame Cipher
+                            </div>
+                            <div className="truncate text-[11px] text-[#4d5156]">
+                              https://framecipher.info › blog › {slug || "guide"}
+                            </div>
                           </div>
-                          <div className="text-[#5f6368] text-[10px] truncate">
-                            https://framecipher.info › blog › {slug || "guide"}
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <div className="min-w-0 flex-1">
+                            <div className="line-clamp-2 text-[16px] font-medium leading-[1.3] text-[#1a0dab]">
+                              {seoTitle || title || "Your article title"}
+                            </div>
+                            <div className="mt-1 line-clamp-3 text-[13px] leading-[1.45] text-[#4d5156]">
+                              {metaDescription || "Add a clear meta description to preview how this article appears on mobile search."}
+                            </div>
                           </div>
+                          {featuredImageUrl && (
+                            <img
+                              src={featuredImageUrl}
+                              alt={featuredImageAlt || ""}
+                              className="h-16 w-16 shrink-0 rounded-lg border border-[#E4E4E7] object-cover"
+                            />
+                          )}
                         </div>
                       </div>
-                      <div className="text-sm sm:text-base font-semibold text-[#1a0dab] hover:underline cursor-pointer leading-snug pt-0.5 line-clamp-1">
-                        {seoTitle}
+                    ) : (
+                      <div className="w-full max-w-[600px] rounded-xl border border-[#E4E4E7] bg-white p-4 font-sans shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+                        <div className="mb-1.5 flex items-center gap-2.5">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E4E4E7] bg-[#09090B] p-1">
+                            <img
+                              src="/logo.webp"
+                              alt="Frame Cipher"
+                              className="h-full w-full object-contain"
+                              onError={(e) => {
+                                e.currentTarget.src = "/logo.png";
+                              }}
+                            />
+                          </span>
+                          <div className="min-w-0 leading-tight">
+                            <div className="text-[14px] font-normal text-[#202124]">
+                              Frame Cipher
+                            </div>
+                            <div className="truncate text-[12px] text-[#4d5156]">
+                              https://framecipher.info › blog › {slug || "guide"}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="truncate pt-0.5 text-[20px] font-normal leading-[1.3] text-[#1a0dab] hover:underline cursor-pointer">
+                          {seoTitle || title || "Your article title"}
+                        </div>
+                        <div className="mt-1 line-clamp-2 text-[14px] leading-[1.58] text-[#4d5156]">
+                          {metaDescription || "Add a clear meta description to preview how this article appears on desktop search."}
+                        </div>
                       </div>
-                      <div className="text-xs text-[#4d5156] pt-1 line-clamp-2 leading-relaxed">
-                        {metaDescription}
-                      </div>
-                    </div>
+                    )}
 
                     {/* Edit Snippet Toggle & Fields */}
                     <div className="pt-2">
@@ -4942,21 +5000,18 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
                     </div>
 
                     {/* Featured Post Toggle */}
-                    <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <Sparkles className={`h-3.5 w-3.5 ${isFeatured ? "text-amber-500 fill-amber-400" : "text-[#94A3B8]"}`} />
-                        <span className="text-[#64748B] font-medium">Featured Blueprint:</span>
-                      </div>
+                    <div className="pt-2.5 border-t border-[#F4F4F5] flex items-center justify-between gap-2">
+                      <span className="text-[13px] font-medium text-[#71717A]">Featured post</span>
                       <button
                         type="button"
                         onClick={() => setIsFeatured(!isFeatured)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-heading font-bold uppercase tracking-wider transition-colors border ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
                           isFeatured
-                            ? "bg-amber-100 text-amber-800 border-amber-300"
-                            : "bg-white text-[#64748B] border-[#CBD5E1] hover:text-[#0F172A]"
+                            ? "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]"
+                            : "bg-white text-[#71717A] border-[#E4E4E7] hover:text-[#09090B]"
                         }`}
                       >
-                        {isFeatured ? "★ Featured" : "Standard"}
+                        {isFeatured ? "Featured" : "Standard"}
                       </button>
                     </div>
 
@@ -4990,177 +5045,6 @@ export function WordPressEditor({ post, onSave, onClose, saveError }: WordPressE
                     </button>
                   </div>
                 </>
-              )}
-            </div>
-
-            {/* 2. AUTO-SUGGESTED & RELATED SERVICES METABOX */}
-            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-xs overflow-hidden">
-              <div
-                onClick={() => toggleMetabox("services")}
-                className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between font-heading font-bold uppercase tracking-wider text-xs text-[#0F172A] cursor-pointer select-none"
-              >
-                <div className="flex items-center gap-1.5">
-                  <Zap className="h-3.5 w-3.5 text-amber-500" />
-                  <span>Related Services & Case Studies ({selectedTools.length})</span>
-                </div>
-                {metaboxesOpen.services ? (
-                  <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
-                )}
-              </div>
-
-              {metaboxesOpen.services && (
-                <div className="p-3.5 space-y-3 text-xs">
-                  {/* Tab Selector: Auto-Suggested vs Manual Search */}
-                  <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]">
-                    <button
-                      type="button"
-                      onClick={() => setServicesTab("suggested")}
-                      className={`py-1.5 text-[11px] font-heading font-bold uppercase tracking-wider rounded-md transition-colors flex items-center justify-center gap-1 ${
-                        servicesTab === "suggested"
-                          ? "bg-white text-[#1D4ED8] shadow-xs"
-                          : "text-[#64748B] hover:text-[#0F172A]"
-                      }`}
-                    >
-                      <Sparkles className="h-3 w-3 text-amber-500" />
-                      <span>Auto Suggestions</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setServicesTab("search")}
-                      className={`py-1.5 text-[11px] font-heading font-bold uppercase tracking-wider rounded-md transition-colors flex items-center justify-center gap-1 ${
-                        servicesTab === "search"
-                          ? "bg-white text-[#1D4ED8] shadow-xs"
-                          : "text-[#64748B] hover:text-[#0F172A]"
-                      }`}
-                    >
-                      <Search className="h-3 w-3" />
-                      <span>Search Services ({FRAMECIPHER_REGISTRY.length})</span>
-                    </button>
-                  </div>
-
-                  {servicesTab === "suggested" ? (
-                    /* Auto-Suggestions View */
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-[#64748B]">
-                          Matched from your post content:
-                        </span>
-                        {autoSuggestedServices.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={addAllAutoSuggestions}
-                            className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#1D4ED8] hover:underline"
-                          >
-                            + Add All
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="space-y-2">
-                        {autoSuggestedServices.slice(0, 4).map(({ calc, matchPct }) => {
-                          const isAttached = selectedTools.includes(calc.slug);
-                          return (
-                            <div
-                              key={calc.slug}
-                              className={`p-2.5 rounded-lg border transition-colors flex items-center justify-between gap-2.5 ${
-                                isAttached
-                                  ? "bg-[#EFF6FF] border-[#BFDBFE]"
-                                  : "bg-[#F8FAFC] border-[#E2E8F0]"
-                              }`}
-                            >
-                              <div className="min-w-0 flex-1">
-                                <div className="font-semibold text-xs text-[#0F172A] truncate">
-                                  {calc.title}
-                                </div>
-                                <div className="text-[10px] text-emerald-600 font-mono font-medium pt-0.5">
-                                  {matchPct}% Relevancy Match
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={() => toggleTool(calc.slug)}
-                                className={`px-2.5 py-1 rounded-md text-[10px] font-heading font-bold uppercase tracking-wider shrink-0 transition-colors ${
-                                  isAttached
-                                    ? "bg-[#1D4ED8] text-white"
-                                    : "bg-white text-[#1D4ED8] border border-[#CBD5E1]"
-                                }`}
-                              >
-                                {isAttached ? "✓ Connected" : "+ Connect"}
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : (
-                    /* Manual Search View */
-                    <div className="space-y-2">
-                      <div className="relative">
-                        <Search className="h-3 w-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          value={toolSearch}
-                          onChange={(e) => setToolSearch(e.target.value)}
-                          placeholder="Search services or case studies..."
-                          className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
-                        />
-                      </div>
-
-                      <div className="space-y-1 max-h-80 overflow-y-auto pr-1">
-                        {filteredServices.map((calc) => {
-                          const isChecked = selectedTools.includes(calc.slug);
-                          return (
-                            <label
-                              key={calc.slug}
-                              className={`flex items-start gap-2 p-2 rounded-lg cursor-pointer transition-colors ${
-                                isChecked
-                                  ? "bg-[#EFF6FF] text-[#1D4ED8] font-semibold"
-                                  : "hover:bg-[#F8FAFC] text-[#475569]"
-                              }`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => toggleTool(calc.slug)}
-                                className="mt-0.5 rounded text-[#1D4ED8] cursor-pointer"
-                              />
-                              <span className="text-xs truncate">{calc.title}</span>
-                            </label>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Attached Tool Chips */}
-                  {selectedTools.length > 0 && (
-                    <div className="pt-2 border-t border-[#E2E8F0]">
-                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-slate-400 block mb-1">
-                        Currently Embedded ({selectedTools.length}):
-                      </span>
-                      <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto">
-                        {selectedTools.map((s) => (
-                          <span
-                            key={s}
-                            className="inline-flex items-center gap-1 text-[10px] bg-[#F1F5F9] text-[#0F172A] px-2 py-0.5 rounded-md border border-[#E2E8F0]"
-                          >
-                            <span className="truncate max-w-[120px]">{s.replace(/-/g, " ")}</span>
-                            <button
-                              type="button"
-                              onClick={() => toggleTool(s)}
-                              className="text-slate-400 hover:text-rose-600"
-                            >
-                              &times;
-                            </button>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
               )}
             </div>
 

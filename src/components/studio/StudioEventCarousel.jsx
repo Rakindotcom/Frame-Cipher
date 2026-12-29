@@ -174,7 +174,7 @@ export default function StudioEventCarousel() {
             {/* Link to Projects Page */}
             <Link
               href="/projects#event-coverage"
-              className="group inline-flex h-[52px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 font-mono text-xs uppercase tracking-wider text-white transition-all hover:border-purple-600/50 hover:bg-white/10 shrink-0"
+              className="group inline-flex h-[52px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 font-mono text-xs uppercase tracking-wider text-white transition-colors duration-200 hover:border-purple-600/50 hover:bg-white/10 shrink-0"
             >
               <span>View in Projects</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -195,6 +195,7 @@ export default function StudioEventCarousel() {
               <Image
                 src={activeProject.src}
                 alt=""
+                aria-hidden="true"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 1280px"
@@ -230,7 +231,7 @@ export default function StudioEventCarousel() {
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label="Fullscreen"
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 backdrop-blur-md text-white transition-all hover:bg-purple-600 hover:border-purple-500 active:scale-95"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 backdrop-blur-md text-white transition-colors duration-200 hover:bg-purple-600 hover:border-purple-500 active:scale-95"
             >
               <Maximize2 className="h-4 w-4" />
             </button>
@@ -239,7 +240,7 @@ export default function StudioEventCarousel() {
           {/* Autoplay Progress Line */}
           <div className="h-1 w-full bg-white/[0.06] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-purple-600 to-violet-500 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-purple-600 to-violet-500 transition-colors duration-200"
               style={{
                 width: `${((currentIndex + 1) / total) * 100}%`,
               }}
@@ -275,7 +276,7 @@ export default function StudioEventCarousel() {
                     type="button"
                     data-thumb-index={idx}
                     onClick={() => setCurrentIndex(idx)}
-                    className={`group/thumb relative aspect-video h-16 sm:h-20 lg:h-24 flex-shrink-0 snap-start overflow-hidden rounded-lg border text-left transition-all duration-200 focus:outline-none ${
+                    className={`group/thumb relative aspect-video h-16 sm:h-20 lg:h-24 flex-shrink-0 snap-start overflow-hidden rounded-lg border text-left transition-colors duration-200 focus:outline-none ${
                       isActive
                         ? 'border-purple-600 ring-2 ring-purple-600/50 shadow-[0_0_16px_rgba(147,51,234,0.35)] scale-[1.02]'
                         : 'border-white/10 opacity-60 hover:opacity-100 hover:border-white/30'
@@ -322,7 +323,7 @@ export default function StudioEventCarousel() {
               setLightboxOpen(false)
             }}
             aria-label="Close fullscreen modal"
-            className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100000] inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 sm:px-5 sm:py-2.5 font-sans text-sm font-semibold text-zinc-950 shadow-[0_10px_35px_rgba(0,0,0,0.9)] transition-all duration-200 hover:bg-zinc-200 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none"
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100000] inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 sm:px-5 sm:py-2.5 font-sans text-sm font-semibold text-zinc-950 shadow-[0_10px_35px_rgba(0,0,0,0.9)] transition-colors duration-200 hover:bg-zinc-200 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none"
           >
             <X className="h-5 w-5 stroke-[2.5]" />
             <span>Close</span>
@@ -355,6 +356,7 @@ export default function StudioEventCarousel() {
               <Image
                 src={activeProject.src}
                 alt=""
+                aria-hidden="true"
                 fill
                 priority
                 sizes="100vw"

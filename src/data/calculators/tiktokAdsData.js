@@ -1,8 +1,15 @@
 /**
  * tiktokAdsData.js
- * Benchmark data for TikTok Ads.
- * Includes Video View Rate (VVR - 6 second retention), Engagement rates, and Spark Ad mechanics.
+ * Planning assumptions for TikTok Ads.
+ * Replace with your actual TikTok Ads Manager figures whenever available.
  */
+
+export const ASSUMPTIONS_META = {
+  source: null,
+  updatedAt: '2026-12-29',
+  fxNote: 'Illustrative FX assumption (default 118 BDT / USD) — editable in calculator.',
+  label: 'Planning assumptions — edit with your account data',
+}
 
 export const CURRENCIES = {
   USD: { label: 'US Dollar (USD)', symbol: '$', usdRate: 1 },

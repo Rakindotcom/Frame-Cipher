@@ -63,7 +63,7 @@ function OverviewAudience({ service }) {
 
 export default function StudioSubOverview({ service }) {
   return (
-    <section className="border-b-2 border-frame-border bg-frame-bg px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Production capabilities" title="Engineered for results. Not just filming." index="02">
           {renderContextualParagraph(service.detailedDescription || service.intro, {

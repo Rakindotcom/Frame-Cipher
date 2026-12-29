@@ -1,10 +1,29 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Check,
+  Search,
+  Users,
+  Target,
+  GitCompare,
+  Network,
+  ListOrdered,
+  FileText,
+  Calendar,
+  Share2,
+  BarChart3,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const offerings = [
   {
-    number: '01',
+    num: '01',
+    icon: Search,
     title: 'Content Audit & Performance Assessment',
-    lead: 'Before recommending new content, we examine what you already have. We review your existing content library to identify what is working, what needs improvement, and where your biggest opportunities are. What we assess:',
+    intro:
+      'Before recommending new content, we examine what you already have. We review your existing content library to identify what is working, what needs improvement, and where your biggest opportunities are.',
+    lead: 'What we assess:',
     items: [
       'Existing content inventory',
       'Organic visibility and performance',
@@ -16,12 +35,16 @@ const blocks = [
       'Pages worth consolidating or retiring',
       'Opportunities to strengthen existing assets',
     ],
-    note: 'The goal is not to publish more simply because more content is possible. The goal is to determine what deserves attention first.',
+    closing:
+      'The goal is not to publish more simply because more content is possible. The goal is to determine what deserves attention first.',
   },
   {
-    number: '02',
+    num: '02',
+    icon: Users,
     title: 'Audience, ICP & Buyer Journey Research',
-    lead: 'Content works better when it reflects the people you actually want to reach. We define the audiences, customer segments, problems, questions, objections, and buying stages your content needs to address. Our research can map content to:',
+    intro:
+      'Content works better when it reflects the people you actually want to reach. We define the audiences, customer segments, problems, questions, objections, and buying stages your content needs to address.',
+    lead: 'Our research can map content to:',
     items: [
       'Ideal customer profiles',
       'Audience segments',
@@ -34,12 +57,16 @@ const blocks = [
       'Decision stage',
       'Post-purchase education',
     ],
-    note: 'This helps your content answer the right questions at the right point in the customer journey.',
+    closing:
+      'This helps your content answer the right questions at the right point in the customer journey.',
   },
   {
-    number: '03',
+    num: '03',
+    icon: Target,
     title: 'Keyword & Search Intent Research',
-    lead: 'SEO can be part of a broader content strategy when organic search is an important acquisition channel. We identify meaningful search opportunities and connect them to the right content purpose. This includes:',
+    intro:
+      'SEO can be part of a broader content strategy when organic search is an important acquisition channel. We identify meaningful search opportunities and connect them to the right content purpose.',
+    lead: 'This includes:',
     items: [
       'Keyword themes',
       'Search intent',
@@ -51,12 +78,16 @@ const blocks = [
       'Search-demand patterns',
       'Keyword-to-content mapping',
     ],
-    note: 'We do not build the strategy around keyword volume alone. A topic needs to make sense for your audience and your business before it earns a place on the roadmap.',
+    closing:
+      'We do not build the strategy around keyword volume alone. A topic needs to make sense for your audience and your business before it earns a place on the roadmap.',
   },
   {
-    number: '04',
+    num: '04',
+    icon: GitCompare,
     title: 'Competitive Content Gap Analysis',
-    lead: 'Your competitors can reveal opportunities, but copying their content is not a strategy. We analyze the competitive content landscape to understand:',
+    intro:
+      'Your competitors can reveal opportunities, but copying their content is not a strategy.',
+    lead: 'We analyze the competitive content landscape to understand:',
     items: [
       'Topics competitors cover',
       'Important topics they overlook',
@@ -67,12 +98,16 @@ const blocks = [
       'Buyer-journey gaps',
       'Areas where stronger expertise can differentiate your content',
     ],
-    note: 'This helps us find opportunities that are relevant to your business rather than simply producing another version of what already exists.',
+    closing:
+      'This helps us find opportunities that are relevant to your business rather than simply producing another version of what already exists.',
   },
   {
-    number: '05',
+    num: '05',
+    icon: Network,
     title: 'Content Pillar & Topic Cluster Architecture',
-    lead: 'We organize content around connected themes instead of isolated topics. This can include:',
+    intro:
+      'We organize content around connected themes instead of isolated topics.',
+    lead: 'This can include:',
     items: [
       'Core content pillars',
       'Supporting topic clusters',
@@ -83,12 +118,15 @@ const blocks = [
       'Content hierarchy',
       'Commercial destination pages',
     ],
-    note: 'The goal is a structure where individual pieces support a larger subject area, which gives your content program clearer direction as it grows.',
+    closing:
+      'The goal is to create a structure where individual pieces support a larger subject area. That gives your content program a clearer direction as it grows.',
   },
   {
-    number: '06',
+    num: '06',
+    icon: ListOrdered,
     title: 'Content Prioritization & Roadmap',
-    lead: 'Not every topic deserves to be created immediately. We prioritize opportunities based on factors such as:',
+    intro: 'Not every topic deserves to be created immediately.',
+    lead: 'We prioritize opportunities based on factors such as:',
     items: [
       'Business value',
       'Audience relevance',
@@ -99,12 +137,16 @@ const blocks = [
       'Production effort',
       'Available resources',
     ],
-    note: 'The result is a prioritized roadmap that helps your team understand what to create first, what can wait, and what should not be produced at all.',
+    closing:
+      'The result is a prioritized roadmap that helps your team understand what to create first, what can wait, and what should not be produced at all.',
   },
   {
-    number: '07',
+    num: '07',
+    icon: FileText,
     title: 'Content Brief Development',
-    lead: 'A good strategy should make execution easier. For priority content, we can develop production-ready briefs that define the purpose and direction of each piece. Depending on the project, briefs can include:',
+    intro:
+      'A good strategy should make execution easier. For priority content, we can develop production-ready briefs that define the purpose and direction of each piece.',
+    lead: 'Depending on the project, briefs can include:',
     items: [
       'Target topic',
       'Primary search intent',
@@ -120,12 +162,16 @@ const blocks = [
       'E-E-A-T considerations',
       'Content format',
     ],
-    note: 'This gives writers, editors, subject-matter experts, and stakeholders a clear direction before drafting begins.',
+    closing:
+      'This gives writers, editors, subject-matter experts, and stakeholders a clear direction before drafting begins.',
   },
   {
-    number: '08',
+    num: '08',
+    icon: Calendar,
     title: 'Editorial Calendar Development',
-    lead: 'Once the strategy is clear, we turn it into an executable publishing plan. Your editorial calendar can define:',
+    intro:
+      'Once the strategy is clear, we turn it into an executable publishing plan.',
+    lead: 'Your editorial calendar can define:',
     items: [
       'Content topic',
       'Content type',
@@ -138,12 +184,16 @@ const blocks = [
       'Refresh opportunities',
       'Repurposing opportunities',
     ],
-    note: 'We build calendars around realistic production capacity. A sustainable schedule is more useful than an ambitious calendar that becomes impossible to maintain.',
+    closing:
+      'We build calendars around realistic production capacity. A sustainable schedule is more useful than an ambitious calendar that becomes impossible to maintain.',
   },
   {
-    number: '09',
+    num: '09',
+    icon: Share2,
     title: 'Content Distribution & Repurposing Planning',
-    lead: 'Creating content is only one part of the system. We identify where important content can support other channels and business activities. Depending on your goals, one core asset may support:',
+    intro:
+      'Creating content is only one part of the system. We identify where important content can support other channels and business activities.',
+    lead: 'Depending on your goals, one core asset may support:',
     items: [
       'Website content',
       'Blog content',
@@ -156,12 +206,16 @@ const blocks = [
       'Customer education',
       'Other supporting content',
     ],
-    note: 'The strategy determines which ideas deserve broader distribution and which should remain focused on their primary purpose.',
+    closing:
+      'The strategy determines which ideas deserve broader distribution and which should remain focused on their primary purpose.',
   },
   {
-    number: '10',
+    num: '10',
+    icon: BarChart3,
     title: 'Performance Measurement & Strategy Refinement',
-    lead: 'Content strategy should evolve as evidence accumulates. We establish a measurement framework around the goals of the engagement. Depending on the strategy, this can include:',
+    intro:
+      'Content strategy should evolve as evidence accumulates. We establish a measurement framework around the goals of the engagement.',
+    lead: 'Depending on the strategy, this can include:',
     items: [
       'Organic visibility',
       'Search impressions',
@@ -176,68 +230,84 @@ const blocks = [
       'Priority completion',
       'Conversion contribution',
     ],
-    note: 'Performance findings then inform future priorities. The strategy is not treated as a document that becomes irrelevant after the calendar is delivered.',
+    closing:
+      'Performance findings then inform future priorities. The strategy is not treated as a document that becomes irrelevant after the calendar is delivered.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Capabilities & scope" title="What Our Content Strategy Service Includes">
-          Ten connected disciplines that turn an existing content library into a system with priorities, owners, and
-          measurable intent.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {blocks.map((block) => (
-            <article
-              key={block.number}
-              className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40"
-            >
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {block.lead}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Our Content Strategy Service Includes
+          </h2>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Every engagement is scoped to the library and market you actually have, rather than a fixed package
-            applied to everyone.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Get a Custom Content Strategy Quote &rarr;</PosterButton>
-          </div>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {offerings.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {item.num}
+                  </span>
+                </div>
+
+                <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.intro}
+                </p>
+
+                <div className="mt-5 border-t border-white/[0.06] pt-5 flex-1">
+                  <p className="text-xs font-medium text-white mb-3">
+                    {item.lead}
+                  </p>
+                  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {item.items.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-sm font-normal text-zinc-200"
+                      >
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.closing}
+                </p>
+              </article>
+            )
+          })}
+        </div>
+
+        <div className="mt-10">
+          <PosterButton href="/contact" variant="primary">
+            Explore Content Audit Services
+          </PosterButton>
         </div>
       </div>
     </section>

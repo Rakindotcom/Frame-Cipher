@@ -19,6 +19,8 @@ import CTA from './CTA'
 import { TypeMarquee } from '../../../Kinetic'
 import ServiceCalculatorBanner from '../ServiceCalculatorBanner'
 import RelatedAdsPlatforms from '../RelatedAdsPlatforms'
+import StrategyPlansSection from '../../../projects/StrategyPlansSection'
+import PaidAdsProofGallery from '../../../projects/PaidAdsProofGallery'
 
 const marqueeItems = [
   "Facebook & Instagram Ads",
@@ -48,6 +50,8 @@ export default function PaidAdvertisingMetaAdsService({ service }) {
       <Markets />
       <Process />
       <Results />
+      <StrategyPlansSection variant="section" />
+      <PaidAdsProofGallery variant="section" />
       <WhyChoose />
       <Pricing />
       <ServiceCalculatorBanner platform="meta" />

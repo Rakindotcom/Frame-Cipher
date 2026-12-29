@@ -20,7 +20,7 @@ function SubHeroBreadcrumb({ service }) {
 function SubHeroStandards({ service }) {
   if (!service.highlights || service.highlights.length === 0) return null
   return (
-    <section className="border-b-2 border-frame-border bg-frame-muted/30 px-4 py-12 md:px-8">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-12 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-2 gap-px border-2 border-frame-border bg-frame-border sm:grid-cols-4">
           {service.highlights.map((hl, i) => (

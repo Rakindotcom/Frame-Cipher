@@ -218,6 +218,10 @@ components:
      `<span className="font-mono text-xs text-zinc-500 tabular-nums">{index}</span>`
    - Sitting bare directly on the dark card canvas (no enclosing square gray boxes).
    - Grid cards must NEVER be rendered as text-only without icons.
+23. **Mandatory Single-Line SEO Breadcrumbs on All Service & Sub-Service Pages (Zero Line Breakdown):**
+   - Every service pillar page and sub-service page MUST render a semantic `<nav aria-label="Breadcrumb">` directly above the Hero grid (`Home > Services > Pillar > Active Service`) for crawlable internal linking, site hierarchy clarity, and SEO.
+   - **Strict Single-Line Viewport Rule (NEVER Break Onto Two Lines):** Breadcrumbs MUST NEVER use `flex-wrap` or wrap onto a second line on any viewport. They MUST fit cleanly on one single horizontal line using `flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1`, with `shrink-0` on every link, chevron, and active label.
+   - **Canonical Styling:** Natural Title Case (NEVER `uppercase`), `font-mono text-[11px] sm:text-xs text-zinc-400`, `<ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />`, inactive links `hover:text-white`, active leaf label `font-medium text-purple-600`, no bottom divider border.
 
 ---
 

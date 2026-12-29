@@ -1,10 +1,22 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Users,
+  AlertCircle,
+  Target,
+  ShieldCheck,
+  HelpCircle,
+  MousePointerClick,
+  Check,
+} from 'lucide-react'
+
+const steps = [
   {
-    number: '01',
     title: 'Audience & Buying Situation',
-    lead: 'We identify who the copy needs to persuade and what situation they are already in. That includes:',
+    icon: Users,
+    intro: 'We identify who the copy needs to persuade and what situation they are already in.',
+    listHeading: 'That includes:',
     items: [
       'Buyer needs',
       'Pain points',
@@ -15,24 +27,26 @@ const blocks = [
       'Decision criteria',
       'Buying objections',
     ],
-    note: 'A message written for an impulse purchase should not read like one written for a six-month B2B buying cycle.',
+    closing: 'A message written for an impulse purchase should not read like one written for a six-month B2B buying cycle.',
   },
   {
-    number: '02',
     title: 'Problem, Stakes & Desired Outcome',
-    lead: 'The problem needs to be specific enough to feel relevant. We establish:',
+    icon: AlertCircle,
+    intro: 'The problem needs to be specific enough to feel relevant.',
+    listHeading: 'We establish:',
     items: [
       'What the buyer is struggling with',
       'Why the problem matters',
       'What happens if it remains unresolved',
       'What the buyer actually wants instead',
     ],
-    note: 'We do not manufacture fear to create urgency. The stakes should come from the real business or customer situation.',
+    closing: 'We do not manufacture fear to create urgency. The stakes should come from the real business or customer situation.',
   },
   {
-    number: '03',
     title: 'Offer & Value Proposition',
-    lead: 'The product or service needs to make sense within the argument. We clarify:',
+    icon: Target,
+    intro: 'The product or service needs to make sense within the argument.',
+    listHeading: 'We clarify:',
     items: [
       'What is being offered',
       'Who it is for',
@@ -42,12 +56,13 @@ const blocks = [
       'What the buyer receives',
       'What action they need to take',
     ],
-    note: 'Features still matter. The job is to connect those features to the outcomes and use cases that matter to the intended buyer.',
+    closing: 'Features still matter. The job is to connect those features to the outcomes and use cases that matter to the intended buyer.',
   },
   {
-    number: '04',
     title: 'Proof & Credibility',
-    lead: 'Claims become stronger when the business can support them. Depending on what is available, we can work with:',
+    icon: ShieldCheck,
+    intro: 'Claims become stronger when the business can support them.',
+    listHeading: 'Depending on what is available, we can work with:',
     items: [
       'Customer testimonials',
       'Case studies',
@@ -59,12 +74,13 @@ const blocks = [
       'Relevant experience',
       'Data and documented outcomes',
     ],
-    note: 'We do not invent proof to make a page sound more convincing.',
+    closing: 'We do not invent proof to make a page sound more convincing.',
   },
   {
-    number: '05',
     title: 'Objection Handling',
-    lead: 'A prospect may understand the offer and still hesitate. Common objections can involve:',
+    icon: HelpCircle,
+    intro: 'A prospect may understand the offer and still hesitate.',
+    listHeading: 'Common objections can involve:',
     items: [
       'Price',
       'Risk',
@@ -77,12 +93,13 @@ const blocks = [
       'Internal approval',
       'Existing alternatives',
     ],
-    note: 'We identify the objections that matter to the specific offer and address them where they naturally fit in the argument.',
+    closing: 'We identify the objections that matter to the specific offer and address them where they naturally fit in the argument.',
   },
   {
-    number: '06',
     title: 'CTA & Next-Step Strategy',
-    lead: 'The final action should not be unclear. Depending on the buying situation, the CTA may ask the reader to:',
+    icon: MousePointerClick,
+    intro: 'The final action should not be unclear.',
+    listHeading: 'Depending on the buying situation, the CTA may ask the reader to:',
     items: [
       'Buy',
       'Book a consultation',
@@ -93,57 +110,71 @@ const blocks = [
       'Contact the sales team',
       'Request a proposal',
     ],
-    note: 'The CTA is matched to the stage of the buying journey rather than forcing every visitor toward the same action.',
+    closing: 'The CTA is matched to the stage of the buying journey rather than forcing every visitor toward the same action.',
   },
 ]
 
 export default function HowWeBuild() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="how-we-build"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Argument strategy" title="How We Build a Sales Argument">
-          We do not start by choosing a copywriting formula. We start by understanding the buying decision.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How We Build a Sales Argument
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            We do not start by choosing a copywriting formula. We start by understanding the buying decision.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <div className="flex items-baseline gap-4">
-                  <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                    {block.number}
-                  </span>
-                  <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                    {block.title}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {steps.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
                   </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.intro}
+                  </p>
+
+                  <p className="mt-4 font-mono text-xs text-zinc-400">{item.listHeading}</p>
+                  <ul className="mt-2.5 grid grid-cols-2 gap-1.5 border-t border-white/[0.06] pt-3">
+                    {item.items.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-1.5 text-xs text-zinc-200">
+                        <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="leading-snug">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
+                    {item.closing}
+                  </p>
                 </div>
-
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {block.lead}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

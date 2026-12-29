@@ -1,6 +1,9 @@
 'use client'
 
+import { Compass, MapPin, Layers, ShieldCheck, Clock } from 'lucide-react'
 import { SectionIntro } from '../../../Kinetic'
+
+const guideIcons = [Compass, MapPin, Layers, ShieldCheck, Clock]
 
 const guideBlocks = [
   {
@@ -44,7 +47,7 @@ const guideBlocks = [
 
 export default function PlanningGuide() {
   return (
-    <section id="planning-guide" className="border-t-2 border-frame-border bg-frame-muted/10 px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="planning-guide" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Planning Guide"
@@ -55,28 +58,35 @@ export default function PlanningGuide() {
         </SectionIntro>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {guideBlocks.map((block, i) => (
-            <article key={i} className={`border-2 border-frame-border bg-frame-bg p-6 md:p-8 ${i === 0 ? 'md:col-span-2' : ''}`}>
-              <h3 className="font-heading text-lg md:text-xl font-bold tracking-tight text-frame-fg">
+          {guideBlocks.map((block, i) => {
+            const Icon = guideIcons[i % guideIcons.length]
+            return (
+            <article key={i} className={`group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] ${i === 0 ? 'md:col-span-2' : ''}`}>
+              <div className="flex items-center justify-between mb-5">
+                <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">0{i + 1}</span>
+              </div>
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
                 {block.title}
               </h3>
               {block.body && block.body.map((para, j) => (
-                <p key={j} className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">
+                <p key={j} className="mt-4 text-sm font-normal leading-relaxed text-zinc-300">
                   {para}
                 </p>
               ))}
               {block.list && (
                 <ul className="mt-4 space-y-2.5">
                   {block.list.map((item, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">
-                      <span className="text-frame-accent font-bold">✓</span>
+                    <li key={j} className="flex items-start gap-2 text-sm font-normal leading-relaxed text-zinc-300">
+                      <span className="text-emerald-400 font-bold">✓</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               )}
             </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

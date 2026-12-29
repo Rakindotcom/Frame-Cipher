@@ -4,35 +4,32 @@ import Offerings from './Offerings'
 import PlatformBreakdown from './PlatformBreakdown'
 import TargetAudience from './TargetAudience'
 import Deliverables from './Deliverables'
-import WhyChoose from './WhyChoose'
 import Process from './Process'
+import WhyChoose from './WhyChoose'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
-
-const marqueeItems = [
-  "Ecommerce Catalog Photography",
-  "Pure White Amazon & Daraz Compliance",
-  "High-Magnification Macro Details",
-  "Lifestyle Contextual Staging",
-  "Calibrated Color Fidelity",
-  "360° Rotational Capture",
-  "Pixel-Perfect Commercial Retouching"
-]
+import DesignPortfolioPreview from '../../../projects/DesignPortfolioPreview'
 
 export default function ContentCreationProductPhotographyService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
-      <Principles />
+      <Principles service={service} />
       <Offerings service={service} />
-      <PlatformBreakdown />
-      <TargetAudience />
-      <Deliverables />
-      <WhyChoose />
+      <PlatformBreakdown service={service} />
+      <TargetAudience service={service} />
+      <Deliverables service={service} />
       <Process service={service} />
+      <WhyChoose service={service} />
+      <DesignPortfolioPreview
+        category="packaging"
+        limit={4}
+        title="Selected Product Photography Work"
+        description="Explore verified product visuals, packaging, and ecommerce creative work produced by Framecipher."
+        buttonText="View Our Product Photography Work"
+        buttonHref="/projects#branding-work"
+      />
       <Pricing service={service} />
       <FAQ service={service} />
       <CTA service={service} />
@@ -47,9 +44,9 @@ export {
   PlatformBreakdown,
   TargetAudience,
   Deliverables,
-  WhyChoose,
   Process,
+  WhyChoose,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

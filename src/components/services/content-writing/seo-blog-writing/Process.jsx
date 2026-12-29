@@ -1,84 +1,116 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const steps = [
+import React from 'react'
+import {
+  Search,
+  KeyRound,
+  FileText,
+  PenTool,
+  CheckCircle2,
+  BarChart3,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const phases = [
   {
-    number: '01',
     title: 'Discovery & Content Audit',
-    body: 'We review the business, audience, website, existing content, goals, and available information.',
-    note: 'For an established site, the audit can help identify existing opportunities before new topics are selected.',
+    icon: Search,
+    paragraphs: [
+      'We review the business, audience, website, existing content, goals, and available information.',
+      'For an established site, the audit can help identify existing opportunities before new topics are selected.',
+    ],
   },
   {
-    number: '02',
     title: 'Keyword & Topic Research',
-    body: 'We identify relevant topics, keyword themes, questions, search intent, and content opportunities.',
+    icon: KeyRound,
+    paragraphs: [
+      'We identify relevant topics, keyword themes, questions, search intent, and content opportunities.',
+    ],
   },
   {
-    number: '03',
     title: 'Brief & Content Planning',
-    body: "The research becomes a practical brief covering the article's purpose, audience, structure, topics, internal links, CTA, and other requirements.",
+    icon: FileText,
+    paragraphs: [
+      "The research becomes a practical brief covering the article's purpose, audience, structure, topics, internal links, CTA, and other requirements.",
+    ],
   },
   {
-    number: '04',
     title: 'Writing & SEO Optimization',
-    body: 'The article is drafted, edited, and optimized according to the agreed content and SEO scope.',
+    icon: PenTool,
+    paragraphs: [
+      'The article is drafted, edited, and optimized according to the agreed content and SEO scope.',
+    ],
   },
   {
-    number: '05',
     title: 'Review & Revisions',
-    body: 'The draft is reviewed against the brief, and your feedback is incorporated within the agreed revision scope.',
+    icon: CheckCircle2,
+    paragraphs: [
+      'The draft is reviewed against the brief, and your feedback is incorporated within the agreed revision scope.',
+    ],
   },
   {
-    number: '06',
     title: 'Publishing & Performance Review',
-    body: 'The final content is delivered ready for publication.',
-    note: 'Where ongoing tracking is included, Search Console, analytics, ranking data, and other available performance information can inform future content decisions.',
+    icon: BarChart3,
+    paragraphs: [
+      'The final content is delivered ready for publication.',
+      'Where ongoing tracking is included, Search Console, analytics, ranking data, and other available performance information can inform future content decisions.',
+    ],
   },
 ]
 
 export default function Process() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="process"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Engagement workflow"
-          title="How Our SEO &amp; Blog Writing Process Works"
-        >
-          The process adapts by topic and scope, but the core workflow stays consistent so each article has a
-          clear purpose before drafting starts.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {step.number}
-                </span>
-                <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                  {step.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {step.body}
-                </p>
-              </div>
-
-              {step.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.note}
-                </p>
-              )}
-            </article>
-          ))}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              How Our SEO &amp; Blog Writing Process Works
+            </h2>
+          </div>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="outline">
+              Start Your SEO Content Project
+            </PosterButton>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Tell us what you want to rank for, who you want to reach, and what your business needs the content
-            to accomplish.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Start Your SEO Content Project &rarr;</PosterButton>
-          </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {phases.map((phase, idx) => {
+            const Icon = phase.icon
+            return (
+              <article
+                key={phase.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {phase.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2.5 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {phase.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

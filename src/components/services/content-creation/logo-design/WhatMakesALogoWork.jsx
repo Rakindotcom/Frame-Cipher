@@ -1,79 +1,115 @@
-import { SectionIntro } from '../../../Kinetic'
+import {
+  Sparkles,
+  Zap,
+  Maximize2,
+  Contrast,
+  Eye,
+  Compass,
+  Check,
+} from 'lucide-react'
 
-const pillars = [
+const principles = [
   {
-    num: '01',
+    icon: Sparkles,
     title: 'Distinctiveness',
-    summary: 'Category Separation',
-    desc: 'A logo must have enough visual distinction to immediately separate your company from other brands in the same category. We audit direct competitors during discovery so your mark never looks like a generic clone.'
+    description:
+      'A logo should have enough visual distinction to separate the business from other brands in the same category. We review relevant competitors and category conventions during discovery so the design direction is not developed in isolation.',
   },
   {
-    num: '02',
+    icon: Zap,
     title: 'Simplicity & Memorability',
-    summary: 'Instant Recognition',
-    desc: 'A logo has only a fraction of a second to register in memory. Excessive decorative details make a mark harder to decipher and recall. We focus on a singular, powerful visual idea that sticks.'
+    description:
+      'A logo often needs to communicate quickly. Unnecessary detail can make a mark harder to recognize, reproduce, and remember. We aim for a clear visual idea that remains useful across different applications.',
   },
   {
-    num: '03',
+    icon: Maximize2,
     title: 'Scalability',
-    summary: 'Micro to Macro Clarity',
-    desc: 'The mark must hold up across extreme size differentials, from a 16px browser favicon or smartwatch app icon to building signage, vehicle wraps, and conference backdrops without loss of legibility.'
+    description:
+      'A logo should work at both large and small sizes. Where necessary, simplified icon or responsive versions can be developed for smaller applications.',
+    checks: [
+      'Website headers & social profile images',
+      'Favicons & app icons',
+      'Business cards & packaging',
+      'Signage & presentation materials',
+    ],
   },
   {
-    num: '04',
+    icon: Contrast,
     title: 'Color & Monochrome Performance',
-    summary: 'Substrate Flexibility',
-    desc: 'A robust mark cannot rely solely on color gradients to be understood. We test and calibrate every logo in solid black, reversed white, and single-color foil stamping across dark and light substrates.'
+    description:
+      'A logo should not depend entirely on color to remain recognizable. We prepare appropriate color, monochrome, and reversed versions so the mark can work across different backgrounds and production conditions.',
   },
   {
-    num: '05',
+    icon: Eye,
     title: 'Standalone Recognition',
-    summary: 'Tagline Independence',
-    desc: 'Marketing slogans and corporate taglines evolve over time. A professional logo functions as an authoritative, standalone identifier without leaning on explanatory text to make sense.'
+    description:
+      'A logo should be able to function without relying on a tagline or explanatory text to make the mark usable. The supporting brand message can change over time; the logo needs to remain a practical identifier on its own.',
   },
   {
-    num: '06',
+    icon: Compass,
     title: 'Competitive Distinction',
-    summary: 'Defensible Positioning',
-    desc: 'Being different is not enough if the mark feels inappropriate for the industry. We strike the delicate balance between category relevance and defensible visual originality.'
-  }
+    description:
+      'Being different is not enough if the mark still looks too similar to competitors. We consider category conventions and relevant competitor identities during the design process to help create a visual direction that is appropriate for the market without simply copying what is already common.',
+  },
 ]
 
 export default function WhatMakesALogoWork() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="what-makes-a-logo-work"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Design Philosophy"
-          title="What Makes a Logo Work"
-        >
-          A strong logo functions primarily as an identifier, not an elaborate illustration. We adhere to 6 foundational design criteria to ensure your visual mark delivers commercial value for years to come.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            What Makes a Logo Work
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            A strong logo needs to function as an identifier, not simply as an attractive graphic.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    CRITERIA {pillar.num}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {pillar.summary}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {principles.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {pillar.title}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
                 </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {pillar.desc}
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.description}
                 </p>
-              </div>
-            </div>
-          ))}
+                {item.checks && (
+                  <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                    {item.checks.map((c) => (
+                      <li key={c} className="flex items-start gap-2 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

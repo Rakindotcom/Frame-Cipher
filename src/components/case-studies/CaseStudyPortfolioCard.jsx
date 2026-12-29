@@ -6,7 +6,7 @@ import { ArrowRight, Check } from 'lucide-react'
 
 export default function CaseStudyPortfolioCard({ study, index }) {
   const displayMetrics = study.metrics?.slice(0, 4) || []
-  const imageSrc = resolveGrowthImagePath(study.image?.src || study.imagePath || '/case-studies/facebook-ads/sumons-aroma.webp')
+  const imageSrc = resolveGrowthImagePath(study.image?.src || study.imagePath || '/images/growth-work/paid-ads/sumons-aroma.webp')
 
   return (
     <article

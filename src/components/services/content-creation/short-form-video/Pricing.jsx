@@ -15,8 +15,8 @@ const packages = [
       'Single focused filming session',
       'Fast-paced mobile editing and sound design',
       'Dynamic branded captions and subtitles',
-      'Platform exports for Reels, TikTok, or Shorts'
-    ]
+      'Platform exports for Reels, TikTok, or Shorts',
+    ],
   },
   {
     name: 'Growth',
@@ -31,8 +31,8 @@ const packages = [
       'Founder, product, or educational video mixes',
       'A/B hook variations for paid social campaigns',
       'Branded caption styles and animated graphics',
-      'Priority turnaround and scheduled delivery'
-    ]
+      'Priority turnaround and scheduled delivery',
+    ],
   },
   {
     name: 'High-Volume',
@@ -46,12 +46,12 @@ const packages = [
       'Advanced motion graphics, sound design & transitions',
       'Multiple ad creative variations per hook',
       'Dedicated editor & creative director',
-      'Full asset archive and performance iteration'
-    ]
+      'Full asset archive and performance iteration',
+    ],
   },
   {
     name: 'Enterprise',
-    price: 'Custom Quote',
+    price: 'Custom',
     tag: 'Multi-Brand',
     description: 'Large-scale or multi-brand content production.',
     suitableFor: 'Large-scale or multi-brand content production',
@@ -60,18 +60,17 @@ const packages = [
       'Studio and on-location crew coordination',
       'Professional talent casting and styling',
       'Cross-platform distribution packaging',
-      'Expedited SLA and dedicated production team'
-    ]
-  }
+      'Expedited SLA and dedicated production team',
+    ],
+  },
 ]
 
 export default function Pricing() {
-  const resolvedPackages = packages
   return (
     <UnifiedPricingSection
       title="Short-Form Video Production Pricing in Bangladesh"
       description="Short-form video pricing depends on the number of videos, filming requirements, creative development, production setup, editing complexity, and final deliverables. For recurring content, batch production is structured around a monthly content requirement rather than pricing every video separately."
-      packages={resolvedPackages}
+      packages={packages}
     />
   )
 }

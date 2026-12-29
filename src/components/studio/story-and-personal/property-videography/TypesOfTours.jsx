@@ -44,7 +44,7 @@ const tourTypes = [
 
 export default function TypesOfTours() {
   return (
-    <section id="tour-types" className="border-t-2 border-frame-border bg-frame-bg px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="tour-types" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Formats & Use Cases"
@@ -54,22 +54,22 @@ export default function TypesOfTours() {
           One architectural eye, six listing lanes, each cut for where buyers decide.
         </SectionIntro>
 
-        <div className="grid border-2 border-frame-border bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tourTypes.map((type, idx) => (
             <Link
               key={idx}
               href={type.href}
-              className="group bg-frame-bg p-7 md:p-8 transition-colors duration-300 hover:bg-frame-muted/30"
+              className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 md:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
             >
-              <span className="font-mono text-xs font-bold text-frame-muted-fg">
+              <span className="font-mono text-xs font-bold text-zinc-300">
                 TYPE {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
               </span>
-              <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-frame-fg group-hover:text-frame-accent transition-colors">
+              <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight text-white group-hover:text-purple-400 transition-colors duration-150">
                 {type.title}
               </h3>
-              <p className="mt-2 text-sm wide:text-lg font-medium leading-relaxed text-frame-muted-fg">{type.desc}</p>
+              <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300">{type.desc}</p>
               {type.anchor && (
-                <span className="mt-4 inline-block text-xs font-black uppercase tracking-wider text-frame-accent underline decoration-frame-accent/40 underline-offset-4">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-purple-400 group-hover:text-white transition-colors duration-150">
                   {type.anchor} &rarr;
                 </span>
               )}

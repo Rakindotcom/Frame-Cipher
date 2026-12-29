@@ -2,7 +2,7 @@
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
-const fallbackFaqs = [
+const caseStudyFaqs = [
   {
     q: 'What is included in your Case Study Writing Service?',
     a: 'The standard process includes story selection, research, interviews, narrative development, writing, data and quote integration, revisions, and approval coordination. Additional formats can be included depending on the project scope.',
@@ -29,7 +29,7 @@ const fallbackFaqs = [
   },
   {
     q: 'How long does a case study take?',
-    a: 'A standard case study typically takes around 2 to 3 weeks. Interview availability, data collection, revisions, and customer approval can affect the final timeline.',
+    a: 'A standard case study typically takes around 2–3 weeks. Interview availability, data collection, revisions, and customer approval can affect the final timeline.',
   },
   {
     q: 'Do you handle client approval?',
@@ -45,12 +45,12 @@ const fallbackFaqs = [
   },
 ]
 
-export default function FAQ({ service }) {
-  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
+export default function FAQ() {
   return (
     <UnifiedFAQSection
+      id="faq"
       title="Frequently Asked Questions"
-      faqs={resolvedFaqs}
+      items={caseStudyFaqs}
     />
   )
 }

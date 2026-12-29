@@ -18,7 +18,7 @@ export const websiteProjects = [
       'maintenance',
       'webflow',
     ],
-    screenshot: '/website-shots/jarixo.com.webp',
+    screenshot: '/images/website-shots/jarixo.com.webp',
     summary:
       'A premium wellness storefront built around calm visual storytelling, product discovery, and a smoother path to purchase.',
   },
@@ -36,9 +36,53 @@ export const websiteProjects = [
       'webflow',
     ],
     caseStudyUrl: '/case-studies',
-    screenshot: '/website-shots/ferdoush-saleheen.webp',
+    screenshot: '/images/website-shots/ferdoush-saleheen.webp',
     summary:
       'Bilingual personal platform for his profile, books, audiobooks, podcasts, research, and public thought leadership.',
+  },
+  {
+    name: 'Rezaul Hossain',
+    url: 'https://rezaulhossain.com/',
+    domain: 'rezaulhossain.com',
+    platform: 'React / Next.js',
+    category: 'Executive personal brand website',
+    tags: ['business-website', 'ui-ux-design', 'custom-development', 'landing-pages'],
+    screenshot: '/images/website-shots/rezaul-hossain.webp',
+    summary:
+      'An editorial executive website for Rezaul Hossain, a market transformation leader with 27+ years in telecommunications and digital finance in Bangladesh.',
+  },
+  {
+    name: 'Celero',
+    url: 'https://celerobd.com/',
+    domain: 'celerobd.com',
+    platform: 'React / Next.js',
+    category: 'Corporate website',
+    tags: ['business-website', 'custom-development', 'ui-ux-design', 'redesign'],
+    screenshot: '/images/website-shots/celero-bd.webp',
+    summary:
+      'A modern corporate website for Celero, a nationwide technology and distribution organization in Bangladesh built around people-first transformation.',
+  },
+  {
+    name: 'StitchBD',
+    url: 'https://stitchbd.net',
+    domain: 'stitchbd.net',
+    platform: 'WordPress',
+    category: 'Fashion E-commerce website',
+    tags: ['wordpress', 'ecommerce', 'ecommerce-website', 'ui-ux-design'],
+    screenshot: '/images/website-shots/stitchbd.webp',
+    summary:
+      'A fashion e-commerce website designed to present traditional Punjabi and Burka collections through a clean, responsive, conversion-focused shopping experience.',
+  },
+  {
+    name: 'Dont Validate Labels',
+    url: 'https://dontvalidatelabels.store/',
+    domain: 'dontvalidatelabels.store',
+    platform: 'Shopify',
+    category: 'Apparel E-commerce store',
+    tags: ['shopify', 'ecommerce', 'ecommerce-website', 'ui-ux-design'],
+    screenshot: '/images/website-shots/dont-validate-labels.webp',
+    summary:
+      'An online store experience designed to present products with a bold visual identity, clear browsing paths, and a straightforward shopping journey.',
   },
   {
     name: 'Hotel Ashrafee',
@@ -47,7 +91,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Hospitality website',
     tags: ['business-website', 'redesign', 'wix'],
-    screenshot: '/website-shots/hotel-ashrafee.webp',
+    screenshot: '/images/website-shots/hotel-ashrafee.webp',
     summary: 'Hotel website presentation for rooms, location, and direct guest trust.',
   },
   {
@@ -57,7 +101,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Business website',
     tags: ['business-website', 'redesign', 'maintenance'],
-    screenshot: '/website-shots/alfis-limited.webp',
+    screenshot: '/images/website-shots/alfis-limited.webp',
     summary: 'Company website structure for a garments accessories business.',
   },
   {
@@ -67,7 +111,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Community platform',
     tags: ['landing-pages', 'custom-development'],
-    screenshot: '/website-shots/bd-for-palestine.webp',
+    screenshot: '/images/website-shots/bd-for-palestine.webp',
     summary: 'Public-facing advocacy and information site for a movement-focused initiative.',
   },
   {
@@ -77,7 +121,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Agency platform',
     tags: ['business-website', 'custom-development', 'redesign', 'webflow'],
-    screenshot: '/website-shots/rihawebtech.webp',
+    screenshot: '/images/website-shots/rihawebtech.webp',
     summary:
       'A modern digital agency website showcasing enterprise software development, digital solutions, and client capabilities with responsive architecture.',
   },
@@ -88,7 +132,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Personal brand website',
     tags: ['business-website', 'landing-pages'],
-    screenshot: '/website-shots/dr-shafiul-islam-kawsar.webp',
+    screenshot: '/images/website-shots/dr-shafiul-islam-kawsar.webp',
     summary:
       'A professional personal website presenting academic credentials, medical insight, and digital thought leadership in an accessible structure.',
   },
@@ -99,7 +143,7 @@ export const websiteProjects = [
     platform: 'WordPress',
     category: 'Healthcare website',
     tags: ['wordpress', 'business-website', 'redesign', 'maintenance'],
-    screenshot: '/website-shots/pharmacity.webp',
+    screenshot: '/images/website-shots/pharmacity.webp',
     summary:
       'A responsive healthcare and pharmacy platform structured for accessible service discovery, patient trust, and mobile browsing.',
   },
@@ -110,7 +154,7 @@ export const websiteProjects = [
     platform: 'WordPress',
     category: 'Education & Study Abroad platform',
     tags: ['wordpress', 'business-website', 'maintenance'],
-    screenshot: '/website-shots/plan-abroad.webp',
+    screenshot: '/images/website-shots/plan-abroad.webp',
     summary:
       'An international study-abroad advisory platform engineered to guide students through global university planning, visa prep, and consultations.',
   },
@@ -121,7 +165,7 @@ export const websiteProjects = [
     platform: 'WordPress',
     category: 'Personal brand website',
     tags: ['wordpress', 'business-website', 'wix'],
-    screenshot: '/website-shots/Nazmulhoq.webp',
+    screenshot: '/images/website-shots/Nazmulhoq.webp',
     summary:
       'A polished personal brand platform communicating professional consulting services, public profile, and strategic business leadership.',
   },
@@ -132,7 +176,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Corporate community platform',
     tags: ['business-website', 'wix', 'custom-development'],
-    screenshot: '/website-shots/businessclub.webp',
+    screenshot: '/images/website-shots/businessclub.webp',
     summary:
       'A business community platform built to present corporate initiatives, professional networking events, and member resources.',
   },
@@ -143,7 +187,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Personal website',
     tags: ['business-website'],
-    screenshot: '/website-shots/muhsin-mashkur.webp',
+    screenshot: '/images/website-shots/muhsin-mashkur.webp',
     summary: 'Personal site for profile, public identity, and digital presence.',
   },
   {
@@ -153,7 +197,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Real estate platform',
     tags: ['custom-development', 'landing-pages', 'ui-ux-design'],
-    screenshot: '/website-shots/real-estate-demo.webp',
+    screenshot: '/images/website-shots/real-estate-demo.webp',
     summary:
       'A premium real estate platform demo designed for high-value property showcases, virtual walkthroughs, neighborhood insights, and direct buyer inquiry capture.',
   },
@@ -164,7 +208,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'E-commerce storefront',
     tags: ['ecommerce', 'ecommerce-website', 'shopify', 'magento'],
-    screenshot: '/website-shots/ecommerce-demo.webp',
+    screenshot: '/images/website-shots/ecommerce-demo.webp',
     summary:
       'A modern lifestyle and beauty e-commerce storefront engineered for seamless mobile browsing, dynamic product catalogs, and high-conversion checkouts.',
   },
@@ -175,7 +219,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Personal portfolio',
     tags: ['custom-development'],
-    screenshot: '/website-shots/mahedi-hasan-perves-portfolio.webp',
+    screenshot: '/images/website-shots/mahedi-hasan-perves-portfolio.webp',
     summary:
       'Personal portfolio showcasing technical SEO campaigns, full-stack web platforms, performance marketing systems, and agency growth engineering.',
   },
@@ -186,7 +230,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Web product',
     tags: ['custom-development'],
-    screenshot: '/website-shots/business-byte.webp',
+    screenshot: '/images/website-shots/business-byte.webp',
     summary: 'Digital business resource presented as a lightweight web experience.',
   },
   {
@@ -196,7 +240,7 @@ export const websiteProjects = [
     platform: 'WordPress',
     category: 'Fashion E-commerce store',
     tags: ['wordpress', 'ecommerce', 'ecommerce-website', 'landing-pages'],
-    screenshot: '/website-shots/thriveclothing.online.webp',
+    screenshot: '/images/website-shots/thriveclothing.online.webp',
     summary:
       'A WordPress fashion storefront for apparel collections, built around clean product browsing, category discovery, and a straightforward path to checkout.',
   },
@@ -207,7 +251,7 @@ export const websiteProjects = [
     platform: 'React / Next.js',
     category: 'Skincare E-commerce platform',
     tags: ['ecommerce', 'ecommerce-website', 'custom-development', 'ui-ux-design'],
-    screenshot: '/website-shots/dermaghor.com.webp',
+    screenshot: '/images/website-shots/dermaghor.com.webp',
     summary:
       'A Next.js skincare e-commerce platform for authentic imported products from France, Korea, USA, UK, and Japan, with guided product discovery and nationwide delivery.',
   },

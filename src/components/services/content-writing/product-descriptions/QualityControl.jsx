@@ -1,6 +1,9 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const checks = [
+import React from 'react'
+import { ShieldCheck, ShieldAlert, Check, X } from 'lucide-react'
+
+const qualityChecks = [
   'Product-information accuracy',
   'Clear and readable language',
   'Original messaging',
@@ -11,90 +14,88 @@ const checks = [
   'Unsupported or exaggerated claims',
 ]
 
-const nonGuarantees = [
+const notGuaranteed = [
   'A specific ranking position',
   'A specific conversion rate',
   'A specific sales volume',
   'A specific revenue outcome',
 ]
 
-const externalFactors = [
-  'Pricing',
-  'Product quality',
-  'Reviews',
-  'Competition',
-  'Website experience',
-  'Traffic',
-  'Availability',
-  'Overall ecommerce strategy',
-]
-
 export default function QualityControl() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="quality-control"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Quality standard" title="Product Copy Quality & Review Standards">
-          Every agreed batch is reviewed before delivery, so the checks below are part of the process rather
-          than a final pass.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          <article className="bg-[#A855F7]/10 p-7 md:p-8">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              What We Check Before Delivery
-            </h3>
-            <ul className="mt-5 space-y-3">
-              {checks.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 border-b border-white/[0.06] pb-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] last:border-b-0 md:text-base"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-            <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-              What We Don&rsquo;t Guarantee
-            </h3>
-            <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              We do not guarantee:
-            </p>
-            <ul className="mt-4 space-y-3">
-              {nonGuarantees.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 border-b border-white/[0.06] pb-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] last:border-b-0 md:text-base"
-                >
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-[#121214]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-7 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-              Those results also depend on factors outside the copy itself:
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {externalFactors.map((item) => (
-                <li
-                  key={item}
-                  className="border border-white/[0.08] bg-[#121214] px-2.5 py-1 text-[11px] font-semibold text-[#FAFAFA]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Quality Control &amp; Commitments
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Every agreed batch is reviewed before delivery.
+          </p>
         </div>
 
-        <p className="mt-8 border-l-2 border-[#A855F7]/40 bg-[#121214] p-4 text-sm font-semibold leading-relaxed text-[#FAFAFA]">
-          Our commitment is to deliver product copy that is researched, accurate, original, structured for the
-          intended platform, and refined through the agreed review process.
-        </p>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {/* Quality Process */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <ShieldCheck
+                  className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+                Our Quality Process Checks For
+              </h3>
+
+              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+                {qualityChecks.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          {/* What We Don't Guarantee */}
+          <article className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div>
+              <div className="flex items-center justify-between">
+                <ShieldAlert
+                  className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+              </div>
+
+              <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+                What We Don&apos;t Guarantee
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                We do not guarantee:
+              </p>
+
+              <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5">
+                {notGuaranteed.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <X className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   )

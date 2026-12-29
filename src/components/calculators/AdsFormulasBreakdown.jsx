@@ -2,15 +2,7 @@
 
 import { useState } from 'react'
 import { ADS_FORMULAS_EXPLAINED } from '@/data/calculators/adsFormulas'
-import {
-  Cpu,
-  ArrowRight,
-  TrendingUp,
-  Percent,
-  Calculator,
-  CheckCircle2,
-  Layers,
-} from 'lucide-react'
+import { VisualFormulaBlock, WorkedExampleBlock } from './MathEquationCard'
 
 export default function AdsFormulasBreakdown() {
   const [selectedFormulaId, setSelectedFormulaId] = useState(ADS_FORMULAS_EXPLAINED[0].id)
@@ -19,69 +11,105 @@ export default function AdsFormulasBreakdown() {
     ADS_FORMULAS_EXPLAINED[0]
 
   return (
-    <div className="w-full min-w-0 max-w-full overflow-hidden border-2 border-frame-border bg-frame-bg p-4 sm:p-6 md:p-10" id="mathematical-derivations">
+    <div
+      id="mathematical-derivations"
+      className="w-full min-w-0 max-w-full rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-8 md:p-10"
+    >
       {/* Header */}
-      <div className="border-b border-frame-border pb-6">
-        <h3 className="font-heading text-2xl md:text-4xl font-medium tracking-tight text-frame-fg">
+      <div className="border-b border-white/[0.08] pb-6">
+        <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
           How the Performance Math Works
-        </h3>
-        <p className="mt-2 max-w-2xl text-xs md:text-sm text-frame-muted-fg leading-relaxed wide:text-lg">
-          The exact mathematical models, auction algorithms, and unit economics equations that power our advertising calculators and client media plans.
+        </h2>
+        <p className="mt-3 max-w-2xl text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+          Every equation behind our calculators broken down visually into stacked fractions, individual variables, and numbered numerical steps.
         </p>
       </div>
 
       {/* Formula Selector Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2 w-full min-w-0 max-w-full">
+      <div
+        role="tablist"
+        aria-label="Advertising math derivations"
+        className="mt-6 flex flex-wrap gap-2"
+      >
         {ADS_FORMULAS_EXPLAINED.map((formula, idx) => {
           const isSelected = selectedFormulaId === formula.id
           return (
             <button
               key={formula.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
               onClick={() => setSelectedFormulaId(formula.id)}
-              className={`max-w-full text-left whitespace-normal break-words border px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black uppercase tracking-wider transition ${
+              className={`min-h-[44px] rounded-full border px-4 py-2 text-left text-xs font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
                 isSelected
-                  ? 'border-frame-accent bg-frame-accent text-frame-accent-fg'
-                  : 'border-frame-border bg-frame-muted/20 text-frame-muted-fg hover:border-frame-fg hover:text-frame-fg'
+                  ? 'border-purple-600 bg-purple-600 text-white'
+                  : 'border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/[0.2] hover:text-white'
               }`}
             >
-              0{idx + 1}. {formula.title.split('. ')[1] || formula.title}
+              {String(idx + 1).padStart(2, '0')}. {formula.title.split('. ')[1] || formula.title}
             </button>
           )
         })}
       </div>
 
       {/* Active Formula Display Panel */}
-      <div className="mt-8 border border-frame-border bg-frame-muted/10 p-4 sm:p-6 md:p-8 space-y-8 w-full min-w-0 max-w-full overflow-hidden">
-        <div>
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-frame-accent">
-            {activeFormula.subtitle}
-          </span>
-          <h4 className="mt-1 font-heading text-xl md:text-2xl font-medium tracking-tight text-frame-fg">
-            {activeFormula.title}
-          </h4>
-          <p className="mt-2 text-xs md:text-sm text-frame-muted-fg leading-relaxed wide:text-lg">
-            {activeFormula.summary}
-          </p>
+      <div className="mt-6 space-y-6 rounded-2xl border border-white/[0.08] bg-[#18181B] p-5 sm:p-6 md:p-8">
+        <div className="space-y-4">
+          <div>
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white md:text-2xl">
+              {activeFormula.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              {activeFormula.summary}
+            </p>
+          </div>
+
+          {activeFormula.overviewFormula && (
+            <VisualFormulaBlock
+              leftSide={activeFormula.overviewFormula.leftSide}
+              numerator={activeFormula.overviewFormula.numerator}
+              denominator={activeFormula.overviewFormula.denominator}
+              suffix={activeFormula.overviewFormula.suffix}
+              terms={activeFormula.overviewFormula.terms}
+              expression={activeFormula.overviewFormula.expression}
+            />
+          )}
         </div>
 
         {/* Step-by-Step Breakdown */}
-        <div className="space-y-4 w-full min-w-0 max-w-full">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-frame-accent block">
-            Mathematical Sequence & Step-by-Step Logic
-          </span>
+        <div className="space-y-4">
+          <h4 className="font-heading text-base font-medium text-white">
+            Step-by-Step Equation Breakdown
+          </h4>
 
-          <div className="grid gap-4 md:grid-cols-2 w-full min-w-0 max-w-full">
+          <div className="grid gap-4 lg:grid-cols-2">
             {activeFormula.steps.map((step, idx) => (
-              <div key={idx} className="w-full min-w-0 max-w-full overflow-hidden border border-frame-border bg-frame-bg p-4 sm:p-5 flex flex-col justify-between">
-                <div className="w-full min-w-0">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-frame-accent">
-                    {step.step}
+              <div
+                key={idx}
+                className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#121214] p-4 sm:p-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-medium text-zinc-300">
+                    <span className="font-mono text-purple-600 tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-heading text-sm font-medium text-white">
+                      {step.step}
+                    </span>
                   </div>
-                  <div className="my-2 border border-frame-border/60 bg-frame-muted/20 px-3 py-2 font-mono text-xs font-bold text-frame-fg overflow-x-auto break-words [overflow-wrap:anywhere]">
-                    {step.formula}
-                  </div>
+
+                  <VisualFormulaBlock
+                    leftSide={step.leftSide}
+                    numerator={step.numerator}
+                    denominator={step.denominator}
+                    suffix={step.suffix}
+                    terms={step.terms}
+                    expression={step.expression}
+                    compact
+                  />
                 </div>
-                <p className="text-xs text-frame-muted-fg leading-relaxed mt-2">
+
+                <p className="text-sm leading-relaxed text-zinc-300">
                   {step.explanation}
                 </p>
               </div>
@@ -90,26 +118,8 @@ export default function AdsFormulasBreakdown() {
         </div>
 
         {/* Real-World Worked Numerical Example */}
-        <div className="border border-frame-border bg-frame-bg p-6">
-          <div className="flex items-center gap-2 mb-3">
-            <Calculator className="h-4 w-4 text-emerald-400" />
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">
-              Worked Numerical Scenario
-            </span>
-          </div>
-
-          <div className="border-l-2 border-emerald-400 bg-frame-muted/10 p-3 text-xs font-mono text-frame-fg mb-4">
-            <strong>Input Variables:</strong> {activeFormula.workedExample.inputs}
-          </div>
-
-          <div className="space-y-2">
-            {activeFormula.workedExample.calculations.map((calcLine, i) => (
-              <div key={i} className="flex items-start gap-2.5 text-xs text-frame-muted-fg">
-                <span className="font-mono text-frame-accent font-bold mt-0.5">[{i + 1}]</span>
-                <span className="font-mono text-frame-fg/90">{calcLine}</span>
-              </div>
-            ))}
-          </div>
+        <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-1">
+          <WorkedExampleBlock workedExample={activeFormula.workedExample} />
         </div>
       </div>
     </div>

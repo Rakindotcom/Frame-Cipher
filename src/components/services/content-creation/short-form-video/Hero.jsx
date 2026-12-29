@@ -1,113 +1,183 @@
 import Link from 'next/link'
-import { PageHero, PosterButton } from '../../../Kinetic'
+import Image from 'next/image'
+import { ChevronRight, Smartphone, Zap, Scissors, Send } from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
+
+const FORMAT_PILLARS = [
+  {
+    icon: Smartphone,
+    num: '01',
+    title: 'Vertical-First 9:16 Production',
+    description:
+      'Every shot, product frame, and on-screen caption is composed specifically for mobile vertical screens from the start.',
+  },
+  {
+    icon: Zap,
+    num: '02',
+    title: 'Hook-Led Concepts',
+    description:
+      'Clear opening statements, visual demonstrations, and structured talking points give viewers an immediate reason to keep watching.',
+  },
+  {
+    icon: Scissors,
+    num: '03',
+    title: 'Mobile-Focused Editing',
+    description:
+      'Tight pacing, readable captions, clean audio, and visual variety keep momentum high without making every video feel identical.',
+  },
+  {
+    icon: Send,
+    num: '04',
+    title: 'Platform-Ready Delivery',
+    description:
+      'Delivered in platform-native formats for Instagram Reels, TikTok, YouTube Shorts, Facebook Reels, and paid social placements.',
+  },
+]
+
+const VERTICAL_FRAMES = [
+  {
+    src: '/images/video-thumbnails/short-01.webp',
+    alt: 'Frame Cipher vertical short-form Reel production frame 1',
+  },
+  {
+    src: '/images/video-thumbnails/short-02.webp',
+    alt: 'Frame Cipher vertical executive founder short-form video frame 2',
+  },
+  {
+    src: '/images/video-thumbnails/short-03.webp',
+    alt: 'Frame Cipher vertical studio short-form content frame 3',
+  },
+]
 
 export default function Hero({ service }) {
-  const title = service?.h1 || "Short-Form Video Production Service in Bangladesh"
-  const subtitle = service?.shortDesc || "Short-form video has to communicate quickly. Framecipher produces Reels, TikTok videos, and YouTube Shorts with vertical-first production, clear hooks, platform-aware editing, and deliverables built around how your audience will watch them."
+  const title = service?.h1 || 'Short-Form Video Production Service in Bangladesh'
 
   return (
-    <div className="bg-[#09090B] text-[#FAFAFA]">
-      {/* BREADCRUMB */}
-      <nav aria-label="Breadcrumb" className="border-b border-white/[0.06] bg-[#09090B]/80 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] md:px-8">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto">
-          <Link href="/" className="transition hover:text-[#FAFAFA]">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="transition hover:text-[#FAFAFA]">Services</Link>
-          <span>/</span>
-          <Link href="/services/content-creation" className="transition hover:text-[#FAFAFA]">Content Creation</Link>
-          <span>/</span>
-          <span className="text-[#A855F7]">Short-Form Video</span>
-        </div>
-      </nav>
+    <div className="bg-[#09090B] text-white">
+      {/* Main Hero */}
+      <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-16 pt-28 sm:px-6 md:px-8 md:pb-24 md:pt-36">
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.16),transparent_70%)] blur-[90px]"
+          aria-hidden="true"
+        />
 
-      {/* HERO */}
-      <PageHero
-        eyebrow="Specialized Vertical Video Capability"
-        meta="Reels, TikTok & Shorts / One In-House Team"
-        number="02"
-        title={title}
-        actions={
-          <>
-            <PosterButton href="/contact">
-              Get a Free Short-Form Video Consultation &rarr;
-            </PosterButton>
-            <PosterButton href="/projects#video-work" variant="outline">
-              View Our Short-Form Video Portfolio &rarr;
-            </PosterButton>
-          </>
-        }
-      >
-        {subtitle}
-      </PageHero>
+        <div className="mx-auto max-w-7xl">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1 font-mono text-[11px] sm:text-xs text-zinc-400"
+          >
+            <Link href="/" className="shrink-0 transition-colors hover:text-white">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <Link href="/services" className="shrink-0 transition-colors hover:text-white">
+              Services
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <Link
+              href="/services/content-creation"
+              className="shrink-0 transition-colors hover:text-white"
+            >
+              Content Creation
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <span className="shrink-0 font-medium text-purple-600">Short-Form Video</span>
+          </nav>
 
-      {/* VALUE PROPOSITION SECTION */}
-      <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7] mb-4">
-            Mobile-First Architecture
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium font-medium leading-[0.96] tracking-[-0.03em] text-[#FAFAFA]">
-            Short-Form Video Built for the Vertical Format
-          </h2>
-          <p className="mx-auto mt-6 max-w-3xl text-sm md:text-base font-medium leading-relaxed text-[#A1A1AA] wide:text-lg">
-            Short-form video is not simply a long video made shorter. The opening needs to communicate quickly. The composition needs to work in a vertical frame. The edit needs to maintain momentum without making every video feel identical. Captions, sound, graphics, and visual changes need to support the content rather than distract from it.
-          </p>
-
-          {/* BADGES */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-black uppercase tracking-wider text-[#FAFAFA]">
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Vertical-First Production</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Hook-Led Concepts</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-white/[0.08] bg-[#09090B] px-3 py-1.5">Mobile-Focused Editing</span>
-            <span className="text-[#A855F7] font-bold">&rarr;</span>
-            <span className="border border-[#A855F7]/40 bg-[#A855F7]/10 px-3 py-1.5 text-[#A855F7]">Platform-Ready Delivery</span>
-          </div>
-
-          {/* 3 VERTICAL PRINCIPLES */}
-          <div className="mt-10 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-3 text-left">
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Immediate Visual Hook</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                First-Second Impact
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                A product video demonstrates a feature immediately. A founder video opens with a compelling premise that stops the scroll.
-              </p>
-            </div>
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Retention Momentum</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Mobile-Paced Flow
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                Pacing removes dead air, utilizing dynamic cuts, b-roll inserts, and on-screen text to maintain viewer retention throughout.
-              </p>
-            </div>
-            <div className="bg-[#09090B] p-6">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">Platform Nuance</span>
-              <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                Native Conventions
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                Tailored for Instagram Reels feed aesthetics, TikTok community engagement, and YouTube Shorts discovery algorithms.
-              </p>
-            </div>
-          </div>
-
-          {/* BANNER */}
-          <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center gap-5 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 sm:flex-row sm:justify-between text-left">
+          <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+            {/* Left Column */}
             <div>
-              <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#A855F7]">
-                Unified Creative Direction
-              </span>
-              <p className="mt-1 text-xs sm:text-sm font-medium leading-relaxed text-[#FAFAFA]">
-                The format should serve the audience, brand, platform, and objective. One in-house team connects concept to export.
+              <h1 className="font-heading text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl xl:text-[4.25rem]">
+                <span className="block text-white">{title.replace(/\s+in Bangladesh$/i, '')}</span>
+                <span className="block text-purple-600">in Bangladesh.</span>
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+                Short-form video has to communicate quickly. Framecipher produces Reels, TikTok videos, and YouTube Shorts with vertical-first production, clear hooks, platform-aware editing, and deliverables built around how your audience watches them.
               </p>
+
+              <p className="mt-4 max-w-2xl text-sm font-normal leading-relaxed text-zinc-400 md:text-base">
+                We handle production from concept and content structure through filming, editing, review, and final delivery — one in-house creative team keeping the process connected from first idea to finished short.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <PosterButton href="/contact" variant="primary" className="h-[52px]">
+                  Get a Free Short-Form Video Consultation
+                </PosterButton>
+                <PosterButton href="/projects#short-video-work" variant="outline" className="h-[52px]">
+                  View Our Short-Form Video Portfolio
+                </PosterButton>
+              </div>
             </div>
-            <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-              Discuss Your Short-Form Needs &rarr;
-            </PosterButton>
+
+            {/* Right Column: Clean 3-Up 9:16 Vertical Reels Visual */}
+            <div className="rounded-2xl border border-white/[0.1] bg-[#121214] p-4 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <div className="grid grid-cols-3 gap-3">
+                {VERTICAL_FRAMES.map((frame, idx) => (
+                  <div
+                    key={frame.src}
+                    className={`relative aspect-[9/16] overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090B] ${
+                      idx === 1 ? 'ring-1 ring-purple-600/50' : ''
+                    }`}
+                  >
+                    <Image
+                      src={frame.src}
+                      alt={frame.alt}
+                      fill
+                      priority={idx === 1}
+                      sizes="(max-width: 1024px) 33vw, 200px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vertical Format Section */}
+      <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Short-Form Video Built for the Vertical Format
+            </h2>
+            <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              Short-form video is not simply a long video made shorter. The opening needs to communicate quickly, the composition needs to work in a vertical frame, and captions, sound, graphics, and visual changes need to support the message rather than distract from it.
+            </p>
+            <p className="text-sm font-normal leading-relaxed text-zinc-400 md:text-base">
+              A product video may need to demonstrate a feature quickly; a founder video may depend on a strong opening statement; an educational Reel may need clear on-screen structure; a paid social creative may require multiple hook variations. The format should serve the audience, brand, platform, and objective.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FORMAT_PILLARS.map((item) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.num}
+                  className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-purple-600/40"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {item.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-heading text-lg font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                    {item.description}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>

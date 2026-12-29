@@ -9,7 +9,7 @@ const socialCaseStudies = [
     slug: 'dr-ferdoush-saleheen',
     client: 'Dr. Ferdoush Saleheen',
     category: 'YouTube Channel Growth & Personal Branding',
-    image: '/case-studies/ferdoush-saleheen/proof-youtube-analytics.webp',
+    image: '/images/case-studies/ferdoush-saleheen/proof-youtube-analytics.webp',
     outcome: '108.9K+ Monthly Views (1 Lakh+)',
     stat: '15.3K Watch Hours & 7.2M+ FB Views',
     timeline: 'April to May 2026 (Ongoing)',

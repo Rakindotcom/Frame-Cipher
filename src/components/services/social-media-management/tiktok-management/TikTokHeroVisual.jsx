@@ -108,7 +108,7 @@ export default function TikTokHeroVisual() {
               <div className="grid grid-cols-12 gap-3.5 items-stretch">
                 {/* 9:16 For You Screen */}
                 <div className="relative col-span-6 aspect-[9/14] overflow-hidden rounded-xl border border-white/[0.10] bg-[#121212]">
-                  <img src="/studio/studio-02-podcast.jpg" alt="TikTok For You" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-02-podcast.jpg" alt="TikTok For You" className="h-full w-full object-cover" />
 
                   <div className="absolute top-2.5 inset-x-0 flex items-center justify-center gap-3 text-[11px] font-semibold drop-shadow">
                     <span className="text-white/60">Following</span>
@@ -230,12 +230,12 @@ export default function TikTokHeroVisual() {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   {
-                    img: '/studio/studio-01-camera.jpg',
+                    img: '/images/studio/studio-01-camera.jpg',
                     views: '128.4K',
                     caption: 'Step-by-step product demo with spoken & on-screen search terms',
                   },
                   {
-                    img: '/studio/studio-01-set.jpg',
+                    img: '/images/studio/studio-01-set.jpg',
                     views: '84.9K',
                     caption: 'Answering top buyer comparison questions in 40 seconds',
                   },
@@ -292,9 +292,9 @@ export default function TikTokHeroVisual() {
               {/* 3-Column Pinned Video Grid */}
               <div className="grid grid-cols-3 gap-1">
                 {[
-                  { label: 'Who we are', views: '142K', img: '/studio/studio-01-set.jpg' },
-                  { label: 'What we offer', views: '96.4K', img: '/studio/studio-01-camera.jpg' },
-                  { label: 'Watch first', views: '74.1K', img: '/studio/studio-02-wide.jpg' },
+                  { label: 'Who we are', views: '142K', img: '/images/studio/studio-01-set.jpg' },
+                  { label: 'What we offer', views: '96.4K', img: '/images/studio/studio-01-camera.jpg' },
+                  { label: 'Watch first', views: '74.1K', img: '/images/studio/studio-02-wide.jpg' },
                 ].map((item) => (
                   <div key={item.label} className="relative aspect-[3/4] overflow-hidden rounded-md bg-black">
                     <img src={item.img} alt={item.label} className="h-full w-full object-cover" />

@@ -3,57 +3,32 @@ import FormatComparison from './FormatComparison'
 import Offerings from './Offerings'
 import ApproachComparison from './ApproachComparison'
 import Deliverables from './Deliverables'
-import WhyChoose from './WhyChoose'
 import Process from './Process'
+import WhyChoose from './WhyChoose'
 import Pricing from './Pricing'
 import Commitment from './Commitment'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
-import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 
-const marqueeItems = [
-  "Explainer Animation",
-  "Kinetic Typography",
-  "Logo Motion & Brand Stings",
-  "SaaS & UI Walkthroughs",
-  "Data & Infographic Animation",
-  "2D Character Motion",
-  "3D Product Visualization",
-  "Animated Digital Ad Creatives",
-  "One In-House Creative Team",
-  "Turnkey Multi-Format Delivery"
-]
-
-export default function ContentCreationMotionGraphicsAnimationService({ service }) {
+export default function ContentCreationMotionGraphicsService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
-      <VideoPortfolioPreview
-        category="commercial"
-        eyebrow="Selected motion work"
-        title="Motion Graphics & Video Portfolio"
-        description="Kinetic typography, animated brand assets, and motion-led commercial edits produced in-house."
-        buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
-      />
-      <WritingPortfolioPreview
-        type="video"
-        category="Motion & Ads"
-        eyebrow="Script writing samples"
-        title="Motion & ad script portfolio."
-        description="Explainer, motion graphic, and paid-ad scripts written to pair tightly with animation and edit pacing."
-        archiveHref="https://docs.google.com/spreadsheets/d/1f9-75aR1mWrcEVkKP5CU7JtdQiEbAsIKRlXdybyU5Y4/edit"
-        archiveLabel="Browse Script Archive →"
-      />
       <FormatComparison service={service} />
       <Offerings service={service} />
       <ApproachComparison service={service} />
       <Deliverables service={service} />
-      <WhyChoose service={service} />
       <Process service={service} />
+      <WhyChoose service={service} />
+      <VideoPortfolioPreview
+        category="short"
+        limit={4}
+        title="Selected Motion Graphics & Animation Work"
+        description="Explore Framecipher's motion graphics, kinetic typography, commercial animations, and animated brand visuals produced in-house."
+        buttonText="View Our Motion Graphics Portfolio"
+        buttonHref="/projects#short-video-work"
+      />
       <Pricing service={service} />
       <Commitment service={service} />
       <FAQ service={service} />
@@ -68,10 +43,10 @@ export {
   Offerings,
   ApproachComparison,
   Deliverables,
-  WhyChoose,
   Process,
+  WhyChoose,
   Pricing,
   Commitment,
   FAQ,
-  CTA
+  CTA,
 }

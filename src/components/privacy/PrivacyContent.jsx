@@ -1,35 +1,46 @@
 import React from 'react'
 import Link from 'next/link'
-import { FileText, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { FileText, ArrowRight, Check, Mail, Globe, MapPin } from 'lucide-react'
+import { contact, siteUrl } from '../../data/agency'
 
 function LegalSection({ id, number, title, children }) {
   return (
     <section
       id={id}
-      className="scroll-mt-32 rounded-xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8 md:p-10 transition-colors duration-200 hover:border-white/[0.14] [&_a]:border-b [&_a]:border-frame-accent [&_a]:text-white hover:[&_a]:text-frame-accent [&_h3]:mt-6 [&_h3]:font-heading [&_h3]:text-lg [&_h3]:sm:text-xl [&_h3]:font-medium [&_h3]:uppercase [&_h3]:leading-tight [&_h3]:tracking-tight [&_h3]:text-frame-accent [&_p]:mt-4 [&_p]:text-sm [&_p]:sm:text-base [&_p]:font-normal [&_p]:leading-relaxed [&_p]:text-zinc-300 [&_ul]:mt-4"
+      className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-7 transition-colors duration-200 hover:border-white/[0.14]"
     >
-      <div className="flex items-center gap-3 border-b border-white/[0.08] pb-4 mb-4">
-        <span className="font-mono text-xs uppercase tracking-wider text-frame-accent bg-[#18181B] border border-white/[0.08] px-2.5 py-0.5 rounded-full">
-          Section {number}
+      <div className="mb-4 flex flex-wrap items-center gap-2.5 border-b border-white/[0.08] pb-3.5">
+        <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums">
+          {number}
         </span>
-        <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-medium leading-[0.96] tracking-[-0.02em] text-white">
+        <h2 className="font-heading text-lg font-medium leading-snug tracking-tight text-white sm:text-xl">
           {title}
         </h2>
       </div>
-      {children}
+      <div className="space-y-3.5 text-sm leading-relaxed text-zinc-300 sm:text-[15px] [&_a]:font-medium [&_a]:text-white [&_a]:underline [&_a]:decoration-purple-600/60 [&_a]:underline-offset-4 hover:[&_a]:text-purple-400">
+        {children}
+      </div>
     </section>
   )
 }
 
-function List({ items }) {
+function SubHeading({ children }) {
   return (
-    <ul className="grid gap-2.5">
+    <h3 className="pt-1.5 font-heading text-base font-medium leading-snug tracking-tight text-white">
+      {children}
+    </h3>
+  )
+}
+
+function Checklist({ items }) {
+  return (
+    <ul className="space-y-2.5 pt-1">
       {items.map((item, index) => (
         <li
           key={`${item.slice(0, 20)}-${index}`}
-          className="flex items-start gap-3 rounded-lg border border-white/[0.04] bg-[#18181B] p-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300"
+          className="flex items-start gap-3 text-sm leading-relaxed text-zinc-200 sm:text-base"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-frame-accent mt-1" />
+          <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
           <span>{item}</span>
         </li>
       ))}
@@ -38,173 +49,223 @@ function List({ items }) {
 }
 
 const tableOfContents = [
-  { id: 'intro', title: '1. Introduction' },
-  { id: 'collect', title: '2. Information We Collect' },
-  { id: 'usage', title: '3. How We Use Information' },
-  { id: 'sharing', title: '4. Sharing & Disclosure' },
-  { id: 'security', title: '5. Data Security' },
-  { id: 'rights', title: '6. Your Rights' },
-  { id: 'links', title: '7. Third-Party Links' },
-  { id: 'changes', title: '8. Changes to This Policy' },
-  { id: 'contact', title: '9. Contact Us' },
+  { id: 'intro', number: '01', title: 'Introduction' },
+  { id: 'collect', number: '02', title: 'Information We Collect' },
+  { id: 'cookies', number: '03', title: 'Cookies & Consent' },
+  { id: 'tools', number: '04', title: 'Calculators & Tools' },
+  { id: 'usage', number: '05', title: 'How We Use Information' },
+  { id: 'sharing', number: '06', title: 'Sharing & Disclosure' },
+  { id: 'security', number: '07', title: 'Data Security & Retention' },
+  { id: 'rights', number: '08', title: 'Your Privacy Rights' },
+  { id: 'links', number: '09', title: 'Third-Party Links' },
+  { id: 'changes', number: '10', title: 'Changes to This Policy' },
+  { id: 'contact', number: '11', title: 'Contact Us' },
 ]
 
 export default function PrivacyContent() {
   return (
-    <section className="px-4 py-16 sm:px-6 md:px-8 md:py-24 text-white">
-      <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-[280px_1fr] items-start">
+    <section className="px-4 py-14 text-white sm:px-6 md:px-8 md:py-20">
+      <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[280px_1fr] lg:gap-10">
         {/* Sticky Document Index Sidebar */}
-        <aside className="sticky top-28 hidden lg:block rounded-xl border border-white/[0.08] bg-[#121214] p-6">
-          <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3 mb-4">
-            <FileText className="h-4 w-4 text-frame-accent" />
-            <p className="font-mono text-xs uppercase tracking-[1.1px] text-frame-accent">
-              Policy Index
-            </p>
+        <aside className="sticky top-28 hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 lg:block">
+          <div className="mb-4 flex items-center gap-2.5 border-b border-white/[0.08] pb-3.5">
+            <FileText className="h-4 w-4 text-purple-600" strokeWidth={1.75} />
+            <h2 className="font-heading text-sm font-medium text-white">Policy Index</h2>
           </div>
-          <nav aria-label="Table of contents">
-            <ol className="grid gap-2 text-xs font-mono text-zinc-400">
+
+          <nav aria-label="Privacy policy table of contents">
+            <ol className="space-y-1">
               {tableOfContents.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="block py-1 px-2 rounded hover:bg-white/[0.04] hover:text-white transition-colors"
+                    className="flex min-h-[38px] items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-zinc-400 transition-colors duration-200 hover:bg-white/[0.04] hover:text-white"
                   >
-                    {item.title}
+                    <span className="font-mono text-xs text-purple-600 tabular-nums">
+                      {item.number}
+                    </span>
+                    <span className="truncate">{item.title}</span>
                   </a>
                 </li>
               ))}
             </ol>
           </nav>
 
-          <div className="mt-6 pt-5 border-t border-white/[0.08] space-y-3">
-            <p className="font-mono text-[11px] text-zinc-500 uppercase">
-              Have privacy or data questions?
+          <div className="mt-6 space-y-3 border-t border-white/[0.08] pt-5">
+            <p className="text-xs leading-relaxed text-zinc-400">
+              Questions about your data or deletion requests?
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-frame-accent hover:text-white transition-colors"
+              className="inline-flex min-h-[42px] w-full items-center justify-between rounded-full border border-white/[0.12] bg-white/[0.03] px-4 text-xs font-medium text-white transition-colors duration-200 hover:border-purple-600 hover:bg-purple-600"
             >
-              <span>Contact privacy officer</span>
-              <ArrowRight className="h-3 w-3" />
+              <span>Contact our team</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </aside>
 
         {/* Legal Sections Column */}
-        <div className="grid gap-6">
+        <div className="space-y-6">
           <LegalSection id="intro" number="01" title="Introduction">
             <p>
-              Frame Cipher (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our contact form.
+              Frame Cipher (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) respects your privacy and is committed to safeguarding personal information shared with us through{' '}
+              <a href={siteUrl}>{siteUrl.replace(/^https?:\/\//, '')}</a>, our project brief forms, studio booking inquiries, and interactive web tools.
+            </p>
+            <p>
+              This Privacy Policy explains what data we collect, why we collect it, how cookies work on our site, and how you can access, update, or delete your information at any time.
             </p>
           </LegalSection>
 
           <LegalSection id="collect" number="02" title="Information We Collect">
-            <h3>Contact Form Information</h3>
-            <p>When you submit our contact form, we collect:</p>
-            <List
+            <SubHeading>Contact &amp; Project Brief Submissions</SubHeading>
+            <p>When you submit a contact or studio inquiry form, we collect only the details you provide:</p>
+            <Checklist
               items={[
-                'Your name',
-                'Email address',
-                'Project type selection',
-                'Message content',
-                'Timestamp of submission',
+                'Your full name and company or brand name',
+                'Email address and phone / WhatsApp number',
+                'Selected service category, estimated budget range, and preferred timeline',
+                'Project overview, goals, and message content',
+                'Submission timestamp for response tracking',
               ]}
             />
 
-            <h3>Analytics Information</h3>
+            <SubHeading>Website Analytics &amp; Technical Data</SubHeading>
             <p>
-              We use Google Analytics and Firebase Analytics to understand how visitors interact with our website. This may include:
+              With your cookie consent, we use privacy-configured analytics (including Google Analytics and Firebase Analytics) to understand website performance and improve content:
             </p>
-            <List
+            <Checklist
               items={[
-                'Device and browser information',
-                'IP address (anonymized)',
-                'Pages visited and time spent',
-                'Referring websites',
-                'Geographic location (country/city level)',
-              ]}
-            />
-          </LegalSection>
-
-          <LegalSection id="usage" number="03" title="How We Use Your Information">
-            <p>We use the information we collect to:</p>
-            <List
-              items={[
-                'Respond to your inquiries and project requests',
-                'Communicate with you about our services',
-                'Improve our website and user experience',
-                'Analyze website traffic and usage patterns',
-                'Prevent fraud and enhance security',
+                'Device type, screen size, and browser version',
+                'Anonymized IP address and approximate country or city location',
+                'Pages visited, session duration, and navigation paths',
+                'Referring websites or campaign UTM parameters',
               ]}
             />
           </LegalSection>
 
-          <LegalSection id="sharing" number="04" title="Information Sharing and Disclosure">
+          <LegalSection id="cookies" number="03" title="Cookies &amp; Consent Preferences">
             <p>
-              We do not sell, trade, or otherwise transfer your personal information to third parties. We may share information with:
+              We use cookies and local browser storage to keep the website functioning reliably and, only when permitted, to measure site performance:
             </p>
-            <List
+            <Checklist
               items={[
-                'Service providers who assist in website operation (e.g., Firebase, Google Analytics)',
-                'Legal authorities when required by law or to protect our rights',
-                'Professional advisors (lawyers, accountants) under confidentiality agreements',
+                'Essential cookies: Required for core navigation, security, admin authentication, and remembering your cookie consent choice.',
+                'Analytics cookies: Optional cookies that help us measure traffic patterns and improve pages; you can accept or decline them from our cookie banner at any time.',
+                'No third-party data broker tracking: We do not sell cookie profiles or behavioral data to external data brokers.',
+              ]}
+            />
+            <p>
+              You can also clear or block cookies directly through your browser settings at any time.
+            </p>
+          </LegalSection>
+
+          <LegalSection id="tools" number="04" title="Interactive Calculators &amp; Free Tools">
+            <p>
+              Our advertising budget and ROAS calculators (available at{' '}
+              <Link href="/calculators">/calculators</Link> and{' '}
+              <Link href="/tools/ads-calculator">/tools/ads-calculator</Link>) perform all mathematical calculations directly in your browser.
+            </p>
+            <Checklist
+              items={[
+                'Numbers you enter into calculator fields (budgets, margins, AOV, CPC, CTR, CVR) are processed locally on your device.',
+                'Downloadable PDF reports are generated client-side in your browser and are not stored on our servers.',
+                'We only receive your contact details if you explicitly submit a contact brief or consultation request.',
               ]}
             />
           </LegalSection>
 
-          <LegalSection id="security" number="05" title="Data Security">
+          <LegalSection id="usage" number="05" title="How We Use Your Information">
+            <p>We use collected information strictly for legitimate business communication and service improvement:</p>
+            <Checklist
+              items={[
+                'Review and respond to your project briefs, studio bookings, and consultation requests',
+                'Prepare accurate project scopes, timelines, and service proposals',
+                'Improve website speed, usability, and educational content',
+                'Detect spam, prevent abuse, and maintain platform security',
+              ]}
+            />
+          </LegalSection>
+
+          <LegalSection id="sharing" number="06" title="Information Sharing &amp; Disclosure">
             <p>
-              We implement reasonable administrative, technical, and physical security measures to protect your personal information. Contact form submissions are transmitted securely and stored in an encrypted database. However, no electronic transmission over the internet can be guaranteed 100% secure.
+              We never sell, rent, or trade your personal information. We only share limited data when necessary with:
+            </p>
+            <Checklist
+              items={[
+                'Infrastructure and analytics providers that power our website (such as Vercel, Firebase, and Google Analytics) under their respective data protection terms',
+                'Authorized legal or regulatory authorities when strictly required by applicable law',
+                'Professional advisors (legal or accounting) bound by confidentiality obligations',
+              ]}
+            />
+          </LegalSection>
+
+          <LegalSection id="security" number="07" title="Data Security &amp; Retention">
+            <p>
+              We apply administrative, technical, and transport-layer security safeguards (HTTPS/TLS encryption, access-controlled cloud databases, and role-based admin authentication) to protect submitted inquiries.
+            </p>
+            <p>
+              We retain contact inquiries only for as long as needed to respond to your request, manage an active client relationship, or satisfy legal recordkeeping obligations. While we follow industry security practices, no internet transmission can be guaranteed 100% immune from risk.
             </p>
           </LegalSection>
 
-          <LegalSection id="rights" number="06" title="Your Rights">
-            <p>You have the right to:</p>
-            <List
+          <LegalSection id="rights" number="08" title="Your Privacy Rights">
+            <p>Depending on your location, you have the right to:</p>
+            <Checklist
               items={[
-                'Request access to the personal information we hold about you',
-                'Request correction of inaccurate information',
-                'Request deletion of your information',
-                'Opt-out of marketing communications',
-                'Withdraw consent at any time',
+                'Request a copy of the personal information we hold about you',
+                'Request correction of inaccurate or incomplete details',
+                'Request permanent deletion of your contact inquiry records',
+                'Opt out of non-essential analytics cookies or follow-up communications',
+                'Withdraw previously given consent at any time',
               ]}
             />
             <p>
-              To exercise any of these rights, please contact us at{' '}
-              <a href="mailto:teamframecipher@gmail.com" className="text-frame-accent hover:underline">
-                teamframecipher@gmail.com
-              </a>.
+              To exercise any of these rights, email us at{' '}
+              <a href={`mailto:${contact.email}`}>{contact.email}</a> and we will respond within 5 business days.
             </p>
           </LegalSection>
 
-          <LegalSection id="links" number="07" title="Third-Party Links">
+          <LegalSection id="links" number="09" title="Third-Party Websites">
             <p>
-              Our website may contain links to external sites (e.g., social media platforms, client websites). We are not responsible for the privacy practices or content of these third-party websites. We encourage you to review their privacy policies.
+              Our website includes links to external platforms (such as client portfolio websites, YouTube, LinkedIn, WhatsApp, and Google Maps). We are not responsible for the privacy practices or content of third-party websites and encourage you to review their policies separately.
             </p>
           </LegalSection>
 
-          <LegalSection id="changes" number="08" title="Changes to This Policy">
+          <LegalSection id="changes" number="10" title="Changes to This Policy">
             <p>
-              We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated &quot;Last updated&quot; date. Continued use of our website after changes constitutes acceptance of the updated policy.
+              We may revise this Privacy Policy as our services, tools, or legal obligations evolve. Any updates will be published on this page with a revised &quot;Last updated&quot; date. Continued use of the website after updates constitutes acceptance of the revised policy.
             </p>
           </LegalSection>
 
-          <LegalSection id="contact" number="09" title="Contact Us">
-            <p>If you have questions about this Privacy Policy, please contact us at:</p>
-            <div className="mt-4 rounded-lg border border-white/[0.08] bg-[#18181B] p-5 font-mono text-xs sm:text-sm text-zinc-300 space-y-2">
-              <p className="font-heading text-base font-medium text-white uppercase">Frame Cipher</p>
-              <p>
-                Email:{' '}
-                <a href="mailto:teamframecipher@gmail.com" className="text-frame-accent hover:underline">
-                  teamframecipher@gmail.com
-                </a>
-              </p>
-              <p>
-                Website:{' '}
-                <a href="https://framecipher.com" target="_blank" rel="noopener noreferrer" className="text-frame-accent hover:underline">
-                  framecipher.com
-                </a>
-              </p>
+          <LegalSection id="contact" number="11" title="Contact Us">
+            <p>If you have questions about this Privacy Policy or how we handle your data, contact us directly:</p>
+            <div className="mt-4 grid gap-3 rounded-xl border border-white/[0.08] bg-[#18181B] p-5 sm:grid-cols-3">
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
+                <div className="min-w-0">
+                  <span className="block text-xs text-zinc-400">Email</span>
+                  <a href={`mailto:${contact.email}`} className="mt-0.5 block truncate text-sm text-white">
+                    {contact.email}
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
+                <div className="min-w-0">
+                  <span className="block text-xs text-zinc-400">Website</span>
+                  <a href={siteUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 block truncate text-sm text-white">
+                    {siteUrl.replace(/^https?:\/\//, '')}
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
+                <div className="min-w-0">
+                  <span className="block text-xs text-zinc-400">Office</span>
+                  <span className="mt-0.5 block text-sm text-zinc-200">{contact.location}</span>
+                </div>
+              </div>
             </div>
           </LegalSection>
         </div>

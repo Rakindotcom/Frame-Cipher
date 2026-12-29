@@ -1,99 +1,123 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const steps = [
+import React from 'react'
+import {
+  Link2,
+  Layout,
+  Sparkles,
+  ShieldCheck,
+  HelpCircle,
+  MousePointerClick,
+  CheckCircle2,
+} from 'lucide-react'
+
+const sections = [
   {
-    number: '01',
     title: 'Traffic-to-Message Match',
-    body: [
-      'We start by confirming who is arriving, why they are there, and what they already expect from the ad or source that sent them.',
+    icon: Link2,
+    paragraphs: [
+      'The opening message should connect with what brought the visitor to the page.',
+      'A Google Search visitor may need a different opening from someone arriving through a social campaign.',
     ],
-    bullets: ['Audience', 'Intent', 'Source', 'Existing expectation'],
   },
   {
-    number: '02',
-    title: 'Headline &amp; Value Proposition',
-    body: [
-      'The headline communicates the offer and the main benefit in the clearest possible terms, supported by a subheadline that adds useful context.',
+    title: 'Headline & Value Proposition',
+    icon: Layout,
+    paragraphs: [
+      'The headline establishes relevance.',
+      'The supporting copy explains the offer and why it deserves attention.',
     ],
-    bullets: ['Offer clarity', 'Primary benefit', 'Audience relevance'],
   },
   {
-    number: '03',
-    title: 'Benefits &amp; Offer Explanation',
-    body: [
-      'We explain what the offer includes, who it is for, and what the visitor is likely to gain, in benefit-led language rather than feature lists.',
+    title: 'Benefits & Offer Explanation',
+    icon: Sparkles,
+    paragraphs: [
+      'The page then provides enough information for the visitor to understand the value of the offer.',
+      'The depth depends on the product, service, price, audience, and buying decision.',
     ],
-    bullets: ['Included elements', 'Who it suits', 'Outcomes', 'Use cases'],
   },
   {
-    number: '04',
-    title: 'Proof &amp; Trust Signals',
-    body: [
-      'Testimonials, results, client names, credentials, or other proof are placed where they support the claim being made and where hesitation is most likely.',
+    title: 'Proof & Trust Signals',
+    icon: ShieldCheck,
+    paragraphs: [
+      'Evidence supports important claims and helps reduce uncertainty.',
+      'We place relevant proof near the claims or decisions it supports.',
     ],
-    bullets: ['Testimonials', 'Results', 'Credentials', 'Logos or case evidence'],
   },
   {
-    number: '05',
-    title: 'Objections &amp; Risk Reduction',
-    body: [
-      'Common concerns about cost, time, fit, trust, or switching are addressed directly rather than left for the visitor to work out alone.',
+    title: 'Objections & Risk Reduction',
+    icon: HelpCircle,
+    paragraphs: [
+      'Questions and concerns should be addressed before they become reasons to leave.',
+      'The page can use FAQs, policies, guarantees, process details, testimonials, or other relevant information where appropriate.',
     ],
-    bullets: ['Cost concern', 'Time commitment', 'Fit', 'Risk reversal'],
   },
   {
-    number: '06',
-    title: 'CTA &amp; Conversion Path',
-    body: [
-      'The primary action is made clear, repeated where it is useful, and paired with microcopy that sets expectations about what happens next.',
+    title: 'CTA & Conversion Path',
+    icon: MousePointerClick,
+    paragraphs: [
+      'The desired action should remain clear throughout the page.',
+      'The visitor should know what happens after clicking or submitting.',
     ],
-    bullets: ['Primary CTA', 'Secondary CTA', 'Form expectations', 'Next-step clarity'],
   },
   {
-    number: '07',
     title: 'Final Decision Section',
-    body: [
-      'The closing section gives the visitor a reason to act now, in language that is consistent with the rest of the page and the original offer.',
+    icon: CheckCircle2,
+    paragraphs: [
+      'The closing section brings the offer, key value, trust, and CTA together for visitors who need the full page before acting.',
     ],
-    bullets: ['Summary of value', 'Reinforced CTA', 'Closing reassurance'],
   },
 ]
 
 export default function Structure() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="structure"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Page structure" title="How We Structure a Landing Page">
-          A logical order reduces friction. Each section should earn its place and help the next decision.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How We Structure a Landing Page
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            There is no single layout that works for every offer. The structure depends on the visitor&apos;s intent, the complexity of the offer, the traffic source, and the amount of information needed before the action.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {steps.map((step) => (
-            <article key={step.number} className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div className="flex items-baseline gap-4">
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {step.number}
-                </span>
-                <h3
-                  className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg"
-                  dangerouslySetInnerHTML={{ __html: step.title }}
-                />
-              </div>
-              <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                {step.body[0]}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {step.bullets.map((item) => (
-                  <li
-                    key={item}
-                    className="border border-white/[0.08] bg-[#121214] px-2.5 py-1 text-xs font-semibold text-[#FAFAFA]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {sections.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2.5 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

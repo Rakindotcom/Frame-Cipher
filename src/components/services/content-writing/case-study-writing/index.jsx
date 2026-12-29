@@ -1,5 +1,4 @@
 import { TypeMarquee } from '../../../Kinetic'
-import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
 
 import Hero from './Hero'
 import ProvesResults from './ProvesResults'
@@ -31,12 +30,6 @@ export default function ContentWritingCaseStudyWritingService({ service }) {
     <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
       <Hero />
       <TypeMarquee items={marqueeItems} slow />
-      <WritingPortfolioPreview
-        type="content"
-        eyebrow="Published writing samples"
-        title="Writing samples archive."
-        description="Real delivered documents, including long-form guides, service content, product copy, and content strategy work."
-      />
       <ProvesResults />
       <Offerings />
       <TypesOfCaseStudies />

@@ -1,6 +1,9 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const proof = [
+import { Check, FileCheck2 } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const sampleTypes = [
   'Welcome email samples',
   'Nurture sequence samples',
   'Promotional email examples',
@@ -15,28 +18,59 @@ const proof = [
 
 export default function Proof() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Samples & proof" title="Email Copywriting Samples & Client Proof" />
+    <section
+      id="samples"
+      className="border-t border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.08]">
+              Email Copywriting Samples &amp; Client Proof
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-zinc-400">
+              The best way to evaluate email copy is to see how the writing handles a
+              real communication problem.
+            </p>
 
-        <ul className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {proof.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 bg-[#09090B] p-5">
-              <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-              <span className="text-sm font-medium leading-relaxed text-[#FAFAFA]">{item}</span>
-            </li>
-          ))}
-        </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <PosterButton href="/projects" variant="primary">
+                View Email Copy Samples
+              </PosterButton>
+              <PosterButton href="/contact" variant="outline">
+                Discuss Your Email Project
+              </PosterButton>
+            </div>
+          </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Examples on this page are limited to work that has been completed and approved for publication.
-          </p>
-          <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
-            <PosterButton href="/contact">View Email Copy Samples &rarr;</PosterButton>
-            <PosterButton href="/contact" variant="outline">
-              Discuss Your Email Project &rarr;
-            </PosterButton>
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <FileCheck2 className="h-7 w-7 text-purple-600 shrink-0" />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    VERIFIED SAMPLES
+                  </span>
+                </div>
+
+                <p className="text-xs font-medium text-zinc-300 mb-4">
+                  Where client permission allows, this section can include:
+                </p>
+
+                <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {sampleTypes.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-zinc-300"
+                    >
+                      <Check
+                        className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
           </div>
         </div>
       </div>

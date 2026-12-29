@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function CorporateVideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function CorporateVideoProductionService({ service }) {
         title="Corporate Video Portfolio"
         description="Company profiles, leadership interviews, and internal communication films produced for corporate teams."
         buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <AtGlance />

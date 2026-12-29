@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function RentalService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function RentalService({ service }) {
         title="Work Produced at Our Studio"
         description="A sample of productions that used our space, lighting grid, and equipment, from podcasts to commercials."
         buttonText="Explore Studio Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <AtGlance />

@@ -1,138 +1,128 @@
 import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { PenTool, Palette, LayoutGrid, Check, ArrowRight } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const disciplines = [
+const roles = [
   {
+    icon: PenTool,
+    num: '01',
     title: 'Logo Design',
-    badge: 'Core Identifier',
-    highlight: true,
-    desc: 'Focuses specifically on the foundational visual mark that identifies your business across all media.',
-    includes: [
-      'Wordmarks, symbols & combination marks',
-      'Monograms, lettermarks & emblems',
-      'Responsive logo variations (horizontal, stacked, icon)',
-      'Vector master artwork (AI, SVG, EPS, PDF)',
-      'Monochrome, reversed & small-size versions'
+    description:
+      'Logo design focuses on the visual mark that identifies your business. It may include a wordmark, symbol, combination mark, lettermark, emblem, or responsive logo variations depending on the project.',
+    items: [
+      'Wordmarks, symbols & lettermarks',
+      'Combination marks & emblems',
+      'Responsive & icon-only variations',
+      'Vector source files & usage basics',
     ],
-    linkText: 'You Are Here',
-    href: null
+    cta: 'Explore Logo Design',
+    href: '/services/content-creation/logo-design',
+    highlighted: true,
   },
   {
+    icon: Palette,
+    num: '02',
     title: 'Branding',
-    badge: 'Complete Identity System',
-    highlight: false,
-    desc: 'Develops the broader visual identity system, brand strategy, and comprehensive design governance around the logo.',
-    includes: [
-      'Primary, secondary & supporting brand color palettes',
-      'Primary headline & body typography pairings',
-      'Art direction, imagery styling & visual motifs',
-      'Extensive brand guideline manuals & usage rules',
-      'Brand voice, tone & messaging frameworks'
+    description:
+      'Branding develops the broader identity system around the logo. A logo can be the starting point for a broader branding project, but logo design and complete branding are scoped separately.',
+    items: [
+      'Brand colors & typography system',
+      'Imagery direction & graphic elements',
+      'Brand guidelines & visual consistency rules',
+      'Broader brand identity applications',
     ],
-    linkText: 'Explore Branding Services',
-    href: '/services/content-creation/branding'
+    cta: 'Explore Branding Services',
+    href: '/services/content-creation/branding',
+    highlighted: false,
   },
   {
+    icon: LayoutGrid,
+    num: '03',
     title: 'Graphic Design',
-    badge: 'Collateral Application',
-    highlight: false,
-    desc: 'Applies the logo and brand identity to practical business collateral, publications, packaging, and marketing assets.',
-    includes: [
-      'Fundraising pitch decks & sales presentations',
-      'Multi-page corporate company profiles & catalogues',
-      'Commercial packaging dielines & label systems',
-      'Print collateral (stationery, flyers, banners, signs)',
-      'Digital ad creatives & campaign key visuals'
+    description:
+      'Graphic design applies the logo and brand identity to business and marketing materials across digital and print touchpoints.',
+    items: [
+      'Pitch decks & company profiles',
+      'Brochures & packaging',
+      'Advertisements & sales materials',
+      'Corporate documents',
     ],
-    linkText: 'Explore Graphic Design Services',
-    href: '/services/content-creation/graphic-design'
-  }
+    cta: 'Explore Graphic Design Services',
+    href: '/services/content-creation/graphic-design',
+    highlighted: false,
+  },
 ]
 
 export default function ServiceEcosystem() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="service-distinction"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Creative Scope Clarity"
-          title="Logo Design vs. Branding vs. Graphic Design"
-        >
-          These creative services are closely connected, but they solve fundamentally different problems. Keeping them distinct defines an accurate scope while ensuring seamless cross-discipline collaboration.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Logo Design vs. Branding vs. Graphic Design
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            These services are closely connected, but they solve different problems. Keeping them distinct helps define the right scope while allowing them to work together when a project requires multiple creative disciplines.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          {disciplines.map((item, idx) => (
-            <div
-              key={idx}
-              className={`border-2 p-6 md:p-8 flex flex-col justify-between ${
-                item.highlight
-                  ? 'border-[#A855F7]/40 bg-[#A855F7]/[0.05]'
-                  : 'border-white/[0.08] bg-[#09090B]'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    DISCIPLINE 0{idx + 1}
-                  </span>
-                  <span
-                    className={`rounded px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                      item.highlight
-                        ? 'border border-[#A855F7]/40 bg-frame-accent text-[#FAFAFA]'
-                        : 'bg-[#121214] text-[#A1A1AA]'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.desc}
-                </p>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#A855F7]">
-                    Core Focus:
-                  </span>
-                  <ul className="mt-3 space-y-2">
-                    {item.includes.map((inc, iIdx) => (
-                      <li key={iIdx} className="flex items-start gap-2 text-xs font-medium text-zinc-200">
-                        <CheckIcon />
-                        <span>{inc}</span>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {roles.map((role) => {
+            const Icon = role.icon
+            return (
+              <article
+                key={role.num}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 transition-colors duration-200 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  role.highlighted
+                    ? 'border-purple-600/50 bg-[#121214]'
+                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {role.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {role.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {role.description}
+                  </p>
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                    {role.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
 
-              <div className="mt-8 border-t border-white/[0.06] pt-6">
-                {item.href ? (
+                <div className="mt-6 pt-2">
                   <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#A855F7] hover:underline"
+                    href={role.href}
+                    className="inline-flex min-h-[44px] w-full items-center justify-between rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-white transition-colors duration-200 hover:border-purple-600 hover:bg-purple-600"
                   >
-                    <span>{item.linkText}</span>
-                    <span>&rarr;</span>
+                    <span>{role.cta}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
-                ) : (
-                  <span className="text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                    {item.linkText}
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

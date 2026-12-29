@@ -1,149 +1,97 @@
 import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { Share2, LayoutGrid, Compass, ArrowRight } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const comparisonCards = [
+const roles = [
   {
-    title: "Social Media Graphics",
-    badge: "Current Service",
-    accent: "border-[#A855F7]/40 bg-[#A855F7]/10 shadow-lg",
-    summary: "Dedicated, platform-specific visual content engineering focused on feed, Stories, and carousels built for real-world interface safe zones.",
-    scopePoints: [
-      "Feed posts, Story sequences & vertical visual assets",
-      "Educational & sales carousel design sequences",
-      "Product showcases & promotional campaign visuals",
-      "Editable master templates (Figma / Canva)",
-      "Reel covers, video thumbnails & channel headers",
-      "Intelligent multi-platform aspect ratio adaptation"
-    ],
-    note: "Best when you need high-impact visuals without paying for full monthly channel management.",
-    action: {
-      label: "Selected Engagement",
-      href: "#pricing",
-      active: true
-    }
+    icon: Share2,
+    num: '01',
+    title: 'Social Media Graphics',
+    description:
+      'Focuses specifically on social-platform creative, including feed graphics, Stories, carousels, promotional content, campaign visuals, templates, covers, and platform-specific adaptations.',
+    highlighted: true,
   },
   {
-    title: "Graphic Design",
-    badge: "Broad Marketing Collateral",
-    accent: "border-white/[0.08] bg-[#09090B] hover:border-frame-fg",
-    summary: "Comprehensive commercial and corporate design covering offline, print, presentations, packaging, and business documents.",
-    scopePoints: [
-      "Investor pitch decks & corporate sales presentations",
-      "Multi-page company profiles & corporate capability decks",
-      "Product catalogues, brochures & tri-fold leaflets",
-      "Retail product packaging, box dielines & bottle labels",
-      "Trade show banners, backdrops & event signage",
-      "Stationery suites, business cards & brand assets"
-    ],
-    note: "Covers broader commercial collateral beyond social feed and story publishing requirements.",
-    action: {
-      label: "Explore Graphic Design Services",
-      href: "/services/content-creation/graphic-design",
-      active: false
-    }
+    icon: LayoutGrid,
+    num: '02',
+    title: 'Graphic Design',
+    description:
+      'Covers broader business and marketing communication such as presentations, company profiles, brochures, packaging, print materials, and digital collateral.',
+    cta: 'Explore Graphic Design Services',
+    href: '/services/content-creation/graphic-design',
   },
   {
-    title: "Social Media Management",
-    badge: "Channel Operations & Growth",
-    accent: "border-white/[0.08] bg-[#09090B] hover:border-frame-fg",
-    summary: "Full end-to-end channel operations managing strategy, content calendars, scheduling, daily community interaction, and monthly analytics.",
-    scopePoints: [
-      "Monthly content calendar strategy & ideation",
-      "Direct publishing, copywriting & post scheduling",
-      "Daily community management & comment moderation",
-      "Follower growth initiatives & DM lead response",
-      "Performance reporting & metric attribution",
-      "Ongoing cross-platform algorithm optimization"
-    ],
-    note: "Ideal when you want our team to handle both the graphics and the day-to-day channel operations.",
-    action: {
-      label: "Explore Social Media Management",
-      href: "/services/social-media-management",
-      active: false
-    }
-  }
+    icon: Compass,
+    num: '03',
+    title: 'Social Media Management',
+    description:
+      'Covers the ongoing management of social channels, including content planning, publishing, platform management, community management, and reporting. If you need social graphics without full account management, this service works independently.',
+    cta: 'Explore Social Media Management',
+    href: '/services/social-media-management',
+  },
 ]
 
 export default function ServiceComparison() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="service-comparison"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Service Architecture"
-          title="Social Media Graphics vs. Graphic Design vs. Social Media Management"
-          align="center"
-        >
-          These three creative services are connected, but each solves a distinct production and operational need. Choose the exact scope your team requires.
-        </SectionIntro>
-
-        {/* 3 COMPARATIVE CARDS (BALANCED 3-COLUMN GRID) */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {comparisonCards.map((item, index) => (
-            <div
-              key={index}
-              className={`border-2 p-6 md:p-8 flex flex-col justify-between transition-all ${item.accent}`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-mono text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                    Category 0{index + 1}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-1.5 py-0.5">
-                    {item.badge}
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA] leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.summary}
-                </p>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <span className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-2.5">
-                    Core Focus & Deliverables
-                  </span>
-                  <ul className="space-y-2 text-xs font-medium text-[#FAFAFA]">
-                    {item.scopePoints.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <CheckIcon className="h-3.5 w-3.5 mt-0.5" />
-                        <span className="leading-snug">{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-white/[0.06] space-y-4">
-                <p className="text-[11px] font-mono text-[#A1A1AA] leading-relaxed">
-                  <strong className="text-[#FAFAFA] uppercase block text-[10px] mb-0.5">Production Scope Note:</strong>
-                  {item.note}
-                </p>
-
-                <div>
-                  <PosterButton
-                    href={item.action.href}
-                    variant={item.action.active ? 'accent' : 'outline'}
-                    className="w-full text-center"
-                  >
-                    {item.action.label} &rarr;
-                  </PosterButton>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Social Media Graphics vs. Graphic Design vs. Social Media Management
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            These services are connected, but they serve different production needs.
+          </p>
         </div>
 
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {roles.map((role) => {
+            const Icon = role.icon
+            return (
+              <article
+                key={role.num}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 transition-colors duration-200 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  role.highlighted
+                    ? 'border-purple-600/50 bg-[#121214]'
+                    : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {role.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {role.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {role.description}
+                  </p>
+                </div>
+
+                {role.cta && role.href && (
+                  <div className="mt-6 pt-2">
+                    <Link
+                      href={role.href}
+                      className="inline-flex min-h-[44px] w-full items-center justify-between rounded-full border border-white/[0.14] bg-white/[0.03] px-5 text-sm font-medium text-white transition-colors duration-200 hover:border-purple-600 hover:bg-purple-600"
+                    >
+                      <span>{role.cta}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

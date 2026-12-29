@@ -15,7 +15,7 @@ const related = [
 
 export default function RelatedServices() {
   return (
-    <section id="related-services" className="border-t-2 border-frame-border bg-frame-muted/10 px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="related-services" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Keep Exploring"
@@ -25,14 +25,14 @@ export default function RelatedServices() {
           Channels, rates and pipelines behind these answers.
         </SectionIntro>
 
-        <div className="grid gap-px border-2 border-frame-border bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item, i) => (
             <Link
               key={i}
               href={item.href}
-              className="group flex items-center justify-between gap-3 bg-frame-bg p-5 md:p-6 transition-colors duration-300 hover:bg-frame-muted/30"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#121214] p-5 md:p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
             >
-              <span className="font-heading text-sm md:text-base font-bold uppercase tracking-tight text-frame-fg group-hover:text-frame-accent transition-colors">
+              <span className="font-heading text-sm md:text-base font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors">
                 {item.label}
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-frame-accent transition-transform duration-300 group-hover:translate-x-1" />
@@ -40,8 +40,8 @@ export default function RelatedServices() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-2 border-frame-border bg-frame-bg p-6 md:p-8">
-          <p className="text-sm font-medium text-frame-muted-fg wide:text-lg">
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8">
+          <p className="text-sm font-medium text-zinc-300">
             Still have a question? Message the team on WhatsApp at +880 1768-146650 for a same-day reply
             and an itemised quote within 48 hours.
           </p>
@@ -49,7 +49,7 @@ export default function RelatedServices() {
             href="https://wa.me/8801768146650"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 border-2 border-frame-accent bg-frame-accent px-6 py-3.5 text-xs font-black uppercase tracking-wider text-frame-accent-fg transition-all hover:bg-frame-accent/90"
+            className="inline-flex shrink-0 min-h-[44px] items-center gap-2 rounded-full bg-purple-600 px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-purple-500"
           >
             <MessageSquare className="h-4 w-4" />
             <span>Ask on WhatsApp</span>

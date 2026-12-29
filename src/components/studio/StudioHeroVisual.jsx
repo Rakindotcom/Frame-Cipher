@@ -271,7 +271,7 @@ export default function StudioHeroVisual() {
                 stroke={isHovered ? b.activeBorder : b.borderHex}
                 strokeWidth={isHovered ? '2' : '1.4'}
                 strokeDasharray={isHovered ? 'none' : '3 3'}
-                className="circuit-line-pulse transition-all duration-300"
+                className="circuit-line-pulse transition-colors duration-200"
               />
 
               {/* Sphere Anchor Node */}
@@ -282,7 +282,7 @@ export default function StudioHeroVisual() {
                 fill={b.bgHex}
                 stroke={isHovered ? b.activeBorder : b.iconColor}
                 strokeWidth="2"
-                className="transition-all duration-300"
+                className="transition-colors duration-200"
               />
 
               {/* Ping Ring for hovered node */}
@@ -339,7 +339,7 @@ export default function StudioHeroVisual() {
           >
             <div
               title={b.name}
-              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 cursor-pointer ${
+              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border backdrop-blur-md transition-colors duration-200 cursor-pointer ${
                 isHovered
                   ? 'scale-115 -translate-y-1'
                   : 'hover:scale-110'

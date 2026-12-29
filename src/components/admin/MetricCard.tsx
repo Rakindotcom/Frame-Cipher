@@ -1,5 +1,6 @@
 import React from "react";
 import { LucideIcon, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Card, cx } from "@/components/admin/ui";
 
 interface MetricCardProps {
   label: string;
@@ -12,10 +13,10 @@ interface MetricCardProps {
 }
 
 const colorMap = {
-  blue: "bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8]",
-  emerald: "bg-[#DCFCE7] border-[#BBF7D0] text-[#16A34A]",
-  amber: "bg-[#FEF3C7] border-[#FDE68A] text-[#D97706]",
-  purple: "bg-[#F3E8FF] border-[#E9D5FF] text-[#9333EA]",
+  blue: "bg-[#F5F3FF] text-[#7C3AED]",
+  emerald: "bg-[#F0FDF4] text-[#16A34A]",
+  amber: "bg-[#FFFBEB] text-[#D97706]",
+  purple: "bg-[#F5F3FF] text-[#7C3AED]",
 };
 
 export function MetricCard({
@@ -25,45 +26,46 @@ export function MetricCard({
   changePositive = true,
   period = "vs last week",
   icon: Icon,
-  color = "blue",
+  color = "purple",
 }: MetricCardProps) {
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between shadow-xs">
-      <div className="flex items-start justify-between gap-2 mb-3">
+    <Card className="flex flex-col justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <span
           title={label}
-          className="text-xs font-heading font-bold uppercase tracking-wider text-[#64748B] truncate leading-snug min-w-0 pr-1"
+          className="truncate text-[13px] font-medium text-[#71717A]"
         >
           {label}
         </span>
-        <div className={`h-8 w-8 sm:h-9 sm:w-9 rounded-xl border flex items-center justify-center shrink-0 ${colorMap[color]}`}>
+        <span className={cx("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", colorMap[color])}>
           <Icon className="h-4 w-4" />
-        </div>
+        </span>
       </div>
 
       <div className="min-w-0">
-        <div className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-[#0F172A] tracking-tight truncate">
+        <div className="adm-num truncate text-[28px] font-semibold leading-none tracking-tight text-[#09090B]">
           {value}
         </div>
 
         {change && (
-          <div className="flex items-center gap-1.5 mt-2 text-xs min-w-0 font-heading">
+          <div className="mt-2 flex items-center gap-1.5 text-xs">
             <span
-              className={`inline-flex items-center font-bold shrink-0 ${
+              className={cx(
+                "adm-num inline-flex shrink-0 items-center font-semibold",
                 changePositive ? "text-[#16A34A]" : "text-[#DC2626]"
-              }`}
+              )}
             >
               {changePositive ? (
-                <ArrowUpRight className="h-3.5 w-3.5 mr-0.5" />
+                <ArrowUpRight className="mr-0.5 h-3.5 w-3.5" />
               ) : (
-                <ArrowDownRight className="h-3.5 w-3.5 mr-0.5" />
+                <ArrowDownRight className="mr-0.5 h-3.5 w-3.5" />
               )}
-              <span className="truncate">{change}</span>
+              <span>{change}</span>
             </span>
-            <span className="text-[#64748B] text-[10px] sm:text-[11px] truncate font-body">{period}</span>
+            <span className="truncate text-[#71717A]">{period}</span>
           </div>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -13,7 +13,7 @@ const defaultSteps = [
 
 function SubProcessGrid({ steps }) {
   return (
-    <div className="grid gap-px border-2 border-frame-border bg-frame-border md:grid-cols-5">
+    <div className="grid gap-6 md:grid-cols-5">
       {steps.map((st) => {
         const Icon = st.icon || CheckCheck
         return (
@@ -43,7 +43,7 @@ export default function StudioSubProcess({ service }) {
   const steps = service.customSteps || defaultSteps
 
   return (
-    <section className="border-b-2 border-frame-border bg-frame-muted/10 px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Workflow & execution" title="From brief to delivery." index="04">
           Every step keeps your project organized, avoids last-minute surprises, and produces content ready for

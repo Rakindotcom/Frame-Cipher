@@ -1,185 +1,208 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import {
+  FileText,
+  Palette,
+  LayoutGrid,
+  Eye,
+  Send,
+  ShieldCheck,
+  MapPin,
+  Globe,
+  Check,
+} from 'lucide-react'
 
 const steps = [
   {
-    num: "01",
-    title: "Brief & Platform Review",
-    subtitle: "Discovery",
-    desc: "We review your brand guidelines, target platforms (Meta, LinkedIn, X, TikTok), content requirements, recurring post types, aesthetic references, and campaign goals.",
-    deliverable: "Creative Brief & Platform Spec Sheet"
+    number: '01',
+    icon: FileText,
+    title: 'Brief & Platform Review',
+    description:
+      'We review your brand, target platforms, content requirements, recurring formats, references, and campaign objectives.',
   },
   {
-    num: "02",
-    title: "Content & Direction",
-    subtitle: "Architecture",
-    desc: "We establish the visual hierarchy, color harmonies, typography baselines, asset imagery, and modular layout rules before beginning visual composition.",
-    deliverable: "Visual Direction Moodboard & Layout Logic"
+    number: '02',
+    icon: Palette,
+    title: 'Content & Visual Direction',
+    description:
+      'We establish visual approach, hierarchy, imagery, typography, layout logic, and template requirements before production.',
   },
   {
-    num: "03",
-    title: "Design & Composition",
-    subtitle: "Execution",
-    desc: "Graphics are crafted strictly around native platform formats, safe-zone clearance, mobile screen legibility, and brand visual guidelines.",
-    deliverable: "Initial Design Batch for Review"
+    number: '03',
+    icon: LayoutGrid,
+    title: 'Design & Composition',
+    description:
+      'Graphics are created around the intended platform format, content purpose, brand system, mobile viewing, and display constraints.',
   },
   {
-    num: "04",
-    title: "Client Review & Feedback",
-    subtitle: "Refinement",
-    desc: "The design batch is presented for review in full context. Consolidated client feedback is incorporated during our included revision stage.",
-    deliverable: "Revised & Polished Master Proofs"
+    number: '04',
+    icon: Eye,
+    title: 'Client Review',
+    description:
+      'The design batch is presented for review, and agreed feedback is incorporated into the revision stage.',
   },
   {
-    num: "05",
-    title: "Final Export & Delivery",
-    subtitle: "Handoff",
-    desc: "Approved graphics are exported in lossless WebP, PNG, and JPG, organized into structured folders by platform and ready for direct publishing.",
-    deliverable: "Publish-Ready Multi-Platform Assets"
+    number: '05',
+    icon: Send,
+    title: 'Final Export & Delivery',
+    description:
+      'Approved graphics are exported in the required formats, organized clearly, and prepared for publishing or your next campaign stage.',
   },
-  {
-    num: "06",
-    title: "Template Scaling",
-    subtitle: "Ongoing Systems",
-    desc: "For template and retainer engagements, master components are compiled into reusable Figma/Canva libraries with clear styling guidelines.",
-    deliverable: "Editable Component System & Guidelines"
-  }
 ]
 
 const timelines = [
-  {
-    projectType: "Single Graphic or Small Batch",
-    timeline: "2 to 3 business days",
-    scope: "1 to 3 platform-formatted feed or Story graphics",
-    idealFor: "Occasional announcements, urgent promos & standalone posts"
-  },
-  {
-    projectType: "Carousel Sequence",
-    timeline: "3 to 5 business days",
-    scope: "Full multi-slide carousel design (up to 8 slides)",
-    idealFor: "Educational frameworks, teardowns & storytelling carousels"
-  },
-  {
-    projectType: "Template System",
-    timeline: "About 1 week",
-    scope: "3 to 5 reusable, editable master templates in Figma or Canva",
-    idealFor: "Internal teams wanting to self-serve recurring weekly content"
-  },
-  {
-    projectType: "Campaign Graphics Suite",
-    timeline: "Scoped by volume",
-    scope: "Multi-asset launch suites across feed, Stories, and ad units",
-    idealFor: "Seasonal promotional campaigns & new product launches"
-  },
-  {
-    projectType: "Monthly Graphics Retainer",
-    timeline: "Agreed production schedule",
-    scope: "Ongoing monthly graphic production with dedicated turnaround slots",
-    idealFor: "Brands needing consistent, high-volume weekly social creatives"
-  }
+  { type: 'Single graphic or small batch', duration: '2–3 business days' },
+  { type: 'Carousel sequence', duration: '3–5 business days' },
+  { type: 'Template system', duration: 'About 1 week' },
+  { type: 'Campaign graphics', duration: 'Scoped by volume & complexity' },
+  { type: 'Monthly retainer', duration: 'Agreed production schedule' },
+]
+
+const qualityChecks = [
+  'Brand consistency',
+  'Layout and hierarchy',
+  'Platform formatting',
+  'Crop and safe-zone considerations',
+  'Text readability',
+  'Export requirements',
+  'File organization',
 ]
 
 export default function Process() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        
-        {/* PROCESS INTRO */}
-        <SectionIntro
-          eyebrow="Workflow Rigor"
-          title="Our Social Media Graphics Process"
-          align="center"
-        >
-          A structured 6-phase creative process that ensures brand visual continuity, safe-zone compliance, and reliable turnaround.
-        </SectionIntro>
-
-        {/* 6 PROCESS STEPS (BALANCED 3x2 GRID) */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step, index) => (
-            <div
-              key={index}
-              className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between hover:bg-[#121214] transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-heading text-3xl font-black text-[#A855F7]">
-                    {step.num}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-1.5 py-0.5">
-                    {step.subtitle}
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA] leading-snug">
-                  {step.title}
-                </h3>
-
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* TIMELINE MATRIX SECTION */}
-        <div className="mt-20 border border-white/[0.08] bg-[#121214] p-6 md:p-10">
-          <div className="max-w-3xl mb-8">
-            <span className="font-mono text-xs font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-2">
-              Production Turnaround
-            </span>
-            <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Typical Social Media Graphics Timelines
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              Timelines may vary when a project requires new creative direction from scratch, extensive revisions, multiple platform adaptations, or delayed client-supplied copywriting.
+    <section
+      id="process"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* 5-Step Process */}
+        <div>
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Our Social Media Graphics Process
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              A five-stage workflow built for platform accuracy, mobile clarity, and repeatable turnaround.
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-            <table className="w-full text-left text-xs md:text-sm">
-              <thead className="border-b border-white/[0.08] bg-[#121214]/40 font-mono text-[11px] font-black uppercase tracking-wider text-[#A855F7]">
-                <tr>
-                  <th className="p-4 md:p-5">Project Type</th>
-                  <th className="p-4 md:p-5">Typical Timeline</th>
-                  <th className="p-4 md:p-5 hidden sm:table-cell">Production Scope</th>
-                  <th className="p-4 md:p-5 hidden md:table-cell">Best Fit</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y border-white/[0.08] font-medium">
-                {timelines.map((item, tIdx) => (
-                  <tr key={tIdx} className="hover:bg-[#121214] transition-colors">
-                    <td className="p-4 md:p-5 font-bold text-[#FAFAFA] whitespace-nowrap">
-                      {item.projectType}
-                    </td>
-                    <td className="p-4 md:p-5 font-mono font-bold text-[#A855F7] whitespace-nowrap">
-                      {item.timeline}
-                    </td>
-                    <td className="p-4 md:p-5 text-[#A1A1AA] hidden sm:table-cell">
-                      {item.scope}
-                    </td>
-                    <td className="p-4 md:p-5 text-[#A1A1AA] hidden md:table-cell">
-                      {item.idealFor}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-white/[0.08] pt-4 text-xs font-mono text-[#A1A1AA]">
-            <span>Fast-track expedited delivery available for urgent campaign launches.</span>
-            <span className="text-[#A855F7] font-bold">Monthly retainers follow scheduled content calendar queues</span>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((step) => {
+              const Icon = step.icon
+              return (
+                <article
+                  key={step.number}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.description}
+                  </p>
+                </article>
+              )
+            })}
           </div>
         </div>
 
+        {/* Timelines + Quality Review */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+              Typical Social Media Graphics Timelines
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-200">
+              Timelines may adjust when a project requires new creative direction, extensive revisions, multiple platform adaptations, or delayed client-supplied assets.
+            </p>
+
+            <div className="mt-8 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] bg-[#18181B]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      <th className="px-6 py-4 font-medium">Project Type</th>
+                      <th className="px-6 py-4 font-medium">Typical Timeline</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.06] text-sm text-zinc-300">
+                    {timelines.map((row) => (
+                      <tr key={row.type} className="transition-colors duration-200 hover:bg-white/[0.02]">
+                        <td className="px-6 py-4 font-heading font-medium text-white">{row.type}</td>
+                        <td className="px-6 py-4 font-mono text-xs tabular-nums text-zinc-200">
+                          {row.duration}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 lg:col-span-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <ShieldCheck className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Quality Review &amp; Revisions
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+              Every design batch goes through a structured review before final delivery. One round of revisions is included where specified in the selected package; additional revisions or major direction changes are scoped separately.
+            </p>
+            <ul className="mt-6 grid gap-2.5 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+              {qualityChecks.map((check) => (
+                <li key={check} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{check}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        {/* Bangladesh & International Markets */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <MapPin
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Social Media Graphics in Bangladesh
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+              Framecipher is based in Dhaka and provides social media graphics across Bangladesh, including Bangla-English and bilingual artwork where typography, spacing, hierarchy, and readability are calibrated around the language used.
+            </p>
+          </article>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Globe
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Social Media Graphics for International Markets
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+              International projects are handled remotely through streamlined digital briefing, design review, approval, and organized final file delivery aligned with your target market and brand system.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   )

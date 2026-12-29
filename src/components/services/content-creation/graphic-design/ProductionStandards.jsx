@@ -1,103 +1,86 @@
-import { SectionIntro } from '../../../Kinetic'
+import { Printer, Monitor, Check } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const printStandards = [
-  'CMYK color profile calibration & ink coverage limits',
-  '300+ DPI high-resolution imagery and vector elements',
-  'Precise 3mm to 5mm bleed margins & crop/trim mark alignment',
-  'Safe margins to safeguard typography from cutting variations',
-  'Custom packaging dieline compliance (crease, fold & cut lines)',
-  'Complete font embedding and text outlining for commercial presses',
-  'Print-ready PDF/X standard exports tailored to vendor specs'
+const printSpecs = [
+  'CMYK color setup & appropriate image resolution',
+  'Bleed, trim areas & safe margins',
+  'Correct page dimensions & printer-specific specs',
+  'Packaging dielines & print-ready PDF files',
+  'Correct font handling & export settings',
 ]
 
-const digitalStandards = [
-  'Vibrant sRGB color spaces optimized for modern screen displays',
-  'Pixel-perfect alignment and screen-appropriate typographic scale',
-  'Tailored aspect ratios (16:9, 1:1, 4:5, 9:16) for specific platforms',
-  'Optimized file compression for swift web and presentation loading',
-  'Lossless SVG exports for scalable vector icons and graphics',
-  'Clean interactive hyperlinks and metadata embedded in digital PDFs',
-  'Specific dimensions matched to advertising networks and CMS requirements'
+const digitalSpecs = [
+  'RGB color & screen-appropriate typography',
+  'Specific pixel dimensions & multiple aspect ratios',
+  'Optimized image sizes & web-friendly exports',
+  'Platform-specific formats tailored to each placement',
 ]
 
 export default function ProductionStandards() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="production-standards"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Technical Engineering"
-          title="Print & Digital Graphic Design Require Different Production Standards"
-        >
-          Print and digital assets share the same brand identity, but their technical production parameters are fundamentally different. We engineer every file for its specific physical or digital destination instead of simply stretching or resizing one graphic into every format.
-        </SectionIntro>
-
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
-          {/* PRINT */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Physical Substrates
-              </span>
-              <span className="font-mono text-xs font-bold text-[#FAFAFA]">
-                CMYK / 300 DPI
-              </span>
-            </div>
-            <h3 className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              Commercial Print Design
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-              Print artwork must adhere to unyielding mechanical constraints. Minor oversights in bleed or ink distribution cause expensive printing errors. We prepare final artwork according to exact press requirements:
-            </p>
-            <ul className="mt-6 space-y-2.5">
-              {printStandards.map((std, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-zinc-200">
-                  <CheckIcon />
-                  <span>{std}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* DIGITAL */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Interactive Screens
-              </span>
-              <span className="font-mono text-xs font-bold text-[#FAFAFA]">
-                sRGB / Web Optimized
-              </span>
-            </div>
-            <h3 className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              Digital & Screen Design
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-              Digital assets demand rapid scanning speed, responsive clarity, and strict file weight controls for quick network loading and sharp rendering across high-density Retina and OLED screens:
-            </p>
-            <ul className="mt-6 space-y-2.5">
-              {digitalStandards.map((std, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-zinc-200">
-                  <CheckIcon />
-                  <span>{std}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Print &amp; Digital Graphic Design Require Different Production Standards
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Print and digital assets can share the same visual identity, but their production requirements are different. We prepare each version for its intended environment instead of simply resizing one design into every format.
+          </p>
         </div>
 
-        {/* BOTTOM CALLOUT */}
-        <div className="mt-8 border border-white/[0.08] bg-[#09090B] p-6 text-center md:p-8">
-          <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] leading-relaxed max-w-4xl mx-auto">
-            A website banner, pitch deck slide, display advertisement, and corporate brochure each serve different viewing contexts. We build every version dedicated to its environment so your brand looks pristine in print and razor-sharp on screen.
-          </p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Printer
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+              Print Design
+            </h3>
+            <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+              Prepared according to agreed press, paper, and manufacturer production specifications.
+            </p>
+            <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+              {printSpecs.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Monitor
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+              Digital Design
+            </h3>
+            <p className="mt-2.5 text-sm font-normal leading-relaxed text-zinc-300">
+              Engineered for sharp display clarity across websites, presentations, ad networks, and social placements.
+            </p>
+            <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+              {digitalSpecs.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>

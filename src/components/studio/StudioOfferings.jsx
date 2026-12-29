@@ -119,40 +119,38 @@ const moreServices = [
 
 export default function StudioOfferings() {
   return (
-    <section id="services" className="relative isolate border-b border-white/10 bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
+    <section id="services" className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20">
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[0.96] tracking-tight text-white">
-              Studio Production Services.
-            </h2>
-          </div>
-          <p className="max-w-md text-base font-normal leading-relaxed text-zinc-300">
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Studio Production Services
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
             Six specialized production workflows, each scoped in writing before the shoot. Choose a standalone discipline or bundle full-funnel production.
           </p>
         </div>
 
-        {/* Discrete Cards Grid (gap-6) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {offerings.map((service) => {
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((service, idx) => {
             const Icon = service.icon
             return (
-              <div
+              <article
                 key={service.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] p-8 sm:p-9 transition-all duration-300 hover:border-white/20 hover:bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-                    <span className="font-mono text-xs uppercase tracking-wider text-purple-400 font-medium">
-                      {service.tag}
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
                     </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-purple-600/20 bg-purple-600/10 text-purple-600 transition-colors group-hover:border-purple-600/40 group-hover:bg-purple-600/15">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
-                  <h3 className="font-heading text-xl sm:text-2xl font-medium leading-snug tracking-tight text-white transition-colors">
+                  <h3 className="mt-5 font-heading text-xl font-semibold leading-snug tracking-tight text-white">
                     {service.title}
                   </h3>
 
@@ -160,38 +158,35 @@ export default function StudioOfferings() {
                     {service.description}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-5">
                     {service.features.map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs font-normal text-zinc-300">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} />
-                        <span>{feat}</span>
+                      <li key={i} className="flex items-start gap-2.5 text-sm font-normal text-zinc-200">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="leading-snug">{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-8 border-t border-white/10 pt-4">
+                <div className="mt-7 border-t border-white/[0.06] pt-4">
                   <Link
                     href={service.href}
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-purple-400 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 text-xs font-medium text-purple-400 transition-colors duration-150 hover:text-white"
                   >
-                    <span>{service.anchor}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    <span>Explore {service.anchor}</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
+              </article>
             )
           })}
         </div>
 
         {/* More Services Strip */}
-        <div className="relative mt-10 overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] p-6 sm:p-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
-            <h3 className="font-mono text-xs uppercase tracking-wider text-white font-medium">
-              More Services on Request
-            </h3>
-          </div>
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-8">
+          <h3 className="font-heading text-lg font-semibold tracking-tight text-white mb-2">
+            More Services on Request
+          </h3>
           <p className="text-sm font-normal leading-relaxed text-zinc-300">
             We also quote{' '}
             {moreServices.map((s, i) => (

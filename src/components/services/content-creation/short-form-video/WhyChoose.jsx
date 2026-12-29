@@ -1,126 +1,93 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Users,
+  Smartphone,
+  Compass,
+  Layers,
+  Share2,
+  MessageSquare,
+  Globe,
+} from 'lucide-react'
 
 const advantages = [
   {
+    icon: Users,
     title: 'One In-House Creative Team',
-    desc: 'Concept development, filming, editing, and delivery stay connected through one team, ensuring creative intent is preserved from the hook script to the final cut.'
+    desc: 'Concept development, filming, editing, and delivery stay connected through one team, ensuring creative intent is preserved from the hook script to the final cut.',
   },
   {
+    icon: Smartphone,
     title: 'Vertical From the Start',
-    desc: 'We plan and shoot with the 9:16 frame in mind from the beginning, instead of treating vertical content as an awkward crop of a horizontal master.'
+    desc: 'We plan and shoot with the 9:16 frame in mind from the beginning, instead of treating vertical content as an awkward crop of a horizontal master.',
   },
   {
+    icon: Compass,
     title: 'Strategy Before Production',
-    desc: 'We start with your audience, key message, commercial objective, and platform nuances before turning on a camera, ensuring every short serves a tangible purpose.'
+    desc: 'We start with your audience, key message, commercial objective, and platform nuances before turning on a camera, ensuring every short serves a tangible purpose.',
   },
   {
-    title: 'Batch Production Efficiency',
-    desc: 'We organize multiple short-form assets into coordinated filming sessions, reducing repeated setup time and maximizing your content output.'
+    icon: Layers,
+    title: 'Batch Production',
+    desc: 'We organize multiple short-form assets into coordinated filming sessions, reducing repeated setup time and maximizing your content output.',
   },
   {
+    icon: Share2,
     title: 'Multi-Platform Deliverables',
-    desc: 'We deliver tailored cuts, captions, and safe-zone layouts for Instagram Reels, TikTok, YouTube Shorts, and paid performance ad formats.'
+    desc: 'We deliver tailored cuts, captions, and safe-zone layouts for Instagram Reels, TikTok, YouTube Shorts, and paid performance ad formats.',
   },
   {
+    icon: MessageSquare,
     title: 'Clear Production Communication',
-    desc: 'You always know what is being produced, what is included, what feedback is needed, and when finished assets will be delivered.'
+    desc: 'You always know what is being produced, what is included, what feedback is needed, and when finished assets will be delivered.',
   },
   {
+    icon: Globe,
     title: 'Bangladesh-Based, Internationally Oriented',
-    desc: 'Framecipher produces for businesses in Bangladesh and global clients across the US, UK, Australia, Canada, and UAE with platform-native excellence.'
-  }
+    desc: 'Framecipher produces for businesses in Bangladesh and global clients across the US, UK, Australia, Canada, and UAE with platform-native execution.',
+  },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="why-choose"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="The Framecipher Standard"
-          title="Why Choose Framecipher for Short-Form Video"
-          align="center"
-        >
-          We combine fast-paced visual storytelling with commercial strategy, helping brands build high-retention vertical content that converts.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Why Choose Framecipher for Short-Form Video
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            We combine fast-paced visual storytelling with commercial strategy, helping brands build consistent, high-retention vertical content that supports real business goals.
+          </p>
+        </div>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-          {/* ADVANTAGES (LEFT) */}
-          <div className="space-y-6">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Core Strengths
-              </span>
-              <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                The Mobile-First Advantage
-              </h3>
-            </div>
-
-            <div className="grid border border-white/[0.08] bg-frame-border gap-px">
-              {advantages.map((item, index) => (
-                <div key={index} className="bg-[#09090B] p-6">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-heading text-sm font-black text-[#A855F7]">
-                      0{index + 1}
-                    </span>
-                    <h4 className="font-heading text-base md:text-lg font-bold tracking-tight text-[#FAFAFA]">
-                      {item.title}
-                    </h4>
-                  </div>
-                  <p className="mt-2 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                    {item.desc}
-                  </p>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {advantages.map((item, idx) => {
+            const Icon = item.icon
+            const isLastOdd = idx === advantages.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isLastOdd ? 'sm:col-span-2 lg:col-span-3' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* PRODUCTION VS EDITING (RIGHT) */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-10 sticky top-28">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Service Distinction
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Short-Form Production vs. Video Editing
-            </h3>
-            <p className="mt-3 text-xs md:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              Short-form video production and editing solve different operational needs:
-            </p>
-
-            <div className="mt-6 space-y-4">
-              <div className="border border-white/[0.08] bg-[#121214] p-5">
-                <span className="text-xs font-black uppercase tracking-wider text-[#A855F7]">
-                  Complete Short-Form Video Production (This Service)
-                </span>
-                <p className="mt-2 text-xs md:text-sm font-medium text-[#FAFAFA] leading-relaxed">
-                  Covers the wider workflow from scratch: hook development, scriptwriting, pre-production planning, vertical filming on location, mobile editing, dynamic captions, sound design, and platform exports.
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.desc}
                 </p>
-                <span className="mt-3 block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                  Best For: Brands needing fresh, ongoing vertical content created from concept to delivery
-                </span>
-              </div>
-
-              <div className="border border-white/[0.08] bg-[#09090B] p-5">
-                <span className="text-xs font-black uppercase tracking-wider text-[#FAFAFA]">
-                  Short-Form Video Editing Only
-                </span>
-                <p className="mt-2 text-xs md:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-                  Starts with footage you already have. Focuses on turning raw clips, zoom recordings, or podcasts into fast-paced Reels, Shorts, and TikTok cuts.
-                </p>
-                <span className="mt-3 block text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                  Best For: Creators or brands that already record their own raw footage
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 border-t border-white/[0.08] pt-6">
-              <PosterButton href="/projects#video-work" variant="outline" className="w-full sm:w-auto text-xs">
-                View Short-Form Portfolio &rarr;
-              </PosterButton>
-              <PosterButton href="/contact" className="w-full sm:w-auto text-xs">
-                Get a Free Consultation &rarr;
-              </PosterButton>
-            </div>
-          </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

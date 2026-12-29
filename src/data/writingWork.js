@@ -270,57 +270,123 @@ export const contentWritingSamples = [
     client: 'Phone Fashion Fix',
     url: doc('1ixIBa_XnO67CIaS_gUpqM9NjeaKQVjED0EfIkN36n3U'),
   },
-
-  // Product & e-commerce copy
   {
     title: 'Ecommerce Photo Editing Services: Product Copy',
-    category: 'Product & E-commerce Copy',
+    category: 'Service & Website Content',
     client: 'PixcRetouch',
     url: doc('10LmByxDD4ph-R-dcW_cKORbh55_GglBGGYpKLzEw1_w'),
   },
   {
     title: 'AI Photo Re-editing Services: Product Copy',
-    category: 'Product & E-commerce Copy',
+    category: 'Service & Website Content',
     client: 'PixcRetouch',
     url: doc('1xE1CNPuCZ7xXdpnUoK1RuRnXWWrusex1iG6NE3cb6fM'),
   },
   {
-    title: 'Underwear Photo Editing Service Copy',
-    category: 'Product & E-commerce Copy',
-    client: 'PixcRetouch',
-    url: doc('1MkevvvKh0WzZibxoP1WhYncMRrq60RAUAbzH5sK3NXw'),
-  },
-  {
     title: 'Hat & Bag Photo Editing Service Copy',
-    category: 'Product & E-commerce Copy',
+    category: 'Service & Website Content',
     client: 'PixcRetouch',
     url: doc('1Lnhfje9RvqGjnypvp0n_uvOKYSQ6AGfflCu_IZHTqfI'),
   },
   {
     title: 'Eyeglass Photo Editing Service Copy',
-    category: 'Product & E-commerce Copy',
+    category: 'Service & Website Content',
     client: 'PixcRetouch',
     url: doc('1J1TrKPmKq0lUkzwRqc-yRROFH86BEYAMG4GcuAuQGm0'),
   },
+
+  // Product & e-commerce copy
   {
-    title: 'What Is Product Photography: Category Page',
+    title: 'Medical Equipment Product Ad Copy',
     category: 'Product & E-commerce Copy',
-    client: 'PixcRetouch',
-    url: doc('1j-QaaaoTILP0mHbZ3pIMGuAZFU2gc0UIxL54kz1rznM'),
+    client: 'Medivila',
+    url: doc('1ryLKM2Hp_A9R-4my08iIKafzs9_Q1YEO1J_SiHOgy04'),
+  },
+  {
+    title: 'Massage Gun & Wellness Product Copy',
+    category: 'Product & E-commerce Copy',
+    client: 'Medivila',
+    url: doc('1GQ433_KBy6UDs59J4pLAgKfeMaie_eiaUX-Ni8SwCes'),
+  },
+  {
+    title: 'Baby Bouncer Multi-Format Product Copy',
+    category: 'Product & E-commerce Copy',
+    client: 'Baby & Kids Retail',
+    url: doc('1Bc1Mc4fH0SZUgmqHdoldcJTorrGmwkXTJ37ZiufgzcY'),
+  },
+  {
+    title: 'Pharmacity Healthcare Product Copy',
+    category: 'Product & E-commerce Copy',
+    client: 'Pharmacity',
+    url: doc('1RFZeDyMbbV0KYWo_wq89TO3di2fkSu76OZhA_jqdovA'),
+  },
+  {
+    title: 'Baby Potty Seat Product Ad Copy',
+    category: 'Product & E-commerce Copy',
+    client: 'Baby & Kids Retail',
+    url: doc('1SNMcAEpLnyo7AJHTr0vtgR063IiKqNZjXYRnJJzZCKE'),
   },
 
   // Ad & social copy
   {
-    title: 'Facebook Ads Growth Strategy',
+    title: 'Beauty Brand Targeted Ads Copy Design',
     category: 'Ad & Social Copy',
     client: 'Riha WebTech',
-    url: doc('1wL5X3gM0hIH1wf2edlyfqDF2uI6Qbzi_iZZ0NdCd6cM'),
+    url: '/writing-samples/beauty-brand-targeted-ads-copy-design',
   },
   {
-    title: 'Ramadan Campaign Facebook Ads Scripts',
+    title: 'SEO Packages, Visual & Link Building Ad Copy',
     category: 'Ad & Social Copy',
     client: 'Riha WebTech',
-    url: doc('1kq9DyR8_M6FialdGeyK7c-1n-_h4orj2vSYyL9BCUnE'),
+    url: doc('1048vmm3se1MgWR1kclTB-gkX7F3UUtgufAdxkRM99kA'),
+  },
+  {
+    title: 'Server-Side Tracking Social Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Analytics & Tracking',
+    url: doc('19gcQyJZ5Ioa9_Et69OdFm69N39JbDVUfiOYu9FEeSHU'),
+  },
+  {
+    title: 'Globally Targeted Graphic Design Promotion Copy',
+    category: 'Ad & Social Copy',
+    client: 'Global Design Campaign',
+    url: doc('1b3mquF_2cJAOq0mB91wPtE3y5-uhteknUZGyHSF_A7c'),
+  },
+  {
+    title: 'Packaging & Design Package Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Brand & Packaging',
+    url: doc('1cx8EXdFp5A_xtHKHRacTfKZqBQF9BtOfaczkcgcGrXg'),
+  },
+  {
+    title: 'Video Editing Service Social Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Riha WebTech',
+    url: doc('1JPA5fxEcZhTfeXpTk4lq41JhSbIE_NuXhbe6bgOjZbM'),
+  },
+  {
+    title: 'Digital Marketing & Facebook Growth Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Riha WebTech',
+    url: doc('1WUfRzhLkh2ZPey3W3AHvmq2UzlhIeHNPhC5gR6P09tQ'),
+  },
+  {
+    title: 'Riha WebTech Social Media Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Riha WebTech',
+    url: doc('1SYr7l4SV8YvLwhTfq5mjZPXOQSj3UM-ux4PI98Da3Oo'),
+  },
+  {
+    title: 'Visa & Travel Agency Brand Taglines',
+    category: 'Ad & Social Copy',
+    client: 'Visa & Travel Agency',
+    url: doc('1SoLJ3Vi75pDMvx7Uwj7rrbH-NSK5m-2YXOfRh_Pfjmk'),
+  },
+  {
+    title: 'Happy Tours & Travels Campaign Ad Copy',
+    category: 'Ad & Social Copy',
+    client: 'Happy Tours & Travels',
+    url: doc('11lqtZzjDbz7Zl5DpnlbKx6Q6wlyP24kLwBU-R5wvYzY'),
   },
   {
     title: 'TikTok Ads Copy',
@@ -328,20 +394,8 @@ export const contentWritingSamples = [
     client: 'Riha WebTech',
     url: doc('1ql3N7R6VcYHoFXuzF3xelxg31i5MPJWIQ7i6ZAIr7Ns'),
   },
-  {
-    title: 'Facebook Ads Copy',
-    category: 'Ad & Social Copy',
-    client: 'Phone Fashion Fix',
-    url: doc('163tIPTreZ0TgXBp7lslFLGlxa97RVcHrsW0AKLhPwY8'),
-  },
 
   // Landing page copy
-  {
-    title: 'Landing Page Design Scripts',
-    category: 'Landing Page Copy',
-    client: 'Riha WebTech',
-    url: doc('1cjsRl_Zma25NioBGKl3II-z06phJsjfQTl_oA_Olruw'),
-  },
   {
     title: 'Jarixo Product Page Layout Guide',
     category: 'Landing Page Copy',
@@ -357,12 +411,112 @@ export const contentWritingSamples = [
 
   // Content strategy
   {
+    title: 'Tuition Finder: Complete Content Planning & Funnel Map',
+    category: 'Content Strategy',
+    client: 'Tuition Finder',
+    url: '/writing-samples/tuition-finder-complete-content-planning-funnel-map',
+  },
+  {
+    title: 'Tuition Finder: Full SEO & Content Strategy Report',
+    category: 'Content Strategy',
+    client: 'Tuition Finder',
+    url: '/writing-samples/tuition-finder-full-seo-content-strategy-report',
+  },
+  {
+    title: 'Jarixo: Complete Ecommerce Topical Map',
+    category: 'Content Strategy',
+    client: 'Jarixo',
+    url: '/writing-samples/jarixo-complete-ecommerce-topical-map',
+  },
+  {
+    title: 'Jarixo: Production-Ready Content Briefs',
+    category: 'Content Strategy',
+    client: 'Jarixo',
+    url: '/writing-samples/jarixo-production-ready-content-briefs',
+  },
+  {
+    title: 'Jarixo: Ecommerce Product Content Briefs',
+    category: 'Content Strategy',
+    client: 'Jarixo',
+    url: '/writing-samples/jarixo-ecommerce-product-content-briefs',
+  },
+  {
+    title: 'Jarixo: Keyword & Search Intent Research',
+    category: 'Content Strategy',
+    client: 'Jarixo',
+    url: '/writing-samples/jarixo-keyword-search-intent-research',
+  },
+  {
+    title: 'Jarixo: Editorial & Content Guidelines',
+    category: 'Content Strategy',
+    client: 'Jarixo',
+    url: '/writing-samples/jarixo-editorial-content-guidelines',
+  },
+  {
+    title: 'Framecipher: Website Service Page Content Architecture',
+    category: 'Content Strategy',
+    client: 'Framecipher',
+    url: '/writing-samples/framecipher-website-service-page-content-architecture',
+  },
+  {
+    title: 'Framecipher: Internal Linking Architecture Guide',
+    category: 'Content Strategy',
+    client: 'Framecipher',
+    url: '/writing-samples/framecipher-internal-linking-architecture-guide',
+  },
+  {
     title: 'Monthly Blog Content Plan',
     category: 'Content Strategy',
     client: 'PixcRetouch',
     url: doc('1TQc11SAe6YLigtVUqH-_VIp-wPdjAgyXzPFx73a1rls'),
   },
 ]
+
+export function slugifyWritingSample(title = '') {
+  return String(title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+export const CATEGORY_SERVICE_ROUTE = {
+  'Blog & Guides': {
+    href: '/services/content-writing/seo-blog-writing',
+    label: 'SEO & Blog Writing',
+  },
+  'Service & Website Content': {
+    href: '/services/content-writing/website-content',
+    label: 'Website Content Writing',
+  },
+  'Product & E-commerce Copy': {
+    href: '/services/content-writing/product-descriptions',
+    label: 'Product Description Writing',
+  },
+  'Landing Page Copy': {
+    href: '/services/content-writing/landing-page-copy',
+    label: 'Landing Page Copywriting',
+  },
+  'Ad & Social Copy': {
+    href: '/services/content-writing/sales-copywriting',
+    label: 'Sales Copywriting',
+  },
+  'Content Strategy': {
+    href: '/services/content-writing/content-strategy',
+    label: 'Content Strategy',
+  },
+}
+
+export const featuredContentWritingSamples = [
+  contentWritingSamples.find((s) => s.title === 'E-E-A-T vs. LLMs: The New Battle for Authority in the Age of AI'),
+  contentWritingSamples.find((s) => s.title === 'Best Email Hosting for Small Business'),
+  contentWritingSamples.find((s) => s.title === 'PixcRetouch Home Page Copy'),
+  contentWritingSamples.find((s) => s.title === 'On-Page SEO Service Content'),
+  contentWritingSamples.find((s) => s.title === 'Product Page SEO & CRO Copy'),
+  contentWritingSamples.find((s) => s.title === 'Medical Equipment Product Ad Copy'),
+  contentWritingSamples.find((s) => s.title === 'Beauty Brand Targeted Ads Copy Design'),
+  contentWritingSamples.find((s) => s.title === 'Tuition Finder: Complete Content Planning & Funnel Map'),
+  contentWritingSamples.find((s) => s.title === 'Jarixo: Complete Ecommerce Topical Map'),
+].filter(Boolean)
 
 export function filterWritingSamples(samples, categories = null) {
   if (!categories || categories.length === 0) return samples

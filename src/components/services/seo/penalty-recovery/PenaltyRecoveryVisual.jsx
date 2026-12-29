@@ -37,7 +37,7 @@ export default function PenaltyRecoveryVisual() {
         }}
       >
         <Image
-          src="/images/google-penalty-recovery-hero-transparent.webp"
+          src="/images/services/google-penalty-recovery-hero-transparent.webp"
           alt="Google Penalty Recovery Visual - Referee Red Card and Google Logo"
           width={1376}
           height={768}

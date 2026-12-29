@@ -311,6 +311,7 @@ export default function ProjectsEventCoverageSection({
               <Image
                 src={currentModalPhoto.src}
                 alt=""
+                aria-hidden="true"
                 fill
                 priority
                 sizes="100vw"

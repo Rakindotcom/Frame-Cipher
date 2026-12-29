@@ -1,96 +1,70 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const decisionMatrix = [
+const scenarios = [
   {
-    need: 'Existing logo has brand recognition but looks visually dated',
-    approach: 'Logo Refresh',
-    focus: 'Preserving core recognizable symbols while modernizing weights, gradients, and font choices.'
+    need: 'Existing logo has recognition but looks outdated',
+    approach: 'Logo refresh',
   },
   {
-    need: 'Typography, letter-spacing, or proportions need technical improvement',
-    approach: 'Logo Refinement',
-    focus: 'Precision geometry, kerning corrections, and vector cleanup without changing core identity.'
+    need: 'Typography or proportions need improvement',
+    approach: 'Logo refinement',
   },
   {
-    need: 'Existing mark has severe technical scaling or production limitations',
-    approach: 'Logo Redesign',
-    focus: 'Re-engineering the mark so it scales reliably to favicons, single-color prints, and small screens.'
+    need: 'Existing mark has technical limitations',
+    approach: 'Logo redesign',
   },
   {
-    need: 'Business positioning, audience, or market offering has changed significantly',
-    approach: 'New Logo / Full Redesign',
-    focus: 'Developing a new visual mark aligned with executive repositioning and target market expectations.'
+    need: 'Business positioning has changed significantly',
+    approach: 'New logo or substantial redesign',
   },
   {
-    need: 'New company, startup, or organization with no established visual identity',
-    approach: 'New Logo Design',
-    focus: 'Complete strategic discovery, competitive audit, and distinct concept directions from scratch.'
+    need: 'New business with no established identity',
+    approach: 'New logo design',
   },
   {
-    need: 'New product line, corporate subsidiary, or sub-brand needs identification',
-    approach: 'New Logo / Architecture Review',
-    focus: 'Creating a distinct sub-brand mark while harmonizing with parent brand architecture.'
-  }
+    need: 'New product or sub-brand needs identification',
+    approach: 'New logo or brand architecture review',
+  },
 ]
 
 export default function RedesignVsNew() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="redesign-vs-new"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Strategic Evaluation"
-          title="Logo Redesign vs. New Logo Design"
-        >
-          Choosing between a logo refresh, a technical refinement, and a complete redesign depends on how much existing recognition your current mark carries. A redesign should solve an underlying business problem rather than alter a mark simply for novelty.
-        </SectionIntro>
-
-        <div className="mt-12 overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-          <table className="w-full text-left">
-            <thead className="border-b border-white/[0.08] bg-[#121214]">
-              <tr>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Your Current Situation & Need
-                </th>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Recommended Approach
-                </th>
-                <th className="p-4 md:p-6 text-xs md:text-sm font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Design Focus
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y-2 divide-frame-border text-xs sm:text-sm font-medium">
-              {decisionMatrix.map((item, idx) => (
-                <tr key={idx} className="hover:bg-[#121214]">
-                  <td className="p-4 md:p-6 font-bold uppercase tracking-tight text-[#FAFAFA] max-w-xs md:max-w-md">
-                    {item.need}
-                  </td>
-                  <td className="p-4 md:p-6 font-bold text-[#A855F7] whitespace-nowrap">
-                    <span className="inline-block border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-1 text-xs uppercase tracking-wider">
-                      {item.approach}
-                    </span>
-                  </td>
-                  <td className="p-4 md:p-6 text-[#A1A1AA] leading-relaxed">
-                    {item.focus}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Logo Redesign vs. New Logo Design
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Choosing between a redesign and a new logo depends on how much existing recognition your current mark carries. A redesign should solve the underlying problem rather than change the logo simply for the sake of making it look newer.
+          </p>
         </div>
 
-        <div className="mt-8 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] leading-relaxed max-w-4xl mx-auto text-center">
-            &ldquo;A redesign should solve an underlying commercial or functional limitation rather than change the logo simply for the sake of making it look newer. When existing customer recognition holds commercial value, our default instinct is evolution, not erasure.&rdquo;
-          </p>
+        <div className="mt-12 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-white/[0.08] bg-[#18181B]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  <th className="px-6 py-4 font-medium">Need</th>
+                  <th className="px-6 py-4 font-medium">Recommended Approach</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-sm text-zinc-300">
+                {scenarios.map((row) => (
+                  <tr
+                    key={row.need}
+                    className="transition-colors duration-200 hover:bg-white/[0.02]"
+                  >
+                    <td className="px-6 py-4 text-zinc-200">{row.need}</td>
+                    <td className="px-6 py-4 font-heading font-medium text-white whitespace-nowrap">
+                      {row.approach}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

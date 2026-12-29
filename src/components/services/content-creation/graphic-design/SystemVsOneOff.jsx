@@ -1,148 +1,101 @@
-import { SectionIntro } from '../../../Kinetic'
+import { FileText, Layers, Check } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const systemRules = [
-  'Typography & Heading Hierarchy',
-  'Color Usage & Palette Distribution',
-  'Image Treatment & Art Direction',
-  'Icon Styles & Line Weights',
-  'Layout Structures & Page Grids',
-  'Information Blocks & Callout Styles',
-  'Charts & Data Visualization Rules',
-  'Cover & Section Layout Systems',
-  'Product & Service Presentation Grids'
+const oneOffItems = [
+  'One brochure or company profile',
+  'One presentation or pitch deck',
+  'One business card set or event material',
+  'One product label, promotional banner, or sales sheet',
 ]
 
-const oneOffScenarios = [
-  'One standalone brochure or flyer',
-  'One investor or client presentation',
-  'One business card and stationery set',
-  'One product label or packaging SKU',
-  'One promotional campaign banner',
-  'One formal company profile document',
-  'One event backdrop or roll-up banner',
-  'One sales comparison sheet or one-pager'
+const systemItems = [
+  'Multiple product variants & packaging SKUs',
+  'Monthly marketing materials & campaign creative sets',
+  'Recurring presentations & multiple sales documents',
+  'Large catalogues & internal business documents',
 ]
 
-const systemScenarios = [
-  'Multiple product variants and SKUs',
-  'Monthly recurring marketing materials',
-  'Frequent sales and investor presentations',
-  'Expanding library of sales enablement documents',
-  'Large multi-page product or service catalogues',
-  'Multiple packaging lines sharing brand DNA',
-  'Multi-channel campaign creative adaptation sets',
-  'Internal corporate and employee documentation'
+const reusableRules = [
+  'Typography & heading hierarchy',
+  'Color usage & image treatment',
+  'Icon styles, layout structures & page grids',
+  'Information blocks, charts & data visualization',
+  'Cover, section & product presentation layouts',
 ]
 
 export default function SystemVsOneOff() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Scalable Architecture"
-          title="Design Systems vs. One-Off Graphic Design"
-        >
-          A one-off design solves an immediate requirement. A design system becomes vastly more valuable when your business needs new materials repeatedly without reinventing visual direction from scratch each time.
-        </SectionIntro>
-
-        {/* SYSTEM RULES BANNER */}
-        <div className="mt-12 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.06] pb-4">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Standardized Design Rules
-            </span>
-            <span className="text-xs font-mono font-bold text-[#A1A1AA]">
-              11 Core System Tokens
-            </span>
-          </div>
-          <p className="mt-4 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] max-w-4xl">
-            If your business regularly produces brochures, presentations, packaging, sales documents, or marketing assets, creating every piece independently leads to inconsistent typography, mismatched colors, and fractured layouts. We establish reusable design rules across:
+    <section
+      id="system-vs-one-off"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-12">
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Design Systems vs. One-Off Graphic Design
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            A one-off design solves an immediate requirement. A design system becomes more valuable when the same business needs new materials repeatedly. We recommend the approach based on your actual requirements rather than automatically pushing every project toward a retainer.
           </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {systemRules.map((rule, idx) => (
-              <div key={idx} className="flex items-center gap-2.5 border border-white/[0.08] bg-[#09090B] px-4 py-3">
-                <CheckIcon />
-                <span className="text-xs font-bold uppercase tracking-tight text-[#FAFAFA]">{rule}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* COMPARISON CARDS */}
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {/* ONE-OFF */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Standalone Focus
-                </span>
-                <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                  Focused Scope
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                When a One-Off Design Makes Sense
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                A single project is the right choice when you have an isolated need and already possess a clear direction or only need one specific deliverable produced cleanly:
-              </p>
-              <ul className="mt-6 space-y-2.5">
-                {oneOffScenarios.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-zinc-200">
-                    <CheckIcon />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <FileText
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
             </div>
-            <div className="mt-6 border-t border-white/[0.06] pt-4">
-              <p className="text-xs font-medium text-[#A1A1AA]">
-                Best for infrequent requirements, milestone launches, or standalone events.
-              </p>
-            </div>
-          </div>
+            <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+              When a One-Off Design Makes Sense
+            </h3>
+            <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+              {oneOffItems.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
 
-          {/* DESIGN SYSTEM */}
-          <div className="border-2 border-[#A855F7]/40 bg-[#A855F7]/[0.05] p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Modular Consistency
-                </span>
-                <span className="border border-[#A855F7]/40 bg-frame-accent px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#FAFAFA]">
-                  Maximum ROI
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                When a Design System Makes More Sense
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                A reusable system becomes vastly more valuable when your team regularly produces branded touchpoints across departments and channels:
-              </p>
-              <ul className="mt-6 space-y-2.5">
-                {systemScenarios.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-zinc-200">
-                    <CheckIcon />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+          <article className="group relative overflow-hidden rounded-2xl border border-purple-600/40 bg-[#121214] p-7 transition-colors duration-200 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Layers
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
             </div>
-            <div className="mt-6 border-t border-white/[0.06] pt-4">
-              <p className="text-xs font-medium text-[#FAFAFA]">
-                We recommend the approach based on your actual business requirements rather than automatically pushing every project toward a retainer.
-              </p>
-            </div>
-          </div>
+            <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+              When a Design System Makes More Sense
+            </h3>
+            <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+              {systemItems.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+          <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+            Reusable System Rules We Can Establish
+          </h3>
+          <ul className="mt-5 grid gap-3 border-t border-white/[0.06] pt-5 sm:grid-cols-2 lg:grid-cols-3">
+            {reusableRules.map((rule) => (
+              <li key={rule} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

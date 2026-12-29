@@ -28,7 +28,7 @@ const marqueeItems = [
 
 export default function LiveStreamingService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -38,7 +38,7 @@ export default function LiveStreamingService({ service }) {
         title="Live Streaming Portfolio"
         description="Multi-camera live broadcasts, hybrid events, and conference streams delivered from our Dhaka studio and on location."
         buttonText="Explore Event Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <AtGlance />

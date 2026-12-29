@@ -4,9 +4,20 @@ import { useState } from 'react'
 import { SectionHeading } from '../GrowthPortfolioSection'
 import { Play, ArrowRight } from 'lucide-react'
 
+const LONG_GENRE_TABS = [
+  { id: 'All', label: 'All Long Videos' },
+  { id: 'education', label: 'Education Consultancy' },
+  { id: 'marriage-media', label: 'Marriage Media' },
+  { id: 'it-agency', label: 'IT Agency' },
+  { id: 'podcast', label: 'Podcasts & Interviews' },
+  { id: 'corporate', label: 'Corporate & Brand' },
+  { id: 'commercial', label: 'Commercial' },
+]
+
 const SHORT_GENRE_TABS = [
   { id: 'All', label: 'All Short Form' },
   { id: 'product-promotion', label: 'Product Promotions & Commercials' },
+  { id: 'it-agency', label: 'IT Agency & Services' },
   { id: 'podcast', label: 'Podcasts & Thought Leadership' },
 ]
 
@@ -17,13 +28,33 @@ export default function ProjectsVideoSection({
   isShortVideosVisible,
   onPlayVideo,
 }) {
+  const [selectedLongGenre, setSelectedLongGenre] = useState('All')
   const [selectedGenre, setSelectedGenre] = useState('All')
+
+  // Calculate long video counts
+  const longCounts = {
+    All: longVideos?.length || 0,
+    education: longVideos?.filter((v) => v.genre === 'education').length || 0,
+    'marriage-media': longVideos?.filter((v) => v.genre === 'marriage-media').length || 0,
+    'it-agency': longVideos?.filter((v) => v.genre === 'it-agency').length || 0,
+    podcast: longVideos?.filter((v) => v.genre === 'podcast').length || 0,
+    corporate: longVideos?.filter((v) => v.genre === 'corporate').length || 0,
+    commercial: longVideos?.filter((v) => v.genre === 'commercial').length || 0,
+  }
+
+  const displayedLongs =
+    selectedLongGenre === 'All'
+      ? longVideos
+      : longVideos?.filter((v) => v.genre === selectedLongGenre)
 
   // Calculate short video counts
   const counts = {
     All: shortVideos?.length || 0,
     'product-promotion': shortVideos?.filter(
       (v) => v.genre === 'product-promotion' || v.tags?.includes('product-promotion')
+    ).length || 0,
+    'it-agency': shortVideos?.filter(
+      (v) => v.genre === 'it-agency' || v.tags?.includes('it-agency')
     ).length || 0,
     podcast: shortVideos?.filter(
       (v) => v.genre === 'podcast' || v.tags?.includes('podcast')
@@ -36,6 +67,9 @@ export default function ProjectsVideoSection({
       : shortVideos?.filter((v) => {
           if (selectedGenre === 'product-promotion') {
             return v.genre === 'product-promotion' || v.tags?.includes('product-promotion')
+          }
+          if (selectedGenre === 'it-agency') {
+            return v.genre === 'it-agency' || v.tags?.includes('it-agency')
           }
           if (selectedGenre === 'podcast') {
             return v.genre === 'podcast' || v.tags?.includes('podcast')
@@ -58,8 +92,41 @@ export default function ProjectsVideoSection({
               count={`${longVideos.length} pieces`}
             />
 
+            {/* Sub-filter tabs for long video categories */}
+            <div className="mt-6 flex w-full items-center gap-2 overflow-x-auto scrollbar-none py-1.5 flex-nowrap max-w-full">
+              {LONG_GENRE_TABS.map((tab) => {
+                const isActive = selectedLongGenre === tab.id
+                const count = longCounts[tab.id] || 0
+                if (tab.id !== 'All' && count === 0) return null
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedLongGenre(tab.id)}
+                    className={`shrink-0 whitespace-nowrap min-h-[40px] w-auto flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 cursor-pointer ${
+                      isActive
+                        ? 'bg-[#FAFAFA] text-[#09090B] shadow-md'
+                        : 'border border-white/[0.08] bg-[#121214] text-zinc-400 hover:border-purple-600/40 hover:text-white'
+                    }`}
+                    style={{ minWidth: 'max-content' }}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-mono tabular-nums ${
+                        isActive
+                          ? 'bg-black/10 text-[#09090B]'
+                          : 'bg-white/[0.06] text-zinc-400'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
             <div className="mt-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {longVideos.map((video, index) => (
+              {displayedLongs.map((video, index) => (
                 <article
                   key={video.id || `${video.videoId}-${index}`}
                   className="group rounded-2xl border border-white/[0.08] bg-[#121214] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-purple-600/40 hover:bg-[#151518] flex flex-col justify-between relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent hover:before:via-purple-600/50 before:to-transparent before:transition-all"
@@ -171,6 +238,9 @@ export default function ProjectsVideoSection({
                 const isProductPromo =
                   video.genre === 'product-promotion' ||
                   video.tags?.includes('product-promotion')
+                const isItAgency =
+                  video.genre === 'it-agency' ||
+                  video.tags?.includes('it-agency')
                 const isPodcast =
                   video.genre === 'podcast' || video.tags?.includes('podcast')
 
@@ -205,6 +275,8 @@ export default function ProjectsVideoSection({
                           <span className="rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider border border-purple-500/30 bg-purple-500/10 text-purple-300">
                             {isProductPromo
                               ? 'Product Promo'
+                              : isItAgency
+                              ? 'IT Agency'
                               : isPodcast
                               ? 'Podcast / Mindset'
                               : 'Commercial'}

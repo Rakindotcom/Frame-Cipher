@@ -59,7 +59,7 @@ export const ADS_METRICS = [
       'Renegotiate supplier costs or package high-margin accessories into popular product bundles.',
       'Introduce recurring subscriptions or memberships so subsequent repeat orders generate pure profit without media costs.',
     ],
-    platformNuance: 'Set your automated bidding target ROAS (tROAS) at least 25 to 40% ABOVE your break-even point to guarantee positive EBITDA after operational costs.',
+    platformNuance: 'Set your automated bidding target ROAS (tROAS) above your break-even point to leave room for positive contribution after operational costs.',
   },
   {
     id: 'cpa',

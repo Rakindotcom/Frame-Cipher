@@ -1,8 +1,15 @@
 /**
  * metaAdsData.js
- * Benchmark data for Meta Ads (Facebook & Instagram).
- * Midpoint planning estimates across 10 industries and 10 countries.
+ * Planning assumptions for Meta Ads (Facebook & Instagram).
+ * Replace with your actual Meta Ads Manager figures whenever available.
  */
+
+export const ASSUMPTIONS_META = {
+  source: null,
+  updatedAt: '2026-12-29',
+  fxNote: 'Illustrative FX assumption (default 118 BDT / USD) — editable in calculator.',
+  label: 'Planning assumptions — edit with your account data',
+}
 
 export const CURRENCIES = {
   USD: { label: 'US Dollar (USD)', symbol: '$', usdRate: 1 },

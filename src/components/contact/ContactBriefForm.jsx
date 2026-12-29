@@ -1,18 +1,45 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
+import Link from 'next/link'
+import {
+  ArrowRight,
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
+  User,
+  Building2,
+  Mail,
+  Phone,
+  RotateCcw,
+} from 'lucide-react'
 
 const budgetRanges = [
-  'Under $500',
-  '$500 to $1,500',
-  '$1,500 to $5,000',
-  '$5,000 to $10,000',
-  '$10,000+',
-  'Not sure yet',
+  { value: 'Under $500 (or under ৳60,000)', label: 'Under $500', sub: 'Under ৳60K' },
+  { value: '$500 to $1,500 (৳60,000 – ৳1.8L)', label: '$500 – $1.5K', sub: '৳60K – ৳1.8L' },
+  { value: '$1,500 to $5,000 (৳1.8L – ৳6L)', label: '$1.5K – $5K', sub: '৳1.8L – ৳6L' },
+  { value: '$5,000 to $10,000', label: '$5K – $10K', sub: 'Growth scale' },
+  { value: '$10,000+', label: '$10K+', sub: 'Enterprise' },
+  { value: 'Not sure yet', label: 'Flexible', sub: 'Help me scope' },
 ]
 
-const timelines = ['ASAP', 'This month', '1 to 3 months', '3 months+', 'Not sure yet']
+const timelines = [
+  { value: 'ASAP', label: 'ASAP' },
+  { value: 'This month', label: 'This month' },
+  { value: '1 to 3 months', label: '1–3 months' },
+  { value: '3 months+', label: '3+ months' },
+  { value: 'Not sure yet', label: 'Flexible' },
+]
+
+const QUICK_CATEGORIES = [
+  { id: '360 Growth & Strategy', label: '360 Growth' },
+  { id: 'Website Design & Development', label: 'Website & Web App' },
+  { id: 'Search Engine Optimization (SEO)', label: 'SEO' },
+  { id: 'Paid Advertising & Media Buying', label: 'Paid Ads' },
+  { id: 'Content Writing & Copywriting', label: 'Content Writing' },
+  { id: 'Studio Video & Audio Production', label: 'Studio & Video' },
+  { id: 'Mobile & Software Development', label: 'App & Software' },
+]
 
 export const contactServiceGroups = [
   {
@@ -118,75 +145,38 @@ export const contactServiceGroups = [
   },
   {
     category: 'Other / Custom Inquiries',
-    items: [
-      'Other / Custom Scope Discussion',
-    ],
+    items: ['Other / Custom Scope Discussion'],
   },
 ]
 
-function Field({ label, name, value, onChange, type = 'text', required = false, placeholder = '' }) {
+function IconField({ icon: Icon, label, name, value, onChange, type = 'text', required = false, placeholder = '' }) {
   return (
-    <div className="w-full min-w-0 max-w-full">
-      <label className="mb-2 block font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400 truncate" htmlFor={name}>
+    <div className="w-full min-w-0">
+      <label className="mb-2 block text-sm font-medium text-white" htmlFor={name}>
         {label} {required && <span className="text-purple-600">*</span>}
       </label>
-      <input
-        id={name}
-        type={type}
-        name={name}
-        value={value}
-        onChange={onChange}
-        required={required}
-        placeholder={placeholder}
-        className="h-13 w-full min-w-0 max-w-full rounded-xl border border-white/[0.08] bg-[#18181B] px-4 text-[16px] sm:text-[15px] font-normal text-white placeholder:text-zinc-600 focus:border-purple-600/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214] transition-all box-border"
-      />
-    </div>
-  )
-}
-
-function SelectField({ label, name, value, onChange, options, groups }) {
-  return (
-    <div className="w-full min-w-0 max-w-full">
-      <label className="mb-2 block font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400 truncate" htmlFor={name}>
-        {label}
-      </label>
-      <div className="relative w-full min-w-0 max-w-full">
-        <select
+      <div className="relative">
+        <Icon
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+        />
+        <input
           id={name}
+          type={type}
           name={name}
           value={value}
           onChange={onChange}
-          className="h-13 w-full min-w-0 max-w-full appearance-none truncate rounded-xl border border-white/[0.08] bg-[#18181B] px-4 pr-10 text-[16px] sm:text-[14px] font-medium text-white focus:border-purple-600/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214] transition-all cursor-pointer box-border"
-        >
-          {groups ? (
-            groups.map((grp) => (
-              <optgroup key={grp.category} label={`── ${grp.category} ──`} className="bg-[#121214] font-mono text-xs text-purple-400">
-                {grp.items.map((item) => (
-                  <option key={item} value={item} className="bg-[#18181B] text-white py-1.5 font-normal">
-                    {item}
-                  </option>
-                ))}
-              </optgroup>
-            ))
-          ) : (
-            options?.map((option) => (
-              <option key={option} value={option} className="bg-[#18181B] text-white py-2 font-normal">
-                {option}
-              </option>
-            ))
-          )}
-        </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-zinc-400">
-          <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20">
-            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
-          </svg>
-        </div>
+          required={required}
+          placeholder={placeholder}
+          className="min-h-[48px] h-12 w-full rounded-xl border border-white/[0.12] bg-[#18181B] pl-10 pr-4 text-sm text-white placeholder:text-zinc-500 transition-colors duration-200 focus:border-purple-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600/50"
+        />
       </div>
     </div>
   )
 }
 
 export default function ContactBriefForm() {
+  const [selectedCategory, setSelectedCategory] = useState(QUICK_CATEGORIES[0].id)
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -205,6 +195,14 @@ export default function ContactBriefForm() {
       ...formData,
       [event.target.name]: event.target.value,
     })
+  }
+
+  const handleQuickCategory = (catId) => {
+    setSelectedCategory(catId)
+    const group = contactServiceGroups.find((g) => g.category === catId)
+    if (group && group.items[0]) {
+      setFormData((prev) => ({ ...prev, serviceNeeded: group.items[0] }))
+    }
   }
 
   const handleSubmit = async (event) => {
@@ -252,93 +250,264 @@ export default function ContactBriefForm() {
   }
 
   return (
-    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] p-7 sm:p-10 md:p-12 relative shadow-[0_20px_50px_rgba(0,0,0,0.4)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent">
-      <div className="mb-8">
-        <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-purple-600">
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-          <span>Structured Project Scope</span>
-        </div>
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-highlighted">
-          Send Us a Project Brief
+    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+      <div className="mb-7 border-b border-white/[0.08] pb-6">
+        <h2 className="font-heading text-2xl font-medium leading-[1.1] tracking-tight text-white sm:text-3xl">
+          Start Your Project Brief
         </h2>
-        <p className="mt-2.5 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
-          Fill in what you know; leave what you don&apos;t. Our engineering and growth leads will evaluate your requirements and schedule an architectural session.
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
+          Pick your focus area, rough budget, and goals — takes less than 90 seconds.
         </p>
       </div>
 
-      {submitStatus === 'success' && (
-        <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 font-mono text-xs uppercase tracking-wider text-emerald-300 flex items-center gap-3">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>Message received. Our executive team will review your brief and reply within 1 business day.</span>
-        </div>
-      )}
+      <div aria-live="polite">
+        {submitStatus === 'success' && (
+          <div className="mb-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <div>
+                <p className="font-heading text-base font-medium text-white">
+                  Project brief received
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-emerald-200/90">
+                  Thank you — our engineering and growth leads will review your brief and reply within 1 business day.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSubmitStatus(null)}
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-4 text-xs font-medium text-white transition-colors duration-200 hover:border-white/[0.28] cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Send another brief</span>
+            </button>
+          </div>
+        )}
 
-      {submitStatus === 'error' && (
-        <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 font-mono text-xs uppercase tracking-wider text-red-300 flex items-center gap-3">
-          <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
-          <span>The form could not be sent. Please reach out directly via WhatsApp or email.</span>
-        </div>
-      )}
+        {submitStatus === 'error' && (
+          <div className="mb-6 flex items-start gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+            <span>
+              The form could not be submitted right now. Please message us directly on WhatsApp or email us instead.
+            </span>
+          </div>
+        )}
+      </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-6 w-full min-w-0 max-w-full">
-        <div className="grid gap-6 md:grid-cols-2 w-full min-w-0">
-          <Field label="Your Name" name="name" value={formData.name} onChange={handleChange} required placeholder="e.g. Alex Rahman" />
-          <Field label="Company / Brand" name="company" value={formData.company} onChange={handleChange} placeholder="e.g. Apex Global" />
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 w-full min-w-0">
-          <Field label="Work Email" name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="alex@company.com" />
-          <Field label="Phone / WhatsApp" name="phone" value={formData.phone} onChange={handleChange} required placeholder="+880 1700-000000" />
-        </div>
-        
-        <SelectField
-          label="Primary Service Needed"
-          name="serviceNeeded"
-          value={formData.serviceNeeded}
-          onChange={handleChange}
-          groups={contactServiceGroups}
-        />
+      <form onSubmit={handleSubmit} className="space-y-7">
+        {/* Step 1: Service Focus */}
+        <div className="space-y-3.5">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums">01</span>
+            <h3 className="font-heading text-base font-medium text-white">
+              What are you looking to build or grow?
+            </h3>
+          </div>
 
-        <div className="grid gap-6 md:grid-cols-2 w-full min-w-0">
-          <SelectField
-            label="Target Budget Range"
-            name="budgetRange"
-            value={formData.budgetRange}
-            onChange={handleChange}
-            options={budgetRanges}
-          />
-          <SelectField
-            label="Estimated Timeline"
-            name="timeline"
-            value={formData.timeline}
-            onChange={handleChange}
-            options={timelines}
-          />
+          <div className="flex flex-wrap gap-2">
+            {QUICK_CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat.id
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleQuickCategory(cat.id)}
+                  className={`min-h-[40px] rounded-full border px-4 text-xs font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                    active
+                      ? 'border-purple-600 bg-purple-600 text-white'
+                      : 'border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-white/[0.22] hover:text-white'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="relative">
+            <label htmlFor="serviceNeeded" className="sr-only">
+              Specific Service Needed
+            </label>
+            <select
+              id="serviceNeeded"
+              name="serviceNeeded"
+              value={formData.serviceNeeded}
+              onChange={handleChange}
+              className="min-h-[48px] h-12 w-full appearance-none truncate rounded-xl border border-white/[0.12] bg-[#18181B] px-4 pr-10 text-sm font-medium text-white transition-colors duration-200 focus:border-purple-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600/50 cursor-pointer"
+            >
+              {contactServiceGroups.map((grp) => (
+                <optgroup
+                  key={grp.category}
+                  label={grp.category}
+                  className="bg-[#121214] text-xs font-semibold text-purple-400"
+                >
+                  {grp.items.map((item) => (
+                    <option key={item} value={item} className="bg-[#18181B] py-1.5 font-normal text-white">
+                      {item}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+            />
+          </div>
         </div>
 
-        <div className="w-full min-w-0 max-w-full">
-          <label className="mb-2 block font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400 truncate" htmlFor="details">
-            Project Overview &amp; Objectives <span className="text-purple-600">*</span>
-          </label>
-          <textarea
-            id="details"
-            name="details"
-            value={formData.details}
-            onChange={handleChange}
-            required
-            rows="5"
-            className="w-full min-w-0 max-w-full resize-none rounded-xl border border-white/[0.08] bg-[#18181B] p-4 text-[16px] sm:text-[15px] font-normal leading-relaxed text-white placeholder:text-zinc-600 focus:border-purple-600/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214] transition-all box-border"
-            placeholder="Tell us about your business, current bottlenecks, target metrics, and what you need built or scaled."
-          />
+        {/* Step 2: Budget & Timeline Pills */}
+        <div className="space-y-5 border-t border-white/[0.08] pt-6">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums">02</span>
+            <h3 className="font-heading text-base font-medium text-white">
+              Budget &amp; Timeline
+            </h3>
+          </div>
+
+          <div>
+            <span className="mb-2.5 block text-xs font-medium text-zinc-400">
+              Estimated budget range
+            </span>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {budgetRanges.map((b) => {
+                const active = formData.budgetRange === b.value
+                return (
+                  <button
+                    key={b.value}
+                    type="button"
+                    onClick={() => setFormData((prev) => ({ ...prev, budgetRange: b.value }))}
+                    className={`min-h-[54px] rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                      active
+                        ? 'border-purple-600 bg-purple-600/15 text-white'
+                        : 'border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/[0.2]'
+                    }`}
+                  >
+                    <span className="block font-heading text-sm font-medium text-white tabular-nums">
+                      {b.label}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-zinc-400">{b.sub}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div>
+            <span className="mb-2.5 block text-xs font-medium text-zinc-400">
+              Target timeline
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {timelines.map((t) => {
+                const active = formData.timeline === t.value
+                return (
+                  <button
+                    key={t.value}
+                    type="button"
+                    onClick={() => setFormData((prev) => ({ ...prev, timeline: t.value }))}
+                    className={`min-h-[40px] rounded-full border px-4 text-xs font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                      active
+                        ? 'border-purple-600 bg-purple-600 text-white'
+                        : 'border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/[0.2] hover:text-white'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="group min-h-[52px] h-[52px] px-8 text-[15px] font-medium leading-none text-[#09090B] bg-[#FAFAFA] rounded-full w-full flex items-center justify-center gap-2.5 transition-all duration-200 hover:bg-white hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer touch-manipulation select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214]"
-        >
-          <span>{isSubmitting ? 'Submitting Brief...' : 'Submit Project Brief'}</span>
-          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-        </button>
+        {/* Step 3: Your Details & Brief */}
+        <div className="space-y-5 border-t border-white/[0.08] pt-6">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-semibold text-purple-600 tabular-nums">03</span>
+            <h3 className="font-heading text-base font-medium text-white">
+              Your Contact Details &amp; Goals
+            </h3>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <IconField
+              icon={User}
+              label="Your Name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              placeholder="e.g. Alex Rahman"
+            />
+            <IconField
+              icon={Building2}
+              label="Company / Brand"
+              name="company"
+              value={formData.company}
+              onChange={handleChange}
+              placeholder="e.g. Apex Global"
+            />
+            <IconField
+              icon={Mail}
+              label="Email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              placeholder="you@example.com"
+            />
+            <IconField
+              icon={Phone}
+              label="Phone / WhatsApp"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+              placeholder="+880 1700-000000"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-white" htmlFor="details">
+              Project Overview &amp; Objectives <span className="text-purple-600">*</span>
+            </label>
+            <textarea
+              id="details"
+              name="details"
+              value={formData.details}
+              onChange={handleChange}
+              required
+              rows={4}
+              className="w-full resize-y rounded-xl border border-white/[0.12] bg-[#18181B] p-4 text-sm leading-relaxed text-white placeholder:text-zinc-500 transition-colors duration-200 focus:border-purple-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600/50"
+              placeholder="Share your website URL (if any), key goals, and what success looks like in the next 90 days."
+            />
+          </div>
+        </div>
+
+        {/* Submit */}
+        <div className="space-y-3 pt-1">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-purple-600 px-8 text-sm font-semibold text-white transition-colors duration-200 hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214]"
+          >
+            <span>{isSubmitting ? 'Submitting Brief...' : 'Submit Project Brief'}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
+
+          <p className="text-center text-xs leading-relaxed text-zinc-400">
+            By submitting, you agree to our{' '}
+            <Link href="/privacy" className="text-zinc-200 underline decoration-purple-600/60 underline-offset-4 hover:text-white">
+              Privacy Policy
+            </Link>{' '}
+            and{' '}
+            <Link href="/terms" className="text-zinc-200 underline decoration-purple-600/60 underline-offset-4 hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+            . Zero spam, zero data selling.
+          </p>
+        </div>
       </form>
     </div>
   )

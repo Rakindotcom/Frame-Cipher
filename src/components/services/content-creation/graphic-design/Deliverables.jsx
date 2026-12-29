@@ -1,107 +1,95 @@
-import { SectionIntro } from '../../../Kinetic'
+import { FolderCheck, FileCode2, LayoutGrid, Copy, Check } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const deliverablesList = [
+const groups = [
   {
-    category: 'Final Design Files',
-    badge: 'Production-Ready',
-    desc: 'Prepared to exact technical specifications for immediate printing or digital deployment.',
+    icon: FolderCheck,
+    title: 'Final Design Files',
     items: [
-      'Print-ready high-resolution PDFs (with bleeds & crop marks)',
-      'Interactive digital PDFs (compact, linked, and searchable)',
-      'Lossless web PNGs and optimized JPG exports',
-      'Clean vector SVGs for scalable logos and iconography',
-      'Vendor-ready packaging artwork files'
-    ]
+      'Print-ready PDF & digital PDF',
+      'PNG, JPG & SVG exports',
+      'Other agreed production formats',
+    ],
   },
   {
-    category: 'Editable Source Files',
-    badge: 'Full Ownership',
-    desc: 'Working files provided when agreed in project scope, enabling internal updates and long-term asset control.',
+    icon: FileCode2,
+    title: 'Editable Source Files',
     items: [
-      'Adobe InDesign (.indd / .idml) editorial source files',
-      'Adobe Illustrator (.ai / .eps) vector art files',
-      'Adobe Photoshop (.psd) layered key visual files',
-      'Editable Figma design files & component libraries',
-      'Master PowerPoint / Keynote presentation files'
-    ]
+      'Included when agreed as part of the project scope',
+      'Appropriate Adobe, presentation, or agreed working file format',
+    ],
   },
   {
-    category: 'Reusable Templates',
-    badge: 'Team Efficiency',
-    desc: 'Custom master templates engineered to help your internal team produce on-brand materials rapidly.',
+    icon: LayoutGrid,
+    title: 'Reusable Templates',
     items: [
-      'Master slide layouts and branded presentation decks',
-      'One-pager and sales proposal document templates',
-      'Corporate stationery and executive letterhead templates',
-      'Recurring promotional campaign asset templates',
-      'Social and digital banner layout frameworks'
-    ]
+      'Presentations & sales documents',
+      'Business documents & marketing materials',
+      'Recurring campaign assets',
+    ],
   },
   {
-    category: 'Multiple Variations',
-    badge: 'Cross-Channel',
-    desc: 'Approved design systems adapted cleanly across dimensions, product lines, and languages.',
+    icon: Copy,
+    title: 'Multiple Variations',
     items: [
-      'Multi-dimensional campaign adaptation sets',
-      'Multi-SKU packaging variant colorways',
-      'Bilingual adaptations (Bangla & English typography)',
-      'Combined print-ready and web-optimized twin packages',
-      'Dark mode and light mode collateral adaptations'
-    ]
-  }
+      'Different sizes & aspect ratios',
+      'Product variants & campaign variations',
+      'Language versions & print/digital formats',
+    ],
+  },
 ]
 
 export default function Deliverables() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="deliverables"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Asset Handover"
-          title="What You Receive With Our Graphic Design Service"
-        >
-          Deliverables depend on project scope, design type, and intended use. We confirm exact specifications and file formats before production begins so there are never surprises at handover.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            What You Receive With Our Graphic Design Service
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Deliverables depend on the project scope, design type, and intended use. The exact number of variations and included formats is confirmed before production begins.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {deliverablesList.map((deliv, idx) => (
-            <div
-              key={idx}
-              className="border border-white/[0.08] bg-[#09090B] p-6 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    DELIV 0{idx + 1}
-                  </span>
-                  <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {deliv.badge}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {groups.map((group, idx) => {
+            const Icon = group.icon
+            return (
+              <article
+                key={group.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                  {deliv.category}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {group.title}
                 </h3>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {deliv.desc}
-                </p>
-                <ul className="mt-6 space-y-2.5">
-                  {deliv.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2 text-xs font-medium text-zinc-200">
-                      <CheckIcon />
-                      <span>{item}</span>
+                <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -10,39 +10,36 @@ export default function ContactPage() {
       <ContactHero />
 
       {/* Direct Channels & Brief Form Container */}
-      <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
-        <div className="mx-auto max-w-7xl grid gap-12 lg:grid-cols-[0.8fr_1.2fr] items-start">
+      <section
+        id="brief-form"
+        className="relative isolate scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-14 text-white sm:px-6 md:px-8 md:py-20"
+      >
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           <ContactDirectLines />
           <ContactBriefForm />
         </div>
       </section>
 
       {/* Interactive Google Map Section */}
-      <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-16 text-white md:px-8 md:py-24">
+      <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-14 text-white sm:px-6 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-3xl">
-            <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-purple-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-              <span>Physical Campus &amp; Production Facility</span>
-            </div>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-tight text-highlighted">
+          <div className="mb-8 max-w-3xl">
+            <h2 className="font-heading text-2xl font-medium leading-[1.1] tracking-tight text-white sm:text-3xl">
               Visit Our Dhaka Studio &amp; Headquarters
             </h2>
-            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
-              Located on the 6th floor of Eurasia Building at Matikata ECB Chattar, Dhaka. Easily accessible from Mirpur DOHS, Banani, Gulshan, and Airport Road. Houses our software engineering teams, multi-camera podcast setups, and color grading suites.
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 sm:text-base">
+              Located on the 6th floor of Eurasia Building at Matikata ECB Chattar, Dhaka — easily accessible from Mirpur DOHS, Banani, Gulshan, and Airport Road.
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent">
-            <GoogleMapEmbed
-              title="FrameCipher Studio &amp; Headquarters"
-              description="6th Floor, Eurasia Building, Khan Polli Jame Masjid, Matikata ECB Chattar, Dhaka 1206"
-              height="480px"
-              mapQuery={contact.officeCoords}
-              zoom={17}
-              directionsUrl={contact.officeMapsUrl}
-            />
-          </div>
+          <GoogleMapEmbed
+            title="Frame Cipher Studio & Headquarters"
+            description="6th Floor, Eurasia Building, Khan Polli Jame Masjid, Matikata ECB Chattar, Dhaka 1206"
+            height="440px"
+            mapQuery={contact.officeCoords}
+            zoom={17}
+            directionsUrl={contact.officeMapsUrl}
+          />
         </div>
       </section>
     </main>

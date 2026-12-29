@@ -16,6 +16,7 @@ import FAQ from './FAQ'
 import CTA from './CTA'
 import { TypeMarquee } from '../../Kinetic'
 import WritingPortfolioPreview from '../../projects/WritingPortfolioPreview'
+import { featuredContentWritingSamples } from '../../../data/writingWork'
 import ServiceSubServices from '../ServiceSubServices'
 
 const marqueeItems = [
@@ -37,11 +38,11 @@ export default function ContentWritingService({ service }) {
       <TypeMarquee items={marqueeItems} slow />
       <WritingPortfolioPreview
         type="content"
-        eyebrow="Selected writing work"
+        items={featuredContentWritingSamples}
         title="Content writing portfolio."
-        description="Real blogs, website copy, product content, ad copy, and campaigns written for clients across e-commerce, SaaS, and service businesses."
-        archiveHref="https://drive.google.com/drive/folders/16GbMEgPjttm-DMNeI55fINNl-kYjIdDP"
-        archiveLabel="Browse Writing Archive →"
+        description="Selected SEO blogs, website copy, landing pages, product copy, sales ads, and content strategies delivered for real clients."
+        archiveHref="/projects#writing-work"
+        archiveLabel="Browse All Writing Samples"
       />
       <Overview />
       <ServiceSubServices service={service} />

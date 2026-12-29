@@ -1,5 +1,7 @@
 import { Suspense } from 'react'
 import AdsCalculatorSuite from '@/components/calculators/AdsCalculatorSuite'
+import { CALCULATOR_HUB_FAQS } from '@/data/calculators/calculatorHubFaqs'
+import { buildCalculatorFaqJsonLd } from '@/lib/calculators/faqSchema'
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { siteUrl } from '@/data/agency'
 
@@ -25,7 +27,7 @@ export const metadata = {
   openGraph: {
     title: 'Ads Budget & ROAS Calculator | Paid Media Planning Suite',
     description:
-      'Model multi-channel advertising budgets, break-even unit economics, Quality Score discounts, and video retention funnels with agency-grade precision.',
+      'Model multi-channel advertising budgets, break-even unit economics, second-price auction mechanics, and video retention funnels with editable planning assumptions.',
     url: `${siteUrl}/tools/ads-calculator`,
     siteName: 'Frame Cipher',
     type: 'website',
@@ -35,7 +37,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Ads Budget & ROAS Calculator | Frame Cipher',
     description:
-      'Free advertising budget and ROAS calculator for Meta, Google, TikTok, and AI Search. Model unit economics and forecast media spend with verified industry benchmarks.',
+      'Free advertising budget and ROAS calculator for Meta, Google, TikTok, and AI Search. Model unit economics and forecast media spend with editable industry planning assumptions.',
     images: ['/og-image.png'],
   },
 }
@@ -55,23 +57,31 @@ const jsonLd = {
   description:
     'Interactive advertising budget wizard, Break-Even ROAS calculator, and multi-channel performance forecasting suite for Meta, Google Ads, TikTok, and Conversational AI search.',
   featureList: [
-    'Meta Ads Budget & Advantage+ ROAS Wizard',
-    'Google Ads Quality Score & Search Impression Share Simulator',
+    'Simple Ad Profit & ROAS Planner (4-input beginner mode)',
+    'Meta Ads Budget & Unit-Margin ROAS Calculator',
+    'Google Ads Search, PMax & Second-Price Auction Calculator',
     'TikTok Ads 6-Second Video Retention & Spark Ads Planner',
-    'ChatGPT & AI Search Sponsored Answer Citation Simulator',
-    'Instant Break-Even ROAS & Allowable CPA Micro-Calculators',
-    'Complete Advertising Metrics Encyclopedia & Diagnostic Playbooks',
-    'Mathematical Derivations & Funnel Equations',
+    'ChatGPT & AI Search Emerging Inventory Estimator',
+    'Instant Break-Even ROAS & Max Allowable CPA Checkers',
+    'Structured Visual Math Derivations & Metrics Encyclopedia',
   ],
 }
 
 export default function AdsCalculatorPage() {
+  const faqSchema = buildCalculatorFaqJsonLd(CALCULATOR_HUB_FAQS)
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: '/' },
@@ -80,12 +90,12 @@ export default function AdsCalculatorPage() {
       />
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-frame-bg text-frame-fg font-mono text-sm">
+          <div className="flex min-h-screen items-center justify-center bg-[#09090B] text-white font-mono text-sm">
             {/* The suite reads useSearchParams() and therefore streams in on the
                 client. Without a server-rendered H1 here the prerendered HTML
                 for this page had no heading at all. */}
-            <h1 className="sr-only">Paid Advertising Budget &amp; ROAS Engine</h1>
-            Initializing Frame Cipher Media Science Suite...
+            <h1 className="sr-only">Paid Advertising Budget &amp; ROAS Calculator Suite</h1>
+            Initializing Frame Cipher Advertising Calculator Suite...
           </div>
         }
       >

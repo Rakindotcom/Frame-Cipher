@@ -1,10 +1,23 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  FileText,
+  Target,
+  Presentation,
+  Video,
+  Megaphone,
+  Briefcase,
+  Check,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const offerings = [
   {
-    number: '01',
     title: 'Sales Page & Long-Form Copy',
-    lead: 'For offers that require more explanation before a prospect is ready to act. We can develop:',
+    icon: FileText,
+    intro: ['For offers that require more explanation before a prospect is ready to act.'],
+    listHeading: 'We can develop:',
     items: [
       'Sales page copy',
       'Long-form offer pages',
@@ -16,12 +29,13 @@ const blocks = [
       'Proof and testimonial placement',
       'Offer and CTA messaging',
     ],
-    note: 'The structure depends on the offer, audience awareness, price, complexity, and amount of proof available.',
+    closing: 'The structure depends on the offer, audience awareness, price, complexity, and amount of proof available.',
   },
   {
-    number: '02',
     title: 'Offer & Persuasion Copy',
-    lead: 'Sometimes the problem is not the writing. The offer itself may be difficult to understand or differentiate. We help clarify:',
+    icon: Target,
+    intro: ['Sometimes the problem is not the writing. The offer itself may be difficult to understand or differentiate.'],
+    listHeading: 'We help clarify:',
     items: [
       'Core value proposition',
       'Customer problem and desired outcome',
@@ -33,12 +47,13 @@ const blocks = [
       'Risk-reduction messaging',
       'Primary and secondary calls to action',
     ],
-    note: 'This gives the final copy a stronger strategic foundation before individual sections are written.',
+    closing: 'This gives the final copy a stronger strategic foundation before individual sections are written.',
   },
   {
-    number: '03',
     title: 'Proposal & Pitch Deck Copy',
-    lead: 'A proposal or pitch deck has to make a business case quickly. We structure proposals and decks around the information a decision-maker needs to evaluate the offer. This can include:',
+    icon: Presentation,
+    intro: ['A proposal or pitch deck has to make a business case quickly. We structure proposals and decks around the information a decision-maker needs to evaluate the offer.'],
+    listHeading: 'This can include:',
     items: [
       'Executive summary',
       'Client problem and opportunity',
@@ -51,12 +66,13 @@ const blocks = [
       'Objection handling',
       'Next-step messaging',
     ],
-    note: 'For B2B work, the argument is adapted to the buying committee, sales process, and decision context.',
+    closing: 'For B2B work, the argument is adapted to the buying committee, sales process, and decision context.',
   },
   {
-    number: '04',
     title: 'Video Sales Letter & Sales Scripts',
-    lead: 'Sales arguments do not always need to be read. For video-based offers, we write the argument as spoken communication and account for pacing, visuals, and the transition toward the CTA. Deliverables can include:',
+    icon: Video,
+    intro: ['Sales arguments do not always need to be read. For video-based offers, we write the argument as spoken communication and account for pacing, visuals, and the transition toward the CTA.'],
+    listHeading: 'Deliverables can include:',
     items: [
       'VSL scripts',
       'Sales video scripts',
@@ -67,12 +83,13 @@ const blocks = [
       'Visual and on-screen notes',
       'CTA scripting',
     ],
-    note: 'The final script can be prepared for an in-house production team or coordinated with a separate video production workflow.',
+    closing: 'The final script can be prepared for an in-house production team or coordinated with a separate video production workflow.',
   },
   {
-    number: '05',
     title: 'Direct-Response & Sales Collateral',
-    lead: 'Sales copy can also support offline and direct-response campaigns. Depending on the project, this may include:',
+    icon: Megaphone,
+    intro: ['Sales copy can also support offline and direct-response campaigns.'],
+    listHeading: 'Depending on the project, this may include:',
     items: [
       'One-pagers',
       'Brochures',
@@ -82,12 +99,13 @@ const blocks = [
       'Campaign collateral',
       'Sales presentation copy',
     ],
-    note: 'The format changes, but the underlying goal remains the same: communicate the offer clearly and make the next action obvious.',
+    closing: 'The format changes, but the underlying goal remains the same: communicate the offer clearly and make the next action obvious.',
   },
   {
-    number: '06',
     title: 'Sales Enablement Copy',
-    lead: 'Your sales team should not have to rebuild the same argument during every conversation. We can adapt core sales messaging into practical materials such as:',
+    icon: Briefcase,
+    intro: ['Your sales team should not have to rebuild the same argument during every conversation.'],
+    listHeading: 'We can adapt core sales messaging into practical materials such as:',
     items: [
       'Sales decks',
       'Battlecard content',
@@ -97,64 +115,83 @@ const blocks = [
       'Follow-up messaging',
       'Sales conversation support materials',
     ],
-    note: 'Where appropriate, these assets can be developed from the same research and proof used in the primary sales copy.',
+    closing: 'Where appropriate, these assets can be developed from the same research and proof used in the primary sales copy.',
   },
 ]
 
 export default function Offerings() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="offerings"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Capabilities & scope" title="What Sales Copywriting Includes">
-          Sales copy can live in many places across a buying journey. The format changes, but the underlying
-          argument should remain clear and consistent.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-xl">
-                  {block.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {block.lead}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {block.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {block.note}
-                </p>
-              )}
-            </article>
-          ))}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              What Sales Copywriting Includes
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Sales copy can live in many places across a buying journey. The format changes, but the underlying argument should remain clear and consistent.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="outline">
+              Request a Sales Copywriting Quote
+            </PosterButton>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Not sure which format your offer needs? Start with the format and the decision it has to support.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Request a Sales Copywriting Quote &rarr;</PosterButton>
-          </div>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {offerings.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.intro.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+
+                  <p className="mt-5 font-mono text-xs text-zinc-400">
+                    {item.listHeading}
+                  </p>
+
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2 border-t border-white/[0.06] pt-4">
+                    {item.items.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-200">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="leading-snug">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-5 border-t border-white/[0.06] pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.closing}
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

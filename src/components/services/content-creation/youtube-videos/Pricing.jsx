@@ -4,83 +4,62 @@ import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
 
 const packages = [
   {
-    tier: 'Tier 01',
     name: 'Starter Video',
-    price: '৳15,000',
-    period: '/video',
-    bestFor: 'Talking-head, presenter, simple educational videos',
-    volume: '1 video',
-    ctaText: 'Start a Video',
-    popular: false,
-    deliverables: [
-      '1 Long-form YouTube video',
+    price: '৳15,000/video',
+    tag: '1 Video',
+    description: 'Talking-head, presenter, and simple educational YouTube videos.',
+    suitableFor: 'Single videos · Talking-head, presenter & simple educational videos',
+    ctaLabel: 'Start a Video',
+    features: [
       'Outline & basic pre-production planning',
-      'Basic outline scripting support',
-      'Standard single-camera 4K setup',
-      'Studio audio & broadcast lighting included',
-      'Basic supporting B-roll capture',
-      'Long-form retention editing & dialogue cuts',
-      'Basic on-screen graphics & lower-thirds',
-      '1 Custom high-CTR YouTube thumbnail',
-      'Revisions included',
-      'Short-form cutdowns optional'
-    ]
+      'Basic outline scripting',
+      'Standard filming setup with audio & lighting',
+      'Basic B-roll & graphics',
+      'Long-form edit with revisions included',
+      '1 custom thumbnail included (short-form cutdowns optional)',
+    ],
   },
   {
-    tier: 'Tier 02',
     name: 'Professional Video',
-    price: '৳25,000',
-    period: '/video',
-    bestFor: 'Interviews, founder videos, documentary-style content',
-    volume: '1 video',
-    ctaText: 'Request a Quote',
-    popular: true,
-    deliverables: [
-      '1 High-production YouTube video',
-      'Detailed planning, visual treatment & shot list',
+    price: '৳25,000/video',
+    tag: '1 Video',
+    isPopular: true,
+    description: 'Interviews, founder videos, and documentary-style YouTube content.',
+    suitableFor: 'Higher-production projects · Interviews, founder & documentary videos',
+    ctaLabel: 'Request a Quote',
+    features: [
+      'Detailed pre-production planning & shot list',
       'Full script or structured talking points',
-      'Advanced / multi-camera 4K cinema setup',
-      'Professional gaffer lighting & wireless audio',
-      'Extended B-roll, lifestyle & workplace footage',
-      'Advanced long-form edit with pacing refinement',
-      'Custom motion graphics & lower-thirds',
-      '1 High-impact thumbnail with dedicated shoot',
-      'Revisions included',
-      'Short-form cutdowns optional'
-    ]
+      'Advanced / multi-camera setup with audio & lighting',
+      'Extended B-roll & custom graphics',
+      'Advanced long-form edit with revisions included',
+      '1 custom thumbnail included (short-form cutdowns optional)',
+    ],
   },
   {
-    tier: 'Tier 03',
     name: 'Monthly Production',
-    price: '৳55,000',
-    period: '/month',
-    bestFor: 'Businesses producing consistent monthly YouTube content',
-    volume: '4 videos/month',
-    ctaText: 'Plan Monthly Production',
-    popular: false,
-    deliverables: [
-      '4 Long-form YouTube videos per month',
-      'Content calendar planning for batch production',
-      'Scripts or structured outlines for each video',
-      'Scheduled batch filming sessions',
-      'Professional audio & cinema lighting included',
-      'Comprehensive B-roll library integration',
-      'Long-form editing for all 4 videos',
-      'Custom graphics & branded templates',
-      '4 High-CTR custom YouTube thumbnails',
-      'Revisions included on all videos',
-      'Short-form cutdowns available as add-on'
-    ]
-  }
+    price: '৳55,000/month',
+    tag: '4 Videos / Month',
+    description: 'Businesses producing recurring YouTube content every month.',
+    suitableFor: 'Recurring YouTube content · 4 videos/month',
+    ctaLabel: 'Plan Monthly Production',
+    features: [
+      'Content planning for batch production (4 videos/month)',
+      'Scripts or outlines for each video',
+      'Batch filming where suitable with audio, lighting & B-roll',
+      'Long-form editing for all 4 videos + custom graphics where required',
+      '4 custom thumbnails & revisions included',
+      'Short-form cutdowns available as add-on',
+    ],
+  },
 ]
 
 export default function Pricing() {
-  const resolvedPackages = packages
   return (
     <UnifiedPricingSection
       title="YouTube Video Production Pricing in Bangladesh"
-      description="YouTube production pricing depends on format, runtime, filming days, locations, crew, equipment, scripting, and editing complexity. Recurring monthly production is structured around batch efficiency."
-      packages={resolvedPackages}
+      description="YouTube production pricing depends on the format, runtime, filming days, locations, equipment, crew, scripting requirements, editing complexity, and number of deliverables."
+      packages={packages}
     />
   )
 }

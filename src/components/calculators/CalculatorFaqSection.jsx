@@ -2,13 +2,21 @@
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
-export default function CalculatorFaqSection({ faqs, title = 'Frequently Asked Questions & Methodologies' }) {
+export default function CalculatorFaqSection({
+  faqs,
+  title = 'Frequently Asked Questions & Methodologies',
+  subtitle = 'Clear answers on ROAS, Break-Even CPA, gross margin, retention, and how our formulas work.',
+  includeSchema = false,
+}) {
   return (
-    <UnifiedFAQSection
-      id="faqs"
-      title={title}
-      subtitle="Common algorithmic questions, unit economic rules, and media planning guidelines."
-      faqs={faqs}
-    />
+    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+      <UnifiedFAQSection
+        id="faqs"
+        title={title}
+        subtitle={subtitle}
+        faqs={faqs}
+        includeSchema={includeSchema}
+      />
+    </div>
   )
 }

@@ -40,8 +40,8 @@ export default function ContentWritingContentStrategyService({ service }) {
       />
       <StrategyFirst />
       <Offerings service={service} />
-      <WhyItMatters />
       <VsCalendar />
+      <WhyItMatters />
       <Deliverables />
       <Process service={service} />
       <SearchLandscape />

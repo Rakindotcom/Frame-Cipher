@@ -16,7 +16,7 @@ export const longVideos = [
 
     videoId: 'j5r_HVWKnAA',
 
-    thumbnailUrl: '/video-thumbnails/long-01.webp',
+    thumbnailUrl: '/images/video-thumbnails/long-01.webp',
 
     isShort: false,
 
@@ -38,7 +38,7 @@ export const longVideos = [
 
     videoId: 'bqdK_EifW8k',
 
-    thumbnailUrl: '/video-thumbnails/long-02.webp',
+    thumbnailUrl: '/images/video-thumbnails/long-02.webp',
 
     isShort: false,
 
@@ -60,7 +60,7 @@ export const longVideos = [
 
     videoId: '3MR8SvdrMkU',
 
-    thumbnailUrl: '/video-thumbnails/long-03.webp',
+    thumbnailUrl: '/images/video-thumbnails/long-03.webp',
 
     isShort: false,
 
@@ -82,7 +82,7 @@ export const longVideos = [
 
     videoId: 'kekOmxPCfNw',
 
-    thumbnailUrl: '/video-thumbnails/long-04.webp',
+    thumbnailUrl: '/images/video-thumbnails/long-04.webp',
 
     isShort: false,
 
@@ -104,7 +104,7 @@ export const longVideos = [
 
     videoId: 'GiHzlVvUN-E',
 
-    thumbnailUrl: '/video-thumbnails/long-05.webp',
+    thumbnailUrl: '/images/video-thumbnails/long-05.webp',
 
     isShort: false,
 
@@ -118,6 +118,133 @@ export const longVideos = [
 
     summary: 'Behind-the-scenes production breakdown highlighting lighting setup, camera blocking, and DaVinci grading.',
 
+  },
+
+  // --- Marriage Media ---
+  {
+    title: 'Marriage Media Brand Promo 01',
+    videoId: 'cB6onUpZ0mU',
+    thumbnailUrl: 'https://i.ytimg.com/vi/cB6onUpZ0mU/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Marriage Media',
+    genre: 'marriage-media',
+    tags: ['marriage-media', 'promotional', 'commercial', 'brand'],
+    summary: 'Brand promotional video crafted for a marriage media platform to build trust and drive client inquiries.',
+  },
+  {
+    title: 'Marriage Media Brand Promo 02',
+    videoId: '7uOQsdOJhjM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/7uOQsdOJhjM/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Marriage Media',
+    genre: 'marriage-media',
+    tags: ['marriage-media', 'promotional', 'commercial', 'brand'],
+    summary: 'Story-driven promotional campaign video highlighting matchmaking services and verified onboarding.',
+  },
+
+  // --- Education Consultancy ---
+  {
+    title: 'Study in Sweden — Education Consultancy',
+    videoId: 'DYUr4OOv3Cc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/DYUr4OOv3Cc/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · Sweden',
+    genre: 'education',
+    tags: ['education', 'study-abroad', 'sweden', 'consultancy', 'commercial'],
+    summary: 'Promotional video showcasing study abroad opportunities and visa guidance for Sweden.',
+  },
+  {
+    title: 'Study in South Korea — Education Consultancy',
+    videoId: 'z1A86d3pDtk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/z1A86d3pDtk/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · South Korea',
+    genre: 'education',
+    tags: ['education', 'study-abroad', 'south-korea', 'consultancy', 'commercial'],
+    summary: 'Student admission campaign video highlighting South Korea university pathways and support.',
+  },
+  {
+    title: 'RPL School Promotional Video',
+    videoId: 'VBV_naqTHsg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/VBV_naqTHsg/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · RPL School',
+    genre: 'education',
+    tags: ['education', 'rpl', 'consultancy', 'promotional'],
+    summary: 'Informational brand video presenting RPL School programs and certification guidance.',
+  },
+  {
+    title: 'RPL Final Campaign Video',
+    videoId: 'ESUgyQ7Q0HQ',
+    thumbnailUrl: 'https://i.ytimg.com/vi/ESUgyQ7Q0HQ/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · RPL Final',
+    genre: 'education',
+    tags: ['education', 'rpl', 'consultancy', 'commercial'],
+    summary: 'Finalized RPL campaign video structured for clear student comprehension and enrollment leads.',
+  },
+  {
+    title: 'RPL Video 02 — Program Overview',
+    videoId: 'H6bSo9mqLpY',
+    thumbnailUrl: 'https://i.ytimg.com/vi/H6bSo9mqLpY/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · RPL',
+    genre: 'education',
+    tags: ['education', 'rpl', 'consultancy', 'promotional'],
+    summary: 'Detailed overview video covering RPL process, eligibility, and certification outcomes.',
+  },
+  {
+    title: 'Spain / RPL Pathway Video',
+    videoId: 'WZbU23bMWiE',
+    thumbnailUrl: 'https://i.ytimg.com/vi/WZbU23bMWiE/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · Spain / RPL',
+    genre: 'education',
+    tags: ['education', 'spain', 'rpl', 'study-abroad', 'consultancy'],
+    summary: 'International education pathway video explaining Spain study and RPL opportunities.',
+  },
+  {
+    title: 'IBP Education Consultancy Promo',
+    videoId: 'HY5if83dSOs',
+    thumbnailUrl: 'https://i.ytimg.com/vi/HY5if83dSOs/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'Education Consultancy · IBP',
+    genre: 'education',
+    tags: ['education', 'ibp', 'consultancy', 'commercial'],
+    summary: 'Promotional video built for IBP Education to communicate admission services and counseling.',
+  },
+
+  // --- IT Agency ---
+  {
+    title: 'Riha WebTech — Website Services',
+    videoId: 'Pz_SDCHitxc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Pz_SDCHitxc/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'IT Agency · Web Services',
+    genre: 'it-agency',
+    tags: ['it-agency', 'riha-webtech', 'website', 'commercial', 'corporate'],
+    summary: 'Service promo video showcasing Riha WebTech website design, development, and digital capabilities.',
+  },
+  {
+    title: 'SEO Promotion Video',
+    videoId: 'puXmw9xLZn8',
+    thumbnailUrl: 'https://i.ytimg.com/vi/puXmw9xLZn8/hqdefault.jpg',
+    isShort: false,
+    duration: 'Long-Form',
+    category: 'IT Agency · SEO Promotion',
+    genre: 'it-agency',
+    tags: ['it-agency', 'seo', 'promotional', 'commercial'],
+    summary: 'Promotional campaign video explaining SEO services, organic visibility, and business growth.',
   },
 
 ]
@@ -318,7 +445,7 @@ export const shortVideos = [
 
     videoId: 'KGD6GGqEliA',
 
-    thumbnailUrl: '/video-thumbnails/short-01.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-01.webp',
 
     isShort: true,
 
@@ -340,7 +467,7 @@ export const shortVideos = [
 
     videoId: 'Qw1unPMli6k',
 
-    thumbnailUrl: '/video-thumbnails/short-02.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-02.webp',
 
     isShort: true,
 
@@ -362,7 +489,7 @@ export const shortVideos = [
 
     videoId: 'fkiGzxB6qTE',
 
-    thumbnailUrl: '/video-thumbnails/short-03.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-03.webp',
 
     isShort: true,
 
@@ -384,7 +511,7 @@ export const shortVideos = [
 
     videoId: 'JjHHwtdk1Lg',
 
-    thumbnailUrl: '/video-thumbnails/short-04.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-04.webp',
 
     isShort: true,
 
@@ -406,7 +533,7 @@ export const shortVideos = [
 
     videoId: 'HBFYhnWH2Go',
 
-    thumbnailUrl: '/video-thumbnails/short-05.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-05.webp',
 
     isShort: true,
 
@@ -426,7 +553,7 @@ export const shortVideos = [
 
     videoId: '8J5r9BbGGys',
 
-    thumbnailUrl: '/video-thumbnails/short-06.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-06.webp',
 
     isShort: true,
 
@@ -446,7 +573,7 @@ export const shortVideos = [
 
     videoId: 'ufDXseYbDZA',
 
-    thumbnailUrl: '/video-thumbnails/short-07.webp',
+    thumbnailUrl: '/images/video-thumbnails/short-07.webp',
 
     isShort: true,
 
@@ -458,6 +585,90 @@ export const shortVideos = [
 
     summary: 'Dynamic brand recap cut combining live-action event energy with sleek motion typography.',
 
+  },
+
+  // --- Product Promotion Shorts ---
+  {
+    title: 'Electric Breast Pump — Product Promo',
+    videoId: 'MyXsqpPNxJI',
+    thumbnailUrl: 'https://i.ytimg.com/vi/MyXsqpPNxJI/hqdefault.jpg',
+    isShort: true,
+    genre: 'product-promotion',
+    category: 'Product Promotion · Baby Care',
+    tags: ['product-promotion', 'ecommerce', 'short-form', 'reels', 'tiktok'],
+    summary: 'Short-form product video highlighting comfort, portability, and everyday use for new mothers.',
+  },
+  {
+    title: 'Homio — Product Promo Short',
+    videoId: '4T8Vv8TVzrc',
+    thumbnailUrl: 'https://i.ytimg.com/vi/4T8Vv8TVzrc/hqdefault.jpg',
+    isShort: true,
+    genre: 'product-promotion',
+    category: 'Product Promotion · Homio',
+    tags: ['product-promotion', 'ecommerce', 'short-form', 'reels'],
+    summary: 'Vertical product showcase designed for social engagement and direct-response conversion.',
+  },
+  {
+    title: '16 Heads Massage Gun — Product Short',
+    videoId: 'G4FfLQ_6XDM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/G4FfLQ_6XDM/hqdefault.jpg',
+    isShort: true,
+    genre: 'product-promotion',
+    category: 'Product Promotion · Massage Gun',
+    tags: ['product-promotion', 'ecommerce', 'short-form', 'reels', 'jarixo'],
+    summary: 'High-impact vertical ad highlighting the 16-head deep tissue massage gun features and recovery benefits.',
+  },
+  {
+    title: 'Lower-Back Massager — Product Short',
+    videoId: 'PQSVnfRNaPk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/PQSVnfRNaPk/hqdefault.jpg',
+    isShort: true,
+    genre: 'product-promotion',
+    category: 'Product Promotion · Massager',
+    tags: ['product-promotion', 'ecommerce', 'short-form', 'reels', 'jarixo'],
+    summary: 'Problem-solution short-form video demonstrating targeted lower-back massage relief.',
+  },
+  {
+    title: 'Knee Massager — Product Short',
+    videoId: '30XGyPWSpNo',
+    thumbnailUrl: 'https://i.ytimg.com/vi/30XGyPWSpNo/hqdefault.jpg',
+    isShort: true,
+    genre: 'product-promotion',
+    category: 'Product Promotion · Massager',
+    tags: ['product-promotion', 'ecommerce', 'short-form', 'reels', 'jarixo'],
+    summary: 'Vertical ecommerce ad showcasing cordless heated knee massager comfort and usage.',
+  },
+
+  // --- IT Agency & Service Shorts ---
+  {
+    title: 'Website SEO — Service Short',
+    videoId: 'N69J-7tDAAw',
+    thumbnailUrl: 'https://i.ytimg.com/vi/N69J-7tDAAw/hqdefault.jpg',
+    isShort: true,
+    genre: 'it-agency',
+    category: 'IT Agency · Website SEO',
+    tags: ['it-agency', 'seo', 'service', 'short-form', 'reels'],
+    summary: 'Concise vertical video breaking down how Website SEO drives organic traffic and rankings.',
+  },
+  {
+    title: 'Graphic Design — Service Short',
+    videoId: '22XKfaK4c0o',
+    thumbnailUrl: 'https://i.ytimg.com/vi/22XKfaK4c0o/hqdefault.jpg',
+    isShort: true,
+    genre: 'it-agency',
+    category: 'IT Agency · Graphic Design',
+    tags: ['it-agency', 'graphic-design', 'service', 'short-form', 'reels'],
+    summary: 'Fast-paced short showcasing graphic design services for brands and digital campaigns.',
+  },
+  {
+    title: 'Label Design — Service Short',
+    videoId: 'hNLXvdk0oA4',
+    thumbnailUrl: 'https://i.ytimg.com/vi/hNLXvdk0oA4/hqdefault.jpg',
+    isShort: true,
+    genre: 'it-agency',
+    category: 'IT Agency · Label Design',
+    tags: ['it-agency', 'label-design', 'packaging', 'service', 'short-form', 'reels'],
+    summary: 'Short-form promotional reel highlighting retail packaging and product label design.',
   },
 
 ]

@@ -1,7 +1,12 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import Image from 'next/image'
+import { X, ExternalLink } from 'lucide-react'
+import { DESIGN_CATEGORIES } from '../../data/designProjects'
+
+const GRAPHICS_DRIVE_URL =
+  'https://drive.google.com/drive/folders/1t3nT_Weno3iKG_EBwTD0ArETPmtolOzz?usp=sharing'
 
 export function WorkArchiveModal({
   isOpen,
@@ -9,6 +14,13 @@ export function WorkArchiveModal({
   designWorks,
   onSelectWork,
 }) {
+  const [modalCategory, setModalCategory] = useState('all')
+
+  const filteredWorks = useMemo(() => {
+    if (modalCategory === 'all') return designWorks
+    return designWorks.filter((w) => w.category === modalCategory)
+  }, [designWorks, modalCategory])
+
   if (!isOpen) return null
 
   return (
@@ -20,54 +32,108 @@ export function WorkArchiveModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-7xl flex-col rounded-xl border border-white/[0.08] bg-[#121214] p-6 md:p-8"
+        className="flex max-h-[92vh] w-full max-w-7xl flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-6 md:p-8"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-violet-400">
-              Full Archive Grid
-            </p>
-            <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-white md:text-4xl">
-              All Selected Visual Work
+            <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white md:text-3xl">
+              Creative &amp; Graphic Design Archive
             </h2>
+            <p className="mt-1 font-mono text-xs tabular-nums text-zinc-400">
+              Showing {filteredWorks.length} of {designWorks.length} curated visuals
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] h-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-5 font-mono text-xs font-medium uppercase tracking-wider text-white transition-all hover:border-white/40 hover:bg-white/10 active:scale-95 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-frame-accent"
+            className="inline-flex min-h-[44px] h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.06] px-5 font-mono text-xs font-medium uppercase tracking-wider text-white transition-colors hover:border-white/40 hover:bg-white/10 active:scale-95 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
           >
-            Close &times;
+            <span>Close</span>
+            <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-6 min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#09090B] p-4">
+        {/* Category Filter Tabs Inside Archive Modal */}
+        <div
+          role="tablist"
+          aria-label="Filter full archive by category"
+          className="mt-4 flex shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1"
+        >
+          {DESIGN_CATEGORIES.map((cat) => {
+            const count =
+              cat.id === 'all'
+                ? designWorks.length
+                : designWorks.filter((w) => w.category === cat.id).length
+            if (cat.id !== 'all' && count === 0) return null
+            const isSelected = modalCategory === cat.id
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setModalCategory(cat.id)}
+                className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors duration-200 ${
+                  isSelected
+                    ? 'border-purple-600 bg-purple-600 text-white'
+                    : 'border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-white/[0.2] hover:text-white'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span className={`font-mono text-[11px] tabular-nums ${isSelected ? 'text-white/90' : 'text-zinc-500'}`}>
+                  {count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#09090B] p-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {designWorks.map((work) => (
-              <article key={work.src} className="group">
+            {filteredWorks.map((work) => (
+              <article key={work.src} className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#121214] hover:border-white/25 transition-colors">
                 <button
                   type="button"
                   onClick={() => onSelectWork(work)}
-                  className="relative block aspect-square w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#18181B] text-left transition duration-300 hover:border-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  aria-label={`View full image ${work.number}`}
+                  className="relative block aspect-square w-full overflow-hidden bg-[#09090B] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+                  aria-label={`View full image: ${work.title || work.number}`}
                 >
                   <Image
                     src={work.src}
-                    alt={`Frame Cipher selected work ${work.number}`}
+                    alt={work.alt || work.title || `Frame Cipher selected work ${work.number}`}
                     fill
                     sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 24vw"
                     quality={80}
-                    className="object-contain p-2 transition duration-300 group-hover:scale-105"
+                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center p-4">
-                    <span className="rounded-full border border-white/20 bg-black/80 backdrop-blur-md px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-white">
-                      View preview &rarr;
-                    </span>
-                  </div>
                 </button>
+                <div className="border-t border-white/[0.06] px-3.5 py-2.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                    {work.label || 'Design Archive'}
+                  </span>
+                  <div className="mt-0.5 truncate font-heading text-xs font-medium text-white">
+                    {work.title || `Selected Visual ${work.number}`}
+                  </div>
+                </div>
               </article>
             ))}
           </div>
+        </div>
+
+        <div className="mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+          <p className="font-mono text-xs text-zinc-400">
+            Looking for more graphic, logo &amp; packaging samples?
+          </p>
+          <a
+            href={GRAPHICS_DRIVE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-purple-600/50 bg-purple-600/10 px-5 text-xs font-medium text-white transition-colors duration-200 hover:border-purple-600 hover:bg-purple-600"
+          >
+            <span>View more portfolio</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>
@@ -90,26 +156,29 @@ export function WorkImageModal({ work, onClose }) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-violet-400">
-              Full Preview
+          <div className="min-w-0">
+            <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+              {work.label || 'Design Archive'} · #{work.number}
             </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tabular-nums text-zinc-400">
-              Piece #{work.number}
-            </span>
+            {work.title && (
+              <h3 className="mt-1 truncate font-heading text-lg font-medium text-white">
+                {work.title}
+              </h3>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] h-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-5 font-mono text-xs font-medium uppercase tracking-wider text-white transition-all hover:border-white/40 hover:bg-white/10 active:scale-95 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-frame-accent"
+            className="inline-flex min-h-[44px] h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.06] px-5 font-mono text-xs font-medium uppercase tracking-wider text-white transition-colors hover:border-white/40 hover:bg-white/10 active:scale-95 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
           >
-            Close &times;
+            <span>Close</span>
+            <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
         <div className="relative mt-4 min-h-0 flex-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#09090B] p-4 flex items-center justify-center">
           <Image
             src={work.src}
-            alt={`Frame Cipher selected work ${work.number}`}
+            alt={work.alt || work.title || `Frame Cipher selected work ${work.number}`}
             fill
             sizes="(max-width: 767px) 92vw, 1200px"
             quality={85}

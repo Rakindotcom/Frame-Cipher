@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { growthPortfolio } from '../data/growthWork'
+import { websiteProjects } from '../data/websiteProjects'
 import { longVideos, shortVideos } from '../data/videoProjects'
 import { barishalEventProjects } from '../data/eventProjects'
 import { videoScriptSamples, contentWritingSamples } from '../data/writingWork'
+import { designWorks } from '../data/designProjects'
 import {
   ProjectsHero,
   ProjectsFilterBar,
@@ -61,11 +63,6 @@ function resolveInitialFilter(initialView) {
   return 'All'
 }
 
-const designWorks = Array.from({ length: 25 }, (_, index) => ({
-  number: index + 1,
-  src: `/${index + 1}.webp`,
-}))
-
 const videoWorkSections = [
   {
     title: 'Long videos',
@@ -80,185 +77,6 @@ const videoWorkSections = [
 ]
 
 const allWritingSamples = [...contentWritingSamples, ...videoScriptSamples]
-
-const websiteProjects = [
-  {
-    name: 'Jarixo',
-    url: 'https://jarixo.com/',
-    domain: 'jarixo.com',
-    platform: 'Shopify',
-    category: 'Wellness E-commerce platform',
-    screenshot: '/website-shots/jarixo.com.webp',
-    summary:
-      'A premium wellness storefront built around calm visual storytelling, product discovery, and a smoother path to purchase.',
-  },
-  {
-    name: 'Dr. Ferdoush Saleheen',
-    url: 'https://ferdoushsaleheen.com/',
-    domain: 'ferdoushsaleheen.com',
-    platform: 'React / Next.js',
-    category: 'Personal brand website',
-    caseStudyUrl: '/case-studies',
-    screenshot: '/website-shots/ferdoush-saleheen.webp',
-    summary:
-      'Bilingual personal platform for his profile, books, audiobooks, podcasts, research, and public thought leadership.',
-  },
-  {
-    name: 'Hotel Ashrafee',
-    url: 'https://www.hotelashrafee.com/',
-    domain: 'hotelashrafee.com',
-    platform: 'React / Next.js',
-    category: 'Hospitality website',
-    screenshot: '/website-shots/hotel-ashrafee.webp',
-    summary: 'Hotel website presentation for rooms, location, and direct guest trust.',
-  },
-  {
-    name: 'ALFIS Limited',
-    url: 'https://alfisltd.vercel.app/',
-    domain: 'alfisltd.vercel.app',
-    platform: 'React / Next.js',
-    category: 'Business website',
-    screenshot: '/website-shots/alfis-limited.webp',
-    summary: 'Company website structure for a garments accessories business.',
-  },
-  {
-    name: 'BD For Palestine',
-    url: 'https://bdforpalestine.org/',
-    domain: 'bdforpalestine.org',
-    platform: 'React / Next.js',
-    category: 'Community platform',
-    screenshot: '/website-shots/bd-for-palestine.webp',
-    summary: 'Public-facing advocacy and information site for a movement-focused initiative.',
-  },
-  {
-    name: 'Riha WebTech',
-    url: 'https://rihawebtech.com',
-    domain: 'rihawebtech.com',
-    platform: 'React / Next.js',
-    category: 'Agency platform',
-    screenshot: '/website-shots/rihawebtech.webp',
-    summary:
-      'A modern digital agency website showcasing enterprise software development, digital solutions, and client capabilities with responsive architecture.',
-  },
-  {
-    name: 'Dr. Shafiul Islam Kawsar',
-    url: 'https://drshafiulahmedkawsar.vercel.app/',
-    domain: 'drshafiulahmedkawsar.vercel.app',
-    platform: 'React / Next.js',
-    category: 'Personal brand website',
-    screenshot: '/website-shots/dr-shafiul-islam-kawsar.webp',
-    summary:
-      'A professional personal website presenting academic credentials, medical insight, and digital thought leadership in an accessible structure.',
-  },
-  {
-    name: 'Pharmacity',
-    url: 'https://pharmacity.com.bd/',
-    domain: 'pharmacity.com.bd',
-    platform: 'WordPress',
-    category: 'Healthcare website',
-    screenshot: '/website-shots/pharmacity.webp',
-    summary:
-      'A responsive healthcare and pharmacy platform structured for accessible service discovery, patient trust, and mobile browsing.',
-  },
-  {
-    name: 'Plan Abroad',
-    url: 'https://planabroad.org/',
-    domain: 'planabroad.org',
-    platform: 'WordPress',
-    category: 'Education & Study Abroad platform',
-    screenshot: '/website-shots/plan-abroad.webp',
-    summary:
-      'An international study-abroad advisory platform engineered to guide students through global university planning, visa prep, and consultations.',
-  },
-  {
-    name: 'Nazmulhoq',
-    url: 'https://nazmulhoq.com/',
-    domain: 'nazmulhoq.com',
-    platform: 'WordPress',
-    category: 'Personal brand website',
-    screenshot: '/website-shots/Nazmulhoq.webp',
-    summary:
-      'A polished personal brand platform communicating professional consulting services, public profile, and strategic business leadership.',
-  },
-  {
-    name: 'Business Club',
-    url: 'https://businessclub.com.bd/',
-    domain: 'businessclub.com.bd',
-    platform: 'React / Next.js',
-    category: 'Corporate community platform',
-    screenshot: '/website-shots/businessclub.webp',
-    summary:
-      'A business community platform built to present corporate initiatives, professional networking events, and member resources.',
-  },
-  {
-    name: 'Muhsin Mashkur',
-    url: 'https://www.muhsinmashkur.com/',
-    domain: 'muhsinmashkur.com',
-    platform: 'React / Next.js',
-    category: 'Personal website',
-    screenshot: '/website-shots/muhsin-mashkur.webp',
-    summary: 'Personal site for profile, public identity, and digital presence.',
-  },
-  {
-    name: 'Real Estate Platform Demo',
-    url: 'https://realestate.framecipher.info/',
-    domain: 'realestate.framecipher.info',
-    platform: 'React / Next.js',
-    category: 'Real estate platform',
-    screenshot: '/website-shots/real-estate-demo.webp',
-    summary:
-      'A premium real estate platform demo designed for high-value property showcases, virtual walkthroughs, neighborhood insights, and direct buyer inquiry capture.',
-  },
-  {
-    name: 'E-Commerce Store Demo',
-    url: 'https://ecommerce.framecipher.info/',
-    domain: 'ecommerce.framecipher.info',
-    platform: 'React / Next.js',
-    category: 'E-commerce storefront',
-    screenshot: '/website-shots/ecommerce-demo.webp',
-    summary:
-      'A modern lifestyle and beauty e-commerce storefront engineered for seamless mobile browsing, dynamic product catalogs, and high-conversion checkouts.',
-  },
-  {
-    name: 'Mahedi Hasan Portfolio',
-    url: 'https://mahedi.framecipher.info/',
-    domain: 'mahedi.framecipher.info',
-    platform: 'React / Next.js',
-    category: 'Personal portfolio',
-    screenshot: '/website-shots/mahedi-hasan-perves-portfolio.webp',
-    summary:
-      'Personal portfolio showcasing technical SEO campaigns, full-stack web platforms, performance marketing systems, and agency growth engineering.',
-  },
-  {
-    name: 'Business Byte',
-    url: 'https://businessbyte-rakin.vercel.app/',
-    domain: 'businessbyte-rakin.vercel.app',
-    platform: 'React / Next.js',
-    category: 'Web product',
-    screenshot: '/website-shots/business-byte.webp',
-    summary: 'Digital business resource presented as a lightweight web experience.',
-  },
-  {
-    name: 'Thrive Clothing',
-    url: 'https://thriveclothing.online/',
-    domain: 'thriveclothing.online',
-    platform: 'WordPress',
-    category: 'Fashion E-commerce store',
-    screenshot: '/website-shots/thriveclothing.online.webp',
-    summary:
-      'A WordPress fashion storefront for apparel collections, built around clean product browsing, category discovery, and a straightforward path to checkout.',
-  },
-  {
-    name: 'Derma Ghor',
-    url: 'https://dermaghor.com/',
-    domain: 'dermaghor.com',
-    platform: 'React / Next.js',
-    category: 'Skincare E-commerce platform',
-    screenshot: '/website-shots/dermaghor.com.webp',
-    summary:
-      'A Next.js skincare e-commerce platform for authentic imported products from France, Korea, USA, UK, and Japan, with guided product discovery and nationwide delivery.',
-  },
-]
 
 export default function ProjectsPage({ initialView = null }) {
   const searchParams = useSearchParams()

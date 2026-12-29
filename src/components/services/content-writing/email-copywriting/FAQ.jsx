@@ -2,7 +2,7 @@
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
-const fallbackFaqs = [
+const emailCopywritingFaqs = [
   {
     q: 'What is an Email Copywriting Service?',
     a: 'An Email Copywriting Service creates the written messaging used in email campaigns and sequences. Depending on the project, this can include subject lines, preview text, email body copy, CTAs, welcome sequences, nurture campaigns, promotional emails, newsletters, lifecycle emails, and re-engagement campaigns.',
@@ -57,40 +57,20 @@ const fallbackFaqs = [
   },
   {
     q: 'How much does email copywriting cost?',
-    a: 'Our current starting prices are:',
-    list: [
-      'Single campaign: from ৳6,000',
-      'Welcome sequence: from ৳15,000',
-      'Nurture sequence: from ৳20,000',
-      'Ongoing email support: from ৳25,000/month',
-    ],
-    tail: 'Final pricing depends on the number of emails, research depth, sequence complexity, and scope.',
+    a: 'Our current starting prices are: Single campaign from ৳6,000, Welcome sequence from ৳15,000, Nurture sequence from ৳20,000, and Ongoing email support from ৳25,000/month. Final pricing depends on the number of emails, research depth, sequence complexity, and scope.',
   },
   {
     q: 'What do you need before starting?',
-    a: 'Usually:',
-    list: [
-      'Business and offer information',
-      'Target audience',
-      'Existing email examples',
-      'Brand voice',
-      'Campaign objective',
-      'Product or service details',
-      'Pricing or promotional information',
-      'Customer research',
-      'Previous campaign data, where available',
-      'Testimonials or supporting proof',
-    ],
-    tail: 'We can identify any missing information during the initial project discussion.',
+    a: 'Usually: business and offer information, target audience, existing email examples, brand voice, campaign objective, product or service details, pricing or promotional information, customer research, previous campaign data where available, and testimonials or supporting proof. We can identify any missing information during the initial project discussion.',
   },
 ]
 
-export default function FAQ({ service }) {
-  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
+export default function FAQ() {
   return (
     <UnifiedFAQSection
+      id="faq"
       title="Frequently Asked Questions"
-      faqs={resolvedFaqs}
+      items={emailCopywritingFaqs}
     />
   )
 }

@@ -1,104 +1,84 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import { Eye, ZoomIn, Image as ImageIcon, Layers, Sliders } from 'lucide-react'
 
 const principles = [
   {
-    num: "01",
-    title: "Show the Product Clearly",
-    subtitle: "Visual Focus & Form",
-    text: "The product should remain the visual focus. Lighting and composition should reveal its shape, finish, construction, and important features without unnecessary distractions, awkward reflections, or distorted silhouettes.",
-    check: "Clean isolation & balanced specular highlights"
+    icon: Eye,
+    title: 'Show the Product Clearly',
+    description:
+      'The product remains the visual focus. Lighting and composition reveal its shape, finish, construction, and important features without unnecessary distractions.',
   },
   {
-    num: "02",
-    title: "Make Important Details Visible",
-    subtitle: "Tactile Scrutiny",
-    text: "Texture, stitching, materials, controls, packaging, finishes, and functional elements can matter during a buying decision. Detail and macro photography give those elements their own dedicated visual space.",
-    check: "Macro focus-stacking for micro-details"
+    icon: ZoomIn,
+    title: 'Make Important Details Visible',
+    description:
+      'Texture, stitching, materials, controls, packaging, finishes, and functional elements matter during a buying decision. Detail photography gives those elements their own visual space.',
   },
   {
-    num: "03",
-    title: "Show the Product in Context",
-    subtitle: "Real-World Relativity",
-    text: "A clean studio image shows what the product is. A lifestyle image can show how it fits into a real environment or use case. Both serve different, vital purposes within the same product listing or campaign.",
-    check: "Studio clarity paired with lifestyle utility"
+    icon: ImageIcon,
+    title: 'Show the Product in Context',
+    description:
+      'A clean studio image shows what the product is. A lifestyle image shows how it fits into a real environment or use case — both serving distinct purposes within the same listing or campaign.',
   },
   {
-    num: "04",
-    title: "Keep the Catalog Consistent",
-    subtitle: "Storewide Authority",
-    text: "Products photographed with inconsistent lighting, framing, backgrounds, or color treatment can make an online store feel disorganized. We use planned shot lists and consistent production standards to keep related products visually connected.",
-    check: "Calibrated camera elevations & lighting grids"
+    icon: Layers,
+    title: 'Keep the Catalog Consistent',
+    description:
+      'Products photographed with inconsistent lighting, framing, backgrounds, or color treatment make an online store feel disorganized. We use planned shot lists and consistent production standards across related products.',
   },
   {
-    num: "05",
-    title: "Prepare Images for Their Actual Use",
-    subtitle: "Channel-Specific Spec",
-    text: "Photography should be planned around the final destination. Amazon, Daraz, Shopify stores, social media, advertising campaigns, catalogs, and websites can have different technical and creative requirements. The shoot should account for those requirements before production begins.",
-    check: "Planned aspect ratios, safe zones & margins"
+    icon: Sliders,
+    title: 'Prepare Images for Their Actual Use',
+    description:
+      'Amazon, Daraz, Shopify stores, social media, advertising campaigns, catalogs, and websites each have different technical and creative requirements accounted for before production begins.',
   },
-  {
-    num: "06",
-    title: "The Conversion Outcome",
-    subtitle: "Measurable Impact",
-    text: "Good product photography combines clarity, consistency, accuracy, and visual direction. By resolving visual uncertainty before checkout, high-fidelity photography directly reduces returns and accelerates purchase confidence.",
-    check: "Confidence before touch or in-person inspection"
-  }
 ]
 
 export default function Principles() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="principles"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Selling Philosophy"
-          title="What Makes Product Photography Effective for Online Selling"
-          align="center"
-        >
-          Good product photography combines clarity, consistency, accuracy, and visual direction to help buyers understand what they are actually considering before they can touch, hold, or inspect it in person.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            What Makes Product Photography Effective for Online Selling
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Good product photography combines clarity, consistency, accuracy, and visual direction.
+          </p>
+        </div>
 
-        {/* PERFECTLY BALANCED 3x2 GRID (6 cards) */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {principles.map((item, index) => (
-            <div
-              key={index}
-              className={`bg-[#09090B] p-7 md:p-8 flex flex-col justify-between transition-colors hover:bg-[#121214] ${
-                index === 5 ? 'border-t-2 sm:border-t-0 border-[#A855F7]/30 bg-frame-accent/[0.03]' : ''
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-heading text-3xl font-black text-[#A855F7]">
-                    {item.num}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-2 py-0.5">
-                    {item.subtitle}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {principles.map((item, idx) => {
+            const Icon = item.icon
+            const isWide = idx === principles.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-
-                <h3 className="font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                   {item.title}
                 </h3>
-
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.text}
+                <p className="mt-3 max-w-2xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.description}
                 </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.06] pt-4 flex items-start gap-2 text-xs font-mono font-bold text-[#FAFAFA]">
-                <CheckIcon className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                <span className="leading-snug">{item.check}</span>
-              </div>
-            </div>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

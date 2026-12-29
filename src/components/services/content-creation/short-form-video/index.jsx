@@ -8,44 +8,19 @@ import Process from './Process'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
-import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
-
-const marqueeItems = [
-  "Instagram Reels",
-  "TikTok Videos",
-  "YouTube Shorts",
-  "Hook-Led Concepts",
-  "Vertical-First 9:16",
-  "Batch Filming Sessions",
-  "Mobile Pacing & Cuts",
-  "Dynamic Subtitles & Motion",
-  "Paid Social Creatives",
-  "Turnkey Production Delivery"
-]
 
 export default function ContentCreationShortFormVideoService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
       <VideoPortfolioPreview
         category="short"
-        eyebrow="Our Short-Form Portfolio"
-        title="Vertical Reels & Product Promos"
-        description="Explore vertical short-form video edits, dynamic product promotional reels, and viral creator cuts built for maximum retention on Instagram Reels, TikTok, and YouTube Shorts."
-        buttonText="Explore Video Work →"
+        limit={4}
+        title="Selected Short-Form Video Work"
+        description="Explore vertical Reels, TikTok promos, and YouTube Shorts produced for mobile retention, clear messaging, and conversion."
+        buttonText="Explore Short-Form Portfolio"
         buttonHref="/projects#short-video-work"
-      />
-      <WritingPortfolioPreview
-        type="video"
-        category={['Shorts', 'Motion & Ads']}
-        eyebrow="Script writing samples"
-        title="Short-form script portfolio."
-        description="Hook-led scripts for reels, shorts, and paid social cut-downs, written for the first three seconds."
-        archiveHref="https://docs.google.com/spreadsheets/d/1f9-75aR1mWrcEVkKP5CU7JtdQiEbAsIKRlXdybyU5Y4/edit"
-        archiveLabel="Browse Script Archive →"
       />
       <Offerings service={service} />
       <VideoTypes service={service} />
@@ -70,5 +45,5 @@ export {
   Process,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

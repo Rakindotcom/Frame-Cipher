@@ -748,7 +748,7 @@ export const portfolioProjects = [
     services: ['Video Production', 'Editing', 'Campaign Assets'],
     description: 'A collection of campaign-ready videos produced for brand storytelling, launches, and platform distribution.',
     scope: 'Scope: filming, editing, post-production, and platform-ready exports',
-    preview: '/video-thumbnails/long-01.webp',
+    preview: '/images/video-thumbnails/long-01.webp',
   },
   {
     name: 'Short-Form Content Engine',
@@ -758,7 +758,7 @@ export const portfolioProjects = [
     services: ['Reels', 'Editing', 'Social Media Content'],
     description: 'Short-form videos structured for consistent publishing, campaign moments, and audience engagement.',
     scope: 'Scope: reels, shorts, editing, visual rhythm, and delivery formats',
-    preview: '/video-thumbnails/short-01.webp',
+    preview: '/images/video-thumbnails/short-01.webp',
   },
   {
     name: 'Graphic Campaign Asset Library',
@@ -768,7 +768,7 @@ export const portfolioProjects = [
     services: ['Graphic Design', 'Campaign Visuals', 'Social Templates'],
     description: 'A reusable visual asset library for launches, social communication, offers, and promotional moments.',
     scope: 'Scope: campaign graphics, design direction, and social-ready assets',
-    preview: '/25.webp',
+    preview: '/images/graphics/25.webp',
   },
   {
     name: 'Brand Launch System for a Lifestyle Business',
@@ -778,7 +778,7 @@ export const portfolioProjects = [
     services: ['Branding', 'Website', 'Launch Content', 'Campaign Assets'],
     description: 'A complete launch system combining identity, web presence, social content, and campaign direction.',
     scope: 'Scope: brand identity, website, launch content, and campaign assets',
-    preview: '/4.webp',
+    preview: '/images/graphics/4.webp',
     placeholder: true,
   },
   {
@@ -789,7 +789,7 @@ export const portfolioProjects = [
     services: ['Website', 'CRM', 'Automation', 'Analytics'],
     description: 'A conversion-focused digital setup that connects inquiry capture, reporting, and follow-up workflows.',
     scope: 'Scope: website, CRM workflow, lead routing, and analytics setup',
-    preview: '/24.webp',
+    preview: '/images/graphics/24.webp',
     placeholder: true,
   },
   {
@@ -800,7 +800,7 @@ export const portfolioProjects = [
     services: ['Photography', 'Video Production', 'Editing'],
     description: 'Event coverage assets prepared for social publishing, recap content, and ongoing brand communication.',
     scope: 'Scope: photo, video, editing, and campaign-ready delivery',
-    preview: '/5.webp',
+    preview: '/images/graphics/5.webp',
   },
 ]
 
@@ -894,31 +894,31 @@ export const caseStudyPlaceholders = [
     ],
     proofImages: [
       {
-        src: '/case-studies/ferdoush-saleheen/proof-youtube-analytics.webp',
+        src: '/images/case-studies/ferdoush-saleheen/proof-youtube-analytics.webp',
         title: 'YouTube Studio 28-Day Channel Growth',
         subtitle: '108,887 views, 15.3K watch hours (>999%), +1.2K subscribers, and 40.7K 48-hour realtime views',
         badge: '108.9K Monthly Views',
       },
       {
-        src: '/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
+        src: '/images/case-studies/ferdoush-saleheen/proof-youtube-thumbnails.webp',
         title: 'High-CTR YouTube Thumbnails & Content Mix',
         subtitle: 'Consistent visual branding across long-form thought leadership, mindset, and spiritual topics',
         badge: 'High-CTR Thumbnails',
       },
       {
-        src: '/case-studies/ferdoush-saleheen/proof-1m-views.webp',
+        src: '/images/case-studies/ferdoush-saleheen/proof-1m-views.webp',
         title: 'Breakout video crossing 1M views',
         subtitle: '1M, 128K, 100K, 81K view counts on verified Facebook Reels feed',
         badge: '1M+ Milestone',
       },
       {
-        src: '/case-studies/ferdoush-saleheen/proof-447k-views.webp',
+        src: '/images/case-studies/ferdoush-saleheen/proof-447k-views.webp',
         title: 'Compound Facebook distribution',
         subtitle: '447K, 378K, 287K, 267K, 151K, 109K views across diverse leadership topics',
         badge: '447K+ Peak',
       },
       {
-        src: '/case-studies/ferdoush-saleheen/proof-390k-views.webp',
+        src: '/images/case-studies/ferdoush-saleheen/proof-390k-views.webp',
         title: 'Sustained algorithm authority',
         subtitle: '390K, 333K, 209K, 187K, 119K views proving repeatable retention',
         badge: '390K+ Peak',
@@ -935,7 +935,7 @@ export const testimonials = [
     profession: 'Photographer, writer, and activist',
     source: 'Facebook',
     date: '10 May at 07:55',
-    avatar: '/shahidulAlam.webp',
+    avatar: '/images/testimonials/shahidul-alam.webp',
     quote:
       'This interview was done by the young group framecipher.info who have been working on developing content for the Bangladesh vessel on the flotilla. Stay tuned for more content from them.',
     tags: ['Interview', 'Content production', 'Bangladesh vessel'],
@@ -945,7 +945,7 @@ export const testimonials = [
     profession: 'Head of Supply Chain Department, Sharjah Maritime University',
     source: 'WhatsApp',
     date: 'Client message',
-    avatar: '/FerdoushSaleheen.webp',
+    avatar: '/images/testimonials/ferdoush-saleheen.webp',
     quote:
       'Your observations were excellent. You have done an amazing job. Most importantly, you pushed me to make reels. Without your initiative, I would have waited another year. I see this works, and I will recommend you all the way.',
     tags: ['Personal branding', 'Excellent observations', 'Recommendation'],
@@ -955,7 +955,7 @@ export const testimonials = [
     profession: 'Founder & CEO, Sonali Bioplastics',
     source: 'WhatsApp',
     date: 'Client message',
-    avatar: '/mariamIspahani.webp',
+    avatar: '/images/testimonials/mariam-ispahani.webp',
     quote:
       'Wow, that is impressive. These posters are very creative. All these posters are great. Love them.',
     tags: ['Poster design', 'Campaign creative', 'Visual assets'],
@@ -965,7 +965,7 @@ export const testimonials = [
     profession: 'E-commerce Business Owner',
     source: 'Facebook',
     date: '16 October at 20:31',
-    avatar: '/sabbir.jpg',
+    avatar: '/images/testimonials/sabbir.jpg',
     quote:
       'আমাদের ই-কমার্স ওয়েবসাইট তৈরির জন্য FrameCipher টিমের সাথে কাজ করার অভিজ্ঞতা এক কথায় অসাধারণ ছিল। প্রথম দিন থেকে ডেলিভারি পর্যন্ত তাদের আন্তরিকতা, সময়ানুবর্তিতা এবং কাজের মান আমাকে শতভাগ সন্তুষ্ট করেছে। ওয়েবসাইটের ডিজাইন, স্পিড এবং ব্যাকএন্ড ফাংশনালিটি ঠিক যেমন চেয়েছিলাম তার চেয়েও নিখুঁতভাবে তারা ফুটিয়ে তুলেছে। সবচেয়ে ভালো লেগেছে তাদের প্রফেশনাল কমিউনিকেশন এবং যেকোনো সমস্যায় সহযোগিতাপূর্ণ মনোভাব। যাদের কাস্টম ও প্রফেশনাল ওয়েবসাইট ডেভেলপমেন্ট প্রয়োজন, তারা চোখ বন্ধ করে FrameCipher-এর ওপর ভরসা রাখতে পারেন। পুরো টিমকে অনেক শুভকামনা!',
     tags: ['E-commerce Website', 'Web Development', 'Custom Solution'],

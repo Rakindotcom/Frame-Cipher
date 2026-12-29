@@ -1,5 +1,7 @@
 import AboutPage from '../../src/views/AboutPage'
 import { JsonLd } from '../../src/components/seo/JsonLd'
+import ImageGalleryJsonLd from '../../src/components/seo/ImageGalleryJsonLd'
+import { getImagesByCategory } from '../../src/data/imageSeoCatalog'
 import { generatePageSchema } from '../../src/lib/seo/schema'
 import { contact, siteUrl } from '../../src/data/agency'
 import { countriesServed } from '../../src/data/siteMetrics'
@@ -156,6 +158,12 @@ export default function Page() {
     <>
       <JsonLd data={baseSchema} />
       <JsonLd data={organizationSchema} />
+      <ImageGalleryJsonLd
+        name="Frame Cipher Leadership & Client Partners"
+        description="Founders and client partner visuals representing Frame Cipher in Dhaka, Bangladesh."
+        pageUrl="/about"
+        images={[...getImagesByCategory('founders'), ...getImagesByCategory('clients')]}
+      />
       <AboutPage />
     </>
   )

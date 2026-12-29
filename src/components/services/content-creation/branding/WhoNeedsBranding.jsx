@@ -1,88 +1,84 @@
-import { SectionIntro } from '../../../Kinetic'
+import { Rocket, Layers, TrendingUp, RefreshCw, Globe } from 'lucide-react'
 
 const profiles = [
   {
-    num: '01',
-    title: 'New Businesses Building From Scratch',
-    badge: 'Foundational',
-    situation: 'Launching a new venture or disruptive startup.',
-    solution: 'You have the unique opportunity to establish strategic positioning, visual identity, and voice before inconsistent design habits take root and become costly to reverse.'
+    icon: Rocket,
+    title: 'New Businesses Building a Brand From Scratch',
+    description:
+      'Establish your strategic direction, personality, visual identity, messaging, and guidelines from the beginning before inconsistent design decisions become difficult to change.',
   },
   {
-    num: '02',
-    title: 'Businesses With a Logo but No System',
-    badge: 'Systemization',
-    situation: 'Possessing a great visual mark, but chaotic collateral.',
-    solution: 'Your logo works, but your colors shift between projects, fonts vary across slide decks, and social media sounds disjointed from your website. We engineer the complete system around your existing logo.'
+    icon: Layers,
+    title: 'Businesses With a Logo but No Brand System',
+    description:
+      'When your logo works but colors, fonts, social content, and presentations lack a shared reference, branding builds a cohesive system around the existing mark.',
   },
   {
-    num: '03',
-    title: 'Growing Teams With Inconsistent Output',
-    badge: 'Governance',
-    situation: 'Multiple teams, agencies, and vendors creating assets.',
-    solution: 'As your team expands, designers, writers, marketers, and developers make independent creative choices. A documented brand guidebook gives everyone the exact same authoritative operational reference.'
+    icon: TrendingUp,
+    title: 'Growing Businesses With Inconsistent Branding',
+    description:
+      'As employees, freelancers, agencies, designers, marketers, and developers all produce customer-facing materials, a documented system gives everyone the same reference.',
   },
   {
-    num: '04',
-    title: 'Established Brands Preparing for a Rebrand',
-    badge: 'Modernization',
-    situation: 'Strong brand equity, but outdated positioning or aesthetics.',
-    solution: 'Your business has evolved into higher-value services or enterprise tiers, but your visual identity feels dated. We assess what brand equity to preserve while modernizing the system.'
+    icon: RefreshCw,
+    title: 'Established Businesses Preparing for a Rebrand',
+    description:
+      'When strong recognition exists but the identity no longer reflects your market, audience, products, or positioning, a rebrand evaluates what should change and what should remain.',
   },
   {
-    num: '05',
-    title: 'Companies Entering New Geographic Markets',
-    badge: 'Expansion',
-    situation: 'Expanding into international markets or bilingual regions.',
-    solution: 'Entering the US, UK, Australia, Canada, or domestic bilingual markets requires tailored visual conventions and tone of voice without discarding the parent brand identity.'
-  }
+    icon: Globe,
+    title: 'Businesses Entering New Markets',
+    description:
+      'Determine what should remain consistent and what needs to adapt in positioning, messaging, visual conventions, or communication style for the new audience.',
+  },
 ]
 
 export default function WhoNeedsBranding() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="who-needs-branding"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Target Scenarios"
-          title="Who Needs a Branding Service?"
-        >
-          Branding is not limited to companies launching for the first time. Different growth stages demand different levels of strategic and visual brand systemization.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Who Needs a Branding Service?
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Branding is not limited to companies launching for the first time. Different stages of growth require different levels of brand architecture.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {profiles.map((p, idx) => (
-            <div
-              key={idx}
-              className={`border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between ${
-                idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    SCENARIO 0{p.num}
-                  </span>
-                  <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {p.badge}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {profiles.map((item, idx) => {
+            const Icon = item.icon
+            const isWide = idx === profiles.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {p.title}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
                 </h3>
-                <div className="mt-4 border-l-2 border-[#A855F7]/30 pl-3">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#A1A1AA]">
-                    Current Challenge:
-                  </span>
-                  <p className="text-xs font-medium text-[#FAFAFA] mt-0.5">
-                    {p.situation}
-                  </p>
-                </div>
-                <p className="mt-4 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {p.solution}
+                <p className="mt-3 max-w-2xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.description}
                 </p>
-              </div>
-            </div>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,27 +1,28 @@
 import Link from 'next/link'
+import { designWorks, getDesignsByCategory } from '../../data/designProjects'
 
 /**
  * Selected creative / design work archive.
- * Mirrors the visual language of WebsitePortfolioPreview and VideoPortfolioPreview
- * so branding, design, graphics and motion pages can surface real creative proof.
+ * Surfaces categorized real logo, packaging, print, thumbnail, and social design proof.
  */
-export const designArchive = Array.from({ length: 25 }, (_, index) => ({
-  number: index + 1,
-  src: `/${index + 1}.webp`,
-  label: 'Selected visual',
-}))
+export const designArchive = designWorks
 
 export default function DesignPortfolioPreview({
   items = null,
+  category = 'all',
   limit = 4,
   startIndex = 0,
-  eyebrow = 'Selected creative work',
   title = 'Creative work that carries the brand.',
   description = null,
-  buttonText = 'View full creative archive →',
+  buttonText = 'View full creative archive',
   buttonHref = '/projects#branding-work',
 }) {
-  const source = items && items.length > 0 ? items : designArchive
+  const source =
+    items && items.length > 0
+      ? items
+      : category && category !== 'all'
+      ? getDesignsByCategory(category, null)
+      : designArchive
   const displayed = source.slice(startIndex, startIndex + limit)
 
   if (!displayed || displayed.length === 0) return null
@@ -38,19 +39,16 @@ export default function DesignPortfolioPreview({
   return (
     <section
       id="design-portfolio"
-      className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 text-white"
+      className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-block rounded-full border border-purple-500/30 bg-purple-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-purple-300">
-              {eyebrow}
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white">
+          <div className="max-w-3xl space-y-3">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.06] tracking-tight text-white">
               {title}
             </h2>
             {description && (
-              <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              <p className="text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
                 {description}
               </p>
             )}
@@ -70,44 +68,60 @@ export default function DesignPortfolioPreview({
         </div>
 
         <div className={`grid gap-6 ${gridColsClass}`}>
-          {displayed.map((work, idx) => (
-            <article
-              key={work.src || idx}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-purple-500/30 hover:shadow-xl"
-            >
-              <Link href={buttonHref} aria-label="View creative archive" className="block">
-                <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
-                  <img
-                    src={work.src}
-                    alt={`Frame Cipher selected creative work ${work.number || idx + 1}`}
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                  <span className="absolute right-3 top-3 rounded-full border border-white/10 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-xs font-medium text-white/90">
-                    {String(work.number || idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-              </Link>
-              <div className="flex flex-1 flex-col p-5 justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-purple-400">
-                    {work.label || 'Creative archive'}
-                  </span>
-                  <p className="mt-2 text-xs md:text-sm font-normal leading-relaxed text-zinc-300">
-                    {work.summary ||
-                      'Visual identity, campaign graphics, packaging, and social-ready design produced in-house.'}
-                  </p>
-                </div>
-                <Link
-                  href={buttonHref}
-                  className="mt-4 pt-3 border-t border-white/[0.08] inline-flex items-center gap-1.5 text-xs font-medium text-purple-400 hover:text-purple-300 transition-colors"
-                >
-                  <span>Open in archive</span>
-                  <span aria-hidden="true">&rarr;</span>
+          {displayed.map((work, idx) => {
+            const useContain = work.category === 'logo' || work.category === 'packaging'
+            return (
+              <article
+                key={work.src || idx}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <Link href={buttonHref} aria-label={`View ${work.title || 'creative archive'}`} className="block">
+                  <div
+                    className={`relative aspect-[4/3] overflow-hidden ${
+                      useContain ? 'bg-[#09090B] p-4' : 'bg-zinc-950'
+                    }`}
+                  >
+                    <img
+                      src={work.src}
+                      alt={work.alt || work.title || `Frame Cipher selected creative work ${work.number || idx + 1}`}
+                      className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                        useContain ? 'object-contain' : 'object-cover object-top'
+                      }`}
+                      loading="lazy"
+                    />
+                  </div>
                 </Link>
-              </div>
-            </article>
-          ))}
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                        {work.label || 'Creative archive'}
+                      </span>
+                      <span className="font-mono text-xs tabular-nums text-zinc-500">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    {work.title && (
+                      <h3 className="mt-2 font-heading text-base font-medium leading-snug tracking-tight text-white">
+                        {work.title}
+                      </h3>
+                    )}
+                    <p className="mt-2 text-xs md:text-sm font-normal leading-relaxed text-zinc-300">
+                      {work.summary ||
+                        'Visual identity, campaign graphics, packaging, and social-ready design produced in-house.'}
+                    </p>
+                  </div>
+                  <Link
+                    href={buttonHref}
+                    className="mt-4 inline-flex min-h-[40px] items-center justify-between border-t border-white/[0.08] pt-3 text-xs font-medium text-white transition-colors hover:text-purple-600"
+                  >
+                    <span>Open in archive</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,182 +1,217 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import {
+  FileText,
+  ListChecks,
+  Lightbulb,
+  Camera,
+  Sliders,
+  Send,
+  ShieldCheck,
+  MapPin,
+  Globe,
+  Check,
+} from 'lucide-react'
 
 const steps = [
   {
-    num: "01",
-    title: "Product & Platform Brief",
-    subtitle: "Discovery",
-    desc: "We start by understanding the products, quantity, intended platforms (Amazon, Daraz, Shopify, Social Ads), target audience, visual direction, and the business use of the images.",
-    deliverable: "Shoot Brief & Specification Alignment"
+    number: '01',
+    icon: FileText,
+    title: 'Product & Platform Brief',
+    description:
+      'We start by understanding the products, quantity, intended platforms, target audience, visual direction, and business use of the images.',
   },
   {
-    num: "02",
-    title: "Shot List & Direction",
-    subtitle: "Roadmap",
-    desc: "We determine which products need hero, detail, lifestyle, scale, multi-angle, or other photography. This prevents unnecessary shots while making sure critical buyer questions are answered.",
-    deliverable: "Approved SKU Shot List & Moodboard"
+    number: '02',
+    icon: ListChecks,
+    title: 'Shot List & Creative Direction',
+    description:
+      'We determine which products need hero, detail, lifestyle, scale, or multi-angle photography — preventing unnecessary shots while covering key buyer questions.',
   },
   {
-    num: "03",
-    title: "Studio or Location Setup",
-    subtitle: "Calibration",
-    desc: "We prepare the appropriate lighting, backgrounds (pure white cyc or styled sets), equipment, props, styling, models, or location requirements based on the approved shoot plan.",
-    deliverable: "Calibrated Lighting Grids & Set Staging"
+    number: '03',
+    icon: Lightbulb,
+    title: 'Studio or Location Setup',
+    description:
+      'We prepare lighting, backgrounds, equipment, props, styling, models, or location requirements based on the approved shoot plan.',
   },
   {
-    num: "04",
-    title: "Photography",
-    subtitle: "Capture",
-    desc: "Products are photographed according to the agreed shot list. For catalog projects, strict consistency in framing, lighting, camera position, and styling is maintained across the entire product set.",
-    deliverable: "High-Resolution RAW Exposure Capture"
+    number: '04',
+    icon: Camera,
+    title: 'Photography',
+    description:
+      'Products are photographed according to the agreed shot list, maintaining consistent framing, lighting, camera position, and styling across the product set.',
   },
   {
-    num: "05",
-    title: "Retouching & QC",
-    subtitle: "Post-Production",
-    desc: "Selected images move through color calibration, cleanup, dust removal, shadow mapping, cropping, and quality checks. We review the complete set for consistency before delivery.",
-    deliverable: "Retouched & Color-Balanced Masters"
+    number: '05',
+    icon: Sliders,
+    title: 'Retouching & Quality Control',
+    description:
+      'Selected images move through color correction, cleanup, retouching, cropping, and final quality checks across the full set.',
   },
   {
-    num: "06",
-    title: "Review & Delivery",
-    subtitle: "Packaging",
-    desc: "You review the agreed image set before final handover. Approved images are exported, organized by SKU, and delivered in platform-compliant formats ready for instant publishing.",
-    deliverable: "Organized Multi-Platform Asset Handover"
-  }
+    number: '06',
+    icon: Send,
+    title: 'Client Review & Final Delivery',
+    description:
+      'You review the agreed image set before final delivery. Approved images are exported, organized, and delivered in the agreed platform formats.',
+  },
 ]
 
 const timelines = [
-  {
-    projectType: "Small Studio Shoot",
-    timeline: "2 to 5 business days",
-    scope: "1 to 5 products, white-background hero shots & essential angles",
-    idealFor: "Quick Amazon ASIN updates & new standalone product drops"
-  },
-  {
-    projectType: "Standard Product Batch",
-    timeline: "4 to 7 business days",
-    scope: "10 to 30 products, hero + macro detail + basic packaging shots",
-    idealFor: "Seasonal brand launches & primary store updates"
-  },
-  {
-    projectType: "Lifestyle Photography",
-    timeline: "1 to 2 weeks",
-    scope: "Dedicated studio or location session with props & environmental staging",
-    idealFor: "Hero website banners, marketing campaigns & social ad creatives"
-  },
-  {
-    projectType: "Larger Catalog Shoot",
-    timeline: "1 to 3+ weeks",
-    scope: "50+ SKUs with standardized batch lighting and batch retouching",
-    idealFor: "Full ecommerce store launches & comprehensive catalog overhauls"
-  },
-  {
-    projectType: "Complex Campaign Production",
-    timeline: "Scoped individually",
-    scope: "Custom set builds, multi-location, talent casting & multi-media integration",
-    idealFor: "National brand campaigns & flagship launch rollouts"
-  }
+  { type: 'Small studio shoot', duration: '2–5 business days' },
+  { type: 'Standard product batch', duration: '4–7 business days' },
+  { type: 'Lifestyle photography', duration: '1–2 weeks' },
+  { type: 'Larger catalog shoot', duration: '1–3+ weeks' },
+  { type: 'Complex campaign production', duration: 'Scoped individually' },
+]
+
+const qualityChecks = [
+  'Focus and image quality',
+  'Lighting consistency',
+  'Color treatment',
+  'Framing and cropping',
+  'Background quality',
+  'Retouching consistency',
+  'Platform formatting',
+  'File organization',
 ]
 
 export default function Process() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-
-        {/* PROCESS INTRO */}
-        <SectionIntro
-          eyebrow="Workflow Rigor"
-          title="Our Product Photography Process"
-          align="center"
-        >
-          From brief to final catalog-ready assets, every phase is engineered to guarantee visual consistency, color fidelity, and strict platform compliance.
-        </SectionIntro>
-
-        {/* 6-STEP PROCESS GRID (3x2) */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step, index) => (
-            <div key={index} className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between hover:bg-[#121214] transition-colors">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-heading text-3xl font-black text-[#A855F7]">
-                    {step.num}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-1.5 py-0.5">
-                    {step.subtitle}
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA] leading-snug">
-                  {step.title}
-                </h3>
-
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* TIMELINE MATRIX SECTION */}
-        <div className="mt-20 border border-white/[0.08] bg-[#121214] p-6 md:p-10">
-          <div className="max-w-3xl mb-8">
-            <span className="font-mono text-xs font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-2">
-              Production Turnaround
-            </span>
-            <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Typical Product Photography Timelines
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              Timelines depend on product quantity, photography style, styling requirements, and post-production scope. For larger catalogs, production can be scheduled in staged batches so approved images can be uploaded progressively.
+    <section
+      id="process"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* 6-Step Process */}
+        <div>
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Our Product Photography Process
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              A six-stage production workflow ensuring catalog consistency, accurate representation, and platform-ready delivery.
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-white/[0.08] bg-[#09090B]">
-            <table className="w-full text-left text-xs md:text-sm">
-              <thead className="border-b border-white/[0.08] bg-[#121214]/40 font-mono text-[11px] font-black uppercase tracking-wider text-[#A855F7]">
-                <tr>
-                  <th className="p-4 md:p-5">Project Type</th>
-                  <th className="p-4 md:p-5">Typical Timeline</th>
-                  <th className="p-4 md:p-5 hidden sm:table-cell">Production Scope</th>
-                  <th className="p-4 md:p-5 hidden md:table-cell">Best Fit</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y border-white/[0.08] font-medium">
-                {timelines.map((item, tIdx) => (
-                  <tr key={tIdx} className="hover:bg-[#121214] transition-colors">
-                    <td className="p-4 md:p-5 font-bold text-[#FAFAFA] whitespace-nowrap">
-                      {item.projectType}
-                    </td>
-                    <td className="p-4 md:p-5 font-mono font-bold text-[#A855F7] whitespace-nowrap">
-                      {item.timeline}
-                    </td>
-                    <td className="p-4 md:p-5 text-[#A1A1AA] hidden sm:table-cell">
-                      {item.scope}
-                    </td>
-                    <td className="p-4 md:p-5 text-[#A1A1AA] hidden md:table-cell">
-                      {item.idealFor}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-white/[0.08] pt-4 text-xs font-mono text-[#A1A1AA]">
-            <span>Progressive batch delivery available for large catalogs (50+ products).</span>
-            <span className="text-[#A855F7] font-bold">Fast-track options available on request</span>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {steps.map((step) => {
+              const Icon = step.icon
+              return (
+                <article
+                  key={step.number}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.description}
+                  </p>
+                </article>
+              )
+            })}
           </div>
         </div>
 
+        {/* Timelines + Quality Review */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+              Typical Product Photography Timelines
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-200">
+              For larger catalogs, production can be scheduled in batches so approved images are delivered progressively where needed.
+            </p>
+
+            <div className="mt-8 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214]">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] bg-[#18181B]/60 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                      <th className="px-6 py-4 font-medium">Project Type</th>
+                      <th className="px-6 py-4 font-medium">Typical Timeline</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.06] text-sm text-zinc-300">
+                    {timelines.map((row) => (
+                      <tr key={row.type} className="transition-colors duration-200 hover:bg-white/[0.02]">
+                        <td className="px-6 py-4 font-heading font-medium text-white">{row.type}</td>
+                        <td className="px-6 py-4 font-mono text-xs tabular-nums text-zinc-200">
+                          {row.duration}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 lg:col-span-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <ShieldCheck className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Quality Review &amp; Revisions
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+              Every project goes through a structured quality review before final delivery. One reasonable round of post-production revisions is included where specified; reshoots or new concepts require separate scope. We commit to delivering the agreed photography scope to defined quality standards.
+            </p>
+            <ul className="mt-6 grid gap-2.5 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+              {qualityChecks.map((check) => (
+                <li key={check} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{check}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        {/* Bangladesh & International Markets */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <MapPin
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Product Photography in Dhaka &amp; Across Bangladesh
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+              Framecipher is based in Dhaka and provides product photography for businesses across Bangladesh — planned around local ecommerce, Daraz, retail, and social commerce requirements.
+            </p>
+          </article>
+
+          <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-9 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+            <div className="flex items-center justify-between">
+              <Globe
+                className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Product Photography for International Clients
+            </h3>
+            <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+              We support international clients in the United States, United Kingdom, Australia, and Canada, subject to product shipping, studio requirements, and production logistics — working from an approved creative brief, reference images, brand guidelines, and platform requirements.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   )

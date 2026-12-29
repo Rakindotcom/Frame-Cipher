@@ -2,64 +2,57 @@
 
 import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
 
-const defaultPackages = [
-  {
-    name: 'New Logo Design',
-    price: '৳20,000+',
-    period: 'starting',
-    suitableFor: 'New businesses, startups, and new product ventures',
-    features: [
-      'Strategic discovery & competitor category review',
-      '3 distinct, fully developed creative concept directions',
-      'Refinement of chosen direction (kerning, balance, proportions)',
-      'Primary horizontal, stacked vertical & icon-only lockups',
-      'Full-color, solid black & reversed white colorways',
-      'Vector master source files (AI, SVG, EPS, PDF)',
-      'High-resolution transparent PNG & web JPG exports',
-      'Favicon & app icon package (multi-resolution)',
-      'Basic logo usage reference guidelines document'
-    ]
-  },
+const packages = [
   {
     name: 'Logo Redesign / Refresh',
     price: '৳15,000+',
-    period: 'starting',
-    suitableFor: 'Established businesses updating an outdated or inconsistent mark',
+    tag: 'Refresh & Modernize',
+    description: 'Existing-logo assessment, redesign or refresh, refinement, and final file package.',
+    suitableFor: 'Brands modernizing proportions, typography, or small-size usability',
     features: [
-      'Brand equity & recognized visual elements assessment',
-      'Modernized proportions, typography, and geometry',
-      'Resolution of technical scaling & digital display bottlenecks',
-      'Refined color palette and monochrome contrast optimization',
-      'Complete vector source file suite (AI, SVG, EPS, PDF)',
-      'Favicon, app icon & social profile avatar assets',
-      'Organized file handover and updated usage reference'
-    ]
+      'Existing logo assessment & usability audit',
+      'Refresh or redesign direction preserving brand equity',
+      'Refinement across color, monochrome & reversed versions',
+      'Vector source files (AI, SVG, EPS, PDF) & digital exports',
+    ],
   },
   {
-    name: 'Logo + Extended Guidelines',
-    price: '৳25,000+',
-    period: 'starting',
-    suitableFor: 'Growing companies wanting rigorous internal usage governance',
-    popular: true,
+    name: 'New Logo Design',
+    price: '৳20,000+',
+    tag: 'Most Popular',
+    isPopular: true,
+    description: 'Discovery, concept directions, refinement, final logo files, and basic usage guidance.',
+    suitableFor: 'New businesses, products, and full rebrands',
     features: [
-      'Complete New Logo or Redesign scope included',
-      'Expanded 10 to 15 page Brand Usage Guidebook',
-      'Precise clear space, minimum size & placement rules',
-      'Comprehensive color specifications (HEX, RGB, CMYK, Pantone)',
-      'Approved primary & secondary typography pairing rules',
-      'Co-branding, sponsorship & partner lockup rules',
-      'Extensive visual incorrect usage & distortion examples'
-    ]
-  }
+      'Discovery, category & competitive visual review',
+      'Three distinct creative concept directions',
+      'Primary, secondary, horizontal, stacked & icon-only marks',
+      'Full-color, monochrome, reversed & favicon/app icon',
+      'Complete vector & digital file package + basic usage guidance',
+    ],
+  },
+  {
+    name: 'Logo + Extended Usage Guidelines',
+    price: '৳25,000+',
+    tag: 'Complete System',
+    description: 'Logo design or redesign plus a more detailed usage reference for internal teams and vendors.',
+    suitableFor: 'Growing brands needing strict cross-channel consistency',
+    features: [
+      'Everything in New Logo Design or Redesign',
+      'Detailed clear space, minimum size & grid specifications',
+      'Approved color codes & background contrast matrix',
+      'Correct vs. incorrect usage documentation',
+      'Full editable vector handover & multi-format exports',
+    ],
+  },
 ]
 
-export default function Pricing({ service }) {
-  const resolvedPackages = service?.pricing?.packages?.length ? service.pricing.packages : defaultPackages
+export default function Pricing() {
   return (
     <UnifiedPricingSection
       title="Logo Design Pricing in Bangladesh"
-      description="Transparent, fixed investment tiers based on concept depth, revision scope, brand guidelines detail, and deliverable packages."
-      packages={resolvedPackages}
+      description="Logo design pricing depends on the project type, concept development requirements, number of variations, revision scope, and final deliverables. For businesses that need a complete visual identity beyond the logo, branding can be scoped separately."
+      packages={packages}
     />
   )
 }

@@ -29,7 +29,7 @@ const marqueeItems = [
 
 export default function VideoProductionService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -39,16 +39,16 @@ export default function VideoProductionService({ service }) {
         title="Our Video Production Portfolio"
         description="Commercials, brand films, and social video produced end-to-end at FrameCipher Studio in Dhaka."
         buttonText="Explore Video Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <WritingPortfolioPreview
         type="video"
-        eyebrow="Script writing samples"
-        title="Video script writing portfolio."
+        limit={6}
+        title="Video script writing portfolio"
         description="A sample of scripts written for our studio productions: product videos, brand films, motion ads, and documentaries."
-        archiveHref="https://docs.google.com/spreadsheets/d/1f9-75aR1mWrcEVkKP5CU7JtdQiEbAsIKRlXdybyU5Y4/edit"
-        archiveLabel="Browse Script Archive →"
+        archiveHref="/projects#writing-work"
+        archiveLabel="Browse Script Archive"
       />
 
       <AtGlance />

@@ -30,7 +30,7 @@ const marqueeItems = [
 
 export default function PodcastService({ service }) {
   return (
-    <main className="service-page bg-frame-bg text-frame-fg min-h-screen">
+    <main className="service-page bg-[#09090B] text-white min-h-screen">
       <Hero service={service} />
       <TypeMarquee items={marqueeItems} slow />
 
@@ -40,7 +40,7 @@ export default function PodcastService({ service }) {
         title="Podcast Production Portfolio"
         description="Multi-camera podcast sessions, studio interviews, and vertical clips produced in our acoustically isolated room."
         buttonText="Explore Podcast Work →"
-        buttonHref="/projects#video-work"
+        buttonHref="/projects#long-video-work"
       />
 
       <AtGlance />

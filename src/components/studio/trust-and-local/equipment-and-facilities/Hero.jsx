@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
-import { PageHero, PosterButton } from '../../../Kinetic'
+import PosterButton from '../../../home/PosterButton'
+import StudioSubPageHero from '../../common/StudioSubPageHero'
 
 export default function Hero({ service }) {
   const title = 'Studio Equipment and Facilities in Dhaka'
@@ -9,66 +9,49 @@ export default function Hero({ service }) {
     'Inspect the infrastructure before you book it. FrameCipher Studio runs a 6th-floor soundstage at Matikata ECB Chattar with acoustic isolation, an overhead softbox grid, 4K cinema cameras, broadcast audio, green screen and generator-backed power: verified by walkthrough, not just photos.'
 
   return (
-    <div className="bg-frame-bg text-frame-fg">
-      {/* BREADCRUMB */}
-      <nav aria-label="Breadcrumb" className="border-b border-frame-border/60 bg-frame-bg/80 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-frame-muted-fg md:px-8">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto">
-          <Link href="/" className="transition hover:text-frame-fg">Home</Link>
-          <span>/</span>
-          <Link href="/studio" className="transition hover:text-frame-fg">Studio</Link>
-          <span>/</span>
-          <span className="text-frame-accent">Equipment & Facilities</span>
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <PageHero
-        eyebrow="6th Floor, Eurasia Building, ECB Chattar"
-        meta="Physical Studio / Matikata ECB Chattar, Dhaka"
-        number="01"
+    <div className="bg-[#09090B] text-white">
+      <StudioSubPageHero
+        visualVariant="equipment-and-facilities"
+        breadcrumbLabel="Equipment & Facilities"
         title={title}
+        subtitle={subtitle}
         actions={
           <>
-            <PosterButton href="#booking">
-              Book a Verification Visit &rarr;
+            <PosterButton href="#booking" variant="primary">
+              Book a Verification Visit 
             </PosterButton>
             <PosterButton href="/projects#video-work" variant="outline">
-              View Studio Portfolio &rarr;
+              View Studio Portfolio 
             </PosterButton>
           </>
         }
-      >
-        {subtitle}
-      </PageHero>
+      />
 
       {/* VALUE PROPOSITION SECTION */}
-      <section className="border-b-2 border-frame-border bg-frame-muted/30 px-4 py-16 md:px-8 md:py-24">
+      <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs md:text-sm font-black uppercase tracking-[0.28em] text-frame-accent mb-4">
-            Verify Before You Book
-          </p>
-          <h2 className="font-heading text-[clamp(2.2rem,5.5vw,4.5rem)] font-bold leading-[0.9] tracking-tighter text-frame-fg">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
             Real Kit. Real Room. Real Power.
           </h2>
-          <p className="mx-auto mt-6 max-w-3xl text-base md:text-xl font-medium leading-relaxed text-frame-muted-fg">
+          <p className="mx-auto mt-6 max-w-3xl text-base md:text-xl font-normal leading-relaxed text-zinc-200">
             Ceiling height, grid load, acoustic behaviour, power conditioning and backup cannot be judged from
             photos. Our stage welcomes inspection with test recordings, so your crew arrives knowing exactly
             what the room, the kit and the power will do.
           </p>
-          <p className="mx-auto mt-4 max-w-3xl text-sm md:text-base font-medium leading-relaxed text-frame-muted-fg wide:text-lg">
+          <p className="mx-auto mt-4 max-w-3xl text-sm md:text-base font-medium leading-relaxed text-zinc-300">
             Room-only hire runs ৳2,000/hour, operated sessions ৳2,500/hour, with half-day caps at ৳12,000 and
             full-day caps at ৳22,000. Specialist operators are quoted per session.
           </p>
 
           {/* PROCESS CONTROLS */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-black uppercase tracking-wider text-frame-fg">
-            <span className="border border-frame-border/80 bg-frame-bg px-3.5 py-2">Acoustic Isolation</span>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3 font-mono text-xs text-zinc-300">
+            <span className="rounded-lg border border-white/[0.08] bg-[#121214] px-3.5 py-2 text-zinc-200">Acoustic Isolation</span>
             <span className="text-frame-accent font-bold">&rarr;</span>
-            <span className="border border-frame-border/80 bg-frame-bg px-3.5 py-2">Overhead Grid</span>
+            <span className="rounded-lg border border-white/[0.08] bg-[#121214] px-3.5 py-2 text-zinc-200">Overhead Grid</span>
             <span className="text-frame-accent font-bold">&rarr;</span>
-            <span className="border border-frame-border/80 bg-frame-bg px-3.5 py-2">4K Kit + Operators</span>
+            <span className="rounded-lg border border-white/[0.08] bg-[#121214] px-3.5 py-2 text-zinc-200">4K Kit + Operators</span>
             <span className="text-frame-accent font-bold">&rarr;</span>
-            <span className="border border-frame-accent bg-frame-accent/10 px-3.5 py-2 text-frame-accent">Generator + IPS Backup</span>
+            <span className="rounded-lg border border-purple-500/30 bg-purple-600/15 px-3.5 py-2 text-purple-300">Generator + IPS Backup</span>
           </div>
         </div>
       </section>

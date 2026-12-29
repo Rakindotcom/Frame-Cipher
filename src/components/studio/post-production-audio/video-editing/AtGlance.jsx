@@ -1,6 +1,9 @@
 'use client'
 
+import { Wallet, Clock, CalendarClock, BadgeCheck, MapPin, Phone, Layers, Sparkles } from 'lucide-react'
 import { SectionIntro } from '../../../Kinetic'
+
+const glanceIcons = [Wallet, Wallet, Wallet, Layers, Clock, CalendarClock, BadgeCheck, MapPin, Phone, Sparkles]
 
 const glanceRows = [
   ['Shorts pack (5 verticals)', '৳9,500 with captions and SFX'],
@@ -17,7 +20,7 @@ const glanceRows = [
 
 export default function AtGlance() {
   return (
-    <section id="at-a-glance" className="border-t-2 border-frame-border bg-frame-muted/10 px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section id="at-a-glance" className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="At a glance"
@@ -27,14 +30,23 @@ export default function AtGlance() {
           Prices, timelines and booking terms for editing at ECB Chattar. External footage welcome. Last updated October 2026.
         </SectionIntro>
 
-        <dl className="grid gap-px border-2 border-frame-border bg-frame-border sm:grid-cols-2">
-          {glanceRows.map(([label, value], i) => (
-            <div key={i} className="flex items-start justify-between gap-4 bg-frame-bg px-5 py-4 md:px-6">
-              <dt className="text-xs font-black uppercase tracking-[0.18em] text-frame-accent">{label}</dt>
-              <dd className="text-right text-sm font-bold text-frame-fg">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {glanceRows.map(([label, value], i) => {
+            const Icon = glanceIcons[i % glanceIcons.length]
+            return (
+              <article key={i} className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-white">{label}</h3>
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-zinc-300 tabular-nums">{value}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

@@ -1,89 +1,90 @@
-import { SectionIntro } from '../../../Kinetic'
+import { Compass, Sliders, Mic, Film, Check } from 'lucide-react'
 
-const pillars = [
+const retentionPillars = [
   {
-    num: '01',
+    icon: Compass,
     title: 'Strong Openings & Clear Structure',
-    description: 'The opening should establish what the video is about and why the viewer should continue. We structure introductions around the subject immediately instead of adding lengthy, unnecessary animated intros before the value starts.',
-    takeaways: [
-      'Value proposition established within the first 15 seconds',
-      'No bloated logos or extended generic title sequences',
-      'Logical topic segments that match viewer intent'
-    ]
+    description:
+      'The opening should establish what the video is about and why the viewer should continue. We structure introductions around the subject instead of adding unnecessary production sequences before the main content.',
   },
   {
-    num: '02',
+    icon: Sliders,
     title: 'Purposeful Pacing & Visual Variation',
-    description: 'Long-form videos need room for deep information, but dead pauses and repetitive framing make them tedious to watch. We balance natural delivery with disciplined editing, introducing visual changes where they genuinely support comprehension.',
-    takeaways: [
-      'Removal of conversational filler without artificial cadence',
-      'Strategic camera angle switches to reset attention',
-      'Pacing matched to cognitive complexity of the topic'
-    ]
+    description:
+      'Long-form videos need room for information, but unnecessary pauses and repetition can make them harder to watch. We balance natural delivery with purposeful editing and use visual changes where they support the content.',
   },
   {
-    num: '03',
+    icon: Mic,
     title: 'Clean Audio, Lighting & Framing',
-    description: 'Viewers spend ten to forty minutes with long-form content, so production flaws quickly fatigue the audience. We engineer consistent broadcast audio, three-point lighting, and flattering framing from the first shot.',
-    takeaways: [
-      'Professional broadcast microphones & wireless systems',
-      'Consistent dialogue normalization & noise suppression',
-      'Controlled color temperature & balanced key/fill lighting'
-    ]
+    description:
+      'Viewers spend much longer with long-form content, so production consistency matters across every minute of runtime.',
+    checks: [
+      'Speaker framing',
+      'Camera angles',
+      'Lighting',
+      'Microphone placement',
+      'Background',
+      'Audio levels',
+      'Location conditions',
+    ],
   },
   {
-    num: '04',
+    icon: Film,
     title: 'B-Roll, Graphics & Supporting Visuals',
-    description: 'Supporting visuals transform abstract talking points into clear, memorable ideas while breaking up longer monologue sections. Every visual asset is purposefully chosen to elevate comprehension.',
-    takeaways: [
-      'Direct screen recordings & software walkthroughs',
-      'Branded typography, lower-thirds & data charts',
-      'On-location b-roll, product close-ups & tactile cutaways'
-    ]
-  }
+    description:
+      'Supporting visuals can make an explanation easier to understand while adding variation to longer sections. Depending on the project, these may include product footage, screen recordings, text, graphics, diagrams, images, or motion elements.',
+  },
 ]
 
 export default function RetentionStrategy() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="retention-strategy"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Retention Engineering"
-          title="YouTube Videos Built for Long-Form Retention"
-        >
-          Long-form retention is not about making every edit frantic. It is about keeping content clear, relevant, beautifully produced, and visually dynamic from start to finish.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            YouTube Videos Built for Long-Form Retention
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Long-form retention is not about making every edit faster. It is about keeping the content clear, relevant, and visually engaging.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {pillars.map((item) => (
-            <div key={item.num} className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    Pillar {item.num}
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    Watch-Time Driver
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {retentionPillars.map((pillar, idx) => {
+            const Icon = pillar.icon
+            return (
+              <article
+                key={pillar.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {pillar.title}
                 </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.description}
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {pillar.description}
                 </p>
-
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4 text-xs sm:text-sm font-medium text-zinc-200">
-                  {item.takeaways.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-[#A855F7] font-bold">&rarr;</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
+                {pillar.checks && (
+                  <ul className="mt-5 grid gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-2">
+                    {pillar.checks.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-zinc-200">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

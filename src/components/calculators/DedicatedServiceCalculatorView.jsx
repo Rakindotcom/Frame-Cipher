@@ -1,8 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { PageHero, SectionIntro } from '@/components/Kinetic'
-import Breadcrumb from '@/components/common/Breadcrumb'
 import GoogleAdsCalculator from './GoogleAdsCalculator'
 import MetaAdsCalculator from './MetaAdsCalculator'
 import TikTokAdsCalculator from './TikTokAdsCalculator'
@@ -11,164 +9,146 @@ import GenericPlatformCalculator from './GenericPlatformCalculator'
 import MathEquationCard from './MathEquationCard'
 import CalculatorFaqSection from './CalculatorFaqSection'
 import QuickCalculatorBar from './QuickCalculatorBar'
+import PosterButton from '@/components/home/PosterButton'
 import {
-  Calculator,
   ArrowRight,
+  ChevronRight,
   BookOpen,
-  Cpu,
-  Layers,
-  Sparkles,
-  HelpCircle,
-  TrendingUp,
 } from 'lucide-react'
+
+const DIRECTORY_LINKS = [
+  { href: '/calculators/google-ads', label: 'Google Ads' },
+  { href: '/calculators/meta-ads', label: 'Meta Ads' },
+  { href: '/calculators/tiktok-ads', label: 'TikTok Ads' },
+  { href: '/calculators/linkedin-ads', label: 'LinkedIn Ads' },
+  { href: '/calculators/amazon-ads', label: 'Amazon Ads' },
+  { href: '/calculators/chatgpt-ads', label: 'ChatGPT Ads' },
+  { href: '/calculators/microsoft-ads', label: 'Microsoft Ads' },
+  { href: '/calculators/pinterest-ads', label: 'Pinterest Ads' },
+  { href: '/calculators/remarketing', label: 'Remarketing' },
+  { href: '/calculators/lead-generation-ads', label: 'Lead Gen Ads' },
+]
 
 export default function DedicatedServiceCalculatorView({ config }) {
   if (!config) return null
 
   return (
-    <main className="calculator-page bg-[#09090B] text-white min-h-screen w-full min-w-0 max-w-full overflow-x-hidden relative">
-      {/* Ambient background glow & cyber grid */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-[at_top] from-purple-950/20 via-[#09090B] to-[#09090B]" />
-      <div className="pointer-events-none absolute inset-0 fc-grid-pattern opacity-10" />
-      {/* Hero Section */}
-      <PageHero
-        className="compact-hero"
-        eyebrow="Media Econometrics & Calculators"
-        meta={config.badge}
-        number="CALC"
-        title={config.title}
-        actions={
-          <>
-            <a
-              href="#simulator"
-              className="inline-flex w-full max-w-full items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-4 text-center text-xs font-heading font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(168,85,247,0.35)] hover:shadow-[0_0_35px_rgba(168,85,247,0.55)] transition-all sm:w-auto"
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#09090B] text-white">
+      {/* Clean Two-Tone Hero */}
+      <section className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 pb-14 pt-28 sm:px-6 md:px-8 md:pb-20 md:pt-36">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 border-b border-white/10 pb-5">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400"
             >
-              Launch Simulator &rarr;
-            </a>
-            <Link
-              href={config.serviceSlug}
-              className="inline-flex w-full max-w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-xl px-8 py-4 text-center text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-purple-500/50 hover:bg-white/[0.1] transition-all sm:w-auto"
-            >
-              View {config.shortTitle} Service
-            </Link>
-          </>
-        }
-      >
-        {config.description}
-      </PageHero>
-
-      {/* Quick Jump Bar */}
-      <section className="relative z-10 border-b border-white/[0.08] bg-white/[0.02] backdrop-blur-xl px-4 py-4 md:px-8 w-full min-w-0 max-w-full overflow-hidden">
-        <div className="mx-auto flex w-full max-w-7xl min-w-0 flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-frame-accent animate-pulse" />
-            <span className="font-mono font-bold uppercase text-frame-accent">Page Jump:</span>
+              <Link href="/" className="transition-colors duration-200 hover:text-white">
+                Home
+              </Link>
+              <ChevronRight className="h-3 w-3 text-zinc-600" />
+              <Link href="/calculators" className="transition-colors duration-200 hover:text-white">
+                Calculators
+              </Link>
+              <ChevronRight className="h-3 w-3 text-zinc-600" />
+              <span className="font-semibold text-purple-400">{config.shortTitle}</span>
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-8 font-mono font-bold uppercase tracking-wider text-frame-muted-fg">
-            <a href="#simulator" className="hover:text-frame-fg transition whitespace-nowrap">
-              [01] Interactive Simulator
-            </a>
-            <a href="#divided-equations" className="hover:text-frame-fg transition whitespace-nowrap">
-              [02] Textbook Equations
-            </a>
-            <a href="#terms-glossary" className="hover:text-frame-fg transition whitespace-nowrap">
-              [03] Platform Terms
-            </a>
-            <a href="#faqs" className="hover:text-frame-fg transition whitespace-nowrap">
-              [04] Methodology FAQs
-            </a>
-            <a href="#service-execution" className="hover:text-frame-fg transition whitespace-nowrap">
-              [05] Service Execution
-            </a>
+          <div className="max-w-4xl">
+            <h1 className="font-heading text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl">
+              <span className="block text-white">{config.title}</span>
+              <span className="block text-purple-600">Built for clear decisions.</span>
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              {config.description}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <PosterButton href="#simulator" variant="primary" className="h-[52px]">
+                Start Calculating
+              </PosterButton>
+              <PosterButton href={config.serviceSlug} variant="outline" className="h-[52px]">
+                View {config.shortTitle} Service
+              </PosterButton>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl min-w-0 px-4 py-12 md:px-8 md:py-20 space-y-16">
+      <div className="mx-auto w-full max-w-7xl space-y-16 px-4 py-12 md:px-8 md:py-20">
         {/* 1. Interactive Simulator Engine */}
-        <section id="simulator" className="scroll-mt-24 space-y-6 w-full min-w-0 max-w-full overflow-hidden">
-          <SectionIntro
-            eyebrow={`${config.shortTitle} Engine`}
-            title={config.headline}
-          >
-            Adjust financial targets, click costs, and conversion assumptions to generate an executive performance forecast and branded PDF report.
-          </SectionIntro>
+        <section id="simulator" className="scroll-mt-24 space-y-6">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+              {config.headline}
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              Enter your target sales, cost, and click estimates to see your required ad budget,
+              expected profit, and ROAS — with plain-English help icons beside key terms.
+            </p>
+          </div>
 
           {config.slug === 'google-ads' && <GoogleAdsCalculator />}
           {config.slug === 'meta-ads' && <MetaAdsCalculator />}
           {config.slug === 'tiktok-ads' && <TikTokAdsCalculator />}
           {config.slug === 'chatgpt-ads' && <OpenAiAdsCalculator />}
-          {![
-            'google-ads',
-            'meta-ads',
-            'tiktok-ads',
-            'chatgpt-ads',
-          ].includes(config.slug) && (
+          {!['google-ads', 'meta-ads', 'tiktok-ads', 'chatgpt-ads'].includes(config.slug) && (
             <GenericPlatformCalculator config={config} />
           )}
         </section>
 
-        {/* 2. Rapid Math Bar */}
+        {/* 2. Quick Ad Math Checkers */}
         <section className="scroll-mt-24">
           <QuickCalculatorBar />
         </section>
 
-        {/* 3. Divided Textbook Mathematical Equations */}
-        <section id="divided-equations" className="scroll-mt-24 space-y-6 w-full min-w-0 max-w-full overflow-hidden">
-          <div className="border-b border-frame-border pb-6">
-            <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-frame-accent" />
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.24em] text-frame-accent">
-                Textbook Mathematics // Divided Formulas
-              </span>
-            </div>
-            <h3 className="mt-2 font-heading text-2xl md:text-4xl font-medium tracking-tight text-frame-fg">
-              The Mathematical Architecture of {config.shortTitle}
-            </h3>
-            <p className="mt-2 max-w-2xl text-xs md:text-sm text-frame-muted-fg leading-relaxed wide:text-lg">
-              Real stacked mathematical formulas formatted as vertical fractions (numerator / denominator), exactly as presented in economic and media buying textbooks.
+        {/* 3. Formulas Breakdown */}
+        <section id="divided-equations" className="scroll-mt-24 space-y-6">
+          <div className="max-w-3xl border-b border-white/[0.08] pb-5">
+            <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+              How {config.shortTitle} Math Works
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              Clear step-by-step formulas behind every number in this calculator.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 w-full min-w-0 max-w-full">
+          <div className="grid gap-6 md:grid-cols-2">
             {config.equations.map((eq, i) => (
               <MathEquationCard key={i} equation={eq} />
             ))}
           </div>
         </section>
 
-        {/* 4. Platform Terms & Metric Definitions */}
-        <section id="terms-glossary" className="scroll-mt-24 space-y-6 w-full min-w-0 max-w-full overflow-hidden">
-          <div className="border-b border-frame-border pb-6">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-frame-accent" />
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.24em] text-frame-accent">
-                Channel Nomenclature // Glossary
-              </span>
-            </div>
-            <h3 className="mt-2 font-heading text-2xl md:text-4xl font-medium tracking-tight text-frame-fg">
-              Key {config.shortTitle} Metrics & Nomenclature
-            </h3>
-            <p className="mt-2 max-w-2xl text-xs md:text-sm text-frame-muted-fg leading-relaxed wide:text-lg">
-              Essential advertising terminology decoded for business owners, media buyers, and growth directors.
+        {/* 4. Plain-Language Glossary */}
+        <section id="terms-glossary" className="scroll-mt-24 space-y-6">
+          <div className="max-w-3xl border-b border-white/[0.08] pb-5">
+            <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Key {config.shortTitle} Terms Explained
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+              Essential ad metrics decoded in simple language for founders and marketing teams.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 w-full min-w-0 max-w-full">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {config.terms.map((item, idx) => (
               <div
                 key={idx}
-                className="w-full min-w-0 max-w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl p-6 sm:p-7 space-y-2.5 hover:border-purple-500/50 hover:bg-white/[0.05] transition-all duration-300  hover:-translate-y-1"
+                className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-purple-600/40"
               >
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-frame-accent">
-                  Term 0{idx + 1}
-                </span>
-                <h4 className="font-heading text-base sm:text-lg font-bold text-frame-fg break-words">
+                <div className="flex items-center justify-between">
+                  <BookOpen className="h-5 w-5 text-purple-600" strokeWidth={1.75} />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-heading text-lg font-medium text-white">
                   {item.term}
-                </h4>
-                <p className="text-xs text-frame-muted-fg leading-relaxed break-words">
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                   {item.definition}
                 </p>
               </div>
@@ -176,73 +156,61 @@ export default function DedicatedServiceCalculatorView({ config }) {
           </div>
         </section>
 
-        {/* 5. FAQs with Schema.org JSON-LD */}
-        <section id="faqs" className="scroll-mt-24 w-full min-w-0 max-w-full overflow-hidden">
+        {/* 5. FAQs */}
+        <div className="scroll-mt-24">
           <CalculatorFaqSection
             faqs={config.faqs}
             title={`${config.shortTitle} Bidding & Calculation FAQs`}
+            includeSchema={false}
           />
-        </section>
+        </div>
 
-        {/* 6. Two-Way Internal Link to Service Page */}
-        <section id="service-execution" className="scroll-mt-24 w-full min-w-0 max-w-full overflow-hidden">
-          <div className="rounded-xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 md:p-14 w-full min-w-0 max-w-full overflow-hidden">
+        {/* 6. Service CTA */}
+        <section id="service-execution" className="scroll-mt-24">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-10 md:p-14">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-3xl space-y-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-[0.24em] text-frame-accent">
-                  Dedicated Agency Execution
-                </span>
-                <h3 className="font-heading text-2xl md:text-4xl font-medium tracking-tight text-frame-fg">
+              <div className="max-w-2xl space-y-3">
+                <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
                   Need Help Scaling Your {config.shortTitle} Campaigns?
-                </h3>
-                <p className="text-xs md:text-sm text-frame-muted-fg leading-relaxed wide:text-lg">
-                  Don’t let bad ad accounts burn your capital. Frame Cipher provides end-to-end campaign architecture, creative testing pipelines, landing page conversion design, and weekly profit attribution.
+                </h2>
+                <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+                  Frame Cipher handles campaign setup, creative testing, landing pages, and clear
+                  weekly profit reporting so you never guess where your ad budget went.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={config.serviceSlug}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-4 text-center text-xs font-heading font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(168,85,247,0.35)] hover:shadow-[0_0_35px_rgba(168,85,247,0.55)] transition-all sm:w-auto"
-                >
-                  Explore {config.shortTitle} Service <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.05] backdrop-blur-xl px-8 py-4 text-center text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-purple-500/50 hover:bg-white/[0.1] transition-all sm:w-auto"
-                >
-                  Book a Free Media Audit
-                </Link>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <PosterButton href={config.serviceSlug} variant="primary" className="h-[52px]">
+                  Explore {config.shortTitle}
+                </PosterButton>
+                <PosterButton href="/contact" variant="outline" className="h-[52px]">
+                  Free Media Audit
+                </PosterButton>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. Directory Hub Footer Links */}
-        <section className="border-t border-frame-border pt-10 text-center space-y-3 w-full min-w-0 max-w-full overflow-hidden">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-frame-muted-fg block">
-            Explore All Advertising Calculators:
-          </span>
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 text-xs font-mono font-bold text-frame-accent">
-            <Link href="/calculators/google-ads" className="hover:underline whitespace-nowrap">Google Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/meta-ads" className="hover:underline whitespace-nowrap">Meta Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/tiktok-ads" className="hover:underline whitespace-nowrap">TikTok Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/linkedin-ads" className="hover:underline whitespace-nowrap">LinkedIn Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/amazon-ads" className="hover:underline whitespace-nowrap">Amazon Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/chatgpt-ads" className="hover:underline whitespace-nowrap">ChatGPT Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/microsoft-ads" className="hover:underline whitespace-nowrap">Microsoft Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/pinterest-ads" className="hover:underline whitespace-nowrap">Pinterest Ads</Link>
-            <span>/</span>
-            <Link href="/calculators/remarketing" className="hover:underline whitespace-nowrap">Remarketing</Link>
-            <span>/</span>
-            <Link href="/calculators/lead-generation-ads" className="hover:underline whitespace-nowrap">Lead Gen Ads</Link>
+        {/* 7. Directory Switcher */}
+        <section className="border-t border-white/[0.08] pt-10">
+          <p className="mb-4 text-center text-xs font-medium text-zinc-400">
+            Explore all advertising calculators
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {DIRECTORY_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`inline-flex min-h-[38px] items-center gap-1 rounded-full border px-4 text-xs font-medium transition-colors duration-200 ${
+                  item.href.endsWith(`/${config.slug}`)
+                    ? 'border-purple-600 bg-purple-600/15 text-white'
+                    : 'border-white/[0.08] bg-[#121214] text-zinc-300 hover:border-white/[0.2] hover:text-white'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.href.endsWith(`/${config.slug}`) && <ArrowRight className="h-3 w-3 text-purple-600" />}
+              </Link>
+            ))}
           </div>
         </section>
       </div>

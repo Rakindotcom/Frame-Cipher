@@ -1,93 +1,95 @@
 import Link from 'next/link'
 import { contact } from '../../data/agency'
-import PosterButton from '../home/PosterButton'
-import { ChevronRight } from 'lucide-react'
-
-const contactMarqueeItems = [
-  'Name the Goal',
-  'Share the Brief',
-  'Select the Architecture',
-  'Launch the Next Move',
-  'Enterprise SLA Delivery',
-  'Direct Executive Line',
-]
-
-const baseItems = [...contactMarqueeItems, ...contactMarqueeItems]
-const repeatedItems = [...baseItems, ...baseItems]
+import { ChevronRight, MessageSquare, Mail, MapPin, ArrowUpRight } from 'lucide-react'
 
 export default function ContactHero() {
+  const quickChannels = [
+    {
+      icon: MessageSquare,
+      label: 'WhatsApp Direct',
+      value: contact.phone,
+      hint: 'Fastest for quick briefs & studio slots',
+      href: contact.whatsapp,
+      external: true,
+    },
+    {
+      icon: Mail,
+      label: 'Email Our Team',
+      value: contact.email,
+      hint: 'Reply within 1 business day',
+      href: `mailto:${contact.email}`,
+      external: false,
+    },
+    {
+      icon: MapPin,
+      label: 'Dhaka Studio & HQ',
+      value: 'Matikata ECB Chattar, Dhaka',
+      hint: '6th Floor, Eurasia Building',
+      href: contact.officeMapsUrl,
+      external: true,
+    },
+  ]
+
   return (
-    <>
-      <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 md:px-8 md:pb-24 md:pt-40 lg:pt-44">
-        {/* Linear / Raycast Atmospheric Ambient Radial Glow */}
-        <div
-          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.18),transparent_70%)] blur-[90px]"
-          aria-hidden="true"
-        />
+    <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 pb-14 pt-28 sm:px-6 md:px-8 md:pb-20 md:pt-36">
+      <div
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[440px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.14),transparent_70%)] blur-[90px]"
+        aria-hidden="true"
+      />
 
-        {/* Precision Architectural Grid Pattern */}
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
-          aria-hidden="true"
-        />
-
-        {/* 360 Watermark Background Mark */}
-        <div
-          className="pointer-events-none absolute right-0 top-6 -z-10 select-none font-heading text-[48vw] font-medium leading-none text-white/[0.02] md:-right-6 md:top-10 md:text-[24vw]"
-          aria-hidden="true"
-        >
-          360
-        </div>
-
-        <div className="mx-auto w-full max-w-7xl">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400">
-            <Link href="/" className="hover:text-white transition-colors">
+      <div className="mx-auto w-full max-w-7xl">
+        {/* Breadcrumb */}
+        <div className="mb-8 border-b border-white/10 pb-5">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400"
+          >
+            <Link href="/" className="transition-colors duration-200 hover:text-white">
               Home
             </Link>
             <ChevronRight className="h-3 w-3 text-zinc-600" />
-            <span className="text-purple-600">Contact</span>
+            <span className="font-semibold text-purple-400">Contact</span>
           </nav>
-
-          <div className="space-y-6 max-w-4xl">
-            {/* Display Heading H1: Two-Tone Solid Pure White + Signature Deep Purple */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.96]">
-              <span className="block text-highlighted">Bring us the problem.</span>
-              <span className="block text-purple-600">We build the solution.</span>
-            </h1>
-
-            {/* Editorial Description */}
-            <p className="max-w-3xl text-base font-normal leading-relaxed text-white sm:text-lg md:text-xl">
-              Whether you need full-stack software, mathematical paid media, cinematic video production, or a complete 360 growth operating system, send us the brief and our executive team will get back to you with the exact strategic roadmap.
-            </p>
-
-            {/* Symmetrical Button Pair (52px Height + Arrows) */}
-            <div className="pt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <PosterButton href={contact.whatsapp}>
-                Talk on WhatsApp
-              </PosterButton>
-              <PosterButton href={`mailto:${contact.email}`} variant="outline">
-                Email the team
-              </PosterButton>
-            </div>
-          </div>
         </div>
-      </section>
 
-      {/* Kinetic Marquee Ticker */}
-      <section className="kinetic-marquee relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] py-8 text-white">
-        <p className="sr-only">Contact action ticker</p>
-        <div className="kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]" aria-hidden="true">
-          {repeatedItems.map((item, index) => (
-            <div key={`${item}-${index}`} className="flex shrink-0 items-center gap-8 px-6">
-              <span className="font-heading text-2xl sm:text-4xl md:text-5xl font-medium leading-none tracking-tight text-white">
-                {item}
-              </span>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-purple-600" />
-            </div>
-          ))}
+        <div className="max-w-3xl">
+          <h1 className="font-heading text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+            <span className="block text-white">Bring us the problem.</span>
+            <span className="block text-purple-600">We build the solution.</span>
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            Share what you are building — whether it is a high-converting website, SEO and paid media, studio video production, or a complete 360 growth system.
+          </p>
         </div>
-      </section>
-    </>
+
+        {/* 3-Column Instant Channel Strip */}
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-3">
+          {quickChannels.map((item) => {
+            const Icon = item.icon
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="group flex items-start justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#121214] p-5 transition-colors duration-200 hover:border-purple-600/50 hover:bg-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
+                    <Icon className="h-4 w-4 shrink-0 text-purple-600" strokeWidth={1.75} />
+                    <span>{item.label}</span>
+                  </div>
+                  <p className="mt-2 truncate font-heading text-base font-medium text-white">
+                    {item.value}
+                  </p>
+                  <p className="mt-0.5 text-xs text-zinc-400">{item.hint}</p>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-colors duration-200 group-hover:text-white" />
+              </a>
+            )
+          })}
+        </div>
+      </div>
+    </section>
   )
 }

@@ -1,140 +1,98 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  ShoppingCart,
+  Package,
+  Store,
+  ShoppingBag,
+  Sparkles,
+  Factory,
+  Users,
+} from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const clientProfiles = [
+const audiences = [
   {
-    num: "01",
-    title: "Ecommerce Brands",
-    subtitle: "DTC & Storefronts",
-    description: "For businesses selling through their own Shopify, WooCommerce, or custom storefronts who need brand-led hero images, collection banners, and cohesive catalog styling that converts traffic into buyers.",
-    valuePoint: "Elevated perceived brand value & lower cart abandonment"
+    icon: ShoppingCart,
+    title: 'Ecommerce Brands',
+    description: 'For businesses selling through their own websites or online stores.',
   },
   {
-    num: "02",
-    title: "Amazon & Marketplace Sellers",
-    subtitle: "FBA & Global Marketplaces",
-    description: "For sellers in the US, UK, Australia, and Canada requiring strict 100% compliant pure white-background hero shots, A+ content visuals, multi-angle packages, and high-CTR lifestyle photography.",
-    valuePoint: "Guaranteed Seller Central compliance & higher conversion rank"
+    icon: Package,
+    title: 'Amazon & Marketplace Sellers',
+    description: 'For businesses that need marketplace-ready product imagery and consistent listing coverage.',
   },
   {
-    num: "03",
-    title: "Daraz & Local Sellers",
-    subtitle: "Bangladesh Market Leaders",
-    description: "For Bangladesh-based sellers building or revamping product catalogs on Daraz, Pickaboo, or Facebook Commerce, wanting to stand out from generic low-resolution importer listings.",
-    valuePoint: "Immediate catalog authority & reduced return rates"
+    icon: Store,
+    title: 'Daraz & Local Ecommerce Sellers',
+    description: 'For Bangladesh-based sellers building or improving product catalogs.',
   },
   {
-    num: "04",
-    title: "Fashion & Apparel Brands",
-    subtitle: "Apparel & Footwear",
-    description: "For clothing, accessories, and footwear labels needing ghost mannequin shots, flat lays, on-model editorial looks, and fabric close-ups that accurately reflect garment fit and drape.",
-    valuePoint: "True-to-life color, drape, and texture fidelity"
+    icon: ShoppingBag,
+    title: 'Fashion & Apparel Brands',
+    description: 'For clothing, accessories, footwear, and fashion collections requiring product and lifestyle imagery.',
   },
   {
-    num: "05",
-    title: "Beauty & Consumer Brands",
-    subtitle: "Cosmetics & FMCG",
-    description: "For cosmetics, skincare, personal care, and packaged consumer goods requiring glare-controlled packaging shots, formula swatches, and clean lifestyle staging.",
-    valuePoint: "Refined aesthetic appeal highlighting formulation quality"
+    icon: Sparkles,
+    title: 'Beauty & Consumer Product Brands',
+    description: 'For cosmetics, skincare, personal care, packaged products, and consumer categories.',
   },
   {
-    num: "06",
-    title: "Manufacturers & Exporters",
-    subtitle: "Industrial & B2B Catalogs",
-    description: "For manufacturing companies and export businesses in Bangladesh that need professional product photography for digital catalogs, websites, foreign buyers, and distributors.",
-    valuePoint: "Commercial credibility for high-value B2B buyer inquiries"
-  }
+    icon: Factory,
+    title: 'Manufacturers & Export Businesses',
+    description: 'For companies needing professional product imagery for catalogs, websites, buyers, distributors, or marketing.',
+  },
+  {
+    icon: Users,
+    title: 'Agencies & Marketing Teams',
+    description: 'For teams needing a reliable photography partner for campaigns, launches, catalogs, or ongoing production.',
+  },
 ]
 
 export default function TargetAudience() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="who-it-is-for"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Market Fit"
-          title="Who Our Product Photography Service Is For"
-          align="center"
-        >
-          Engineered for brands and businesses that need professional product visuals for selling, marketing, or presenting physical merchandise.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Who Our Product Photography Service Is For
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Suitable for businesses that need professional product visuals for selling, marketing, or presenting physical products.
+          </p>
+        </div>
 
-        {/* 6 BALANCED CATEGORY PROFILES (2 rows of 3) */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {clientProfiles.map((item, index) => (
-            <div
-              key={index}
-              className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between hover:bg-[#121214] transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                  <span className="font-heading text-2xl md:text-3xl font-black text-[#A855F7]">
-                    {item.num}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] border border-white/[0.08] px-2 py-0.5">
-                    {item.subtitle}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {audiences.map((item, idx) => {
+            const Icon = item.icon
+            const isLastFull = idx === audiences.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isLastFull ? 'sm:col-span-2 lg:col-span-3' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-
-                <h3 className="font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
                   {item.title}
                 </h3>
-
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2.5 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
                   {item.description}
                 </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.06] pt-4 flex items-start gap-2 text-xs font-mono font-bold text-[#A855F7]">
-                <CheckIcon className="h-4 w-4 shrink-0 mt-0.5" />
-                <span className="leading-snug">{item.valuePoint}</span>
-              </div>
-            </div>
-          ))}
+              </article>
+            )
+          })}
         </div>
-
-        {/* 7TH PROFILE: AGENCIES & MARKETING TEAMS (FEATURED FULL-WIDTH WIDE BANNER) */}
-        <div className="mt-8 border border-white/[0.08] bg-[#121214] p-6 md:p-10">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <div className="flex items-center gap-3">
-                <span className="font-heading text-2xl font-black text-[#A855F7]">07</span>
-                <span className="font-mono text-xs font-black uppercase tracking-wider text-[#A855F7] border border-[#A855F7]/40 px-2 py-0.5">
-                  Creative & Performance Partners
-                </span>
-              </div>
-              <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                Agencies & Marketing Teams
-              </h3>
-              <p className="text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                For design agencies, performance marketing teams, and brand consultants that need a reliable, professional photography partner for campaigns, launches, ecommerce catalogs, or ongoing creative production without studio management overhead.
-              </p>
-              <div className="pt-1 flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7]">
-                <CheckIcon className="h-4 w-4 shrink-0" />
-                <span>White-label production & overflow studio support with SLA delivery</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 border border-white/[0.08] bg-[#09090B] p-6 text-center space-y-3">
-              <span className="font-mono text-xs font-black uppercase tracking-wider text-[#A855F7] block">
-                Agency Partnership Inquiries
-              </span>
-              <p className="text-xs font-medium text-[#A1A1AA]">
-                Discuss volume retainer rates and priority scheduling for your agency clients.
-              </p>
-              <PosterButton href="/contact" className="w-full text-center">
-                Partner With Our Studio &rarr;
-              </PosterButton>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   )

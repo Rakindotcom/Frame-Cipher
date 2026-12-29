@@ -3,45 +3,33 @@ import ServiceComparison from './ServiceComparison'
 import Offerings from './Offerings'
 import SafeZonesAndCarousels from './SafeZonesAndCarousels'
 import Deliverables from './Deliverables'
+import Process from './Process'
 import TargetAudience from './TargetAudience'
 import WhyChoose from './WhyChoose'
-import Process from './Process'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import DesignPortfolioPreview from '../../../projects/DesignPortfolioPreview'
-
-const marqueeItems = [
-  "Platform Safe-Zone Compliance",
-  "High-Retention Carousel Sequences",
-  "Thumb-Stopping Feed Typography",
-  "9:16 Vertical Story Engineering",
-  "Figma & Canva Master Templates",
-  "Bilingual Bangla-English Layouts",
-  "Omnichannel Multi-Crop Production"
-]
 
 export default function ContentCreationSocialMediaGraphicsService({ service }) {
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={service} />
-      <TypeMarquee items={marqueeItems} slow />
+      <ServiceComparison service={service} />
+      <Offerings service={service} />
+      <SafeZonesAndCarousels service={service} />
+      <Deliverables service={service} />
+      <Process service={service} />
+      <TargetAudience service={service} />
+      <WhyChoose service={service} />
       <DesignPortfolioPreview
-        startIndex={12}
-        eyebrow="Selected social work"
-        title="Social media graphics portfolio."
-        description="Feed posts, carousels, and story sets designed with safe-zone discipline for every major platform."
-        buttonText="View Creative Archive →"
+        category="social"
+        limit={4}
+        title="Selected Social Media Graphics Work"
+        description="See selected social media graphics created by Framecipher across feed posts, Stories, sequenced carousels, and campaign formats."
+        buttonText="View Social Media Graphics Portfolio"
         buttonHref="/projects#branding-work"
       />
-      <ServiceComparison />
-      <Offerings service={service} />
-      <SafeZonesAndCarousels />
-      <Deliverables />
-      <TargetAudience />
-      <WhyChoose />
-      <Process service={service} />
       <Pricing service={service} />
       <FAQ service={service} />
       <CTA service={service} />
@@ -55,10 +43,10 @@ export {
   Offerings,
   SafeZonesAndCarousels,
   Deliverables,
+  Process,
   TargetAudience,
   WhyChoose,
-  Process,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

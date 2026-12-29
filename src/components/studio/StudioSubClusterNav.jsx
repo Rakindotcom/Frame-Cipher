@@ -26,7 +26,7 @@ function SiblingGrid({ siblings, cluster }) {
       </h3>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {siblings.map((sib) => (
-          <Link key={sib.slug} href={`/studio/${sib.slug}/`} className="group rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-all duration-300 hover:border-frame-accent">
+          <Link key={sib.slug} href={`/studio/${sib.slug}/`} className="group rounded-xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-frame-accent">
             <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 transition-colors group-hover:text-frame-accent">{sib.eyebrow || 'Studio Service'}</span>
             <h4 className="mt-2 font-heading text-base font-medium tracking-tight text-white transition-colors">{sib.name}</h4>
             <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-400">{sib.tagline || sib.intro}</p>
@@ -48,7 +48,7 @@ function ComplementaryGrid({ complementary }) {
       <h3 className="mb-4 font-heading text-lg font-medium tracking-tight text-white">Connected Workflow Specializations</h3>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {complementary.map((comp) => (
-          <Link key={comp.slug} href={`/studio/${comp.slug}/`} className="group rounded-xl border border-white/[0.08] bg-[#121214] p-5 transition-all duration-300 hover:border-frame-accent">
+          <Link key={comp.slug} href={`/studio/${comp.slug}/`} className="group rounded-xl border border-white/[0.08] bg-[#121214] p-5 transition-colors duration-200 hover:border-frame-accent">
             <h4 className="font-heading text-sm font-medium tracking-tight text-white transition-colors">{comp.name}</h4>
             <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-400">{comp.tagline || comp.intro}</p>
             <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-frame-accent">View Details &rarr;</span>

@@ -1,89 +1,100 @@
+'use client'
 
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import React from 'react'
+import { PenTool, Code2, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
-const columns = [
-  {
-    label: 'This Service',
-    title: 'Landing Page Copywriting',
-    highlight: true,
-    points: [
-      'We write the message, structure, and conversion-focused content for the page.',
-      'The focus is the offer, the audience, the traffic source, the objections, and the primary conversion goal.',
-      'The page copy is one part of the complete landing page experience.',
-    ],
-  },
-  {
-    label: 'Related Service',
-    title: 'Landing Page Design &amp; Development',
-    highlight: false,
-    points: [
-      'Design covers layout, visual hierarchy, typography, imagery, and how the page is structured on screen.',
-      'Development covers responsiveness, performance, forms, tracking, and implementation.',
-      'Design and development decisions influence how the copy is actually experienced.',
-    ],
-  },
+const copyFocus = [
+  'Messaging',
+  'Offer positioning',
+  'Headlines',
+  'Benefits',
+  'Objections',
+  'Proof',
+  'CTA language',
+  'Content structure',
+  'Message match',
+]
+
+const designFocus = [
+  'Visual design',
+  'Responsive implementation',
+  'Page speed',
+  'Forms',
+  'Tracking',
+  'Integrations',
+  'Technical implementation',
+  'UX',
+  'Deployment',
 ]
 
 export default function VsDesign() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="vs-design"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Scope"
-          title="Landing Page Copywriting vs. Landing Page Design &amp; Development"
-        >
-          Copy, design, and development solve different problems. Knowing which one is missing helps avoid
-          unnecessary work.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2">
-          {columns.map((column) => (
-            <article
-              key={column.title}
-              className={
-                column.highlight
-                  ? 'flex flex-col bg-[#A855F7]/10 p-7 md:p-8'
-                  : 'flex flex-col bg-[#09090B] p-7 md:p-8'
-              }
-            >
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A1A1AA]">
-                {column.label}
-              </span>
-              <h3
-                className={
-                  column.highlight
-                    ? 'mt-3 font-heading text-lg font-bold uppercase leading-tight tracking-tight text-[#A855F7] md:text-xl'
-                    : 'mt-3 font-heading text-lg font-bold uppercase leading-tight tracking-tight text-[#FAFAFA] md:text-xl'
-                }
-                dangerouslySetInnerHTML={{ __html: column.title }}
-              />
-              <ul className="mt-5 space-y-2.5">
-                {column.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                  >
-                    <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-frame-accent" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"><AutoLinks currentPath="/services/content-writing/landing-page-copy" allowed={["/services/website-design-development/landing-pages"]}>
-            The strongest landing pages are usually built when copy, design, and development work together. If
-            you only need the copy, we can deliver the copy. If you need the complete page, that can be scoped
-            separately.
-          </AutoLinks></p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Landing Page Copywriting vs. Landing Page Design &amp; Development
+            </h2>
+            <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              Copy and development solve different parts of the same conversion problem. If you need both, Framecipher can coordinate copywriting with landing page design and development through one in-house team.
+            </p>
+          </div>
           <div className="shrink-0">
-            <PosterButton href="/services/website-design-development/landing-pages" variant="outline">
-              Explore Landing Page Development &rarr;
+            <PosterButton href="/services/website-development/landing-page-development" variant="outline">
+              Explore Landing Page Development
             </PosterButton>
           </div>
+        </div>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <article className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div className="flex items-center justify-between">
+              <PenTool
+                className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                strokeWidth={1.9}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">01</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Landing Page Copywriting focuses on:
+            </h3>
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+              {copyFocus.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="group rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]">
+            <div className="flex items-center justify-between">
+              <Code2
+                className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                strokeWidth={1.9}
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">02</span>
+            </div>
+            <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-white">
+              Landing Page Design &amp; Development focuses on:
+            </h3>
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 border-t border-white/[0.06] pt-5">
+              {designFocus.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                  <span className="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>

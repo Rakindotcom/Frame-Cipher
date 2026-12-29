@@ -9,22 +9,7 @@ import Process from './Process'
 import Pricing from './Pricing'
 import FAQ from './FAQ'
 import CTA from './CTA'
-import { TypeMarquee } from '../../../Kinetic'
 import VideoPortfolioPreview from '../../../projects/VideoPortfolioPreview'
-import WritingPortfolioPreview from '../../../projects/WritingPortfolioPreview'
-
-const marqueeItems = [
-  'Commercial Videos',
-  'Brand Films',
-  'Corporate Profiles',
-  'Product Demos',
-  'TVC & OVC',
-  '4K Cinema Filming',
-  'Cinematic Color Grading',
-  'Sound Design & Scoring',
-  'Multi-Platform Exports',
-  'Studio & Drone Shoots'
-]
 
 export default function ContentCreationVideoProductionService({ service }) {
   const currentService = service || {
@@ -32,28 +17,19 @@ export default function ContentCreationVideoProductionService({ service }) {
     pillarParent: 'Content Creation Services in Bangladesh',
     pillarSlug: 'content-creation',
     slug: 'content-creation/video-production',
-    sheetTitle: 'Video Production Service in Bangladesh'
+    sheetTitle: 'Video Production Service in Bangladesh',
   }
 
   return (
-    <main className="service-page bg-[#09090B] text-[#FAFAFA] min-h-screen">
+    <main className="service-page min-h-screen bg-[#09090B] text-[#FAFAFA]">
       <Hero service={currentService} />
-      <TypeMarquee items={marqueeItems} slow />
       <VideoPortfolioPreview
-        category="commercial"
-        eyebrow="Our Video Portfolio"
-        title="Commercial Films & Promotional Reels"
-        description="Cinema-grade brand commercials, dynamic product promotional reels, and corporate films engineered for high visual impact."
-        buttonText="Explore Video Projects →"
+        category="all"
+        limit={4}
+        title="Selected Video Production Work"
+        description="Explore selected Framecipher projects across corporate, brand, product, promotional, and social video production."
+        buttonText="View Our Video Portfolio"
         buttonHref="/projects#long-video-work"
-      />
-      <WritingPortfolioPreview
-        type="video"
-        eyebrow="Script writing samples"
-        title="Video script writing portfolio."
-        description="Commercial, corporate, product, and documentary scripts written before a single frame is shot."
-        archiveHref="https://docs.google.com/spreadsheets/d/1f9-75aR1mWrcEVkKP5CU7JtdQiEbAsIKRlXdybyU5Y4/edit"
-        archiveLabel="Browse Script Archive →"
       />
       <Offerings />
       <VideoTypes />
@@ -80,5 +56,5 @@ export {
   Process,
   Pricing,
   FAQ,
-  CTA
+  CTA,
 }

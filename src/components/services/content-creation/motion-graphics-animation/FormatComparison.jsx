@@ -1,144 +1,142 @@
-import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { LayoutGrid, Video, Sparkles, Check } from 'lucide-react'
+import { AutoLinks } from '@/components/seo/AutoLinks'
+import PosterButton from '@/components/home/PosterButton'
 
-const scenarios = [
-  "Software interfaces & SaaS digital product workflows",
-  "Internal business processes & complex operational logistics",
-  "Data metrics, statistical comparisons & annual reports",
-  "Microscopic or internal product features & schematics",
-  "Abstract technological concepts, AI algorithms & cloud systems",
-  "Animated interactive diagrams & multi-step workflows",
-  "Brand motion systems, logo reveals & kinetic typography",
-  "3D photorealistic product visualization without physical samples",
-  "High-converting animated digital advertising creatives",
-  "Customer onboarding sequences & UX walkthroughs"
+const motionUseCases = [
+  'Software interfaces and digital products',
+  'Internal business processes',
+  'Data and statistics',
+  'Product features',
+  'Abstract concepts',
+  'Animated diagrams and workflows',
+  'Brand motion systems',
+  'Kinetic typography',
+  'Product visualization',
+  'Animated advertising creative',
 ]
 
-function CheckIcon({ className = "h-3.5 w-3.5 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+const formats = [
+  {
+    num: '01',
+    icon: LayoutGrid,
+    title: 'Static Design',
+    description:
+      'Static design works when the message can be understood in a single frame. This includes social graphics, brochures, presentations, banners, infographics, and other visual assets covered by our Graphic Design service.',
+    highlighted: false,
+  },
+  {
+    num: '02',
+    icon: Video,
+    title: 'Live-Action Video',
+    description:
+      'Live-action video works when the subject exists in the physical world. People, locations, products, demonstrations, events, and real environments are often better captured through our Video Production service.',
+    highlighted: false,
+  },
+  {
+    num: '03',
+    icon: Sparkles,
+    title: 'Motion Graphics & Animation',
+    description:
+      'Motion graphics and animation work when the message depends on movement, sequence, abstraction, visualization, or controlled visual storytelling.',
+    highlighted: true,
+  },
+]
 
 export default function FormatComparison() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Format Decision Framework"
-          title="When Motion Graphics Is the Right Format"
-        >
-          Not every visual communication challenge requires animation. Choosing the right medium before production begins eliminates wasted shoot days, unnecessary design cycles, and bloated budgets.
-        </SectionIntro>
-
-        {/* 3 COLUMNS COMPARISON */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          {/* STATIC DESIGN */}
-          <div className="border border-white/[0.08] bg-[#121214] p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A1A1AA]">
-                  Single-Frame Impact
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                  Static
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Static Graphic Design
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                Best when the message can be instantly understood in a single, unmoving frame without requiring temporal sequence.
+    <section
+      id="when-motion-graphics"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* Built to Explain, Demonstrate & Move Ideas */}
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-6">
+              <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+                Motion Graphics Built to Explain, Demonstrate &amp; Move Ideas
+              </h2>
+              <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200">
+                Motion graphics combines graphic design, typography, illustration, visual elements, timing, movement, and sound to communicate something through motion. The goal is not simply to make a graphic move — it is to help the audience understand, remember, or act on a message.
               </p>
-              <ul className="mt-6 space-y-2 text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-                <li>&bull; Social media feed graphics & posters</li>
-                <li>&bull; Brochures, one-sheeters & PDF guides</li>
-                <li>&bull; Digital billboards & static web banners</li>
-                <li>&bull; Editorial infographics & print layouts</li>
-              </ul>
-            </div>
-            <div className="mt-8 pt-4 border-t border-white/[0.06]">
-              <Link
-                href="/services/content-creation/graphic-design"
-                className="text-xs font-bold uppercase tracking-wider text-[#A855F7] hover:underline"
-              >
-                Explore Graphic Design &rarr;
-              </Link>
-            </div>
-          </div>
-
-          {/* LIVE-ACTION VIDEO */}
-          <div className="border border-white/[0.08] bg-[#121214] p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A1A1AA]">
-                  Physical World Capture
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                  Camera Shoot
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Live-Action Video
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                Best when the subject exists physically in the real world and depends on human emotion, tangible locations, or physical handling.
+              <p className="mt-4 text-sm font-normal leading-relaxed text-zinc-300 md:text-base">
+                We start with what the audience needs to understand. Then we choose the visual style, animation approach, pacing, and format around that objective.
               </p>
-              <ul className="mt-6 space-y-2 text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-                <li>&bull; Founder, executive & customer interviews</li>
-                <li>&bull; Physical workplace culture & office tours</li>
-                <li>&bull; Real-world product handling & unboxings</li>
-                <li>&bull; Live events, conferences & documentary films</li>
-              </ul>
             </div>
-            <div className="mt-8 pt-4 border-t border-white/[0.06]">
-              <Link
-                href="/services/content-creation/video-production"
-                className="text-xs font-bold uppercase tracking-wider text-[#A855F7] hover:underline"
-              >
-                Explore Video Production &rarr;
-              </Link>
-            </div>
-          </div>
 
-          {/* MOTION GRAPHICS & ANIMATION */}
-          <div className="border-2 border-[#A855F7]/40 bg-[#A855F7]/[0.05] p-6 md:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-[#A855F7]/30 pb-3">
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                  Abstract & Sequence
-                </span>
-                <span className="rounded border border-[#A855F7]/40 bg-[#A855F7]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A855F7]">
-                  This Service
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Motion Graphics & Animation
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm font-medium leading-relaxed text-[#FAFAFA]">
-                Best when the message depends on movement, sequence, abstraction, controlled pacing, or invisible processes cameras cannot film.
-              </p>
-              <div className="mt-5 space-y-1.5 text-xs sm:text-sm font-medium text-[#FAFAFA]">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#A855F7]">
-                  Ideal Scenarios:
-                </p>
-                <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-                  {scenarios.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-1.5">
-                      <CheckIcon />
-                      <span className="text-xs">{item}</span>
-                    </div>
+            <div className="lg:col-span-6">
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-6 sm:p-7">
+                <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+                  Where Motion Graphics Works Best
+                </h3>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {motionUseCases.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
-            <div className="mt-8 pt-4 border-t border-[#A855F7]/30">
-              <PosterButton href="/contact" className="w-full justify-center text-xs sm:text-sm">
-                Discuss Your Project &rarr;
-              </PosterButton>
+          </div>
+        </div>
+
+        {/* When Motion Graphics Is the Right Format */}
+        <div>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl">
+              <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+                When Motion Graphics Is the Right Format
+              </h2>
+              <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+                Not every visual communication problem needs animation. Choosing the right format before production begins prevents unnecessary filming, design work, or animation costs.
+              </p>
             </div>
+            <PosterButton href="/contact" variant="primary" className="min-h-[48px] shrink-0">
+              Discuss Your Project
+            </PosterButton>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {formats.map((item) => {
+              const Icon = item.icon
+              return (
+                <article
+                  key={item.num}
+                  className={`group relative overflow-hidden rounded-2xl border p-7 transition-colors duration-200 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                    item.highlighted
+                      ? 'border-purple-600/50 bg-[#121214]'
+                      : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {item.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    <AutoLinks
+                      currentPath="/services/content-creation/motion-graphics-animation"
+                      allowed={[
+                        '/services/content-creation/graphic-design',
+                        '/services/content-creation/video-production',
+                      ]}
+                    >
+                      {item.description}
+                    </AutoLinks>
+                  </p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>

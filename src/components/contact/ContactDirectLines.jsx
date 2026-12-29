@@ -1,102 +1,138 @@
 import { contact } from '../../data/agency'
-import { Mail, MessageSquare, MapPin, Clock, Globe, ArrowUpRight } from 'lucide-react'
+import { Mail, MessageSquare, MapPin, Clock, Globe, ArrowUpRight, Check } from 'lucide-react'
 
-function ContactCard({ icon: Icon, label, value, href, subtext }) {
-  const content = (
-    <div className="flex items-start gap-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#18181B] text-purple-600 transition-colors duration-200 group-hover:border-purple-600/30 group-hover:bg-purple-600/10">
-        <Icon className="h-5 w-5" />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400">
-          {label}
-        </p>
-        <p className="mt-1 break-words font-heading text-lg sm:text-xl font-medium leading-snug text-white transition-colors duration-200 group-hover:text-purple-300">
-          {value}
-        </p>
-        {subtext && (
-          <p className="mt-1 text-xs text-zinc-500 font-normal leading-relaxed">
-            {subtext}
-          </p>
-        )}
-      </div>
-      {href && (
-        <div className="shrink-0 flex items-center justify-center h-8 w-8 rounded-full border border-white/[0.06] bg-white/[0.02] text-zinc-500 transition-all duration-200 group-hover:border-purple-600/30 group-hover:bg-purple-600/10 group-hover:text-white group-hover:translate-x-0.5">
-          <ArrowUpRight className="h-4 w-4" />
-        </div>
-      )}
-    </div>
-  )
+const NEXT_STEPS = [
+  {
+    num: '01',
+    title: 'Brief Review',
+    desc: 'Our engineering and growth leads review your scope, goals, and timeline within 1 business day.',
+  },
+  {
+    num: '02',
+    title: 'Focused Discovery Call',
+    desc: 'A 20-minute session on Google Meet, WhatsApp, or at our Dhaka studio to align on priorities.',
+  },
+  {
+    num: '03',
+    title: 'Transparent Scope & Roadmap',
+    desc: 'Clear deliverables, realistic timelines, and pricing with zero hidden fees or lock-in.',
+  },
+]
 
-  const classes =
-    'group block relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-5 sm:p-6 transition-all duration-300 hover:border-purple-600/40 hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
-
-  if (href) {
-    const isExternal = href.startsWith('http')
-    return (
-      <a
-        href={href}
-        className={classes}
-        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {content}
-      </a>
-    )
-  }
-
-  return <div className={classes}>{content}</div>
-}
+const GUARANTEES = [
+  'Direct access to senior engineers & strategists',
+  'NDA available before sharing sensitive briefs',
+  'Flexible BDT & USD billing for local and global teams',
+]
 
 export default function ContactDirectLines() {
+  const rows = [
+    {
+      icon: Mail,
+      label: 'Email',
+      value: contact.email,
+      href: `mailto:${contact.email}`,
+    },
+    {
+      icon: MessageSquare,
+      label: 'WhatsApp / Phone',
+      value: contact.phone,
+      href: contact.whatsapp,
+      external: true,
+    },
+    {
+      icon: MapPin,
+      label: 'Dhaka Studio & HQ',
+      value: '6th Floor, Eurasia Building, Matikata ECB Chattar, Dhaka 1206',
+      href: contact.officeMapsUrl,
+      external: true,
+    },
+    {
+      icon: Clock,
+      label: 'Response SLA',
+      value: contact.responseTime,
+    },
+    {
+      icon: Globe,
+      label: 'Time Zones',
+      value: 'BST (UTC+6) · US, UK & UAE overlap',
+    },
+  ]
+
   return (
-    <div>
-      <div className="mb-8">
-        <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-purple-600">
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-          <span>Direct Executive Channels</span>
-        </div>
-        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[0.96] tracking-tight text-highlighted">
-          No Mystery Inboxes. Real Executive Access.
+    <div className="space-y-6 lg:sticky lg:top-28">
+      {/* Unified Contact Ledger */}
+      <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+        <h2 className="font-heading text-xl font-medium tracking-tight text-white sm:text-2xl">
+          Direct Access to Our Team
         </h2>
-        <p className="mt-4 text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
-          Use the project brief form for structured scope assessment, or connect directly through our executive channels for urgent consultations and studio bookings.
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          Prefer a direct conversation before filling out the brief? Reach our leadership team directly.
         </p>
+
+        <div className="mt-5 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+          {rows.map((row) => {
+            const Icon = row.icon
+            const inner = (
+              <div className="flex items-start justify-between gap-3 py-3.5">
+                <div className="flex items-start gap-3 min-w-0">
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" strokeWidth={1.75} />
+                  <div className="min-w-0">
+                    <span className="block text-xs text-zinc-400">{row.label}</span>
+                    <span className="mt-0.5 block break-words text-sm font-medium text-white group-hover:text-purple-300 transition-colors duration-200">
+                      {row.value}
+                    </span>
+                  </div>
+                </div>
+                {row.href && (
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-zinc-500 transition-colors duration-200 group-hover:text-white" />
+                )}
+              </div>
+            )
+
+            return row.href ? (
+              <a
+                key={row.label}
+                href={row.href}
+                className="group block"
+                {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {inner}
+              </a>
+            ) : (
+              <div key={row.label}>{inner}</div>
+            )
+          })}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
-        <ContactCard
-          icon={Mail}
-          label="Executive Email"
-          value={contact.email}
-          href={`mailto:${contact.email}`}
-          subtext="Direct response from technical partners & leadership"
-        />
-        <ContactCard
-          icon={MessageSquare}
-          label="WhatsApp & Direct Line"
-          value={contact.phone}
-          href={contact.whatsapp}
-          subtext="Instant messaging, voice briefing & quick scheduling"
-        />
-        <ContactCard
-          icon={MapPin}
-          label="Studio Headquarters"
-          value={contact.location}
-          href={contact.officeMapsUrl}
-          subtext="6th Floor, Eurasia Building, ECB Chattar, Dhaka 1206"
-        />
-        <ContactCard
-          icon={Clock}
-          label="Standard Response SLA"
-          value={contact.responseTime}
-          subtext="Every brief reviewed and answered with strategic recommendations"
-        />
-        <ContactCard
-          icon={Globe}
-          label="Global Operating Hours"
-          value="BST (UTC+6) · US, UK & Gulf Overlap"
-          subtext="Coordinated client communications across North America, Europe & Asia"
-        />
+      {/* 3-Step Process Timeline */}
+      <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+        <h3 className="font-heading text-lg font-medium text-white">
+          What Happens Next
+        </h3>
+        <ol className="mt-4 space-y-4">
+          {NEXT_STEPS.map((step) => (
+            <li key={step.num} className="flex items-start gap-3">
+              <span className="mt-0.5 shrink-0 font-mono text-xs font-semibold text-purple-600 tabular-nums">
+                {step.num}
+              </span>
+              <div>
+                <div className="text-sm font-medium text-white">{step.title}</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+          {GUARANTEES.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-xs text-zinc-300">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" strokeWidth={2.5} />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )

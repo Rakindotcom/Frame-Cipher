@@ -2,41 +2,75 @@
 
 import UnifiedFAQSection from '@/components/shared/UnifiedFAQSection'
 
-const fallbackFaqs = [
+const contentStrategyFaqs = [
   {
-    question: "What's the difference between a content calendar and a content strategy?",
-    answer:
-      'A calendar is a production schedule, what gets published and when. A strategy is the reasoning behind what belongs on that calendar in the first place, tied to actual business goals rather than just filling dates.',
+    q: 'What is a content strategy?',
+    a: 'A content strategy is a plan that determines what content a business should create, who it should serve, why it matters, how different pieces connect, and how performance will be measured. It goes beyond maintaining a publishing calendar.',
   },
   {
-    question: 'Do you write the content too, or just build the strategy?',
-    answer:
-      'Both are available, some businesses want the strategic plan to execute with their own team, others want us to handle both the strategy and the actual writing that follows from it.',
+    q: "What's the difference between a content strategy and a content calendar?",
+    a: 'A content calendar organizes what gets published and when. A content strategy determines why those topics belong on the calendar, who they are for, what business goal they support, and how they connect to the broader content system.',
   },
   {
-    question: 'How often should a content strategy actually be revisited?',
-    answer:
-      'Quarterly is a reasonable standard rhythm for most businesses, frequent enough to stay current as results and market conditions shift, without constantly rebuilding the plan from scratch.',
+    q: 'Do you audit our existing content before creating a strategy?',
+    a: 'Yes. The audit helps identify existing strengths, weaknesses, content gaps, overlap, outdated content, and opportunities before new priorities are selected.',
   },
   {
-    question: "Can you build a strategy around content we've already published?",
-    answer:
-      "Yes, the audit stage specifically reviews existing content, and the strategy is built to make sense of and build on what's already there, not ignore it and start from zero.",
+    q: 'Do you include keyword research?',
+    a: 'Yes, when SEO is part of the engagement. We can map keyword themes and search intent to topics, content types, clusters, and priority pages.',
   },
   {
-    question: 'Do you build content strategy for businesses outside Bangladesh?',
-    answer:
-      'Yes, alongside Bangladeshi businesses, we build content strategy for clients in the US, UK, Australia, Canada, and UAE.',
+    q: 'Do you analyze competitor content?',
+    a: 'Yes. Competitive content analysis can identify important topics, search-intent gaps, format opportunities, and areas where your content can differentiate.',
+  },
+  {
+    q: 'Do you create content briefs?',
+    a: 'Yes, depending on the scope. Content briefs can give writers clear direction around audience, intent, topics, structure, keywords, questions, entities, internal links, and other requirements.',
+  },
+  {
+    q: 'Can you build a strategy around content we have already published?',
+    a: 'Yes. Existing content is an important part of the strategy. We can identify content worth keeping, refreshing, expanding, consolidating, or deprioritizing.',
+  },
+  {
+    q: 'Do you create content calendars?',
+    a: 'Yes. The editorial calendar is built from the strategy and prioritized roadmap rather than being created independently.',
+  },
+  {
+    q: 'Do you write the content too?',
+    a: 'Yes. Framecipher can provide strategy and content execution, depending on your requirements. We can also create the strategy for your internal team to execute.',
+  },
+  {
+    q: 'How often should a content strategy be reviewed?',
+    a: 'Quarterly is a practical review rhythm for many businesses. The appropriate frequency depends on publishing volume, market changes, content performance, and business priorities.',
+  },
+  {
+    q: 'Do you provide content strategy for businesses outside Bangladesh?',
+    a: 'Yes. Framecipher works with businesses in Bangladesh as well as international markets, including the US, UK, Australia, Canada, and UAE.',
+  },
+  {
+    q: 'How long does a content strategy take?',
+    a: 'A content audit commonly takes around 1–2 weeks. A full strategy can require another 1–2 weeks depending on the size and complexity of the project.',
+  },
+  {
+    q: 'Can content strategy improve SEO?',
+    a: 'A strong strategy can help organize content around relevant search intent, topic relationships, competitive opportunities, and content priorities. However, rankings and traffic also depend on execution, website quality, authority, competition, technical SEO, links, and other market factors.',
+  },
+  {
+    q: 'Can you create a content strategy for AI search and AEO?',
+    a: 'Yes. Where relevant, we can incorporate question-based content opportunities, clear answer structures, entity relationships, topical coverage, and useful first-hand information into the broader strategy.',
+  },
+  {
+    q: 'How much does content strategy cost?',
+    a: 'Pricing depends on the audit scope, research depth, content library, number of markets, and ongoing support required. Framecipher offers strategy packages as well as custom engagements.',
   },
 ]
 
-export default function FAQ({ service }) {
-  const resolvedFaqs = service?.faqs?.length ? service.faqs : fallbackFaqs
+export default function FAQ() {
   return (
     <UnifiedFAQSection
+      id="faq"
       title="Frequently Asked Questions"
-      subtitle="Common questions about our delivery process, technical standards, and engagement models."
-      faqs={resolvedFaqs}
+      items={contentStrategyFaqs}
     />
   )
 }

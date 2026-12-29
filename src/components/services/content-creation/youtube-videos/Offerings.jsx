@@ -1,138 +1,151 @@
+import {
+  FileText,
+  Camera,
+  Scissors,
+  Image as ImageIcon,
+  Layers,
+  Check,
+} from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
 
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
-
-const phases = [
+const modules = [
   {
-    phase: 'Phase 01',
+    icon: FileText,
     title: 'Pre-Production & Scripting',
-    description: 'We help turn an idea into a production-ready plan before filming begins. Planning ensures the shoot captures what the final edit actually needs without wasted set time.',
-    bullets: [
-      'Content outline & narrative structural frameworks',
-      'Full scriptwriting & conversational dialogue',
-      'Talking points & teleprompter-friendly copy',
-      'Structured interview questions & presenter preparation',
-      'Shot lists, location planning & production schedules'
-    ]
+    description:
+      'We help turn an idea into a production-ready plan. Planning before filming helps ensure the shoot captures what the final edit actually needs.',
+    items: [
+      'Content outline',
+      'Scriptwriting',
+      'Talking points',
+      'Interview questions',
+      'Shot lists',
+      'Location planning',
+      'Production schedule',
+      'Presenter preparation',
+    ],
   },
   {
-    phase: 'Phase 02',
+    icon: Camera,
     title: 'Filming & Direction',
-    description: 'We handle filming according to the format and production requirements at your business location, an approved external venue, or a suitable studio setup.',
-    bullets: [
-      'Single & multi-camera 4K cinema camera coverage',
-      'Professional broadcast studio lighting design',
-      'Wireless lavalier & overhead boom audio recording',
-      'On-set presenter coaching & interview direction',
-      'Product footage, dynamic b-roll & workplace b-roll'
-    ]
+    description:
+      'We handle filming according to the format and production requirements. Filming can take place at your business location, an approved external location, or a suitable studio setup.',
+    items: [
+      'Camera setup',
+      'Multi-camera coverage',
+      'Lighting',
+      'Audio recording',
+      'Presenter direction',
+      'Interview direction',
+      'Product footage',
+      'B-roll & additional takes',
+    ],
   },
   {
-    phase: 'Phase 03',
+    icon: Scissors,
     title: 'Editing & Post-Production',
-    description: 'The edit turns raw footage into the finished YouTube experience, structured around viewer retention rather than simply following chronological recording order.',
-    bullets: [
-      'Long-form editing & narrative pacing refinement',
-      'Dialogue editing, pause trimming & audio cleanup',
-      'Contextual B-roll integration & screen recordings',
-      'On-screen text, branded lower-thirds & motion elements',
-      'Color correction, grading & broadcast audio mixing'
-    ]
+    description:
+      "The edit turns the raw footage into the finished YouTube experience. The edit is structured around the video's purpose rather than simply following the order in which footage was recorded.",
+    items: [
+      'Long-form & dialogue editing',
+      'B-roll integration',
+      'Graphics, lower-thirds & motion elements',
+      'Screen recordings',
+      'Color correction & color grading',
+      'Audio mixing',
+      'Captions or subtitles',
+      'Final quality control',
+    ],
   },
   {
-    phase: 'Phase 04',
+    icon: ImageIcon,
     title: 'Thumbnail & Cover Asset Production',
-    description: 'We produce high-CTR thumbnail assets alongside the video, integrating dedicated shoot photography and conversion-driven graphic design.',
-    bullets: [
-      'Thumbnail creative concepts & visual focal points',
-      'Dedicated high-resolution thumbnail photography on set',
-      'Curated image selection & background separation',
-      'Bold graphic design, text treatments & contrast testing',
-      'Multiple creative directions where required'
-    ]
+    description:
+      'We can produce the thumbnail asset alongside the video. This is production of the actual visual asset; broader YouTube channel strategy and thumbnail testing fall under YouTube Management.',
+    items: [
+      'Thumbnail concept',
+      'Thumbnail photography',
+      'Image selection',
+      'Graphic design',
+      'Text treatment & brand styling',
+      'Multiple creative directions where required',
+    ],
   },
   {
-    phase: 'Phase 05',
+    icon: Layers,
     title: 'Multi-Format Production',
-    description: 'A YouTube production can also create supporting assets where the project requires them, maximizing the output and reach of every shoot day.',
-    bullets: [
-      'Vertical YouTube Shorts cutdowns for channel reach',
-      'Instagram Reels & TikTok social media excerpts',
-      'High-impact promotional clips for paid ads & email',
-      'Alternative duration cuts & teaser versions',
-      'Supporting thumbnail & banner assets across platforms'
-    ]
-  }
+    description:
+      'A YouTube production can also create supporting assets where the project requires them.',
+    items: [
+      'YouTube Shorts',
+      'Instagram Reels',
+      'TikTok cutdowns',
+      'Promotional clips',
+      'Additional video versions',
+      'Supporting thumbnail assets',
+    ],
+  },
 ]
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 export default function Offerings() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="offerings"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="End-to-End Workflow"
-          title="What Our YouTube Video Production Service Includes"
-        >
-          From initial concept and content structure through on-set filming, post-production, custom thumbnail design, and multi-format cutdowns, one in-house team handles the entire lifecycle.
-        </SectionIntro>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              What Our YouTube Video Production Service Includes
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              Every stage of production is planned around the final viewing experience, from scripting and camera setup through editing and thumbnail delivery.
+            </p>
+          </div>
+          <PosterButton href="/contact" variant="primary" className="min-h-[48px] shrink-0">
+            Request a YouTube Video Production Quote
+          </PosterButton>
+        </div>
 
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {phases.map((item, index) => (
-            <div
-              key={index}
-              className={`bg-[#09090B] p-6 md:p-8 flex flex-col justify-between ${
-                index === 4 ? 'md:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                    {item.phase}
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    Deliverable
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {modules.map((mod, idx) => {
+            const Icon = mod.icon
+            const isWide = idx === 4
+            return (
+              <article
+                key={mod.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {mod.title}
                 </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"><AutoLinks currentPath="/services/content-creation/youtube-videos" allowed={["/services/content-creation/graphic-design"]}>
-                  {item.description}
-                </AutoLinks></p>
-
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4 text-xs sm:text-sm font-medium text-zinc-200">
-                  {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2">
-                      <CheckIcon />
-                      <span>{bullet}</span>
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {mod.description}
+                </p>
+                <ul
+                  className={`mt-5 space-y-2.5 border-t border-white/[0.06] pt-4 ${
+                    isWide ? 'grid sm:grid-cols-2 sm:gap-x-6 sm:space-y-0 sm:gap-y-2.5' : ''
+                  }`}
+                >
+                  {mod.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-zinc-200">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center justify-between gap-4 border-2 border-[#A855F7]/30 bg-[#A855F7]/[0.05] p-6 sm:flex-row text-center sm:text-left">
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-              Need a Custom Scope?
-            </span>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-[#FAFAFA]">
-              Whether you need a single masterclass video or recurring monthly production, we tailor every package to your deliverables.
-            </p>
-          </div>
-          <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-            Request a YouTube Video Production Quote &rarr;
-          </PosterButton>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

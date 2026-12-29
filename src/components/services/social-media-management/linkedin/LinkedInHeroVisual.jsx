@@ -131,7 +131,7 @@ export default function LinkedInHeroVisual() {
               <div className="overflow-hidden rounded-xl border border-[#38434F]/80 bg-[#1B1F23]">
                 <div className="h-20 w-full overflow-hidden bg-[#121214]">
                   <img
-                    src="/studio/studio-01-set.jpg"
+                    src="/images/studio/studio-01-set.jpg"
                     alt="LinkedIn Company Cover"
                     className="h-full w-full object-cover"
                   />
@@ -223,7 +223,7 @@ export default function LinkedInHeroVisual() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <img
-                      src="/FerdoushSaleheen.webp"
+                      src="/images/testimonials/ferdoush-saleheen.webp"
                       alt="Executive Leader"
                       className="h-11 w-11 rounded-full border border-[#38434F] object-cover"
                     />

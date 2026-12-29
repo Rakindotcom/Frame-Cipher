@@ -1,90 +1,103 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const rows = [
+import React from 'react'
+import {
+  KeyRound,
+  Target,
+  AlignLeft,
+  Link2,
+  RefreshCw,
+} from 'lucide-react'
+
+const differences = [
   {
     title: 'Topic Selection',
-    generic: 'Generic blog writing may start with a topic idea.',
-    seo: 'SEO content starts with understanding whether the topic aligns with an actual search opportunity and business need.',
+    icon: KeyRound,
+    paragraphs: [
+      'Generic blog writing may start with a topic idea.',
+      'SEO content starts with understanding whether the topic aligns with an actual search opportunity and business need.',
+    ],
   },
   {
     title: 'Search Intent',
-    generic: 'The topic is chosen mainly because it seems interesting or relevant to the business.',
-    seo: 'SEO content considers what the searcher is trying to accomplish and what type of information can satisfy that intent.',
+    icon: Target,
+    paragraphs: [
+      'SEO content considers what the searcher is trying to accomplish and what type of information can satisfy that intent.',
+    ],
   },
   {
     title: 'Content Structure',
-    generic: 'Structure is often a general format applied regardless of the query.',
-    seo: 'SEO content uses research and logical structure to make the topic easier to understand and navigate.',
+    icon: AlignLeft,
+    paragraphs: [
+      'SEO content uses research and logical structure to make the topic easier to understand and navigate.',
+    ],
   },
   {
     title: 'Internal Linking',
-    generic: 'Links may be added where they are convenient for the writer.',
-    seo: 'Relevant SEO content can connect readers to related articles, services, products, categories, and other important pages.',
+    icon: Link2,
+    paragraphs: [
+      'Relevant SEO content can connect readers to related articles, services, products, categories, and other important pages.',
+    ],
   },
   {
     title: 'Ongoing Optimization',
-    generic: 'Once published, the article is often left unchanged for a long period.',
-    seo: 'SEO content can be reviewed after publication to identify opportunities for updating, expanding, consolidating, or improving future content.',
+    icon: RefreshCw,
+    paragraphs: [
+      'SEO content can be reviewed after publication to identify opportunities for updating, expanding, consolidating, or improving future content.',
+    ],
   },
 ]
 
 export default function VsGeneric() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="vs-generic"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Service boundaries" title="SEO Content vs. Generic Blog Writing">
-          Not every blog article is an SEO content project.
-        </SectionIntro>
-
-        <div className="overflow-x-auto border border-white/[0.08]">
-          <table className="w-full min-w-[640px] border-collapse text-left">
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                  className="w-1/5 border-b border-white/[0.08] bg-[#121214] p-4 font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA] md:p-5 md:text-sm"
-                >
-                  &nbsp;
-                </th>
-                <th
-                  scope="col"
-                  className="w-2/5 border-b-2 border-l-2 border-white/[0.08] bg-[#121214] p-4 font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA] md:p-5 md:text-sm"
-                >
-                  Generic Blog Writing
-                </th>
-                <th
-                  scope="col"
-                  className="w-2/5 border-b-2 border-l-2 border-white/[0.08] bg-[#A855F7]/10 p-4 font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#A855F7] md:p-5 md:text-sm"
-                >
-                  SEO Content
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.title} className="align-top">
-                  <th
-                    scope="row"
-                    className="border-b border-white/[0.08] bg-[#09090B] p-4 font-heading text-sm font-bold uppercase leading-snug tracking-tight text-[#FAFAFA] md:p-5"
-                  >
-                    {row.title}
-                  </th>
-                  <td className="border-b-2 border-l-2 border-white/[0.08] bg-[#09090B] p-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:p-5">
-                    {row.generic}
-                  </td>
-                  <td className="border-b-2 border-l-2 border-white/[0.08] bg-[#09090B] p-4 text-sm font-medium leading-relaxed text-[#FAFAFA] md:p-5">
-                    {row.seo}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            SEO Content vs. Generic Blog Writing
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Not every blog article is an SEO content project. The difference is not simply the number of keywords in an article. It is the planning and optimization process behind the content.
+          </p>
         </div>
 
-        <p className="mt-8 border-l-2 border-[#A855F7]/40 bg-[#121214] p-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-          The difference is not simply the number of keywords in an article. It is the planning and
-          optimization process behind the content.
-        </p>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {differences.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
+
+                  <div className="mt-3 space-y-2.5 text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+                    {item.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

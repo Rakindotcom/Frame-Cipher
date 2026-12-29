@@ -1,134 +1,119 @@
+'use client'
 
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import React from 'react'
+import {
+  MousePointerClick,
+  Globe,
+  Search,
+  ShoppingBag,
+  TrendingUp,
+  Megaphone,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
 
-const rows = [
+const types = [
   {
     type: 'Landing Page Copy',
+    icon: MousePointerClick,
     purpose: 'Drive one primary conversion',
     focus: 'Offer, benefits, objections, proof, CTA',
-    highlight: true,
   },
   {
     type: 'Website Content',
+    icon: Globe,
     purpose: 'Explain and support the broader website',
     focus: 'Business, services, positioning, navigation',
+    href: '/services/content-writing/website-content',
+    cta: 'Website Content Writing',
   },
   {
     type: 'SEO Blog Content',
+    icon: Search,
     purpose: 'Answer search-driven questions',
     focus: 'Search intent, education, topical coverage',
+    href: '/services/content-writing/seo-blog-writing',
+    cta: 'SEO & Blog Writing',
   },
   {
     type: 'Product Description',
+    icon: ShoppingBag,
     purpose: 'Support a product decision',
     focus: 'Features, benefits, specifications, purchase',
   },
   {
     type: 'Sales Copy',
+    icon: TrendingUp,
     purpose: 'Persuade toward a commercial action',
     focus: 'Argument, desire, objections, offer',
+    href: '/services/content-writing/sales-copywriting',
+    cta: 'Sales Copywriting',
   },
   {
     type: 'Ad Copy',
+    icon: Megaphone,
     purpose: 'Earn the click or attention',
     focus: 'Hook, relevance, offer, action',
   },
 ]
 
-const related = [
-  {
-    label: 'Website Content Writing',
-    href: '/services/content-writing/website-content',
-  },
-  {
-    label: 'SEO &amp; Blog Writing',
-    href: '/services/content-writing/seo-blog-writing',
-  },
-  {
-    label: 'Sales Copywriting',
-    href: '/services/content-writing/sales-copywriting',
-  },
-]
-
 export default function VsWebsiteContent() {
   return (
-    <section className="border-y border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="vs-website-content"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Comparison"
-          title="What Makes Landing Page Copy Different From Website Content"
-        >
-          Landing page copy, website content, and ad copy overlap, but each is written for a different context and
-          a different job.
-        </SectionIntro>
-
-        <div className="border border-white/[0.08]">
-          <div className="hidden grid-cols-3 gap-px border-b border-white/[0.08] bg-frame-border md:grid">
-            <span className="bg-[#121214]/40 px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#FAFAFA]">
-              Content Type
-            </span>
-            <span className="bg-[#121214]/40 px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#FAFAFA]">
-              Primary Purpose
-            </span>
-            <span className="bg-[#121214]/40 px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#FAFAFA]">
-              Typical Focus
-            </span>
-          </div>
-
-          <div className="grid gap-px bg-frame-border">
-            {rows.map((row) => (
-              <div
-                key={row.type}
-                className={
-                  row.highlight
-                    ? 'grid gap-1 bg-[#A855F7]/10 p-5 md:grid-cols-3 md:gap-px md:gap-4'
-                    : 'grid gap-1 bg-[#09090B] p-5 md:grid-cols-3 md:gap-px md:gap-4'
-                }
-              >
-                <span
-                  className={
-                    row.highlight
-                      ? 'font-heading text-sm font-bold uppercase tracking-tight text-[#A855F7] md:text-base'
-                      : 'font-heading text-sm font-bold uppercase tracking-tight text-[#FAFAFA] md:text-base'
-                  }
-                >
-                  {row.type}
-                </span>
-                <span className="text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {row.purpose}
-                </span>
-                <span className="text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                  {row.focus}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-10 space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-          <p><AutoLinks currentPath="/services/content-writing/landing-page-copy" allowed={["/services/content-writing/website-content"]}>
-            Landing page copy is usually more focused, more campaign-specific, and more direct than general
-            website content. A landing page may be shorter, but it still needs to answer questions, build enough
-            trust, and handle objections before asking for the conversion.
-          </AutoLinks></p>
-          <p>
-            Understanding the difference helps avoid the most common problem we see: landing pages that were
-            copied from general website content and never adjusted for the campaign.
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            What Makes Landing Page Copy Different From Website Content
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Landing page copy and website content can both explain a business, but they serve different jobs. Your landing page should not become a compressed homepage. Likewise, your homepage should not be forced to behave like a single-offer campaign page.
           </p>
         </div>
 
-        <div className="mt-10 border-t border-white/[0.08] pt-8">
-          <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-            Related content services
-          </span>
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-            {related.map((item) => (
-              <PosterButton key={item.href} href={item.href} variant="outline">
-                <span dangerouslySetInnerHTML={{ __html: item.label }} />
-              </PosterButton>
-            ))}
-          </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {types.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.type}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.type}
+                  </h3>
+
+                  <p className="mt-3 text-sm sm:text-base font-medium text-zinc-200">
+                    {item.purpose}
+                  </p>
+                  <p className="mt-1.5 text-sm font-normal leading-relaxed text-zinc-400">
+                    {item.focus}
+                  </p>
+                </div>
+
+                {item.href && (
+                  <div className="mt-6 border-t border-white/[0.06] pt-4">
+                    <PosterButton href={item.href} variant="outline">
+                      {item.cta}
+                    </PosterButton>
+                  </div>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

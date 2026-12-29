@@ -1,10 +1,23 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import {
+  Check,
+  Users,
+  ShoppingBag,
+  Cpu,
+  Briefcase,
+  Rocket,
+  Newspaper,
+} from 'lucide-react'
+
+const goals = [
   {
-    number: '01',
+    num: '01',
+    icon: Users,
     title: 'Lead Generation & Nurture',
-    lead: 'For businesses that need to turn new subscribers into informed prospects. Email can support:',
+    description:
+      'For businesses that need to turn new subscribers into informed prospects.',
+    lead: 'Email can support:',
     items: [
       'Lead-magnet follow-up',
       'Educational sequences',
@@ -15,9 +28,12 @@ const blocks = [
     ],
   },
   {
-    number: '02',
+    num: '02',
+    icon: ShoppingBag,
     title: 'Ecommerce & Customer Retention',
-    lead: 'For ecommerce brands that need communication beyond individual promotions. We can develop copy for:',
+    description:
+      'For ecommerce brands that need communication beyond individual promotions.',
+    lead: 'We can develop copy for:',
     items: [
       'Abandoned carts',
       'Post-purchase communication',
@@ -29,9 +45,12 @@ const blocks = [
     ],
   },
   {
-    number: '03',
+    num: '03',
+    icon: Cpu,
     title: 'SaaS & Product Onboarding',
-    lead: 'Software products often require users to understand value before they become active customers. Email copy can support:',
+    description:
+      'Software products often require users to understand value before they become active customers.',
+    lead: 'Email copy can support:',
     items: [
       'Welcome',
       'Product onboarding',
@@ -43,9 +62,12 @@ const blocks = [
     ],
   },
   {
-    number: '04',
+    num: '04',
+    icon: Briefcase,
     title: 'B2B Sales Cycles',
-    lead: 'B2B decisions can involve multiple stakeholders and longer consideration periods. We can write:',
+    description:
+      'B2B decisions can involve multiple stakeholders and longer consideration periods.',
+    lead: 'We can write:',
     items: [
       'Lead nurture emails',
       'Post-demo follow-ups',
@@ -57,9 +79,12 @@ const blocks = [
     ],
   },
   {
-    number: '05',
+    num: '05',
+    icon: Rocket,
     title: 'Product Launches & Promotions',
-    lead: 'Launch campaigns can build awareness before an offer becomes available and provide clear communication while the campaign is active. Depending on the project, this may include:',
+    description:
+      'Launch campaigns can build awareness before an offer becomes available and provide clear communication while the campaign is active.',
+    lead: 'Depending on the project, this may include:',
     items: [
       'Announcement emails',
       'Pre-launch emails',
@@ -71,9 +96,12 @@ const blocks = [
     ],
   },
   {
-    number: '06',
+    num: '06',
+    icon: Newspaper,
     title: 'Content & Newsletter Programs',
-    lead: 'For businesses that want consistent communication without making every email promotional. We can develop recurring content around:',
+    description:
+      'For businesses that want consistent communication without making every email promotional.',
+    lead: 'We can develop recurring content around:',
     items: [
       'Education',
       'Industry insights',
@@ -88,42 +116,62 @@ const blocks = [
 
 export default function BusinessGoals() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Business goals"
-          title="Email Copywriting for Different Business Goals"
-        >
-          The same email program can support very different objectives. The messaging changes according to what
-          the business needs the email to achieve.
-        </SectionIntro>
+    <section
+      id="business-goals"
+      className="border-t border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mb-14">
+          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.08]">
+            Email Copywriting for Different Business Goals
+          </h2>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-[#A855F7]">
-                {block.number}
-              </span>
-              <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {block.title}
-              </h3>
-              <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">{block.lead}</p>
-
-              <ul className="mt-4 space-y-2">
-                {block.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                  >
-                    <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                      &bull;
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {goals.map((goal) => {
+            const Icon = goal.icon
+            return (
+              <div
+                key={goal.num}
+                className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                  <div className="flex items-start justify-between gap-4 mb-5">
+                    <Icon className="h-7 w-7 text-purple-600 shrink-0" />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      {goal.num}
                     </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                  </div>
+
+                  <h3 className="text-xl font-medium tracking-tight text-white mb-3">
+                    {goal.title}
+                  </h3>
+
+                  <p className="text-sm leading-relaxed text-zinc-400 mb-5">
+                    {goal.description}
+                  </p>
+
+                  <div className="mt-auto border-t border-white/[0.06] pt-5">
+                    <p className="text-xs font-medium text-zinc-300 mb-3">
+                      {goal.lead}
+                    </p>
+                    <ul className="space-y-2.5">
+                      {goal.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-zinc-300"
+                        >
+                          <Check
+                            className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                            strokeWidth={2.5}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+            )
+          })}
         </div>
       </div>
     </section>

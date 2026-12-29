@@ -153,7 +153,7 @@ export default function FacebookHeroVisual() {
               <div className="border-b border-[#393A3B] bg-[#242526]">
                 <div className="h-24 w-full overflow-hidden bg-[#121214]">
                   <img
-                    src="/studio/studio-01-set.jpg"
+                    src="/images/studio/studio-01-set.jpg"
                     alt="Facebook Page Cover"
                     className="h-full w-full object-cover"
                   />
@@ -222,7 +222,7 @@ export default function FacebookHeroVisual() {
                     Clear Page info, consistent Reels &amp; Feed posts, and timely Messenger replies turn casual visitors into confident inquiries.
                   </p>
                   <div className="h-28 w-full overflow-hidden bg-[#121214]">
-                    <img src="/studio/studio-01-camera.jpg" alt="Facebook Post Media" className="h-full w-full object-cover" />
+                    <img src="/images/studio/studio-01-camera.jpg" alt="Facebook Post Media" className="h-full w-full object-cover" />
                   </div>
                   <div className="px-3.5 py-2">
                     <div className="flex items-center justify-between border-b border-[#393A3B] pb-1.5 text-[11px] text-[#B0B3B8]">
@@ -258,7 +258,7 @@ export default function FacebookHeroVisual() {
               <div className="grid grid-cols-12 gap-3.5 items-stretch">
                 {/* Vertical Facebook Reels Frame */}
                 <div className="relative col-span-6 aspect-[9/14] overflow-hidden rounded-xl border border-[#393A3B] bg-black">
-                  <img src="/studio/studio-02-podcast.jpg" alt="Facebook Reel" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-02-podcast.jpg" alt="Facebook Reel" className="h-full w-full object-cover" />
                   <div className="absolute top-2.5 left-2.5 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
                     Reels
                   </div>

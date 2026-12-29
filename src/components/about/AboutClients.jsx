@@ -1,20 +1,24 @@
 import { brandsServed, countriesServed } from '../../data/siteMetrics'
 
 const clientLogos = [
-  { name: 'Sonali Bioplastics', logo: '/client01.webp', industry: 'Bioplastics' },
-  { name: 'Spenta', logo: '/client02.webp', industry: 'Immersive Tech' },
-  { name: 'Hotel Ashrafee', logo: '/client03.webp', industry: 'Hospitality' },
-  { name: 'ALFIS Limited', logo: '/client04.webp', industry: 'Garments Accessories' },
-  { name: 'UDRIK', logo: '/client05.webp', industry: 'Product Design' },
-  { name: 'Freedom Flotilla Coalition', logo: '/client06.webp', industry: 'Humanitarian Coalition' },
-  { name: 'Bangladesh Flotilla', logo: '/client07.webp', industry: 'Humanitarian Advocacy' },
-  { name: 'ERL', logo: '/client08.webp', industry: 'Real Estate' },
-  { name: 'Coach Kamrul Hasan Network', logo: '/client09.webp', industry: 'Coaching & Leadership' },
-  { name: 'UB', logo: '/client10.webp', industry: 'E-Commerce' },
-  { name: 'Muhsin Mashkur', logo: '/client11.webp', industry: 'Arabic & Islamic Education' },
-  { name: 'SABCCI', logo: '/Client 12.webp', industry: 'Chamber of Commerce' },
-  { name: 'Thrive Clothing', logo: '/thrive-clothing.webp', industry: 'Fashion E-Commerce' },
-  { name: 'Derma Ghor', logo: '/dg-logo.webp', industry: 'Skincare & Wellness' },
+  { name: 'Sonali Bioplastics', logo: '/images/clients/client-01.webp', industry: 'Bioplastics' },
+  { name: 'Spenta', logo: '/images/clients/client-02.webp', industry: 'Immersive Tech' },
+  { name: 'Hotel Ashrafee', logo: '/images/clients/client-03.webp', industry: 'Hospitality' },
+  { name: 'ALFIS Limited', logo: '/images/clients/client-04.webp', industry: 'Garments Accessories' },
+  { name: 'UDRIK', logo: '/images/clients/client-05.webp', industry: 'Product Design' },
+  { name: 'Freedom Flotilla Coalition', logo: '/images/clients/client-06.webp', industry: 'Humanitarian Coalition' },
+  { name: 'Bangladesh Flotilla', logo: '/images/clients/client-07.webp', industry: 'Humanitarian Advocacy' },
+  { name: 'ERL', logo: '/images/clients/client-08.webp', industry: 'Real Estate' },
+  { name: 'Coach Kamrul Hasan Network', logo: '/images/clients/client-09.webp', industry: 'Coaching & Leadership' },
+  { name: 'UB', logo: '/images/clients/client-10.webp', industry: 'E-Commerce' },
+  { name: 'Muhsin Mashkur', logo: '/images/clients/client-11.webp', industry: 'Arabic & Islamic Education' },
+  { name: 'SABCCI', logo: '/images/clients/client-12.webp', industry: 'Chamber of Commerce' },
+  { name: 'Thrive Clothing', logo: '/images/clients/thrive-clothing.webp', industry: 'Fashion E-Commerce' },
+  { name: 'Derma Ghor', logo: '/images/clients/derma-ghor.webp', industry: 'Skincare & Wellness' },
+  { name: 'Pixc Retouch', logo: '/images/clients/pixc-retouch.webp', industry: 'Photo Retouching & Post-Production' },
+  { name: 'Phone Fashion', logo: '/images/clients/phone-fashion.webp', industry: 'Mobile & Accessories E-Commerce' },
+  { name: 'IBP Education Limited', logo: '/images/clients/ibp-education.webp', industry: 'Education Consultancy' },
+  { name: 'RPL Consultancy', logo: '/images/clients/rpl-consultancy.webp', industry: 'Education & Visa Consultancy' },
 ]
 
 // Duplicate for continuous seamless marquee loop

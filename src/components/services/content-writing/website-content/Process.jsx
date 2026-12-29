@@ -1,11 +1,24 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const steps = [
+import React from 'react'
+import {
+  Search,
+  Compass,
+  PenTool,
+  MessageSquare,
+  ShieldCheck,
+  Send,
+  Check,
+} from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const phases = [
   {
-    number: '01',
     title: 'Discovery & Content Audit',
-    body: ['We start by understanding the business and the website. Depending on the project, we review:'],
-    bullets: [
+    icon: Search,
+    intro: 'We start by understanding the business and the website.',
+    listHeading: 'Depending on the project, we review:',
+    items: [
       'Existing website content',
       'Business goals',
       'Products and services',
@@ -15,13 +28,14 @@ const steps = [
       'Existing messaging',
       'Page requirements',
     ],
-    note: 'For an existing website, this can help identify what should be retained, rewritten, removed, or expanded.',
+    closing: 'For an existing website, this can help identify what should be retained, rewritten, removed, or expanded.',
   },
   {
-    number: '02',
     title: 'Messaging & Page Strategy',
-    body: ['We establish the core message and determine the purpose of each page. This may include:'],
-    bullets: [
+    icon: Compass,
+    intro: 'We establish the core message and determine the purpose of each page.',
+    listHeading: 'This may include:',
+    items: [
       'Value proposition',
       'Positioning',
       'Voice and tone',
@@ -32,26 +46,21 @@ const steps = [
     ],
   },
   {
-    number: '03',
     title: 'Page-by-Page Writing',
-    body: [
-      'Each page is written according to its specific role.',
-      'We avoid copying the same structure across every page simply to make production faster.',
-    ],
+    icon: PenTool,
+    intro: 'Each page is written according to its specific role. We avoid copying the same structure across every page simply to make production faster.',
   },
   {
-    number: '04',
     title: 'Review & Revision',
-    body: [
-      'The draft is reviewed against the agreed scope and your feedback is incorporated within the revision process.',
-    ],
-    note: 'Your business knowledge is important here because internal expertise can help identify details that external research alone may not provide.',
+    icon: MessageSquare,
+    intro: 'The draft is reviewed against the agreed scope and your feedback is incorporated within the revision process. Your business knowledge is important here because internal expertise can help identify details that external research alone may not provide.',
   },
   {
-    number: '05',
     title: 'Cross-Page Quality Review',
-    body: ['For multi-page projects, we review the pages together. We check for:'],
-    bullets: [
+    icon: ShieldCheck,
+    intro: 'For multi-page projects, we review the pages together.',
+    listHeading: 'We check for:',
+    items: [
       'Repeated messaging',
       'Conflicting terminology',
       'Inconsistent tone',
@@ -62,78 +71,83 @@ const steps = [
     ],
   },
   {
-    number: '06',
     title: 'Final Delivery & Implementation Support',
-    body: [
-      'Final content is delivered in an agreed format and can be prepared for implementation by your website team.',
-    ],
-    note: 'Where included in the scope, we can also provide implementation notes or CMS publishing support.',
+    icon: Send,
+    intro: 'Final content is delivered in an agreed format and can be prepared for implementation by your website team. Where included in the scope, we can also provide implementation notes or CMS publishing support.',
   },
 ]
 
 export default function Process() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="process"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Engagement workflow"
-          title="Our Website Content Writing Process"
-        >
-          The process adapts by project scope, but the messaging phase comes before any full-page production.
-        </SectionIntro>
-
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-frame-muted">
-                  {step.number}
-                </span>
-                <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                  {step.title}
-                </h3>
-                {step.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-
-                {step.bullets && (
-                  <ul className="mt-4 space-y-2">
-                    {step.bullets.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                      >
-                        <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                          &bull;
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              {step.note && (
-                <p className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {step.note}
-                </p>
-              )}
-            </article>
-          ))}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Our Website Content Writing Process
+            </h2>
+          </div>
+          <div className="shrink-0">
+            <PosterButton href="/contact" variant="outline">
+              Start Your Website Content Project
+            </PosterButton>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            Tell us what you want each page to accomplish, and we can help define the right content scope.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Start Your Website Content Project &rarr;</PosterButton>
-          </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {phases.map((phase, idx) => {
+            const Icon = phase.icon
+            return (
+              <article
+                key={phase.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {phase.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {phase.intro}
+                  </p>
+
+                  {phase.items && (
+                    <div className="mt-4">
+                      <p className="font-mono text-xs text-zinc-400">{phase.listHeading}</p>
+                      <ul className="mt-2.5 space-y-1.5 border-t border-white/[0.06] pt-3">
+                        {phase.items.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-200">
+                            <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                            <span className="leading-snug">{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {phase.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
+                      {phase.closing}
+                    </p>
+                  )}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,103 +1,116 @@
-
+import {
+  Share2,
+  Megaphone,
+  Globe,
+  ShoppingBag,
+  PlayCircle,
+  Rocket,
+} from 'lucide-react'
 import { AutoLinks } from '../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../Kinetic'
+import PosterButton from '@/components/home/PosterButton'
 
 const marketingStages = [
   {
+    icon: Share2,
     number: '01',
     title: 'Social Media Content',
-    description: 'Create a consistent library of Reels, Shorts, graphics, photography, promotional visuals, and campaign assets for ongoing social publishing across Instagram, Facebook, LinkedIn, TikTok, and X.',
-    focus: 'Organic reach, audience engagement, community trust'
+    description:
+      'Create a consistent library of Reels, Shorts, graphics, photography, promotional visuals, and campaign assets for ongoing social publishing.',
   },
   {
+    icon: Megaphone,
     number: '02',
     title: 'Paid Advertising Creative',
-    description: 'Produce high-converting video ads, static creatives, product visuals, motion graphics, and hook variations for Meta, Google, TikTok, and LinkedIn campaigns tailored to placement and audience.',
-    focus: 'Performance marketing, ROAS optimization, click-through conversion'
+    description:
+      'Produce video ads, static creatives, product visuals, motion graphics, and variations for paid campaigns adapted to the platform, placement, audience, and campaign objective.',
   },
   {
+    icon: Globe,
     number: '03',
     title: 'Website & Landing Page Visuals',
-    description: 'Use professional photography, hero videos, custom graphics, and motion assets to elevate website pages, campaign landing pages, and conversion-focused digital experiences.',
-    focus: 'Brand authority, user experience, on-site conversion rates'
+    description:
+      'Use professional photography, videos, illustrations, graphics, and motion assets to support website pages, landing pages, product pages, and conversion-focused experiences.',
   },
   {
+    icon: ShoppingBag,
     number: '04',
     title: 'Ecommerce & Product Content',
-    description: 'Product photography, unboxing videos, lifestyle imagery, and feature graphics that help ecommerce brands present products with commercial clarity and drive purchasing decisions.',
-    focus: 'Catalog consistency, checkout confidence, reduced returns'
+    description:
+      'Product photography, product videos, promotional graphics, lifestyle imagery, and campaign assets that help ecommerce brands present products consistently across their store and marketing channels.',
   },
   {
+    icon: PlayCircle,
     number: '05',
     title: 'YouTube & Long-Form Content',
-    description: 'Build longer-form video content for YouTube, educational deep-dives, founder interviews, customer case studies, and brand documentaries engineered for high retention.',
-    focus: 'Long-term organic authority, search discovery, thought leadership'
+    description:
+      'Build longer-form video content for YouTube, educational content, interviews, brand stories, presentations, and other extended formats.',
   },
   {
+    icon: Rocket,
     number: '06',
     title: 'Brand Launches & Campaigns',
-    description: 'For major launches and seasonal campaigns, multiple creative formats are produced under one visual direction so your campaign feels unified across ads, social, and web touchpoints.',
-    focus: 'Market impact, consistent messaging, synchronized rollout'
-  }
+    description:
+      'For launches and campaigns, multiple creative formats are produced from the same visual direction so the campaign feels consistent across advertising, social media, website content, and other touchpoints.',
+  },
 ]
 
 export default function MarketingStages() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Multi-Channel Impact"
-          title="Content for Every Stage of Your Marketing"
-          index="02"
-        >
-          Content creation is not limited to social media posts. The same production system can support multiple areas of your marketing.
-        </SectionIntro>
-
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
-          {marketingStages.map((stage) => (
-            <div
-              key={stage.number}
-              className="bg-[#09090B] p-7 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-heading text-3xl md:text-4xl font-black text-[#A855F7]">
-                  {stage.number}
-                </span>
-                <h3 className="mt-3 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                  {stage.title}
-                </h3>
-                <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"><AutoLinks currentPath="/services/content-creation" allowed={["/services/website-design-development/landing-pages"]}>
-                  {stage.description}
-                </AutoLinks></p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.08]/60 pt-4">
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                  Primary Outcome
-                </span>
-                <span className="text-xs font-semibold text-[#FAFAFA]">
-                  {stage.focus}
-                </span>
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Content for Every Stage of Your Marketing
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            Content creation is not limited to social media posts. The same production system can support multiple areas of your marketing.
+          </p>
         </div>
 
-        {/* BOTTOM CALLOUT */}
-        <div className="mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Holistic Creative Strategy
-            </span>
-            <h4 className="mt-1 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-              Need a coordinated campaign or complete marketing asset package?
-            </h4>
-            <p className="mt-1 text-xs md:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-              We align video, photography, ads, and web visuals under one cohesive visual direction.
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {marketingStages.map((stage) => {
+            const Icon = stage.icon
+            return (
+              <div
+                key={stage.number}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {stage.number}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  {stage.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                  <AutoLinks
+                    currentPath="/services/content-creation"
+                    allowed={['/services/website-design-development/landing-pages']}
+                  >
+                    {stage.description}
+                  </AutoLinks>
+                </p>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="max-w-2xl">
+            <h3 className="font-heading text-xl font-medium tracking-tight text-white">
+              Need a coordinated campaign or multi-format asset package?
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              We align video, photography, ad creatives, and website visuals under one unified visual direction.
             </p>
           </div>
-          <PosterButton href="/contact" className="shrink-0">
-            Request a Custom Production Plan &rarr;
+          <PosterButton href="/contact" variant="primary" className="shrink-0">
+            Request a Custom Production Plan
           </PosterButton>
         </div>
       </div>

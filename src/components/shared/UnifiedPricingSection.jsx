@@ -78,10 +78,18 @@ export default function UnifiedPricingSection({
               const ctaHref = pkg.ctaHref || pkg.href || '/contact'
               const pkgIndex = String(idx + 1).padStart(2, '0')
 
+              const priceStr = String(price || '')
+              const dynamicPriceSize =
+                priceStr.length > 16
+                  ? 'text-xl sm:text-2xl'
+                  : priceStr.length > 11 || count >= 4
+                    ? 'text-2xl sm:text-3xl'
+                    : priceSizeClass
+
               return (
                 <article
                   key={`${name}-${idx}`}
-                  className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px ${
+                  className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-7 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px ${
                     isHighlighted
                       ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent'
                       : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
@@ -111,16 +119,16 @@ export default function UnifiedPricingSection({
                       {name}
                     </h3>
 
-                    {/* Price Row (Never breaks mid-number) */}
+                    {/* Price Row (Fits cleanly inside card without overflowing) */}
                     {price && (
-                      <div className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                      <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0">
                         <span
-                          className={`font-heading ${priceSizeClass} font-bold tracking-tight text-white tabular-nums whitespace-nowrap`}
+                          className={`font-heading ${dynamicPriceSize} font-bold leading-tight tracking-tight text-white tabular-nums break-words`}
                         >
                           {price}
                         </span>
                         {period && (
-                          <span className="font-mono text-xs text-zinc-400 whitespace-nowrap">
+                          <span className="font-mono text-xs text-zinc-400">
                             {period}
                           </span>
                         )}

@@ -29,7 +29,7 @@ export default function HomeCaseStudies() {
           {featuredStudies.map((study, index) => {
             const displayMetrics = study.metrics?.slice(0, 4) || []
             const imageSrc = resolveGrowthImagePath(
-              study.image?.src || study.imagePath || '/case-studies/facebook-ads/sumons-aroma.webp'
+              study.image?.src || study.imagePath || '/images/growth-work/paid-ads/sumons-aroma.webp'
             )
 
             return (

@@ -1,10 +1,22 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const blocks = [
+import React from 'react'
+import {
+  Users,
+  Target,
+  Mail,
+  MessageSquare,
+  ShieldCheck,
+  MousePointerClick,
+  GitBranch,
+  Check,
+} from 'lucide-react'
+
+const steps = [
   {
-    number: '01',
     title: 'Audience & Buying Context',
-    lead: 'We identify:',
+    icon: Users,
+    intro: 'We identify:',
     items: [
       'Who receives the email',
       'Why they joined the list',
@@ -14,12 +26,12 @@ const blocks = [
       'What objections may exist',
       'Where they are in the customer journey',
     ],
-    note: 'The same offer can require completely different messaging for a new subscriber, existing customer, and inactive buyer.',
+    closing: 'The same offer can require completely different messaging for a new subscriber, existing customer, and inactive buyer.',
   },
   {
-    number: '02',
     title: 'One Clear Job Per Email',
-    lead: 'Every email should have a primary purpose. That might be to:',
+    icon: Target,
+    intro: 'Every email should have a primary purpose. That might be to:',
     items: [
       'Learn something',
       'Read an article',
@@ -31,23 +43,18 @@ const blocks = [
       'Return to an unfinished action',
       'Understand a new offer',
     ],
-    note: 'One email can contain supporting information, but the main action should remain clear.',
+    closing: 'One email can contain supporting information, but the main action should remain clear.',
   },
   {
-    number: '03',
     title: 'Subject Line, Preview & Opening',
-    lead: 'These three elements are written as one unit:',
-    items: [
-      'The subject line earns attention.',
-      'The preview text supports that first impression.',
-      'The opening then needs to give the reader a reason to continue.',
-    ],
-    note: 'We write these elements together so the subject does not promise something the body fails to deliver.',
+    icon: Mail,
+    intro: 'The subject line earns attention. The preview text supports that first impression. The opening then needs to give the reader a reason to continue.',
+    closing: 'We write these elements together so the subject does not promise something the body fails to deliver.',
   },
   {
-    number: '04',
     title: 'Message & Offer',
-    lead: 'The body copy explains why the message matters. Depending on the email, that can involve:',
+    icon: MessageSquare,
+    intro: 'The body copy explains why the message matters. Depending on the email, that can involve:',
     items: [
       'A customer problem',
       'A useful insight',
@@ -58,12 +65,12 @@ const blocks = [
       'A proof point',
       'A specific opportunity',
     ],
-    note: 'The writing stays focused on what the reader needs to understand rather than how much information the business wants to include.',
+    closing: 'The writing stays focused on what the reader needs to understand rather than how much information the business wants to include.',
   },
   {
-    number: '05',
     title: 'Proof, Relevance & Objections',
-    lead: 'When a reader needs more confidence, relevant evidence can help. Depending on what is available, we can work with:',
+    icon: ShieldCheck,
+    intro: 'When a reader needs more confidence, relevant evidence can help. Depending on what is available, we can work with:',
     items: [
       'Customer testimonials',
       'Case studies',
@@ -74,13 +81,12 @@ const blocks = [
       'Specific examples',
       'Relevant data',
     ],
-    note: 'For sales-focused emails, common objections can also be addressed before the CTA.',
-    note2: 'We do not invent proof, results, or urgency to make an email appear stronger.',
+    closing: 'For sales-focused emails, common objections can also be addressed before the CTA. We do not invent proof, results, or urgency to make an email appear stronger.',
   },
   {
-    number: '06',
     title: 'CTA & Next Step',
-    lead: 'The reader should understand what to do next. Depending on the objective, the CTA may be:',
+    icon: MousePointerClick,
+    intro: 'The reader should understand what to do next. Depending on the objective, the CTA may be:',
     items: [
       'Shop now',
       'Read more',
@@ -91,12 +97,12 @@ const blocks = [
       'Request information',
       'Reply to the email',
     ],
-    note: "The CTA is matched to the email's purpose and the recipient's stage in the journey.",
+    closing: "The CTA is matched to the email's purpose and the recipient's stage in the journey.",
   },
   {
-    number: '07',
     title: 'Sequence Flow',
-    lead: 'A sequence should feel like a series rather than a pile of unrelated emails. We map:',
+    icon: GitBranch,
+    intro: 'A sequence should feel like a series rather than a pile of unrelated emails. We map:',
     items: [
       'What each email needs to accomplish',
       'What the reader should already know',
@@ -106,54 +112,74 @@ const blocks = [
       'When objections should be addressed',
       'How the sequence ends',
     ],
-    note: 'This is especially important for welcome, nurture, launch, and win-back campaigns.',
+    closing: 'This is especially important for welcome, nurture, launch, and win-back campaigns.',
   },
 ]
 
 export default function HowWeBuild() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="how-we-build"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Method" title="How We Build Email Copy That Moves Readers Forward">
-          We do not start by writing a clever subject line. We start by understanding what the email needs to
-          accomplish.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            How We Build Email Copy That Moves Readers Forward
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            We do not start by writing a clever subject line. We start by understanding what the email needs to accomplish.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {blocks.map((block) => (
-            <article key={block.number} className="flex flex-col justify-between bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <div>
-                <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-[#A855F7]">
-                  {block.number}
-                </span>
-                <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                  {block.title}
-                </h3>
-                <p className="mt-4 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">{block.lead}</p>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {steps.map((item, idx) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.title}
+                className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
 
-                <ul className="mt-4 space-y-2">
-                  {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-1 text-[#A855F7]">
-                        &bull;
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {item.title}
+                  </h3>
 
-              {block.note && (
-                <div className="mt-5 border-l-2 border-[#A855F7]/40 bg-[#121214] p-3 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  <p>{block.note}</p>
-                  {block.note2 && <p className="mt-2">{block.note2}</p>}
+                  <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                    {item.intro}
+                  </p>
+
+                  {item.items && (
+                    <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3">
+                      {item.items.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-200">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                          <span className="leading-snug">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.closing && (
+                    <p className="mt-4 border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-300">
+                      {item.closing}
+                    </p>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

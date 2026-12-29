@@ -179,9 +179,9 @@ export default function InstagramHeroVisual() {
               {/* Flush 3-Col Grid (1px gutter) */}
               <div className="grid grid-cols-3 gap-[2px] -mt-2">
                 {[
-                  { src: '/studio/studio-01-set.jpg', isReel: true, views: '48.2K' },
-                  { src: '/studio/studio-01-camera.jpg', isReel: false, views: '' },
-                  { src: '/studio/studio-02-podcast.jpg', isReel: true, views: '124K' },
+                  { src: '/images/studio/studio-01-set.jpg', isReel: true, views: '48.2K' },
+                  { src: '/images/studio/studio-01-camera.jpg', isReel: false, views: '' },
+                  { src: '/images/studio/studio-02-podcast.jpg', isReel: true, views: '124K' },
                 ].map((post, pIdx) => (
                   <div key={pIdx} className="relative aspect-[4/5] overflow-hidden bg-[#121212]">
                     <img src={post.src} alt={`Post ${pIdx + 1}`} className="h-full w-full object-cover" />
@@ -205,7 +205,7 @@ export default function InstagramHeroVisual() {
               <div className="grid grid-cols-12 gap-3.5 items-stretch">
                 {/* 9:16 Reels Player */}
                 <div className="relative col-span-6 aspect-[9/14] overflow-hidden rounded-xl border border-[#262626] bg-[#121212]">
-                  <img src="/studio/studio-02-podcast.jpg" alt="Instagram Reel" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-02-podcast.jpg" alt="Instagram Reel" className="h-full w-full object-cover" />
                   <div className="absolute top-2.5 left-3 right-3 flex items-center justify-between text-white">
                     <span className="text-xs font-semibold drop-shadow">Reels</span>
                     <Camera className="h-4 w-4 drop-shadow" aria-hidden="true" />
@@ -284,10 +284,10 @@ export default function InstagramHeroVisual() {
               <div className="flex items-center justify-between gap-2 pb-1">
                 {[
                   { label: 'Your story', img: '/logo.webp', isAdd: true },
-                  { label: 'Behind', img: '/studio/studio-01-set.jpg' },
-                  { label: 'Poll Q&A', img: '/studio/studio-01-camera.jpg' },
-                  { label: 'Launch', img: '/studio/studio-02-wide.jpg' },
-                  { label: 'Reviews', img: '/studio/studio-02-podcast.jpg' },
+                  { label: 'Behind', img: '/images/studio/studio-01-set.jpg' },
+                  { label: 'Poll Q&A', img: '/images/studio/studio-01-camera.jpg' },
+                  { label: 'Launch', img: '/images/studio/studio-02-wide.jpg' },
+                  { label: 'Reviews', img: '/images/studio/studio-02-podcast.jpg' },
                 ].map((story) => (
                   <div key={story.label} className="flex flex-col items-center gap-1 min-w-0">
                     <div className="relative rounded-full bg-gradient-to-tr from-[#FEDA77] via-[#DD2A7B] to-[#8134AF] p-[2px]">
@@ -319,7 +319,7 @@ export default function InstagramHeroVisual() {
                   <MoreHorizontal className="h-4 w-4 text-[#A8A8A8]" aria-hidden="true" />
                 </div>
                 <div className="relative h-36 w-full overflow-hidden bg-black">
-                  <img src="/studio/studio-01-camera.jpg" alt="Carousel Post" className="h-full w-full object-cover" />
+                  <img src="/images/studio/studio-01-camera.jpg" alt="Carousel Post" className="h-full w-full object-cover" />
                   <span className="absolute top-2.5 right-2.5 rounded-full bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white tabular-nums">
                     1/5
                   </span>

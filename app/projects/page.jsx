@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import ProjectsPage from '../../src/views/ProjectsPage'
 import { BreadcrumbJsonLd } from '../../src/components/seo/JsonLd'
+import ImageGalleryJsonLd from '../../src/components/seo/ImageGalleryJsonLd'
+import { getImagesByCategory } from '../../src/data/imageSeoCatalog'
 
 export const metadata = {
   title: 'Work | Frame Cipher',
@@ -28,6 +30,12 @@ export const metadata = {
 }
 
 export default function Page() {
+  const portfolioImages = [
+    ...getImagesByCategory('websites'),
+    ...getImagesByCategory('case-studies'),
+    ...getImagesByCategory('studio'),
+  ]
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -35,6 +43,12 @@ export default function Page() {
           { name: 'Home', url: '/' },
           { name: 'Work', url: '/projects' },
         ]}
+      />
+      <ImageGalleryJsonLd
+        name="Frame Cipher Portfolio & Work Gallery"
+        description="Production websites, SEO and paid advertising case study proof, and 4K Dhaka studio visuals produced by Frame Cipher."
+        pageUrl="/projects"
+        images={portfolioImages}
       />
       <Suspense fallback={<div className="min-h-screen bg-[#09090B]" />}>
         <ProjectsPage />

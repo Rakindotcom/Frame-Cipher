@@ -1,6 +1,10 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
 
-const elements = [
+import React from 'react'
+import { Mail, Check } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const anatomy = [
   'Subject line',
   'Preview text',
   'Opening',
@@ -11,82 +15,58 @@ const elements = [
   'Sequence context',
 ]
 
-const context = [
-  {
-    title: 'A Welcome Email',
-    text: 'A welcome email should prepare the reader for what comes next.',
-  },
-  {
-    title: 'A Nurture Email',
-    text: 'A nurture email should build on what came before.',
-  },
-  {
-    title: 'A Promotional Email',
-    text: 'A promotional email should make the offer clear without burying the action under unnecessary copy.',
-  },
-]
-
 export default function AttentionClarityAction() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="attention-clarity-action"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="What makes email work"
-          title="Email Copy Built for Attention, Clarity, and Action"
-        >
-          A good email does more than sound persuasive. It needs to make sense in the inbox, give the reader a
-          reason to continue, communicate one clear message, and make the next step obvious.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Email Copy Built for Attention, Clarity, and Action
+            </h2>
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
-          <div className="space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-            <p>That means looking at the entire message, not just the paragraphs in the body.</p>
-            <p>
-              We also consider what happens before and after the individual email. A sequence is a connected
-              communication system, so each message has to make sense inside the journey it belongs to.
-            </p>
-            <p>
-              The result is email writing built around the customer journey rather than isolated sends.
-            </p>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p className="text-white font-medium">
+                A good email does more than sound persuasive. It needs to make sense in the inbox, give the reader a reason to continue, communicate one clear message, and make the next step obvious.
+              </p>
+              <p>
+                We also consider what happens before and after the individual email. A welcome email should prepare the reader for what comes next. A nurture email should build on what came before. A promotional email should make the offer clear without burying the action under unnecessary copy.
+              </p>
+              <p className="text-zinc-300">
+                The result is email writing built around the customer journey rather than isolated sends.
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <PosterButton href="/contact" variant="primary">
+                Discuss Your Email Copy Project
+              </PosterButton>
+            </div>
           </div>
 
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-8">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              The entire message
-            </span>
-            <ul className="mt-5 space-y-2.5">
-              {elements.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                >
-                  <span aria-hidden="true" className="mt-1 shrink-0 font-bold text-[#A855F7]">
-                    &rarr;
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <Mail className="h-7 w-7 text-purple-600" strokeWidth={1.9} aria-hidden="true" />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">8 Core Elements</span>
+              </div>
 
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-3">
-          {context.map((item) => (
-            <article key={item.title} className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {item.title}
+              <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                That means looking at the entire message:
               </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">{item.text}</p>
-            </article>
-          ))}
-        </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            A sequence should feel like a series rather than a pile of unrelated emails.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Discuss Your Email Copy Project &rarr;</PosterButton>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 border-t border-white/[0.06] pt-6">
+                {anatomy.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

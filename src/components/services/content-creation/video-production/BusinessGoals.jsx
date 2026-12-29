@@ -1,93 +1,93 @@
-
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Sparkles,
+  ShoppingBag,
+  Target,
+  Megaphone,
+  Globe,
+  ShieldCheck,
+  Users,
+} from 'lucide-react'
 
 const goals = [
   {
-    number: '01',
+    icon: Sparkles,
+    num: '01',
     title: 'Build Brand Awareness',
-    description: 'Cinematic brand films and promotional videos introduce your business, products, or service to a wider global audience with compelling storytelling that leaves an enduring impression.'
+    desc: 'Brand films and promotional videos introduce your business, product, or service to a wider audience.',
   },
   {
-    number: '02',
+    icon: ShoppingBag,
+    num: '02',
     title: 'Explain a Product or Service',
-    description: 'Demonstrations, visual walkthroughs, and explainer-style video production make complex technical features, processes, and customer benefits instantly easy to grasp.'
+    desc: 'Demonstrations, product videos, and explainer-style content make features, processes, and benefits easier to understand.',
   },
   {
-    number: '03',
-    title: 'Generate Inquiries & Leads',
-    description: 'Video elevates landing pages, pitch decks, proposals, and lead generation funnels by delivering concise value propositions with unambiguous calls to action.'
+    icon: Target,
+    num: '03',
+    title: 'Generate Leads',
+    desc: 'Video supports landing pages, campaigns, sales presentations, and other conversion-focused marketing assets.',
   },
   {
-    number: '04',
+    icon: Megaphone,
+    num: '04',
     title: 'Support Paid Advertising',
-    description: 'Platform-native vertical videos and fast-hook ad edits fuel Meta, TikTok, YouTube, and LinkedIn campaigns to drive lower customer acquisition costs.'
+    desc: 'Shorter versions and platform-specific edits support advertising campaigns when planned as part of the production scope.',
   },
   {
-    number: '05',
+    icon: Globe,
+    num: '05',
     title: 'Strengthen Your Website',
-    description: 'A homepage hero film or service overview video anchors site visitors immediately, reducing bounce rates and increasing on-page dwell time dramatically.'
+    desc: 'A company, service, product, or brand video helps visitors understand your business and offering more quickly.',
   },
   {
-    number: '06',
-    title: 'Build Credibility & Trust',
-    description: 'Customer case studies, executive insights, and authentic employee interviews humanize your business, providing social proof that removes hesitation.'
+    icon: ShieldCheck,
+    num: '06',
+    title: 'Build Trust',
+    desc: 'Interviews, testimonials, customer stories, and founder-led videos give audiences a clearer view of the people and experience behind your business.',
   },
   {
-    number: '07',
+    icon: Users,
+    num: '07',
     title: 'Support Internal Communication',
-    description: 'Standardize employee onboarding, SOP training, leadership town halls, and company updates into clear, high-retention video formats.'
-  }
+    desc: 'Training, onboarding, instructional, and corporate communication videos help teams receive information in a consistent format.',
+  },
 ]
 
 export default function BusinessGoals() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Commercial Alignment"
-          title="Video Production for Different Business Goals"
-          index="05"
-        >
-          We engineer every video around a specific commercial objective. Your business goal determines the creative structure, shoot plan, and delivery formats.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Video Production for Different Business Goals
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            Every production is structured around the specific commercial, marketing, or operational goal it needs to serve.
+          </p>
+        </div>
 
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
-          {goals.map((item) => (
-            <div key={item.number} className="bg-[#09090B] p-7 md:p-8 flex flex-col justify-between">
-              <div>
-                <span className="font-heading text-3xl font-black text-[#A855F7]">
-                  {item.number}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {goals.map((g) => {
+            const Icon = g.icon
+            return (
+              <div
+                key={g.num}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">{g.num}</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-medium tracking-tight text-white">
+                  {g.title}
                 </h3>
-                <p className="mt-3 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"><AutoLinks currentPath="/services/content-creation/video-production" allowed={["/studio/promotional-video-production"]}>
-                  {item.description}
-                </AutoLinks></p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{g.desc}</p>
               </div>
-            </div>
-          ))}
-
-          {/* CONSULTATION CARD */}
-          <div className="bg-[#A855F7]/10 border-2 border-[#A855F7]/40 p-7 md:p-8 flex flex-col justify-between">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Strategic Consultation
-              </span>
-              <h3 className="mt-2 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                Targeting Multiple Business Goals?
-              </h3>
-              <p className="mt-2 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                We can architect a phased production plan that captures awareness, conversion, and trust assets in one cohesive schedule.
-              </p>
-            </div>
-            <div className="mt-6">
-              <PosterButton href="/contact" className="w-full text-xs">
-                Discuss Your Target Goal &rarr;
-              </PosterButton>
-            </div>
-          </div>
+            )
+          })}
         </div>
       </div>
     </section>

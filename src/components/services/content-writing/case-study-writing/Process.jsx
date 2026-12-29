@@ -1,42 +1,49 @@
-import { SectionIntro } from '../../../Kinetic'
+'use client'
 
-const reviewChecks = [
-  'Accuracy',
-  'Clarity',
-  'Narrative flow',
-  'Data consistency',
-  'Quote accuracy',
-  'Brand alignment',
-  'Reader relevance',
-]
+import React from 'react'
+import { Check, Compass, Mic, PenTool, ShieldCheck, Send } from 'lucide-react'
 
 const steps = [
   {
-    number: '1',
+    num: '01',
+    icon: Compass,
     title: 'Story Selection & Scoping',
     description:
       'We identify the customer story, define the intended audience, establish the key outcome, and determine what evidence is available. We also clarify the intended use of the case study.',
   },
   {
-    number: '2',
+    num: '02',
+    icon: Mic,
     title: 'Interviews & Research',
     description:
       'We conduct structured interviews with the customer and relevant internal team members. We gather project details, results, timelines, quotes, and supporting information.',
   },
   {
-    number: '3',
+    num: '03',
+    icon: PenTool,
     title: 'Story Development & Drafting',
     description:
       "We organize the research into a clear narrative. The draft connects the customer's challenge, solution, process, and outcome without turning the story into a generic sales pitch.",
   },
   {
-    number: '4',
+    num: '04',
+    icon: ShieldCheck,
     title: 'Review, Fact-Checking & Revisions',
-    description: 'We review the draft before delivery, and your feedback is incorporated during the agreed revision stage.',
-    checks: reviewChecks,
+    description: 'We review the draft for:',
+    items: [
+      'Accuracy',
+      'Clarity',
+      'Narrative flow',
+      'Data consistency',
+      'Quote accuracy',
+      'Brand alignment',
+      'Reader relevance',
+    ],
+    closing: 'Your feedback is incorporated during the agreed revision stage.',
   },
   {
-    number: '5',
+    num: '05',
+    icon: Send,
     title: 'Client Approval & Final Delivery',
     description:
       'Where customer approval is required, we coordinate the review process. Once the necessary approvals are complete, we deliver the final case study in the agreed format. Additional content adaptations can be included based on the project scope.',
@@ -45,40 +52,74 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="process"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Workflow" title="Our Case Study Writing Process">
-          Every project follows a structured process from story selection through approval.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Our Case Study Writing Process
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Every project follows a structured process from story selection through
+            approval.
+          </p>
+        </div>
 
-        <div className="grid gap-px border border-white/[0.08] bg-frame-border md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="flex flex-col bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <span className="font-heading text-4xl font-bold leading-none tracking-tighter text-[#A855F7]">
-                {step.number}
-              </span>
-              <h3 className="mt-5 font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">{step.description}</p>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step) => {
+            const Icon = step.icon
+            return (
+              <article
+                key={step.num}
+                className="group relative flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    Step {step.num}
+                  </span>
+                </div>
 
-              {step.checks && (
-                <ul className="mt-5 border-t border-white/[0.08] pt-4">
-                  {step.checks.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 py-1 text-sm font-medium leading-relaxed text-[#FAFAFA]"
-                    >
-                      <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#A855F7]">
-                        ✓
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
+                <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                  {step.title}
+                </h3>
+
+                <p className="mt-3 text-sm font-normal leading-relaxed text-zinc-300">
+                  {step.description}
+                </p>
+
+                {step.items && (
+                  <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                    {step.items.map((check) => (
+                      <li
+                        key={check}
+                        className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                      >
+                        <Check
+                          className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{check}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {step.closing && (
+                  <p className="mt-auto pt-4 text-sm font-normal leading-relaxed text-zinc-300">
+                    {step.closing}
+                  </p>
+                )}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

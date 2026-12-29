@@ -9,7 +9,6 @@ export default function VideoPortfolioPreview({
   category = 'product-promotion',
   items = null,
   limit = 4,
-  eyebrow = 'Verified Video Deployments',
   title = 'Commercial & Promotional Video Portfolio',
   description = 'High-converting vertical reels and cinematic commercial video work produced in-house by Frame Cipher.',
   buttonText = 'View Full Video Archive →',
@@ -29,20 +28,20 @@ export default function VideoPortfolioPreview({
       >
         <div className="mx-auto max-w-7xl">
           {/* Header Row */}
-          <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl space-y-4">
-              <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-medium leading-[1.04] tracking-[-0.03em] text-white">
+          <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-3xl space-y-4">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
                 {title}
               </h2>
               {description && (
-                <p className="text-base font-normal leading-relaxed text-zinc-300">
+                <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
                   {description}
                 </p>
               )}
             </div>
             <Link
               href={buttonHref}
-              className="group inline-flex h-[52px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-white/40 hover:bg-white/10 shrink-0"
+              className="group inline-flex h-[48px] items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.03] px-6 text-sm font-medium text-white transition-colors duration-200 hover:border-white/[0.25] hover:bg-white/[0.08] shrink-0"
             >
               <span>{buttonText.replace('→', '').trim()}</span>
               <span
@@ -74,7 +73,7 @@ export default function VideoPortfolioPreview({
               return (
                 <article
                   key={video.videoId || idx}
-                  className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0D0D0F] transition-all duration-300 hover:border-white/20 hover:bg-[#121214] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B]"
                 >
                   <div className="p-4 pb-0">
                     <button

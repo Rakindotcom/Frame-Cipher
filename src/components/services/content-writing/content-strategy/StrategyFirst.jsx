@@ -1,66 +1,86 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+'use client'
+
+import React from 'react'
+import { Check, Compass } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const pillars = [
+  'Existing content library & performance baseline',
+  'Business goals & commercial priorities',
+  'Target audience, buyer journey & objections',
+  'Search demand & competitive content gaps',
+  'Realistic team resources & execution capacity',
+]
 
 export default function StrategyFirst() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="strategy-first"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="What strategy actually does"
-          title="Content Strategy Built Around Business Goals, Audience Intent &amp; Growth"
-        >
-          A content calendar can tell you what to publish next month. A real content strategy explains why those
-          topics matter, who they serve, how they connect, and what they are expected to accomplish.
-        </SectionIntro>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+              Content Strategy Built Around Business Goals, Audience Intent &amp; Growth
+            </h2>
 
-        <div className="grid gap-10 border-t border-white/[0.08] pt-12 lg:grid-cols-2 lg:items-start">
-          <div className="space-y-5 text-base font-medium leading-relaxed text-[#A1A1AA] md:text-lg">
-            <p>
-              We start with what already exists. Then we study your business goals, audience, search demand,
-              competitors, buyer journey, and available resources.
-            </p>
-            <p>
-              The result is a practical content system your team can actually execute, rather than a document that
-              describes ambition the business does not have the capacity to deliver.
-            </p>
+            <div className="space-y-4 text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+              <p className="text-white font-medium">
+                A content calendar can tell you what to publish next month. A real content
+                strategy explains why those topics matter, who they serve, how they
+                connect, and what they are expected to accomplish.
+              </p>
+              <p>
+                We start with what already exists. Then we study your business goals,
+                audience, search demand, competitors, buyer journey, and available
+                resources.
+              </p>
+              <p className="text-zinc-300">
+                The result is a practical content system your team can actually execute.
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <PosterButton href="/contact" variant="primary">
+                Request a Content Strategy
+              </PosterButton>
+            </div>
           </div>
 
-          <div className="grid gap-px border border-white/[0.08] bg-frame-border">
-            <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                Audit Before Recommendation
-              </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                New content is not the default answer. We assess what you have already published, what performs,
-                what has decayed, and where effort is currently being duplicated.
-              </p>
-            </article>
-            <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                Prioritized, Not Exhaustive
-              </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                A roadmap that ranks what to create first, what can wait, and what should not be produced at all is
-                more useful than an undifferentiated list of ideas.
-              </p>
-            </article>
-            <article className="bg-[#09090B] p-7 md:p-8 transition-colors duration-200 hover:bg-[#121214]/40">
-              <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-[#FAFAFA] md:text-lg">
-                Built Around Real Constraints
-              </h3>
-              <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-                Team capacity, approval process, production resources, and publishing requirements shape the plan.
-                A strategy nobody can execute is not a strategy.
-              </p>
-            </article>
-          </div>
-        </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <Compass
+                  className="h-7 w-7 text-purple-600"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                  Foundation
+                </span>
+              </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-3xl text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] md:text-base">
-            If you are not sure what to prioritize first, an audit is the correct starting point.
-          </p>
-          <div className="shrink-0">
-            <PosterButton href="/contact">Request a Content Strategy &rarr;</PosterButton>
+              <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-white">
+                What shapes your content system:
+              </h3>
+
+              <ul className="mt-5 space-y-3">
+                {pillars.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-normal text-zinc-200"
+                  >
+                    <Check
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

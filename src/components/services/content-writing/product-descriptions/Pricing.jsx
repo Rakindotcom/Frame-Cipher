@@ -1,83 +1,197 @@
 'use client'
 
-import UnifiedPricingSection from '@/components/shared/UnifiedPricingSection'
+import React from 'react'
+import { Check, Users } from 'lucide-react'
+import PosterButton from '../../../home/PosterButton'
+
+const standardScope = [
+  'Product research',
+  'Buyer-focused copy',
+  'Feature-to-benefit translation',
+  'One platform format',
+  'One revision round',
+  'Basic duplicate-content risk review',
+]
 
 const packages = [
   {
     name: 'Standard Product Description',
     price: '৳800/SKU',
-    for: 'Individual products and smaller catalogs',
+    bestFor: 'Individual products and smaller catalogs',
     scope: 'Research, feature-to-benefit copy, one platform format',
-    timeline: '2 to 3 business days',
-    cta: 'Start With This Scope',
     features: [
-      'Product research',
-      'Buyer-focused copy',
-      'Feature-to-benefit translation',
-      'One platform format',
-      'One revision round',
-      'Basic duplicate-content risk review',
+      'Product & buyer-context research',
+      'Original feature-to-benefit description',
+      'Scannable title, summary & benefit bullets',
+      'Formatted for one ecommerce platform',
+      '1 revision round & duplicate-risk review',
     ],
+    highlight: false,
+    ctaText: 'Select Standard SKU',
   },
   {
-    name: 'Bulk Catalog Package (50+ SKUs)',
-    tag: 'Volume rate',
+    name: 'Bulk Catalog Package — 50+ SKUs',
     price: '৳600/SKU',
-    for: 'Larger ecommerce catalogs',
+    bestFor: 'Larger ecommerce catalogs',
+    badge: 'Most Popular',
     scope: 'Standard scope at volume pricing with catalog prioritization',
-    timeline: 'Scheduled in agreed batches',
-    cta: 'Discuss Your Catalog',
     features: [
-      'Everything in the standard scope',
-      'Catalog prioritization',
-      'Volume-based per-SKU pricing for 50+ SKUs)',
-      'Batch delivery on an agreed schedule',
-      'Product-copy guidelines for larger catalogs',
+      'Volume pricing for 50+ SKUs',
+      'Category-specific copy & voice guidelines',
+      'Priority-tier batch scheduling',
+      'Consistent variant & specification structure',
+      'QA review across every delivered batch',
     ],
+    highlight: true,
+    ctaText: 'Select Bulk Catalog',
   },
   {
     name: 'Additional Platform Formatting',
-    tag: 'Add-on',
-    price: '৳200/SKU per platform',
-    for: 'Multi-platform sellers',
-    scope: 'Adaptation of approved copy for another platform',
-    timeline: 'Added to the existing project timeline',
-    cta: 'Add Another Platform',
-    note: 'Applied on top of a product-description scope.',
+    price: '৳200/SKU',
+    bestFor: 'Multi-platform sellers',
+    scope: 'Adaptation of approved copy for another platform (per platform)',
     features: [
-      'Adaptation of approved product copy',
-      'Platform-specific structure and length',
-      'Marketplace field formatting',
-      'Consistent core product facts across listings',
+      'Adapts approved copy to a new marketplace',
+      'Shopify, WooCommerce, Amazon, Daraz & Etsy',
+      'Platform field-length & compliance fit',
+      'Core product facts kept 100% consistent',
+      'Ready for direct listing import',
     ],
+    highlight: false,
+    ctaText: 'Add Platform Adaptation',
   },
   {
     name: 'Custom Catalog Project',
-    tag: 'Custom scope',
     price: 'Custom Quote',
-    for: 'Large or specialized catalogs',
+    bestFor: 'Large or specialized catalogs',
     scope: 'Scope based on catalog size, complexity, and research needs',
-    timeline: 'Custom schedule after scoping',
-    cta: 'Request a Custom Quote',
     features: [
-      'Product-copy guidelines',
-      'Category-specific structures',
-      'Brand voice rules',
-      'Required product fields',
-      'Benefit-mapping rules',
-      'Formatting standards',
-      'Review procedures',
+      'High-SKU, technical or regulated catalogs',
+      'Full SEO keyword & structured-data alignment',
+      'EN / BN bilingual or international adaptation',
+      'Variant & bundle architecture mapping',
+      'Custom delivery schedule & QA workflow',
     ],
+    highlight: false,
+    ctaText: 'Get a Custom Quote',
   },
 ]
 
 export default function Pricing() {
-  const resolvedPackages = packages
   return (
-    <UnifiedPricingSection
-      title="Product Description Writing Pricing"
-      description="Pricing depends on the number of SKUs, research depth, product complexity, platform requirements, and whether additional SEO deliverables are included."
-      packages={resolvedPackages}
-    />
+    <section
+      id="pricing"
+      className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 py-20 text-white sm:px-6 md:px-8 md:py-28 scroll-mt-20"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header (100% Solid White H2, Zero Kickers) */}
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white">
+            Product Description Writing Pricing
+          </h2>
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-200">
+            Pricing depends on the number of SKUs, research depth, product complexity, platform requirements, and whether additional SEO deliverables are included.
+          </p>
+          <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-300">
+            Prices shown are starting references. Additional SEO deliverables, marketplace optimization, product uploads, translations, photography, design, and development can be scoped separately. The final proposal confirms scope, pricing, revisions, and delivery schedule before work begins.
+          </p>
+        </div>
+
+        {/* Included in the standard scope */}
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7">
+          <h3 className="font-heading text-lg font-medium tracking-tight text-white">
+            Included in the standard scope
+          </h3>
+          <ul className="mt-4 grid gap-y-2.5 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+            {standardScope.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-xs sm:text-sm font-normal text-zinc-200"
+              >
+                <Check
+                  className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <span className="leading-snug">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Canonical 4-Column Package Cards Grid (No Comparison Table) */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {packages.map((pkg, idx) => (
+            <article
+              key={pkg.name}
+              className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px ${
+                pkg.highlight
+                  ? 'border-purple-600 bg-[#121214] ring-1 ring-purple-600/30 hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent'
+                  : 'border-white/[0.08] bg-[#121214] hover:border-white/[0.16] hover:bg-[#18181B] before:bg-gradient-to-r before:from-transparent before:via-purple-500/20 before:to-transparent'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 tabular-nums">
+                    Option 0{idx + 1}
+                  </span>
+                  {pkg.badge && (
+                    <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                      {pkg.badge}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-4 font-heading text-xl font-medium tracking-tight text-white">
+                  {pkg.name}
+                </h3>
+
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
+                    {pkg.price}
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-2 rounded-xl border border-white/[0.04] bg-white/[0.03] p-3">
+                  <p className="text-xs font-normal leading-snug text-zinc-300">
+                    {pkg.scope}
+                  </p>
+                  <div className="flex items-start gap-1.5 border-t border-white/[0.04] pt-2 font-mono text-[11px] text-zinc-300">
+                    <Users className="h-3.5 w-3.5 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Best for: {pkg.bestFor}</span>
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5">
+                  {pkg.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm font-normal text-zinc-200"
+                    >
+                      <Check
+                        className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 border-t border-white/[0.06] pt-5">
+                <PosterButton
+                  href="/contact"
+                  variant={pkg.highlight ? 'primary' : 'outline'}
+                  className="w-full justify-center"
+                >
+                  {pkg.ctaText}
+                </PosterButton>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

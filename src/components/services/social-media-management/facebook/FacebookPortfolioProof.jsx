@@ -14,21 +14,21 @@ const proofMetrics = [
 const proofCards = [
   {
     index: '01',
-    src: '/case-studies/ferdoush-saleheen/proof-1m-views.webp',
+    src: '/images/case-studies/ferdoush-saleheen/proof-1m-views.webp',
     alt: 'Dr. Ferdoush Saleheen Facebook Reels crossing 1M views',
     title: 'Breakout video crossing 1M views',
     subtitle: '1M, 128K, 100K, 81K view counts on verified Facebook Reels feed.',
   },
   {
     index: '02',
-    src: '/case-studies/ferdoush-saleheen/proof-447k-views.webp',
+    src: '/images/case-studies/ferdoush-saleheen/proof-447k-views.webp',
     alt: 'Dr. Ferdoush Saleheen compound Facebook distribution reaching 447K views',
     title: 'Compound Facebook distribution',
     subtitle: '447K, 378K, 287K, 267K, 151K, 109K views across diverse leadership topics.',
   },
   {
     index: '03',
-    src: '/case-studies/ferdoush-saleheen/proof-390k-views.webp',
+    src: '/images/case-studies/ferdoush-saleheen/proof-390k-views.webp',
     alt: 'Dr. Ferdoush Saleheen sustained Facebook Reels authority reaching 390K views',
     title: 'Sustained algorithm authority',
     subtitle: '390K, 333K, 209K, 187K, 119K views proving repeatable retention.',
@@ -63,7 +63,7 @@ export default function FacebookPortfolioProof() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-4">
               <img
-                src="/FerdoushSaleheen.webp"
+                src="/images/testimonials/ferdoush-saleheen.webp"
                 alt="Dr. Ferdoush Saleheen"
                 loading="lazy"
                 decoding="async"

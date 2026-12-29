@@ -1,89 +1,106 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  User,
+  Mic,
+  BookOpen,
+  MonitorPlay,
+  Award,
+  Film,
+  Building2,
+} from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
 
 const videoTypes = [
   {
-    tag: 'Thought Leadership',
+    icon: User,
     title: 'Talking-Head & Presenter Videos',
-    desc: 'Professional presenter videos for businesses, educators, consultants, founders, and personal brands. Production includes controlled framing, lighting, audio, presenter teleprompter or talking points, B-roll, graphics, and long-form editing.'
+    description:
+      'Professional presenter videos for businesses, educators, consultants, founders, and personal brands. Production can include controlled framing, lighting, audio, presenter direction, B-roll, graphics, and long-form editing.',
   },
   {
-    tag: 'Discussions & Podcasts',
+    icon: Mic,
     title: 'Interview & Podcast-Style Videos',
-    desc: 'Interview and podcast formats benefit from proper multi-camera coverage and broadcast-grade audio engineering. We produce multi-angle interviews, expert conversations, founder discussions, and episodic podcast content.'
+    description:
+      'Interview and podcast formats benefit from proper camera coverage and audio planning. We can produce multi-camera interviews, expert conversations, founder discussions, podcast episodes, and other discussion-based YouTube content.',
   },
   {
-    tag: 'Education & Masterclasses',
+    icon: BookOpen,
     title: 'Educational & Tutorial Videos',
-    desc: 'Educational content needs clear structure and supporting visuals. We combine presenter footage with direct screen recordings, live software demos, graphics, b-roll, and on-screen text to make long explanations effortless to follow.'
+    description:
+      'Educational content needs clear structure and supporting visuals. We can combine presenter footage with screen recordings, demonstrations, graphics, B-roll, and on-screen text to make longer explanations easier to follow.',
   },
   {
-    tag: 'Product Walkthroughs',
+    icon: MonitorPlay,
     title: 'Product & Demonstration Videos',
-    desc: 'Product videos show customers how something works rather than simply describing it. We produce high-resolution product walkthroughs, feature deep-dives, hardware unboxings, service explainers, and practical use-case videos.'
+    description:
+      'Product videos show customers how something works rather than simply describing it. We produce product walkthroughs, feature demonstrations, tutorials, service explainers, and use-case videos.',
   },
   {
-    tag: 'Personal Brand & Authority',
+    icon: Award,
     title: 'Founder & Expert Videos',
-    desc: 'Founder and expert content builds lasting trust, personal branding, thought leadership, and business credibility. We produce founder interviews, expert industry commentary, executive insights, and recurring thought-leadership series.'
+    description:
+      'Founder and expert content can support personal branding, thought leadership, education, and business communication. We can produce founder interviews, expert commentary, educational series, industry insights, and recurring presenter-led content.',
   },
   {
-    tag: 'Cinematic Storytelling',
+    icon: Film,
     title: 'Documentary & Story-Driven Videos',
-    desc: 'Documentary-style content combines in-depth interviews, location cinematography, rich b-roll, archival assets, narration, and structured narrative editing to tell powerful brand and impact stories.'
+    description:
+      'Documentary-style content combines interviews, location footage, B-roll, narration, and structured editing to tell a longer story. This format can work well for brands, organizations, company stories, projects, and customer-focused content.',
   },
   {
-    tag: 'Corporate & Culture',
+    icon: Building2,
     title: 'Corporate & Brand Videos',
-    desc: 'Long-form corporate storytelling designed for modern viewers. We produce company profiles, executive roundtables, behind-the-scenes culture films, customer case studies, employer-brand showcases, and investor communication videos.'
-  }
+    description:
+      'YouTube can support more than promotional content. We produce company profiles, executive interviews, behind-the-scenes videos, customer stories, business explainers, employer-brand content, and corporate communication videos.',
+  },
 ]
 
 export default function VideoTypes() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="video-types"
+      className="scroll-mt-24 border-t border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Specialized Production Formats"
-          title="Types of YouTube Videos We Produce"
-        >
-          Different YouTube formats require different production workflows. We match the filming technique, camera setup, lighting, and editing pacing to your content objective.
-        </SectionIntro>
-
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-3">
-          {videoTypes.map((item, index) => (
-            <div
-              key={index}
-              className={`bg-[#09090B] p-6 md:p-8 flex flex-col justify-between transition-colors hover:bg-[#A855F7]/[0.05] ${
-                index === 6 ? 'sm:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7]">
-                  {item.tag}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border border-white/[0.08] bg-[#121214] p-6 sm:flex-row text-center sm:text-left">
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-[#A855F7]">
-              Custom Production Design
-            </span>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-[#FAFAFA]">
-              Need a hybrid format combining talking-head, screen capture, and field documentary? We design custom production plans.
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Types of YouTube Videos We Produce
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              Different YouTube formats require different production approaches. We match the filming, direction, and editing process to the content.
             </p>
           </div>
-          <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-            Discuss Your Video Format &rarr;
+          <PosterButton href="/contact" variant="outline" className="min-h-[48px] shrink-0">
+            Discuss Your Video Format
           </PosterButton>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {videoTypes.map((type, idx) => {
+            const Icon = type.icon
+            const isLastOdd = idx === videoTypes.length - 1
+            return (
+              <article
+                key={type.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isLastOdd ? 'sm:col-span-2 lg:col-span-3' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {type.title}
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {type.description}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

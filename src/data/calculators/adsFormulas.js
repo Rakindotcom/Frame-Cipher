@@ -1,7 +1,8 @@
 /**
  * adsFormulas.js
- * In-depth mathematical breakdowns and derivations for the Ads Budget & ROAS Engine.
- * Explains how each function, multiplier, and scenario operates mathematically.
+ * Structured mathematical breakdowns and derivations for the Ads Budget & ROAS Engine.
+ * Every equation uses structured numerator/denominator or multi-term tokens
+ * (never raw LaTeX strings or cramped single-line equations).
  */
 
 export const ADS_FORMULAS_EXPLAINED = [
@@ -9,153 +10,275 @@ export const ADS_FORMULAS_EXPLAINED = [
     id: 'funnel-mathematics',
     title: '1. The Universal Conversion Funnel Equation',
     subtitle: 'From Capital to Gross Revenue',
-    latex: '\\text{Spend} \\xrightarrow{\\div \\text{CPC}} \\text{Clicks} \\xrightarrow{\\times 0.94} \\text{LP Visits} \\xrightarrow{\\times \\text{CVR}} \\text{Conversions} \\xrightarrow{\\times \\text{AOV}} \\text{Revenue}',
-    summary: 'How an advertising budget traverses through impressions, click-throughs, landing page retention, conversion rate, and Average Order Value.',
+    overviewFormula: {
+      leftSide: 'Funnel Flow',
+      terms: [
+        { type: 'term', value: 'Ad Spend' },
+        { type: 'op', value: '→' },
+        { type: 'term', value: 'Impressions' },
+        { type: 'op', value: '→' },
+        { type: 'term', value: 'Clicks (CTR)' },
+        { type: 'op', value: '→' },
+        { type: 'term', value: 'LP Visits (Retention)' },
+        { type: 'op', value: '→' },
+        { type: 'term', value: 'Orders (CVR)' },
+        { type: 'op', value: '→' },
+        { type: 'term', value: 'Revenue (AOV)' },
+      ],
+    },
+    summary:
+      'How an advertising budget flows step-by-step through impressions, click-throughs, landing page retention, conversion rate, and Average Order Value.',
     steps: [
       {
         step: 'Step 1: Impressions Generated',
-        formula: '\\text{Impressions} = \\frac{\\text{Budget}}{\\text{CPM}} \\times 1000',
-        explanation: 'In impression-based auctions (Meta, TikTok), your budget purchases ad views. A $1,000 budget at $10 CPM delivers exactly 100,000 ad impressions.',
+        leftSide: 'Impressions',
+        numerator: 'Ad Budget',
+        denominator: 'CPM',
+        suffix: '× 1,000',
+        explanation:
+          'In impression-based auctions (Meta, TikTok), your budget purchases ad views. A $1,000 budget at $10 CPM delivers exactly 100,000 ad impressions.',
       },
       {
         step: 'Step 2: Clicks Earned',
-        formula: '\\text{Clicks} = \\text{Impressions} \\times \\text{CTR \\%}',
-        explanation: 'If your ad achieves a 2.0% CTR, 100,000 impressions produce 2,000 link clicks (or $0.50 CPC).',
+        leftSide: 'Clicks',
+        expression: 'Impressions × CTR %',
+        explanation:
+          'If your ad achieves a 2.0% CTR, 100,000 impressions produce 2,000 link clicks (effective $0.50 CPC).',
       },
       {
         step: 'Step 3: Landing Page Visits',
-        formula: '\\text{Landing Page Visits} = \\text{Clicks} \\times 0.94',
-        explanation: 'Approximately 5% to 8% of users bounce or abandon before the landing page finishes loading due to network latency, accidental misclicks, or slow DNS. We model an industry-standard 94% retention.',
+        leftSide: 'LP Visits',
+        expression: 'Clicks × Landing Page Retention %',
+        explanation:
+          'Approximately 5% to 8% of users bounce before the landing page finishes loading due to network latency or accidental taps. Default planning assumption is 94% retention (editable).',
       },
       {
         step: 'Step 4: Conversions (Purchases or Leads)',
-        formula: '\\text{Conversions} = \\text{Landing Page Visits} \\times \\text{CVR \\%}',
-        explanation: 'At a 2.5% on-site conversion rate, 1,880 landing page visitors generate 47 paying customers.',
+        leftSide: 'Conversions',
+        expression: 'Landing Page Visits × CVR %',
+        explanation:
+          'At a 2.5% on-site conversion rate, 1,880 landing page visitors generate 47 paying customers.',
       },
       {
-        step: 'Step 5: Gross Revenue & ROAS',
-        formula: '\\text{Revenue} = \\text{Conversions} \\times \\text{AOV} \\quad \\Big| \\quad \\text{ROAS} = \\frac{\\text{Revenue}}{\\text{Budget}}',
-        explanation: 'If Average Order Value (AOV) is $80, 47 orders generate $3,760 gross revenue. On a $1,000 budget, the final ROAS is 3.76x.',
+        step: 'Step 5: Gross Revenue',
+        leftSide: 'Revenue',
+        expression: 'Conversions × Average Order Value (AOV)',
+        explanation:
+          'If Average Order Value (AOV) is $80, 47 orders generate $3,760 in gross revenue.',
+      },
+      {
+        step: 'Step 6: Return on Ad Spend (ROAS)',
+        leftSide: 'ROAS',
+        numerator: 'Gross Revenue',
+        denominator: 'Total Ad Budget',
+        explanation:
+          'On a $1,000 budget generating $3,760 in revenue, the resulting ROAS is 3.76x.',
       },
     ],
     workedExample: {
-      inputs: 'Ad Spend = $2,500 | CPM = $12.50 | CTR = 2.0% | CVR = 3.0% | AOV = $110 | Gross Margin = 40%',
-      calculations: [
-        'Impressions = ($2,500 / $12.50) * 1,000 = 200,000 impressions',
-        'Clicks = 200,000 * 2.0% = 4,000 clicks (Effective CPC = $0.625)',
-        'Landing Page Visits = 4,000 * 94% = 3,760 visits',
-        'Conversions = 3,760 * 3.0% = 112.8 completed orders',
-        'Gross Revenue = 112.8 * $110 = $12,408',
-        'ROAS = $12,408 / $2,500 = 4.96x',
-        'Gross Profit = $12,408 * 40% margin - $2,500 ad spend = $4,963 to $2,500 = $2,463 Net Profit (98.5% ROI)',
+      given: [
+        { label: 'Ad Spend', value: '$2,500' },
+        { label: 'CPM', value: '$12.50' },
+        { label: 'CTR / Retention', value: '2.0% · 94%' },
+        { label: 'Website CVR', value: '3.0%' },
+        { label: 'AOV', value: '$110' },
+        { label: 'Gross Margin', value: '40%' },
       ],
+      steps: [
+        { label: 'Impressions generated', formula: '($2,500 ÷ $12.50) × 1,000', result: '200,000' },
+        { label: 'Link clicks earned', formula: '200,000 × 2.0% (CPC $0.625)', result: '4,000 clicks' },
+        { label: 'Landing page visits', formula: '4,000 × 94% retention', result: '3,760 visits' },
+        { label: 'Completed orders', formula: '3,760 × 3.0% CVR', result: '112.8 orders' },
+        { label: 'Gross revenue', formula: '112.8 × $110 AOV', result: '$12,408' },
+        { label: 'Return on Ad Spend (ROAS)', formula: '$12,408 ÷ $2,500', result: '4.96x ROAS' },
+        { label: 'Contribution after ads', formula: '($12,408 × 40%) − $2,500', result: '+$2,463.20' },
+      ],
+      takeaway: 'After product COGS and $2,500 in ads, this funnel leaves $2,463.20 in contribution before fixed overhead.',
     },
   },
   {
     id: 'break-even-economics',
     title: '2. Break-Even ROAS & Profit Margin Mechanics',
     subtitle: 'Derivation of the Zero-Profit Line',
-    latex: '\\text{Break-Even ROAS} = \\frac{1}{1 - \\text{COGS \\%}} = \\frac{1}{\\text{Gross Margin \\%}}',
-    summary: 'Why your profit margin determines whether high ROAS makes or loses real money.',
+    overviewFormula: {
+      leftSide: 'Break-Even ROAS',
+      numerator: '1',
+      denominator: 'Gross Margin % (1 − COGS %)',
+    },
+    summary:
+      'Why your product gross margin determines whether a 3.0x ROAS generates healthy profit or loses money on every sale.',
     steps: [
       {
-        step: 'The Mathematical Proof',
-        formula: '\\text{Net Profit} = \\text{Revenue} - \\text{COGS} - \\text{Ad Spend} = 0',
-        explanation: 'At the exact break-even point, Net Profit is zero: Revenue - (Revenue * COGS %) - Ad Spend = 0. Rearranging gives: Revenue * (1 - COGS %) = Ad Spend. Therefore: Revenue / Ad Spend = 1 / (1 - COGS %).',
+        step: 'Step 1: Zero Contribution Condition',
+        leftSide: 'Contribution',
+        expression: 'Revenue − COGS − Ad Spend = 0',
+        explanation:
+          'At break-even, what remains after paying product cost (COGS) and ad spend is exactly zero. Rearranging gives Revenue × Gross Margin % = Ad Spend.',
       },
       {
-        step: 'Numerical Sensitivity Table',
-        formula: '\\text{Margin: } 20\\% \\implies 5.0\\text{x ROAS} \\quad | \\quad 40\\% \\implies 2.5\\text{x} \\quad | \\quad 60\\% \\implies 1.67\\text{x} \\quad | \\quad 80\\% \\implies 1.25\\text{x}',
-        explanation: 'A low-margin retailer (20% margin) requires a massive 5.0x ROAS just to keep the lights on. A digital software company (80% margin) makes substantial profit at only 1.5x ROAS.',
+        step: 'Step 2: Break-Even ROAS Hurdle',
+        leftSide: 'Break-Even ROAS',
+        numerator: '1',
+        denominator: 'Gross Margin %',
+        explanation:
+          'A 20% margin requires 5.0x ROAS just to break even; 40% margin needs 2.5x ROAS; 60% margin needs 1.67x ROAS; 80% margin needs 1.25x ROAS.',
+      },
+      {
+        step: 'Step 3: Maximum Break-Even CPA',
+        leftSide: 'Max Break-Even CPA',
+        expression: 'Average Order Value (AOV) × Gross Margin %',
+        explanation:
+          'The highest ad cost per order you can afford before losing money on the first transaction.',
+      },
+      {
+        step: 'Step 4: Target CPA with Profit Buffer',
+        leftSide: 'Target CPA',
+        expression: 'AOV × (Gross Margin % − Target Profit Buffer %)',
+        explanation:
+          'Reserving a profit buffer (e.g. 15%) lowers your allowable CPA so every order leaves contribution for fixed overhead and growth.',
       },
     ],
     workedExample: {
-      inputs: 'Client A has 30% Gross Margin. Client B has 65% Gross Margin. Both achieve 3.0x ROAS on $10,000 ad spend ($30,000 Revenue).',
-      calculations: [
-        'Client A Break-Even ROAS = 1 / 0.30 = 3.33x. Result: At 3.0x ROAS, Client A generated $9,000 gross margin but spent $10,000 on ads. Net Loss = -$1,000.',
-        'Client B Break-Even ROAS = 1 / 0.65 = 1.54x. Result: At 3.0x ROAS, Client B generated $19,500 gross margin and spent $10,000 on ads. Net Profit = +$9,500.',
-        'Conclusion: ROAS without unit economics context is meaningless.',
+      given: [
+        { label: 'Client A Margin', value: '30%' },
+        { label: 'Client B Margin', value: '65%' },
+        { label: 'Ad Spend / Revenue', value: '$10k → $30k (3.0x)' },
       ],
+      steps: [
+        { label: 'Client A Break-Even ROAS', formula: '1 ÷ 0.30', result: '3.33x ROAS' },
+        { label: 'Client A Contribution at 3.0x', formula: '($30,000 × 30%) − $10,000', result: '−$1,000 loss' },
+        { label: 'Client B Break-Even ROAS', formula: '1 ÷ 0.65', result: '1.54x ROAS' },
+        { label: 'Client B Contribution at 3.0x', formula: '($30,000 × 65%) − $10,000', result: '+$9,500' },
+      ],
+      takeaway: 'The exact same 3.0x ROAS loses $1,000 for Client A but generates $9,500 in contribution for Client B.',
     },
   },
   {
     id: 'two-stage-multiplier',
     title: '3. The Two-Stage Multiplier: CTR × CVR',
     subtitle: 'The Compounding Power of Creative & Landing Page Synergy',
-    latex: '\\text{CPA} = \\frac{\\text{CPM}}{1000 \\times \\text{CTR} \\times \\text{CVR}}',
-    summary: 'Why lifting both creative appeal and checkout conversion slashes your customer acquisition cost exponentially rather than linearly.',
+    overviewFormula: {
+      leftSide: 'CPA',
+      numerator: 'CPM',
+      denominator: '1,000 × CTR × Retention × CVR',
+    },
+    summary:
+      'Why lifting both ad creative CTR and landing page CVR slashes customer acquisition cost multiplicatively rather than additively.',
     steps: [
       {
-        step: 'The Math of Compounding Efficiency',
-        formula: '\\text{Multiplier} = (1 + \\Delta\\text{CTR}) \\times (1 + \\Delta\\text{CVR})',
-        explanation: 'If you optimize your ad creative to improve CTR by 25% (e.g. from 1.6% to 2.0%) AND you optimize your landing page to improve CVR by 25% (e.g. from 2.0% to 2.5%), your overall throughput improves by 1.25 x 1.25 = 1.5625 (a 56.25% increase in conversions for the same ad spend).',
+        step: 'Step 1: Combined Efficiency Multiplier',
+        leftSide: 'Throughput Multiplier',
+        expression: '(1 + CTR Lift) × (1 + CVR Lift)',
+        explanation:
+          'Lifting CTR by +25% (e.g. 1.6% → 2.0%) AND lifting CVR by +25% (e.g. 2.0% → 2.5%) multiplies total conversions by 1.25 × 1.25 = 1.5625 (+56.25% more orders from the same spend).',
       },
       {
-        step: 'Impact on Acquisition Cost',
-        formula: '\\text{New CPA} = \\frac{\\text{Old CPA}}{1.5625} = 0.64 \\times \\text{Old CPA}',
-        explanation: 'A 36% reduction in CPA without changing your budget or negotiating auction CPMs.',
+        step: 'Step 2: Resulting CPA Reduction',
+        leftSide: 'New CPA',
+        numerator: 'Old CPA',
+        denominator: 'Throughput Multiplier (1.5625)',
+        explanation:
+          'Dividing Old CPA by 1.5625 leaves 0.64 × Old CPA — a 36.0% reduction in CPA without changing your budget or auction CPM.',
       },
     ],
     workedExample: {
-      inputs: 'Baseline: $5,000 budget, $10 CPM, 1.5% CTR, 2.0% CVR, $100 AOV. Then optimized: 2.2% CTR (+46%) & 3.0% CVR (+50%).',
-      calculations: [
-        'Baseline: 500,000 impressions -> 7,500 clicks -> 7,050 LP visits -> 141 orders ($14,100 rev). CPA = $35.46. ROAS = 2.82x.',
-        'Optimized: 500,000 impressions -> 11,000 clicks -> 10,340 LP visits -> 310 orders ($31,000 rev). CPA = $16.12. ROAS = 6.20x.',
-        'Takeaway: 2.2x more orders, 55% cheaper CPA, and 2.2x higher revenue from pure creative & conversion rate engineering.',
+      given: [
+        { label: 'Budget / CPM', value: '$5,000 · $10 CPM' },
+        { label: 'Baseline CTR / CVR', value: '1.5% · 2.0%' },
+        { label: 'Optimized CTR / CVR', value: '2.2% · 3.0%' },
       ],
+      steps: [
+        { label: 'Baseline orders ($100 AOV)', formula: '500k imp → 7,500 clicks → 7,050 visits × 2.0%', result: '141 orders ($35.46 CPA)' },
+        { label: 'Optimized orders ($100 AOV)', formula: '500k imp → 11,000 clicks → 10,340 visits × 3.0%', result: '310 orders ($16.12 CPA)' },
+        { label: 'ROAS lift on same $5,000 spend', formula: '2.82x baseline → 6.20x optimized', result: '−54.5% CPA' },
+      ],
+      takeaway: 'Improving both creative CTR and landing page CVR more than doubles orders on the exact same ad budget.',
     },
   },
   {
     id: 'google-quality-score',
     title: '4. Google Quality Score & Second-Price Auction Economics',
-    subtitle: 'How Google Discounts Winning Advertisers',
-    latex: '\\text{Ad Rank} = f(\\text{Max Bid}, \\text{Quality Score}, \\text{Ad Extensions}) \\quad | \\quad \\text{Actual CPC} = \\frac{\\text{Ad Rank of Next Competitor}}{\\text{Your Quality Score}} + \\$0.01',
-    summary: 'How Google rewards hyper-relevant advertisers with cheaper clicks while penalizing poor landing pages with an auction tax.',
+    subtitle: 'How Second-Price Search Auctions Work',
+    overviewFormula: {
+      leftSide: 'Actual CPC',
+      numerator: 'Ad Rank of Competitor Below You',
+      denominator: 'Your Quality Score',
+      suffix: '+ $0.01',
+    },
+    summary:
+      'How Google’s second-price auction rewards relevant ads and fast landing pages with lower click costs for the exact same ad position.',
     steps: [
       {
-        step: 'Quality Score Mechanics (1 to 10)',
-        formula: '\\text{QS Components} = \\text{Expected CTR} + \\text{Ad Relevance} + \\text{Landing Page Experience}',
-        explanation: 'Google normalizes Quality Score against the industry average (typically 6.0). In our calculator, every point above or below baseline adjusts effective CPC by approximately 6% (clamped between 0.55x and 1.60x).',
+        step: 'Step 1: Quality Score Components (1 to 10)',
+        leftSide: 'Quality Score',
+        expression: 'Expected CTR + Ad Relevance + Landing Page Experience',
+        explanation:
+          'Quality Score summarizes three diagnostic signals relative to competing advertisers on the same keyword.',
       },
       {
-        step: 'Auction Rank Math',
-        formula: '\\text{Advertiser A (QS 10, Bid \\$2.00)} \\implies \\text{Ad Rank 20} \\quad | \\quad \\text{Advertiser B (QS 4, Bid \\$4.00)} \\implies \\text{Ad Rank 16}',
-        explanation: 'Advertiser A bids HALF of Advertiser B, yet ranks HIGHER because their Quality Score is 10 vs 4. Furthermore, Advertiser A pays only enough to beat B, achieving an effective CPC under $1.61, while B pays full bid.',
+        step: 'Step 2: Second-Price Actual CPC',
+        leftSide: 'Actual CPC',
+        numerator: 'Next Competitor Ad Rank',
+        denominator: 'Your Quality Score',
+        suffix: '+ $0.01',
+        explanation:
+          'Because your Quality Score sits in the denominator, higher relevance lets you beat higher-bidding competitors while paying a lower actual CPC.',
       },
     ],
     workedExample: {
-      inputs: 'Industry CPC benchmark = $3.00. Advertiser A has Quality Score 9/10. Advertiser B has Quality Score 4/10.',
-      calculations: [
-        'Advertiser A (QS 9) receives a ~18% discount: Effective CPC = $2.46.',
-        'Advertiser B (QS 4) incurs a ~24% penalty: Effective CPC = $3.72.',
-        'On a 10,000-click monthly campaign, Advertiser A spends $24,600, while Advertiser B spends $37,200 for the exact same clicks, a difference of $12,600/month purely due to ad and landing page relevance.',
+      given: [
+        { label: 'Competitor Ad Rank', value: '16' },
+        { label: 'Advertiser A QS', value: '10 / 10' },
+        { label: 'Advertiser B QS', value: '4 / 10' },
       ],
+      steps: [
+        { label: 'Advertiser A Actual CPC', formula: '(16 ÷ 10) + $0.01', result: '$1.61 CPC' },
+        { label: 'Advertiser B Actual CPC', formula: '(16 ÷ 4) + $0.01', result: '$4.01 CPC' },
+      ],
+      takeaway: 'Real auctions vary by query, device, and ad assets; verify with your Google Ads Quality Score columns.',
     },
   },
   {
     id: 'search-impression-share',
     title: '5. Search Impression Share & Lost IS Dynamics',
-    subtitle: 'Budget Constraint vs. Rank Constraint Modeling',
-    latex: '\\text{Impression Share (IS)} = 100\\% - \\text{Lost IS (Budget)} - \\text{Lost IS (Rank)}',
-    summary: 'Diagnosing whether missing ad volume is caused by lack of spend or poor bid/ad relevance.',
+    subtitle: 'Budget Constraint vs. Rank Constraint Diagnosis',
+    overviewFormula: {
+      leftSide: 'Impression Share',
+      numerator: 'Impressions Received',
+      denominator: 'Total Eligible Search Impressions',
+      suffix: '× 100%',
+    },
+    summary:
+      'Diagnosing whether missed search volume comes from daily budget caps (Lost IS Budget) or insufficient Ad Rank (Lost IS Rank).',
     steps: [
       {
-        step: 'Lost IS (Budget)',
-        formula: '\\text{Lost IS (Budget)} = \\max\\left(0, 100\\% - \\frac{\\text{Actual Budget}}{\\text{Ideal Market Budget}} \\times 100\\%\\right)',
-        explanation: 'Occurs when your daily spend runs out before all search volume is satisfied. If this is high, increasing budget directly scales conversions.',
+        step: 'Step 1: Measured Impression Share',
+        leftSide: 'Impression Share',
+        numerator: 'Impressions Received',
+        denominator: 'Total Eligible Impressions',
+        suffix: '× 100%',
+        explanation:
+          'Impression Share can only be calculated when you know total eligible search volume from Google Ads or Keyword Planner.',
       },
       {
-        step: 'Lost IS (Rank)',
-        formula: '\\text{Lost IS (Rank)} = \\max(0, (7.5 - \\text{Effective QS}) \\times 6)',
-        explanation: 'Occurs when bids are too low or Quality Score is deficient to enter top ad placements. Raising budget will NOT fix this; you must improve Ad Rank and QS.',
+        step: 'Step 2: Auction Coverage Balance',
+        leftSide: '100% Eligible Volume',
+        expression: 'Impression Share + Lost IS (Rank) + Lost IS (Budget)',
+        explanation:
+          'Lost IS (Budget) means your daily cap ran out early; Lost IS (Rank) means bids or Quality Score were too low to enter the auction.',
       },
     ],
     workedExample: {
-      inputs: 'Account has 48% Impression Share, 38% Lost IS (Rank), and 14% Lost IS (Budget).',
-      calculations: [
-        'Diagnosis: 38% of missed customers are lost due to poor Ad Rank (ad copy and page experience), while only 14% is lost due to budget exhaustion.',
-        'Strategic Action: Do not increase budget yet. Rebuild ad relevance, add single-theme keyword groups, and optimize landing page speed first to capture the 38% lost rank before increasing daily spend.',
+      given: [
+        { label: 'Impression Share', value: '48%' },
+        { label: 'Lost IS (Rank)', value: '38%' },
+        { label: 'Lost IS (Budget)', value: '14%' },
       ],
+      steps: [
+        { label: 'Verify total coverage', formula: '48% + 38% + 14%', result: '100% eligible' },
+        { label: 'Identify primary bottleneck', formula: '38% Lost (Rank) vs 14% Lost (Budget)', result: 'Ad Rank bottleneck' },
+      ],
+      takeaway: 'Improve ad relevance, keyword-to-landing-page alignment, and Quality Score first before raising daily spend.',
     },
   },
-];
+]

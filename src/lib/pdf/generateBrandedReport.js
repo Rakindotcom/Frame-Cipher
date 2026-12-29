@@ -2,17 +2,21 @@ import { contact, siteUrl } from '@/data/agency'
 
 /**
  * generateBrandedPdfReport
- * Exports an executive agency-grade PDF report with Frame Cipher's official logo
- * on top, detailed financial & funnel forecasts, and full agency company information at the footer.
+ * Exports a transparent PDF estimate with Frame Cipher's logo,
+ * explicit user inputs, planning assumptions, FX rate, date, and honest disclaimer footer.
  */
 export async function generateBrandedPdfReport({
-  reportTitle = 'Advertising Media Plan & Performance Forecast',
+  reportTitle = 'Advertising Media Plan & Performance Estimate',
   platformName = 'Paid Advertising',
   clientName = 'Confidential Client',
   preparedBy = 'Frame Cipher Media Team',
   currency = 'USD',
   country = 'Global',
   industry = 'General Commerce',
+  fxRateNote = '',
+  disclosureNote = '',
+  inputsRows = [],
+  assumptionsList = [],
   summaryRows = [],
   funnelRows = [],
   scenarios = [],
@@ -26,7 +30,7 @@ export async function generateBrandedPdfReport({
 
   const marginX = 40
   const marginTop = 60
-  const marginBottom = 60
+  const marginBottom = 72
   const contentWidth = pageWidth - marginX * 2
   let y = marginTop
   let pageNumber = 1
@@ -47,22 +51,31 @@ export async function generateBrandedPdfReport({
   }
 
   const logoData = await toDataUrl('/logo.png')
+  const generatedDate = new Date().toISOString().slice(0, 10)
 
   const drawPageFooter = (pageNum) => {
     pdf.setDrawColor('#262626')
     pdf.setLineWidth(1)
-    pdf.line(marginX, pageHeight - 44, pageWidth - marginX, pageHeight - 44)
+    pdf.line(marginX, pageHeight - 54, pageWidth - marginX, pageHeight - 54)
+
+    pdf.setFont('helvetica', 'italic')
+    pdf.setFontSize(7.5)
+    pdf.setTextColor('#52525B')
+    pdf.text(
+      'Estimate based on the assumptions above — not a guarantee.',
+      marginX,
+      pageHeight - 40
+    )
 
     pdf.setFont('helvetica', 'normal')
     pdf.setFontSize(8)
     pdf.setTextColor('#71717A')
     const footerCompany = `FRAME CIPHER | ${contact.email} | ${contact.phone} | ${contact.location}`
-    pdf.text(footerCompany, marginX, pageHeight - 28)
-    pdf.text(`${siteUrl}  |  Page ${pageNum}`, pageWidth - marginX - 130, pageHeight - 28)
+    pdf.text(footerCompany, marginX, pageHeight - 24)
+    pdf.text(`${siteUrl}  |  Page ${pageNum}`, pageWidth - marginX - 130, pageHeight - 24)
   }
 
   const drawPageHeader = () => {
-    // Header top band
     pdf.setFillColor('#0A0A0A')
     pdf.rect(0, 0, pageWidth, 48, 'F')
 
@@ -70,24 +83,23 @@ export async function generateBrandedPdfReport({
       try {
         pdf.addImage(logoData, 'PNG', marginX, 10, 28, 28)
       } catch {
-        // Fallback
-        pdf.setFillColor('#A855F7')
+        pdf.setFillColor('#9333EA')
         pdf.circle(marginX + 14, 24, 12, 'F')
       }
     } else {
-      pdf.setFillColor('#A855F7')
+      pdf.setFillColor('#9333EA')
       pdf.circle(marginX + 14, 24, 12, 'F')
     }
 
     pdf.setFont('helvetica', 'bold')
     pdf.setFontSize(11)
     pdf.setTextColor('#A855F7')
-    pdf.text('FRAME CIPHER // MEDIA SCIENCE & GROWTH INTELLIGENCE', marginX + 38, 22)
+    pdf.text('FRAME CIPHER — MEDIA PLANNING ESTIMATE', marginX + 38, 22)
 
     pdf.setFont('helvetica', 'normal')
     pdf.setFontSize(8)
     pdf.setTextColor('#A1A1AA')
-    pdf.text(`Platform: ${platformName}  |  Generated: ${new Date().toLocaleDateString()}`, marginX + 38, 34)
+    pdf.text(`Platform: ${platformName}  |  Date: ${generatedDate}`, marginX + 38, 34)
 
     y = marginTop + 10
   }
@@ -101,36 +113,53 @@ export async function generateBrandedPdfReport({
     }
   }
 
-  // Draw initial Page 1 Header
   drawPageHeader()
 
-  // Main Report Title Banner
-  ensureSpace(40)
+  // Report Header
+  ensureSpace(50)
   pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(16)
+  pdf.setFontSize(15)
   pdf.setTextColor('#18181B')
-  pdf.text(reportTitle.toUpperCase(), marginX, y)
+  pdf.text(reportTitle, marginX, y)
   y += 18
 
   pdf.setFont('helvetica', 'normal')
   pdf.setFontSize(9)
   pdf.setTextColor('#52525B')
-  pdf.text(`Prepared for: ${clientName}   |   Strategist: ${preparedBy}`, marginX, y)
+  pdf.text(`Prepared for: ${clientName}   |   Prepared by: ${preparedBy}`, marginX, y)
   y += 14
-  pdf.text(`Target Market: ${country} (${currency})   |   Vertical: ${industry}`, marginX, y)
-  y += 20
+  pdf.text(`Market: ${country} (${currency})   |   Vertical: ${industry}`, marginX, y)
+  y += 14
+  if (fxRateNote) {
+    pdf.text(fxRateNote, marginX, y)
+    y += 14
+  }
+  y += 6
+
+  if (disclosureNote) {
+    const splitDisc = pdf.splitTextToSize(`Disclosure: ${disclosureNote}`, contentWidth - 16)
+    const boxH = splitDisc.length * 11 + 12
+    ensureSpace(boxH + 8)
+    pdf.setFillColor('#FEF3C7')
+    pdf.rect(marginX, y - 8, contentWidth, boxH, 'F')
+    pdf.setFont('helvetica', 'normal')
+    pdf.setFontSize(8.5)
+    pdf.setTextColor('#92400E')
+    pdf.text(splitDisc, marginX + 8, y + 4)
+    y += boxH + 10
+  }
 
   pdf.setDrawColor('#E4E4E7')
   pdf.setLineWidth(1)
   pdf.line(marginX, y, pageWidth - marginX, y)
-  y += 20
+  y += 18
 
   const drawSectionHeading = (title) => {
     ensureSpace(28)
     pdf.setFont('helvetica', 'bold')
-    pdf.setFontSize(12)
-    pdf.setTextColor('#9333EA') // Frame accent purple
-    pdf.text(title.toUpperCase(), marginX, y)
+    pdf.setFontSize(11)
+    pdf.setTextColor('#9333EA')
+    pdf.text(title, marginX, y)
     y += 8
     pdf.setDrawColor('#E4E4E7')
     pdf.line(marginX, y, pageWidth - marginX, y)
@@ -138,63 +167,79 @@ export async function generateBrandedPdfReport({
   }
 
   const drawTableRow = (label, value) => {
-    ensureSpace(20)
+    ensureSpace(22)
     pdf.setFillColor('#F4F4F5')
     pdf.rect(marginX, y - 10, contentWidth, 18, 'F')
     pdf.setFont('helvetica', 'bold')
-    pdf.setFontSize(9)
+    pdf.setFontSize(8.5)
     pdf.setTextColor('#3F3F46')
     pdf.text(String(label), marginX + 8, y + 2)
     pdf.setFont('helvetica', 'bold')
     pdf.setTextColor('#18181B')
-    pdf.text(String(value), marginX + 240, y + 2)
+    pdf.text(String(value), marginX + 250, y + 2)
     y += 22
   }
 
-  // 1. Financial KPIs
+  if (inputsRows.length > 0) {
+    drawSectionHeading('Inputs Used')
+    inputsRows.forEach(([k, v]) => drawTableRow(k, v))
+    y += 10
+  }
+
   if (summaryRows.length > 0) {
-    drawSectionHeading('1. Financial Projections & Unit Economics')
+    drawSectionHeading('Projected Results & Unit Economics')
     summaryRows.forEach(([k, v]) => drawTableRow(k, v))
-    y += 12
+    y += 10
   }
 
-  // 2. Funnel Projections
   if (funnelRows.length > 0) {
-    drawSectionHeading('2. Full-Funnel Throughput & Delivery Metrics')
+    drawSectionHeading('Funnel Volume Projections')
     funnelRows.forEach(([k, v]) => drawTableRow(k, v))
-    y += 12
+    y += 10
   }
 
-  // 3. Scenarios
   if (scenarios.length > 0) {
-    drawSectionHeading('3. Scaling Scenarios (Budget Playbooks)')
+    drawSectionHeading('Spend Levels (Constant Efficiency Illustration)')
     scenarios.forEach((sc) => {
-      ensureSpace(45)
+      ensureSpace(46)
       pdf.setDrawColor('#9333EA')
       pdf.setFillColor('#FAFAFA')
       pdf.roundedRect(marginX, y - 8, contentWidth, 38, 4, 4, 'FD')
 
       pdf.setFont('helvetica', 'bold')
-      pdf.setFontSize(10)
+      pdf.setFontSize(9.5)
       pdf.setTextColor('#18181B')
-      pdf.text(`${sc.label.toUpperCase()}: ${sc.budgetFormatted}`, marginX + 12, y + 6)
+      pdf.text(`${sc.label}: ${sc.budgetFormatted}`, marginX + 12, y + 6)
 
       pdf.setFont('helvetica', 'normal')
       pdf.setFontSize(8)
       pdf.setTextColor('#52525B')
-      pdf.text(
-        `Conversions: ${sc.conversions}  |  Revenue: ${sc.revenueFormatted}  |  Target ROAS: ${sc.roas}x  |  Profit: ${sc.profitFormatted}`,
-        marginX + 12,
-        y + 20
-      )
+      const details = sc.revenueFormatted
+        ? `Results: ${sc.conversions}  |  Revenue: ${sc.revenueFormatted}  |  ROAS: ${sc.roas}x  |  Contribution: ${sc.profitFormatted}`
+        : `Results: ${sc.conversions}  |  Cost/Result: ${sc.cpaFormatted || '—'}`
+      pdf.text(details, marginX + 12, y + 20)
       y += 46
+    })
+    y += 8
+  }
+
+  if (assumptionsList.length > 0) {
+    drawSectionHeading('Planning Assumptions')
+    assumptionsList.forEach((item, i) => {
+      const splitText = pdf.splitTextToSize(`${i + 1}. ${item}`, contentWidth - 16)
+      const boxHeight = splitText.length * 11 + 8
+      ensureSpace(boxHeight + 4)
+      pdf.setFont('helvetica', 'normal')
+      pdf.setFontSize(8.5)
+      pdf.setTextColor('#3F3F46')
+      pdf.text(splitText, marginX + 6, y + 2)
+      y += boxHeight + 2
     })
     y += 10
   }
 
-  // 4. Algorithmic Recommendations
   if (recommendations.length > 0) {
-    drawSectionHeading('4. Algorithmic Optimization Checklist')
+    drawSectionHeading('Diagnostic Notes')
     recommendations.forEach((rec, i) => {
       const splitText = pdf.splitTextToSize(`[${i + 1}] ${rec}`, contentWidth - 16)
       const boxHeight = splitText.length * 12 + 10
@@ -210,13 +255,12 @@ export async function generateBrandedPdfReport({
     y += 10
   }
 
-  // 5. Executive Synthesis
   if (summaryParagraph) {
-    drawSectionHeading('5. Strategic Synthesis')
+    drawSectionHeading('Summary')
     const splitSummary = pdf.splitTextToSize(summaryParagraph, contentWidth - 16)
     const summaryHeight = splitSummary.length * 13 + 14
     ensureSpace(summaryHeight)
-    pdf.setFillColor('#F3E8FF') // Light purple
+    pdf.setFillColor('#F3E8FF')
     pdf.rect(marginX, y - 8, contentWidth, summaryHeight, 'F')
     pdf.setFont('helvetica', 'normal')
     pdf.setFontSize(9)
@@ -225,10 +269,8 @@ export async function generateBrandedPdfReport({
     y += summaryHeight + 10
   }
 
-  // Final page footer
   drawPageFooter(pageNumber)
 
-  // Save PDF
-  const safeFilename = `frame-cipher-${platformName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-report-${Date.now()}.pdf`
+  const safeFilename = `frame-cipher-${platformName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-estimate-${generatedDate}.pdf`
   pdf.save(safeFilename)
 }

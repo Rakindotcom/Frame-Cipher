@@ -4,6 +4,7 @@ import {
   getCalculatorBySlug,
 } from '@/data/calculators/allAdsCalculatorsConfig'
 import DedicatedServiceCalculatorView from '@/components/calculators/DedicatedServiceCalculatorView'
+import { buildCalculatorFaqJsonLd } from '@/lib/calculators/faqSchema'
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { withBrandSuffix, clampMetaDescription } from '@/lib/seo/metadata'
 import { siteUrl } from '@/data/agency'
@@ -76,12 +77,20 @@ export default async function ToolCalculatorPage({ params }) {
     featureList: config.equations.map((eq) => eq.name),
   }
 
+  const faqSchema = buildCalculatorFaqJsonLd(config.faqs)
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: '/' },

@@ -1,151 +1,51 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { Users, Check } from 'lucide-react'
 
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const clientProfiles = [
-  {
-    num: "01",
-    title: "Ecommerce Brands",
-    desc: "For online stores needing high-conversion product showcases, promotional sale banners, and customer review carousels that drive direct checkouts.",
-    fit: "High-CTR feed & story ads"
-  },
-  {
-    num: "02",
-    title: "Product Businesses",
-    desc: "For physical and consumer goods companies wanting crisp feature highlights, unboxing teasers, and lifestyle composite visuals across channels.",
-    fit: "Feature callouts & launch teasers"
-  },
-  {
-    num: "03",
-    title: "Service Businesses",
-    desc: "For service providers needing to articulate intangible value, package offerings, client transformations, and clear pricing models visually.",
-    fit: "Service explainers & offer cards"
-  },
-  {
-    num: "04",
-    title: "Startups & Scaleups",
-    desc: "For agile tech startups needing polished launch campaign creatives, product feature announcements, and fundraising milestone announcements.",
-    fit: "Speed-to-market launch assets"
-  },
-  {
-    num: "05",
-    title: "Personal Brands & Creators",
-    desc: "For founders, authors, and industry consultants who require authoritative quote cards, carousel frameworks, and YouTube/Reel cover systems.",
-    fit: "Thought leadership carousels"
-  },
-  {
-    num: "06",
-    title: "Professional Services",
-    desc: "For legal, financial, architectural, and advisory firms requiring restrained, credible visual communication that reinforces institutional trust.",
-    fit: "Corporate authority & advisory posts"
-  },
-  {
-    num: "07",
-    title: "B2B Companies",
-    desc: "For enterprise B2B organizations needing LinkedIn-optimized research graphics, industry data visualizations, and whitepaper promotion assets.",
-    fit: "LinkedIn-optimized infographics"
-  },
-  {
-    num: "08",
-    title: "Retail Businesses",
-    desc: "For brick-and-mortar storefronts promoting in-store events, seasonal discounts, new arrivals, and localized community promotions.",
-    fit: "In-store event & promo graphics"
-  },
-  {
-    num: "09",
-    title: "Hospitality & Dining",
-    desc: "For restaurants, cafes, and hospitality venues wanting appetizing menu highlights, weekly specials, and experiential ambiance visuals.",
-    fit: "Appetizing culinary showcase"
-  },
-  {
-    num: "10",
-    title: "Education & EdTech",
-    desc: "For training academies, course creators, and EdTech platforms needing digestible infographic carousels, student proof, and workshop announcements.",
-    fit: "Step-by-step learning carousels"
-  },
-  {
-    num: "11",
-    title: "Corporate Brands",
-    desc: "For established corporations requiring strict brand guideline adherence, ESG reporting graphics, executive communications, and PR announcements.",
-    fit: "Enterprise brand governance"
-  },
-  {
-    num: "12",
-    title: "Marketing Teams",
-    desc: "For in-house marketing departments that need reliable, high-velocity design overflow capacity without expanding internal headcount.",
-    fit: "Overflow monthly studio capacity"
-  }
+const audiences = [
+  'Ecommerce brands',
+  'Product-based businesses',
+  'Service businesses',
+  'Startups',
+  'Personal brands',
+  'Professional services',
+  'B2B companies',
+  'Retail businesses',
+  'Restaurants and hospitality brands',
+  'Education and training businesses',
+  'Corporate and established brands',
+  'Marketing teams needing additional design capacity',
 ]
 
 export default function TargetAudience() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
+    <section
+      id="who-it-is-for"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Market Fit"
-          title="Who Our Social Media Graphics Service Is For"
-          align="center"
-        >
-          From standalone campaigns to recurring monthly production retainers, structured for businesses that demand high-retention social creatives.
-        </SectionIntro>
-
-        {/* 12 BALANCED PROFILES IN A PERFECT 4x3 GRID */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-          {clientProfiles.map((item, index) => (
-            <div
-              key={index}
-              className="bg-[#09090B] p-6 flex flex-col justify-between hover:bg-[#121214] transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2 mb-3">
-                  <span className="font-heading text-xl font-black text-[#A855F7]">
-                    {item.num}
-                  </span>
-                  <span className="font-mono text-[10px] text-[#A1A1AA] uppercase border border-white/[0.08] px-1.5 py-0.5">
-                    Profile
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-base md:text-lg font-bold tracking-tight text-[#FAFAFA] leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.desc}
-                </p>
-              </div>
-
-              <div className="mt-5 border-t border-white/[0.06] pt-3 flex items-center gap-1.5 text-xs font-mono font-bold text-[#A855F7]">
-                <CheckIcon className="h-3.5 w-3.5" />
-                <span className="leading-snug">{item.fit}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* BOTTOM ACTION */}
-        <div className="mt-10 border border-white/[0.08] bg-[#121214] p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-              Need A Single Campaign Or Dedicated Monthly Capacity?
-            </h4>
-            <p className="text-xs sm:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-              We structure engagements for standalone launch sprints, template handoffs, or monthly design retainers.
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <Users className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+          <div className="mt-5 max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+              Who Our Social Media Graphics Service Is For
+            </h2>
+            <p className="mt-3 text-base font-normal leading-relaxed text-zinc-200">
+              Use the service for a single project, campaign, recurring monthly production, or a larger creative workflow.
             </p>
           </div>
-          <div className="shrink-0">
-            <PosterButton href="/contact">
-              Discuss Your Project Scope &rarr;
-            </PosterButton>
-          </div>
-        </div>
 
+          <ul className="mt-8 grid gap-3 border-t border-white/[0.06] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                <Check
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

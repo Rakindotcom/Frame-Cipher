@@ -38,7 +38,6 @@ export default function StudioPage() {
       <VideoPortfolioPreview
         category="all"
         limit={4}
-        eyebrow="Studio Work & Deployments"
         title="Our Studio Video Portfolio"
         description="Commercial reels, brand films and multi-camera podcast sessions filmed and edited at FrameCipher Studio in Dhaka."
         buttonText="View All Video Work →"

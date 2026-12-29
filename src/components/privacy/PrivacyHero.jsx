@@ -1,69 +1,72 @@
 import React from 'react'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 
-const marqueeItems = ['Privacy & Trust', 'Data Consent', 'Security Standards', 'Zero Selling of Data', 'Client Rights', 'Contact & Inquiries']
+const quickLinks = [
+  { id: 'intro', label: 'Overview' },
+  { id: 'collect', label: 'Data Collected' },
+  { id: 'cookies', label: 'Cookies' },
+  { id: 'usage', label: 'How We Use It' },
+  { id: 'rights', label: 'Your Rights' },
+  { id: 'contact', label: 'Contact' },
+]
 
 export default function PrivacyHero() {
   return (
-    <header className="relative isolate border-b border-white/[0.08] bg-[#09090B] pt-28 pb-16 px-4 sm:px-6 md:px-8 text-white">
+    <header className="relative isolate border-b border-white/[0.08] bg-[#09090B] px-4 pb-14 pt-28 text-white sm:px-6 md:px-8 md:pb-20 md:pt-36">
       <div className="mx-auto max-w-7xl">
-        {/* Breadcrumb Navigation Row */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
-          <nav aria-label="Breadcrumb navigation" className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400 flex-wrap">
-            <Link href="/" className="hover:text-white transition-colors">
+        {/* Breadcrumb Row */}
+        <div className="mb-8 border-b border-white/10 pb-5">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[1.1px] text-zinc-400"
+          >
+            <Link href="/" className="transition-colors duration-200 hover:text-white">
               Home
             </Link>
             <ChevronRight className="h-3 w-3 text-zinc-600" />
-            <span className="text-frame-accent">Privacy Policy</span>
+            <span className="font-semibold text-purple-400">Privacy Policy</span>
           </nav>
-
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-400 bg-[#121214] border border-emerald-500/20 rounded-full px-3.5 py-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Official Policy · Effective 2026</span>
-          </div>
         </div>
 
-        {/* Hero Header Body */}
-        <div className="max-w-4xl space-y-5">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-frame-accent" />
-            <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-frame-accent">
-              Data Protection &amp; Governance
-            </p>
-          </div>
-
-          <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-medium leading-[0.96] tracking-[-0.03em] text-white">
-            Privacy <span className="italic text-frame-accent">Policy.</span>
+        {/* Hero Body */}
+        <div className="max-w-3xl">
+          <h1 className="font-heading text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl">
+            <span className="block text-white">Privacy Policy</span>
+            <span className="block text-purple-600">&amp; Data Protection.</span>
           </h1>
 
-          <p className="text-base sm:text-lg font-normal leading-relaxed text-zinc-300 max-w-3xl">
-            Frame Cipher explains what information we collect, why we collect it, and how contact inquiries and analytics data are safeguarded with strict confidentiality.
+          <p className="mt-4 max-w-2xl text-sm font-normal leading-relaxed text-zinc-300 sm:text-base">
+            How Frame Cipher collects, uses, safeguards, and respects your personal data across our website, contact briefs, interactive calculators, and analytics tools.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono uppercase text-zinc-400">
-            <span className="rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-zinc-300">
-              Last updated: January 29, 2026
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+            <span className="rounded-full border border-white/[0.1] bg-[#121214] px-3.5 py-1.5 font-medium text-zinc-200">
+              Last updated: December 29, 2026
             </span>
-            <span className="rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 text-emerald-400">
-              Zero Data Selling Guarantee
+            <span className="rounded-full border border-white/[0.1] bg-[#121214] px-3.5 py-1.5 font-medium text-zinc-300">
+              Zero Data Selling Policy
+            </span>
+            <span className="rounded-full border border-white/[0.1] bg-[#121214] px-3.5 py-1.5 font-medium text-zinc-300">
+              Applies to framecipher.info
             </span>
           </div>
-        </div>
-      </div>
 
-      {/* Canonical Marquee Ticker */}
-      <div className="relative mt-12 -mx-4 overflow-hidden border-t border-white/[0.08] bg-[#09090B] py-4 sm:py-5 md:-mx-8">
-        <p className="sr-only">Privacy Policy key topics ticker</p>
-        <div className="kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]" aria-hidden="true">
-          {[...marqueeItems, ...marqueeItems].map((item, index) => (
-            <div key={`${item}-${index}`} className="flex items-center gap-6 sm:gap-8 px-4 sm:px-6">
-              <span className="font-heading text-xl sm:text-2xl md:text-3xl font-medium uppercase leading-none tracking-tight text-white whitespace-nowrap">
-                {item}
-              </span>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-frame-accent" />
-            </div>
-          ))}
+          {/* Mobile / Quick Jump Strip */}
+          <nav
+            aria-label="Privacy policy quick sections"
+            className="mt-8 flex items-center gap-2 overflow-x-auto border-t border-white/[0.08] pt-6 no-scrollbar lg:hidden"
+          >
+            {quickLinks.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-white/[0.08] bg-[#121214] px-4 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:border-purple-600/60 hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </header>

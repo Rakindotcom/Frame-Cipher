@@ -1,8 +1,15 @@
 /**
  * googleAdsData.js
- * Benchmark data for Google Ads (Search, Performance Max, Display, Shopping, YouTube).
- * Accounts for match types, Quality Score, Search Impression Share, and bid strategies.
+ * Planning assumptions for Google Ads (Search, Performance Max, Display, Shopping, YouTube).
+ * Replace with your actual Google Ads / Keyword Planner figures whenever available.
  */
+
+export const ASSUMPTIONS_META = {
+  source: null,
+  updatedAt: '2026-12-29',
+  fxNote: 'Illustrative FX assumption (default 118 BDT / USD) — editable in calculator.',
+  label: 'Planning assumptions — edit with your account data',
+}
 
 export const CURRENCIES = {
   BDT: { label: 'BDT (Bangladeshi Taka)', symbol: '৳', usdRate: 118 },

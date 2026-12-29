@@ -1,113 +1,79 @@
-import Link from 'next/link'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import { Eye, Lightbulb, Layers, FolderCheck, Share2 } from 'lucide-react'
 
-const pillars = [
+const reasons = [
   {
-    num: '01',
+    icon: Eye,
     title: 'Designed for Actual Use',
-    desc: 'We design for the real physical and digital environments where your logo will live (favicons, mobile headers, single-color packaging stamps, and signage) instead of treating a presentation mockup as the end destination.'
+    desc: 'We consider the places where the logo will appear instead of treating the presentation mockup as the final destination.',
   },
   {
-    num: '02',
+    icon: Lightbulb,
     title: 'Distinct Creative Directions',
-    desc: 'We present three thoroughly developed, conceptually distinct visual directions backed by clear commercial reasoning, rather than confusing you with dozens of trivial, superficial tweaks.'
+    desc: 'We focus on considered concepts rather than overwhelming clients with large numbers of superficial variations.',
   },
   {
-    num: '03',
+    icon: Layers,
     title: 'Practical Logo Systems',
-    desc: 'We engineer complete responsive systems (horizontal, stacked, icon-only, full-color, solid black, and reversed white) so your brand has the right lockup for every conceivable space.'
+    desc: 'Where required, we develop primary, secondary, icon, monochrome, reversed, and small-size versions.',
   },
   {
-    num: '04',
-    title: 'Production-Ready Master Vectors',
-    desc: 'Artwork is prepared to unyielding mechanical print and digital display standards, delivered in pristine vector AI, SVG, EPS, and high-res raster formats without font or resolution bottlenecks.'
+    icon: FolderCheck,
+    title: 'Production-Ready Files',
+    desc: 'Final artwork is prepared for the agreed print and digital applications.',
   },
   {
-    num: '05',
-    title: 'Connected Creative Capabilities',
-    desc: 'When your new mark is ready to scale into complete brand guidelines, corporate pitch decks, packaging dielines, or digital ad campaigns, our in-house team handles the progression without friction.'
-  }
-]
-
-const portfolioAttributes = [
-  'Client & Industry Category',
-  'Commercial Design Challenge',
-  'Logo Requirement & Mark Type',
-  'Strategic Creative Direction',
-  'Final Responsive Logo System',
-  'Color & Monochrome Variations',
-  'Real-World Production Mockups',
-  'Approved Brand Outcomes'
+    icon: Share2,
+    title: 'Connected Creative Services',
+    desc: 'When a logo project develops into a broader identity or marketing requirement, it connects naturally with our branding, graphic design, content creation, and other creative services.',
+  },
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="why-choose"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Commercial Advantage"
-          title="Why Businesses Choose Our Logo Design Service"
-        >
-          We build marks that command instant authority, endure beyond passing design trends, and scale without technical failure across every physical and digital medium.
-        </SectionIntro>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className={`border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between ${
-                idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
-              }`}
-            >
-              <div>
-                <span className="font-mono text-xs font-black text-[#A855F7]">
-                  PILLAR 0{pillar.num}
-                </span>
-                <h3 className="mt-3 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {pillar.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Why Businesses Choose Our Logo Design Service
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            Practical, scalable visual marks engineered for longevity across print, screen, packaging, and digital products.
+          </p>
         </div>
 
-        {/* SELECTED LOGO DESIGN WORK / PORTFOLIO TRIGGER */}
-        <div className="mt-16 border-2 border-[#A855F7]/40 bg-[#09090B] p-6 md:p-10">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-white/[0.06] pb-6">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Proven Track Record
-              </span>
-              <h3 className="mt-1 font-heading text-2xl md:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-                Selected Logo Design Work
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm font-medium text-[#A1A1AA] max-w-2xl wide:text-lg">
-                Explore selected logo design projects covering new venture identities, corporate logo redesigns, product brand emblems, and multi-format visual marks.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <PosterButton href="/projects#logo-design">
-                View Logo Design Portfolio &rarr;
-              </PosterButton>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#A1A1AA]">
-              Every Featured Case Study Highlights:
-            </span>
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {portfolioAttributes.map((attr, idx) => (
-                <div key={idx} className="flex items-center gap-2 border border-white/[0.06] bg-[#121214] px-3 py-2 text-[11px] font-bold uppercase tracking-tight text-[#FAFAFA]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-frame-accent shrink-0" />
-                  <span className="truncate">{attr}</span>
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((item, idx) => {
+            const Icon = item.icon
+            const isWide = idx === reasons.length - 1
+            return (
+              <article
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent ${
+                  isWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-sm font-normal leading-relaxed text-zinc-300">
+                  {item.desc}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

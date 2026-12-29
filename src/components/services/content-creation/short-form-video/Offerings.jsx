@@ -1,139 +1,134 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Zap,
+  FileText,
+  Smartphone,
+  Scissors,
+  Type,
+  Send,
+  Check,
+} from 'lucide-react'
 
 const offerings = [
   {
-    phase: 'Phase 01',
+    icon: Zap,
+    num: '01',
     title: 'Concept & Hook Development',
-    description: 'A short video needs a clear reason to keep watching. We develop concepts and opening approaches around your subject, audience, brand, and intended platform. A hook does not always need to be loud or dramatic; it needs to give the viewer a reason to continue.',
+    description:
+      'A hook does not always need to be loud or dramatic — it needs to give the viewer a clear reason to continue watching.',
     bullets: [
-      'Content concepts & opening line variations',
-      'High-retention creative angles & themes',
-      'Story ideas & short-form series frameworks',
-      'Visual references & platform trend analysis',
-      'Multiple hook variations for paid ad testing'
-    ]
+      'Content concepts, hook development & opening lines',
+      'Creative angles, story ideas & series concepts',
+      'Visual references, platform considerations & multiple variations',
+    ],
   },
   {
-    phase: 'Phase 02',
+    icon: FileText,
+    num: '02',
     title: 'Script & Content Structure',
-    description: 'Some short-form videos need a complete word-for-word script. Others work better with talking points, a structured outline, or guided interview questions depending on the format and presenter.',
+    description:
+      'Some short-form videos need a complete script, while founder-led Reels often work better with concise talking points or guided questions.',
     bullets: [
-      'Short-form video scripts & punchy dialogue',
-      'Structured talking points for founders & experts',
-      'Professional voiceover scripts & audio timing',
-      'Scene structures & product demo sequences',
-      'On-screen messaging, calls to action & shot lists'
-    ]
+      'Short-form scripts, talking points & voiceover scripts',
+      'Interview questions, scene structures & shot lists',
+      'Product demo sequences, on-screen messaging & CTAs',
+    ],
   },
   {
-    phase: 'Phase 03',
+    icon: Smartphone,
+    num: '03',
     title: 'Vertical Video Production',
-    description: 'We plan filming around the 9:16 vertical frame from the beginning. Filming can take place at your office, business location, studio, retail environment, outdoor location, or approved setting.',
+    description:
+      'We plan filming around the 9:16 vertical frame from the beginning — at your office, studio, retail environment, or approved location.',
     bullets: [
-      'Talking-head videos & founder presentations',
-      'Live product demonstrations & macro feature shots',
-      'Customer interviews & workplace culture footage',
-      'Lifestyle scenes, directed moments & dynamic b-roll',
-      'High-definition mobile-native camera & lighting'
-    ]
+      'Talking-head, founder videos & guided interviews',
+      'Product demonstrations, product shots & detail footage',
+      'Workplace, lifestyle scenes, directed scenes & B-roll',
+    ],
   },
   {
-    phase: 'Phase 04',
+    icon: Scissors,
+    num: '04',
     title: 'Short-Form Video Editing',
-    description: 'Editing turns footage into a concise piece of content designed for mobile viewing. We use editing techniques according to the content and brand rather than applying the same generic template to every video.',
+    description:
+      'We choose editing techniques according to the content and brand rather than applying the same generic template to every video.',
     bullets: [
-      'Fast-paced cuts & pacing refinement for mobile retention',
-      'Jump cuts & seamless visual transitions',
-      'Dynamic b-roll integration & detail close-ups',
-      'Sound effects, licensed music & audio sweetening',
-      'Cinematic color correction & grading'
-    ]
+      'Fast-paced cuts, jump cuts & story pacing refinement',
+      'B-roll integration, transitions, color correction & grading',
+      'Sound effects, music integration & platform-specific cuts',
+    ],
   },
   {
-    phase: 'Phase 05',
+    icon: Type,
+    num: '05',
     title: 'Captions, Graphics & Sound',
-    description: 'Short-form content often needs visual and audio elements that make the message effortless to follow, especially when viewers scroll with sound off.',
+    description:
+      'Visual and audio elements designed around mobile readability and consistent brand presentation.',
     bullets: [
-      'Branded captions & animated kinetic subtitles',
-      'On-screen typography, titles & lower thirds',
-      'Motion graphics, stickers & visual emphasis markers',
-      'Audio cleanup, leveling & voiceover integration',
-      'Mobile-optimized safe-zone text placement'
-    ]
+      'Branded captions, subtitles, titles & lower thirds',
+      'On-screen text & motion graphics',
+      'Audio cleanup, sound effects, music & voiceover integration',
+    ],
   },
   {
-    phase: 'Phase 06',
+    icon: Send,
+    num: '06',
     title: 'Platform-Ready Delivery',
-    description: 'We prepare final videos tailored to the platforms included in your project, adapting the same production into different cuts, durations, or platform formats rather than delivering one generic file.',
+    description:
+      'Where required, we adapt the same production into tailored cuts, durations, or placements rather than delivering one generic file everywhere.',
     bullets: [
-      'Instagram Reels with optimized feed cover framing',
-      'TikTok videos formatted for organic feed velocity',
-      'YouTube Shorts with custom preview thumbnail frames',
-      'Facebook Reels & performance paid social creatives',
-      'Website & landing page vertical video loops'
-    ]
-  }
+      'Instagram Reels, TikTok videos & YouTube Shorts',
+      'Facebook Reels & paid social ad placements',
+      'Website or landing-page vertical/square versions',
+    ],
+  },
 ]
 
 export default function Offerings() {
   return (
-    <section id="offerings" className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Full-Cycle Scope"
-          title="What Our Short-Form Video Production Service Includes"
-          index="01"
-        >
-          Our Short-Form Video Production Service covers the complete workflow from creative planning to final delivery under one coordinated team.
-        </SectionIntro>
-
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-3">
-          {offerings.map((item, index) => (
-            <div
-              key={index}
-              className="bg-[#09090B] p-7 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  {item.phase}
-                </span>
-                <h3 className="mt-3 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]">
-                  {item.description}
-                </p>
-
-                {item.bullets?.length > 0 && (
-                  <ul className="mt-6 space-y-2 border-t border-white/[0.08]/60 pt-4 text-xs md:text-sm font-medium text-zinc-200">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2">
-                        <span className="text-[#A855F7] font-bold">✓</span>
-                        <span className="leading-snug">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          ))}
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            What Our Short-Form Video Production Service Includes
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            Our Short-Form Video Production Service covers the complete workflow from creative planning to final delivery.
+          </p>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Batch Production Efficiency
-            </span>
-            <h4 className="mt-1 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-              Ready to produce a batch of high-retention vertical videos?
-            </h4>
-            <p className="mt-1 text-xs md:text-sm font-medium text-[#A1A1AA] wide:text-lg">
-              We plan, film, and edit multiple Reels, TikToks, and Shorts in coordinated monthly sessions.
-            </p>
-          </div>
-          <PosterButton href="/contact" className="shrink-0">
-            Get a Production Consultation &rarr;
-          </PosterButton>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 sm:p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">{item.num}</span>
+                </div>
+                <h3 className="mt-5 font-heading text-xl font-medium tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">{item.description}</p>
+                <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+                  {item.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

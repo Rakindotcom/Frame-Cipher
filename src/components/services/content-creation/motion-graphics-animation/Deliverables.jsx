@@ -1,151 +1,147 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import { Sparkles, Smartphone, FolderCheck, Layers, Check } from 'lucide-react'
 
 const deliverableGroups = [
   {
-    category: 'Creative Deliverables',
-    subtitle: 'From Concept to Sound Design',
+    icon: Sparkles,
+    num: '01',
+    title: 'Creative Deliverables',
     items: [
-      'Original creative concept & narrative arc',
-      'Full scriptwriting or client script refinement',
-      'Visual storyboard mapping key scenes & transitions',
-      'High-fidelity style frames & color palettes',
-      'Custom vector illustrations or 3D models',
-      'Professional voice-over casting & sync',
-      'Bespoke sound design, foley & licensed music score',
-      'Master high-resolution animation render'
-    ]
+      'Creative concept & script refinement',
+      'Storyboard & style frames',
+      'Visual design & animation',
+      'Character or illustration assets where required',
+      'Voice-over coordination, sound effects & music',
+      'Final rendered animation',
+    ],
   },
   {
-    category: 'Platform-Ready Deliverables',
-    subtitle: 'Cross-Platform Native Ratios',
+    icon: Smartphone,
+    num: '02',
+    title: 'Platform-Ready Deliverables',
     items: [
-      '16:9 Landscape master for YouTube & website embeds',
-      '9:16 Vertical cuts for Instagram Reels, Shorts & TikTok',
-      '1:1 Square edits optimized for LinkedIn & Meta feed',
-      'Ultra-widescreen presentations & keynote loops',
-      'High-converting digital advertising cutdowns (6s, 15s, 30s)',
-      'Looping background video headers for landing pages'
-    ]
+      '16:9 YouTube and website use',
+      '9:16 Reels, Shorts, Stories, and TikTok',
+      '1:1 social placements',
+      'Presentation screens & digital advertising placements',
+      'Shorter cutdowns or alternate versions scoped from the master',
+    ],
   },
   {
-    category: 'File & Handover Options',
-    subtitle: 'Broadcast Standards & Formats',
+    icon: FolderCheck,
+    num: '03',
+    title: 'File & Handover Options',
     items: [
-      'High-bitrate master MP4 / ProRes files',
-      'Lightweight, optimized web-ready MP4/WebM exports',
-      'Transparent alpha channel video (ProRes 4444) for overlays',
-      'Burnt-in subtitles and synchronized SRT/VTT caption files',
-      'Multiple resolution outputs (1080p Full HD & 4K UHD)',
-      'Organized source project files (After Effects / Blender) when scoped'
-    ]
-  }
+      'High-resolution MP4 & web-ready exports',
+      'Transparent-background assets where technically appropriate',
+      'Subtitle versions where required & multiple aspect ratios',
+      'Source/project files when included in the agreed scope',
+    ],
+  },
 ]
 
-const multiOutputs = [
-  { name: 'Website Master', desc: 'Hero explainer for conversion pages' },
-  { name: 'YouTube 16:9', desc: 'Full-length high-retention upload' },
-  { name: '9:16 Vertical Cut', desc: 'Punchy hook for Reels & TikTok' },
-  { name: '1:1 Feed Asset', desc: 'Clean square video for LinkedIn' },
-  { name: 'Paid Ad Creatives', desc: '15-second high-intent sales cuts' },
-  { name: 'Presentation Loops', desc: 'Silent visual backdrop for slide decks' },
-  { name: 'Feature Spotlights', desc: 'Individual UI interaction snippets' },
-  { name: 'Brand Motion Sting', desc: 'Reusable logo intro for all video content' }
+const multiFormatOutputs = [
+  'Website explainer',
+  'YouTube version',
+  '9:16 social cut',
+  '1:1 social version',
+  'Paid advertising creative',
+  'Short campaign cutdowns',
+  'Presentation version',
+  'Product feature clips',
+  'Animated brand elements',
 ]
 
 export default function Deliverables() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Turnkey Deliverables"
-          title="What We Deliver"
-        >
-          Your exact deliverable checklist is confirmed before production begins, ensuring your marketing, design, and product teams receive ready-to-publish assets for every channel.
-        </SectionIntro>
+    <section
+      id="deliverables"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* What We Deliver */}
+        <div>
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              What We Deliver
+            </h2>
+            <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+              Final deliverables depend on the project scope. Source files, third-party assets, music licensing, and editable project handover are defined clearly before production begins.
+            </p>
+          </div>
 
-        {/* 3 DELIVERABLES COLUMNS */}
-        <div className="mt-12 grid gap-px border border-white/[0.08] bg-frame-border lg:grid-cols-3">
-          {deliverableGroups.map((group, idx) => (
-            <div key={idx} className="bg-[#09090B] p-6 md:p-8 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  Package Group 0{idx + 1}
-                </span>
-                <h3 className="mt-2 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {group.category}
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {deliverableGroups.map((group) => {
+              const Icon = group.icon
+              return (
+                <article
+                  key={group.num}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {group.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                    {group.title}
+                  </h3>
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* One Animation, Multiple Formats & Uses */}
+        <article className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-10 md:p-12 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-6">
+              <Layers className="h-7 w-7 text-purple-600" strokeWidth={1.75} aria-hidden="true" />
+              <h2 className="mt-5 font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
+                One Animation, Multiple Formats &amp; Uses
+              </h2>
+              <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200">
+                A well-planned animation does not always need to become a single file for a single platform. From one master production, we can scope additional versions that help your business get more usable content from the same creative concept while keeping the visual identity consistent.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-6 sm:p-7">
+                <h3 className="font-heading text-lg font-medium tracking-tight text-white">
+                  Scoped Master-to-Channel Versions
                 </h3>
-                <p className="mt-1 text-xs font-medium text-[#A1A1AA]">
-                  {group.subtitle}
-                </p>
-
-                <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-4 text-xs sm:text-sm font-medium text-zinc-200">
-                  {group.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2">
-                      <CheckIcon />
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {multiFormatOutputs.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* ONE ANIMATION MULTIPLE FORMATS */}
-        <div className="mt-20 border-2 border-[#A855F7]/40 bg-[#A855F7]/[0.05] p-6 md:p-10">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b-2 border-[#A855F7]/30 pb-4">
-            <div>
-              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                Asset Multiplication Pipeline
-              </span>
-              <h3 className="mt-1 font-heading text-xl md:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                One Animation, Multiple Formats & Uses
-              </h3>
-            </div>
-            <span className="rounded bg-frame-accent px-3 py-1 text-xs font-black uppercase text-frame-bg shrink-0">
-              1 Concept &rarr; 8+ Channels
-            </span>
           </div>
-
-          <p className="mt-4 text-xs sm:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA] max-w-3xl">
-            A well-planned animation does not need to become a single file for a single platform. We plan aspect ratios, text safe-zones, and cut points upfront so one master creative concept generates an entire cross-channel content library.
-          </p>
-
-          <div className="mt-8 grid gap-px border border-white/[0.08] bg-frame-border sm:grid-cols-2 lg:grid-cols-4">
-            {multiOutputs.map((item, idx) => (
-              <div key={idx} className="bg-[#09090B] p-5 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-[#A855F7]">
-                    Asset 0{idx + 1}
-                  </span>
-                  <h4 className="mt-2 font-heading text-base font-bold tracking-tight text-[#FAFAFA]">
-                    {item.name}
-                  </h4>
-                  <p className="mt-1 text-xs font-medium text-[#A1A1AA] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#A855F7]/30 pt-6 sm:flex-row">
-            <p className="text-xs font-medium text-[#FAFAFA]">
-              Keep your visual identity 100% unified across website, social, ads, and investor presentations.
-            </p>
-            <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-              Scope Multi-Format Assets &rarr;
-            </PosterButton>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   )

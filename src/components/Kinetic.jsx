@@ -1,50 +1,33 @@
 import Link from 'next/link'
 
-function humanizeServiceCopy(value = '') {
-  return String(value)
-    .replace(/Core Service Pillar/gi, 'Complete solution')
-    .replace(/Core Pillar Engine/gi, 'Complete solution')
-    .replace(/Sub-Service/gi, 'Focused service')
-    .replace(/Sub-Services/gi, 'Focused services')
-    .replace(/Specialized Sub-Services Included/gi, 'Focused services included')
-    .replace(/View Full Pillar/gi, 'View complete solution')
-}
-
-const LONG_TITLE_LENGTH = 48
-const HYBRID_TITLE_LENGTH = 30
-
-export function PageHero({ eyebrow, title, children, meta, number = '360', actions = null, className = '', ambientVisual = null }) {
-  const isCompactHero = className.includes('compact-hero')
-  const titleLength = typeof title === 'string' ? title.length : 0
-  const isLongTitle = titleLength > LONG_TITLE_LENGTH
-  const isLikelyMultiline = Boolean(typeof title === 'string' && title.split(/\s+/).length > 8)
+export function PageHero({ title, children, actions = null, className = '', ambientVisual = null }) {
   const headlineScale =
-    'font-heading text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-medium leading-[1.0] tracking-tight text-white [text-wrap:balance]'
+    'font-heading text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.03] tracking-tight text-white [text-wrap:balance]'
   const hasCustomPadding = /(^|\s)(p[xty]?|md:p[xty]?)-/.test(className)
-  const padding = hasCustomPadding ? '' : 'pb-16 pt-28 sm:pt-36 md:pb-24 md:pt-40 lg:pt-44'
+  const padding = hasCustomPadding ? '' : 'py-16 sm:py-20 md:py-24'
+
+  let titleNode = title
+  if (typeof title === 'string') {
+    const match = title.match(/^(.*?)(\s+(?:in\s+Dhaka|in\s+Bangladesh))$/i)
+    if (match) {
+      titleNode = (
+        <>
+          {match[1]}
+          <span className="block text-purple-600">{match[2].trim()}</span>
+        </>
+      )
+    }
+  }
+
   return (
     <section className={`relative isolate overflow-hidden border-b border-white/[0.08] bg-[#09090B] px-4 text-white sm:px-6 md:px-8 ${padding} ${className}`}>
-      {/* Background radial ambient glow (identical to HomeHero) */}
+      {/* Background radial ambient glow */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(168,85,247,0.22),transparent)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(168,85,247,0.18),transparent)]"
         aria-hidden="true"
       />
 
-      {/* Cyber-luxury grid overlay (identical to HomeHero) */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 fc-grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_10%,#000_60%,transparent_100%)]"
-        aria-hidden="true"
-      />
-
-      {/* Modern Background Watermark with smooth fade */}
-      <div
-        className="pointer-events-none absolute right-0 top-6 -z-10 select-none font-heading text-[48vw] font-bold leading-none tracking-[-0.045em] text-white/[0.02] md:-right-6 md:top-10 md:text-[24vw]"
-        aria-hidden="true"
-      >
-        {number}
-      </div>
-
-      {/* Floating 3D Ambient Canvas Visual */}
+      {/* Floating Ambient Visual */}
       {ambientVisual && (
         <div
           className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center lg:justify-end lg:pr-8 xl:pr-24 select-none overflow-hidden"
@@ -55,42 +38,14 @@ export function PageHero({ eyebrow, title, children, meta, number = '360', actio
       )}
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
-        {/* Top Status Row */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mb-12 border-b border-white/10 pb-5">
-          <div className="flex flex-wrap items-center gap-3">
-            {eyebrow ? (
-              <span className="rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-frame-accent">
-                {humanizeServiceCopy(eyebrow)}
-              </span>
-            ) : (
-              <span className="rounded-full border border-white/[0.08] bg-[#121214] px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-frame-accent">
-                Dhaka Studio · Integrated System
-              </span>
-            )}
-            {meta && <span className="hidden text-xs text-zinc-600 sm:inline">|</span>}
-            {meta && (
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
-                {humanizeServiceCopy(meta)}
-              </p>
-            )}
-          </div>
-          <div className="hidden sm:flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>Operating Worldwide</span>
-          </div>
-        </div>
-
         <div className="flex w-full flex-col items-center text-center">
           {title && (
-            <h1 className={`w-full max-w-5xl [overflow-wrap:anywhere] ${headlineScale}`}>
-              {title}
+            <h1 className={`w-full max-w-4xl [overflow-wrap:anywhere] ${headlineScale}`}>
+              {titleNode}
             </h1>
           )}
-          <div className="mt-8 flex max-w-3xl flex-col items-center gap-8">
-            {children && <div className="text-base font-normal leading-relaxed text-zinc-300 sm:text-lg">{children}</div>}
+          <div className="mt-6 flex max-w-3xl flex-col items-center gap-8">
+            {children && <div className="text-base font-normal leading-relaxed text-zinc-200 sm:text-lg">{children}</div>}
             {actions && <div className="flex flex-wrap justify-center gap-4">{actions}</div>}
           </div>
         </div>
@@ -107,17 +62,17 @@ export function SectionLabel({ children, className = '' }) {
   )
 }
 
-export function SectionIntro({ eyebrow, title, children = null, className = '', index = null, align = 'left' }) {
+export function SectionIntro({ title, children = null, className = '', align = 'left' }) {
   const center = align === 'center'
   return (
-    <div className={`mb-14 md:mb-20 max-w-4xl ${center ? 'mx-auto text-center md:max-w-5xl' : ''} ${className}`}>
+    <div className={`mb-12 max-w-3xl ${center ? 'mx-auto text-center md:max-w-4xl' : ''} ${className}`}>
       <h2
-        className={`font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.96] tracking-tight text-white [text-wrap:balance] ${center ? 'mx-auto' : ''}`}
+        className={`font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-tight text-white [text-wrap:balance] ${center ? 'mx-auto' : ''}`}
       >
         {title}
       </h2>
       {children && (
-        <p className={`mt-5 max-w-3xl text-base sm:text-lg font-normal leading-relaxed text-zinc-300 ${center ? 'mx-auto' : ''}`}>
+        <p className={`mt-4 max-w-3xl text-base sm:text-lg font-normal leading-relaxed text-zinc-200 ${center ? 'mx-auto' : ''}`}>
           {children}
         </p>
       )}
@@ -196,7 +151,7 @@ export function TypeMarquee({ items, reverse = false, slow = false }) {
   )
 }
 
-export function InversionCard({ eyebrow, title, children, number, href }) {
+export function InversionCard({ title, children, number, href }) {
   const titleClasses = [
     number ? 'mt-6' : 'mt-4',
     href ? '' : 'relative z-10',
@@ -230,7 +185,7 @@ export function InversionCard({ eyebrow, title, children, number, href }) {
   return <article className={classes}>{content}</article>
 }
 
-export function CTASection({ eyebrow = 'Strategy', title = 'Ready to build what comes next?', children = null, primaryText = 'Book a strategy call', secondaryText = 'Send a brief' }) {
+export function CTASection({ title = 'Ready to build what comes next?', children = null, primaryText = 'Book a strategy call', secondaryText = 'Send a brief' }) {
   return (
     <section className="relative isolate border-t border-white/[0.08] bg-[#09090B] px-4 py-20 text-white md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">

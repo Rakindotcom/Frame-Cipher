@@ -3,177 +3,124 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  FileText,
-  ImageIcon,
-  BarChart3,
-  Settings,
-  LogOut,
-  ExternalLink,
-  ShieldCheck,
-  Briefcase,
-  UserRound,
-  Inbox,
-} from "lucide-react";
+import { LogOut, ExternalLink } from "lucide-react";
 import { destroyAdminSession } from "@/lib/admin/auth";
+import { adminNavGroups, isAdminNavActive } from "@/components/admin/adminNav";
+import { cx } from "@/components/admin/ui";
 
-const navGroups = [
-  {
-    label: "MAIN",
-    items: [
-      {
-        href: "/admin",
-        label: "Dashboard",
-        icon: LayoutDashboard,
-        badge: null,
-      },
-      {
-        href: "/admin/leads",
-        label: "Leads & Bookings",
-        icon: Inbox,
-        badge: "New",
-      },
-      {
-        href: "/admin/cms",
-        label: "Blog CMS",
-        icon: FileText,
-        badge: "WordPress",
-      },
-      {
-        href: "/admin/authors",
-        label: "Author Profiles",
-        icon: UserRound,
-        badge: "Schema",
-      },
-      {
-        href: "/admin/media",
-        label: "Media Library",
-        icon: ImageIcon,
-        badge: null,
-      },
-    ],
-  },
-  {
-    label: "AGENCY INTELLIGENCE",
-    items: [
-      {
-        href: "/admin/tools-analytics",
-        label: "Services Analytics",
-        icon: BarChart3,
-        badge: "74+",
-      },
-    ],
-  },
-  {
-    label: "SYSTEM",
-    items: [
-      {
-        href: "/admin/settings",
-        label: "Settings",
-        icon: Settings,
-        badge: null,
-      },
-    ],
-  },
-];
+export function AdminBrand({ compact = false }: { compact?: boolean }) {
+  return (
+    <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#18181B] p-1.5">
+        <img
+          src="/logo.webp"
+          alt="Frame Cipher"
+          className="h-full w-full object-contain"
+          onError={(e) => {
+            e.currentTarget.src = "/logo.png";
+          }}
+        />
+      </span>
+      {!compact && (
+        <span className="min-w-0 leading-tight">
+          <span className="block truncate text-sm font-semibold tracking-tight text-white">Frame Cipher</span>
+          <span className="block truncate text-xs text-zinc-500">Admin workspace</span>
+        </span>
+      )}
+    </Link>
+  );
+}
 
-export function AdminSidebar() {
+export function AdminNavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
+  return (
+    <nav aria-label="Admin navigation" className="space-y-6">
+      {adminNavGroups.map((group) => (
+        <div key={group.label}>
+          <p className="mb-1.5 px-3 text-xs font-medium text-zinc-500">{group.label}</p>
+          <ul className="space-y-0.5">
+            {group.items.map((item) => {
+              const active = isAdminNavActive(pathname, item.href);
+              const Icon = item.icon;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                    className={cx(
+                      "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition-colors",
+                      active ? "bg-white/[0.08] text-white" : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                    )}
+                  >
+                    {active && <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-[#A78BFA]" />}
+                    <Icon className={cx("h-4 w-4 shrink-0", active ? "text-[#A78BFA]" : "text-zinc-500 group-hover:text-zinc-300")} />
+                    <span className="flex-1 truncate">{item.label}</span>
+                    {item.badge && (
+                      <span className="rounded-md bg-[#7C3AED]/20 px-1.5 py-0.5 text-[11px] font-medium text-[#C4B5FD]">
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+export function AdminSidebarFooter() {
   const handleLogout = () => {
     void destroyAdminSession();
     window.location.href = "/admin/login";
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-[#E2E8F0] shrink-0 min-h-screen sticky top-0 h-screen select-none">
-      {/* Brand Header */}
-      <div className="p-5 border-b border-[#E2E8F0] flex items-center justify-between">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-black border border-neutral-800 flex items-center justify-center p-1.5 shadow-sm shrink-0">
-            <img
-              src="/logo.webp"
-              alt="FrameCipher Logo"
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                e.currentTarget.src = "/logo.png";
-              }}
-            />
-          </div>
-          <div>
-            <div className="text-sm font-heading font-bold uppercase tracking-tight text-[#0F172A]">Frame Cipher</div>
-            <div className="text-[11px] text-[#8B5CF6] font-semibold">Admin CMS &amp; Intelligence</div>
-          </div>
-        </Link>
-      </div>
+    <div className="space-y-1 border-t border-white/[0.06] p-3">
+      <Link
+        href="/"
+        target="_blank"
+        className="flex h-9 items-center gap-3 rounded-lg px-3 text-[13px] font-medium text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-zinc-100"
+      >
+        <ExternalLink className="h-4 w-4 text-zinc-500" />
+        <span className="flex-1 truncate">View live site</span>
+      </Link>
+      <button
+        type="button"
+        onClick={handleLogout}
+        className="flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13px] font-medium text-zinc-400 transition-colors hover:bg-red-500/10 hover:text-red-300"
+      >
+        <LogOut className="h-4 w-4" />
+        <span>Sign out</span>
+      </button>
 
-      {/* Navigation Groups */}
-      <div className="flex-1 overflow-y-auto py-5 px-3 space-y-6">
-        {navGroups.map((group) => (
-          <div key={group.label} className="space-y-1">
-            <div className="px-3 text-[10px] font-heading font-bold text-[#64748B] uppercase tracking-wider">
-              {group.label}
-            </div>
-            <div className="space-y-0.5 pt-1">
-              {group.items.map((item) => {
-                const isActive = pathname === item.href;
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold ${
-                      isActive
-                        ? "bg-[#EFF6FF] text-[#1D4ED8] font-bold border border-[#BFDBFE]"
-                        : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Icon className={`h-4 w-4 ${isActive ? "text-[#1D4ED8]" : "text-[#64748B]"}`} />
-                      <span>{item.label}</span>
-                    </div>
-                    {item.badge && (
-                      <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${
-                          isActive
-                            ? "bg-[#1D4ED8] text-white"
-                            : "bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1]"
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+      <div className="mt-2 flex items-center gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-xs font-semibold text-white">
+          M
+        </span>
+        <span className="min-w-0 leading-tight">
+          <span className="block truncate text-[13px] font-medium text-zinc-100">Administrator</span>
+          <span className="block truncate text-xs text-zinc-500">framecipher.info</span>
+        </span>
       </div>
+    </div>
+  );
+}
 
-      {/* Footer / Logout */}
-      <div className="p-4 border-t border-[#E2E8F0] space-y-2">
-        <Link
-          href="/"
-          target="_blank"
-          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
-        >
-          <span className="flex items-center gap-2">
-            <ExternalLink className="h-4 w-4 text-[#94A3B8]" />
-            <span>Live Site</span>
-          </span>
-          <span className="text-[10px] text-[#94A3B8]">framecipher.info</span>
-        </Link>
-
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#EF4444] hover:bg-[#FEF2F2] transition-colors"
-        >
-          <LogOut className="h-4 w-4 text-[#EF4444]" />
-          <span>Sign Out</span>
-        </button>
+export function AdminSidebar() {
+  return (
+    <aside className="admin-sidebar hidden w-[248px] shrink-0 select-none flex-col bg-[#09090B] lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex">
+      <div className="flex h-16 shrink-0 items-center border-b border-white/[0.06] px-4">
+        <AdminBrand />
       </div>
+      <div className="flex-1 overflow-y-auto px-2 py-5">
+        <AdminNavList />
+      </div>
+      <AdminSidebarFooter />
     </aside>
   );
 }

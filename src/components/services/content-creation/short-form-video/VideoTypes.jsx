@@ -1,98 +1,128 @@
-
-import { AutoLinks } from '../../../seo/AutoLinks'
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Smartphone,
+  Video,
+  PlayCircle,
+  ShoppingBag,
+  Mic,
+  MessageSquare,
+  Lightbulb,
+  Megaphone,
+  Check,
+} from 'lucide-react'
 
 const videoTypes = [
   {
-    tag: 'Format 01',
+    icon: Smartphone,
+    num: '01',
     title: 'Instagram Reels',
-    description: 'Instagram Reels support brand awareness, product promotion, founder positioning, customer stories, and ongoing organic social growth with high aesthetic standards.',
-    useCases: 'Brand storytelling, curated aesthetic feeds, product drops & community building'
+    description:
+      'Vertical Reels built around your creative direction, visual style, and messaging for awareness, product promotion, education, founder stories, and recurring social publishing.',
+    bullets: ['Brand awareness & product Reels', 'Educational & founder-led Reels', 'Customer stories & campaign series'],
   },
   {
-    tag: 'Format 02',
+    icon: Video,
+    num: '02',
     title: 'TikTok Videos',
-    description: 'TikTok content benefits from direct, authentic communication, strong hook openings, relatable visual context, and editing that feels native to the platform culture.',
-    useCases: 'Viral trends, product demonstrations, behind-the-scenes & organic discovery'
+    description:
+      'Direct communication, strong openings, clear visual context, and native pacing built for how users actually browse TikTok.',
+    bullets: ['Product promotion & demonstrations', 'Founder-led & educational content', 'Promotional campaigns & paid ads'],
   },
   {
-    tag: 'Format 03',
+    icon: PlayCircle,
+    num: '03',
     title: 'YouTube Shorts',
-    description: 'Shorts can be produced as standalone discovery content or as high-converting entry points funneled into your wider long-form YouTube channel ecosystem.',
-    useCases: 'Search discovery, long-form teaser highlights & subscriber growth'
+    description:
+      'Standalone short-form content or vertical cut-downs supporting your broader YouTube channel and search discovery.',
+    bullets: ['Educational, business & product Shorts', 'Interview clips & founder highlights', 'Short clips repurposed from long-form videos'],
   },
   {
-    tag: 'Format 04',
+    icon: ShoppingBag,
+    num: '04',
     title: 'Product & Promotional Videos',
-    description: 'Demonstrate a product or announce a limited-time offer quickly without a lengthy production. Focus on immediate feature utility, unboxing, and real-life usage.',
-    useCases: 'Ecommerce product pages, flash sales, unboxings & new product reveals'
+    description:
+      'Demonstrate a product or communicate a promotion clearly without requiring a heavy multi-day commercial shoot.',
+    bullets: ['Product demonstrations & feature highlights', 'Product launches & offer-focused promos', 'Ecommerce & product-use videos'],
   },
   {
-    tag: 'Format 05',
+    icon: Mic,
+    num: '05',
     title: 'Founder, Expert & Talking-Head Videos',
-    description: 'Founder and expert-led videos simplify complex ideas through direct, human presentation. Establish thought leadership and personal authority on camera.',
-    useCases: 'Executive thought leadership, industry perspectives & company announcements'
+    description:
+      'Make complex ideas easier to understand through direct, credible human presentation.',
+    bullets: ['Founder updates & company announcements', 'Expert advice & industry insights', 'Personal brand & thought-leadership clips'],
   },
   {
-    tag: 'Format 06',
-    title: 'Testimonial & Customer Stories',
-    description: 'Real customer experiences provide undeniable context and credibility. We combine interviews, product proof points, on-screen quotes, and dynamic pacing.',
-    useCases: 'Conversion landing pages, paid social retargeting & trust building'
+    icon: MessageSquare,
+    num: '06',
+    title: 'Testimonial & Customer Videos',
+    description:
+      'Customer stories that give real context around a product, service, or business experience using interviews, supporting B-roll, captions, and clean edits.',
+    bullets: ['Customer review & story clips', 'Case study highlights with B-roll', 'Platform-ready captioned edits'],
   },
   {
-    tag: 'Format 07',
+    icon: Lightbulb,
+    num: '07',
     title: 'Educational & Explainer Shorts',
-    description: 'Simplify complex subjects, product FAQs, and customer objections into single, high-retention 30 to 60 second actionable tips that educate and convert.',
-    useCases: 'Customer onboarding, how-to tips, industry breakdowns & objection handling'
+    description:
+      'Simplify a topic into one clear, memorable idea that answers common buyer questions.',
+    bullets: ['Tips, how-to guides & FAQs', 'Product education & service explanations', 'Industry insights & problem breakdowns'],
   },
   {
-    tag: 'Format 08',
+    icon: Megaphone,
+    num: '08',
     title: 'Paid Social Video Creatives',
-    description: 'Engineered for performance advertising across Meta, TikTok, and YouTube Shorts. We shoot multiple hook variations and CTA angles to optimize ad spend and ROAS.',
-    useCases: 'Performance marketing campaigns, A/B hook testing & direct-response sales'
-  }
+    description:
+      'Short-form ad creatives structured for testing multiple hooks, offers, audiences, and calls to action.',
+    bullets: ['Multiple opening hook variations', 'Offer, message & product angle tests', 'Audience-specific CTA cutdowns'],
+  },
 ]
 
 export default function VideoTypes() {
   return (
-    <section id="types" className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28 scroll-mt-24">
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Specialized Capabilities"
-          title="Short-Form Videos We Produce"
-          index="02"
-        >
-          We produce different types of short-form video based on your content objective, target audience, and primary distribution channels.
-        </SectionIntro>
+        <div className="max-w-3xl space-y-3">
+          <h2 className="font-heading text-3xl font-medium leading-[1.06] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Short-Form Videos We Produce
+          </h2>
+          <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
+            We produce different types of short-form video based on the content objective, audience, and target platform.
+          </p>
+        </div>
 
-        <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-4">
-          {videoTypes.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-[#09090B] p-7 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-                  {item.tag}
-                </span>
-                <h3 className="mt-3 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {videoTypes.map((item) => {
+            const Icon = item.icon
+            return (
+              <article
+                key={item.num}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">{item.num}</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-medium tracking-tight text-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-xs md:text-sm wide:text-lg font-medium leading-relaxed text-[#A1A1AA]"><AutoLinks currentPath="/services/content-creation/short-form-video" allowed={["/services/website-design-development/landing-pages"]}>
-                  {item.description}
-                </AutoLinks></p>
-
-                <div className="mt-6 border-t border-white/[0.06] pt-4">
-                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#A855F7] block mb-1">
-                    Primary Use Cases
-                  </span>
-                  <span className="text-xs font-semibold text-[#FAFAFA] leading-relaxed">
-                    {item.useCases}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">{item.description}</p>
+                <ul className="mt-4 space-y-1.5 border-t border-white/[0.08] pt-4">
+                  {item.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2 text-xs leading-relaxed text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

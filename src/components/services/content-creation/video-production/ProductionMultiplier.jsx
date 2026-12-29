@@ -1,174 +1,172 @@
-import { SectionIntro, PosterButton } from '../../../Kinetic'
+import {
+  Clapperboard,
+  ShoppingBag,
+  Compass,
+  Video,
+  Sliders,
+  Send,
+  Check,
+} from 'lucide-react'
+import PosterButton from '@/components/home/PosterButton'
 
-const brandWorkflow = [
-  'Main Brand Film (16:9)',
-  'Social Media Cutdowns (9:16)',
-  'Founder / Exec Highlights',
-  'Vertical Teasers for Reels & TikTok',
-  'Website Hero Background Loop',
-  'Paid Ad Promotional Cut'
+const brandChain = [
+  'Primary horizontal master video',
+  'Short social media clips for Reels and Shorts',
+  'Executive and customer interview highlights',
+  'Vertical mobile-first social versions',
+  'Website hero and landing-page cuts',
+  'Campaign promotional cut-downs',
 ]
 
-const productWorkflow = [
-  'Flagship Product Video',
-  'Macro Feature Focus Clips',
-  'Performance Social Ads (A/B Hooks)',
-  'Product Page Video (Ecommerce)',
-  'Short How-To Demonstrations'
+const productChain = [
+  'Main product demonstration video',
+  'Focused feature highlight clips',
+  'Paid social advertising creatives',
+  'Ecommerce product page video loops',
+  'Short how-to and use-case demonstrations',
 ]
 
-const categorizedDeliverables = [
+const deliverableGroups = [
   {
-    category: 'Creative Deliverables',
+    icon: Compass,
+    num: '01',
+    title: 'Creative Deliverables',
     items: [
-      'Concept development & creative treatment',
-      'Full scriptwriting or structured talking points',
-      'Narrative structure & scene sequencing',
-      'Visual storyboards & detailed shot lists',
-      'Art direction & styling guidelines'
-    ]
+      'Concept development & creative direction',
+      'Script or treatment & story structure',
+      'Storyboard or shot list',
+    ],
   },
   {
-    category: 'Production Deliverables',
+    icon: Video,
+    num: '02',
+    title: 'Production Deliverables',
     items: [
-      'On-set cinema camera filming (4K/HD)',
-      'Multi-source studio or field lighting setup',
-      'Clean multi-track audio & lavalier recording',
-      'Directed scenes, interviews & product demos',
-      'Extensive atmospheric b-roll & macro footage'
-    ]
+      'Production planning & on-set direction',
+      'Filming, interviews & product footage',
+      'Supporting B-roll & detail shots',
+    ],
   },
   {
-    category: 'Post-Production Deliverables',
+    icon: Sliders,
+    num: '03',
+    title: 'Post-Production Deliverables',
     items: [
-      'Pacing, assembly & narrative fine-cut editing',
-      'Commercial color correction & cinematic grading',
-      'Audio cleanup, leveling & sound effect design',
-      'Licensed background music score integration',
-      'Kinetic motion graphics, titles & dynamic subtitles'
-    ]
+      'Video editing, color correction & color grading',
+      'Audio editing & music integration',
+      'Motion graphics, titles, captions & subtitles',
+    ],
   },
   {
-    category: 'Final Master Package',
+    icon: Send,
+    num: '04',
+    title: 'Final Deliverables',
     items: [
-      'Uncompressed master exports in 16:9 4K/1080p',
-      'Mobile vertical 9:16 cutdowns for social',
-      'Clean exports (textless) & subtitle files (.SRT)',
-      'Thumbnail frame design for YouTube & web',
-      'Archived project delivery via fast cloud links'
-    ]
-  }
+      'Final master video & platform-specific exports',
+      'Shorter cuts & vertical social versions',
+      'Raw footage, source files & voiceover when scoped',
+    ],
+  },
 ]
 
 export default function ProductionMultiplier() {
   return (
-    <section className="border-t border-white/[0.08] bg-[#09090B] px-4 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        {/* ASSET MULTIPLIER */}
-        <SectionIntro
-          eyebrow="Asset Efficiency"
-          title="One Shoot, Multiple Video Assets"
-          index="04"
-        >
-          A well-planned production can create more than one useful asset. When the footage and creative concept support it, one single shoot yields a complete multi-platform campaign library.
-        </SectionIntro>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* BRAND WORKFLOW */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-9">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Brand & Corporate Productions
-            </span>
-            <h3 className="mt-2 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              1 Shoot → 6 Tailored Assets
-            </h3>
-            <p className="mt-2 text-xs md:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              We capture the master story alongside secondary interviews and b-roll, giving your marketing team assets across multiple channels:
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              {brandWorkflow.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <span className="border border-white/[0.08] bg-[#121214] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FAFAFA]">
-                    {item}
-                  </span>
-                  {idx < brandWorkflow.length - 1 && (
-                    <span className="text-[#A855F7] font-bold">&rarr;</span>
-                  )}
-                </div>
-              ))}
+    <section className="border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl space-y-20">
+        {/* One Shoot, Multiple Video Assets */}
+        <div>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl space-y-3">
+              <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+                One Shoot, Multiple Video Assets
+              </h2>
+              <p className="text-base leading-relaxed text-zinc-200 md:text-lg">
+                A well-planned production can support multiple marketing needs without treating every asset as a completely separate shoot.
+              </p>
             </div>
+            <PosterButton href="/contact" variant="primary" className="h-[48px] shrink-0">
+              Plan a Multi-Asset Video Production
+            </PosterButton>
           </div>
 
-          {/* PRODUCT WORKFLOW */}
-          <div className="border border-white/[0.08] bg-[#09090B] p-7 md:p-9">
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-[#A855F7]">
-              Product & Ecommerce Productions
-            </span>
-            <h3 className="mt-2 font-heading text-xl md:text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              1 Shoot → 5 Conversion Drivers
-            </h3>
-            <p className="mt-2 text-xs md:text-sm font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              We capture the hero demo, close-up macro angles, and lifestyle usage in one session to fuel your entire sales funnel:
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              {productWorkflow.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <span className="border border-white/[0.08] bg-[#121214] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FAFAFA]">
-                    {item}
-                  </span>
-                  {idx < productWorkflow.length - 1 && (
-                    <span className="text-[#A855F7] font-bold">&rarr;</span>
-                  )}
-                </div>
-              ))}
-            </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="flex items-center justify-between">
+                <Clapperboard className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs tabular-nums text-zinc-500">01</span>
+              </div>
+              <h3 className="mt-6 font-heading text-xl font-medium text-white">
+                Brand &amp; Corporate Shoot Output
+              </h3>
+              <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                {brandChain.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent">
+              <div className="flex items-center justify-between">
+                <ShoppingBag className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-xs tabular-nums text-zinc-500">02</span>
+              </div>
+              <h3 className="mt-6 font-heading text-xl font-medium text-white">
+                Product-Focused Shoot Output
+              </h3>
+              <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                {productChain.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
         </div>
 
-        {/* WHAT YOU RECEIVE */}
-        <div className="mt-20">
-          <div className="mb-10 max-w-3xl">
-            <span className="text-xs md:text-sm font-black uppercase tracking-[0.28em] text-[#A855F7]">
-              Defined Package Inclusions
-            </span>
-            <h3 className="mt-2 font-heading text-2xl md:text-4xl font-bold tracking-tight text-[#FAFAFA]">
+        {/* What You Receive */}
+        <div>
+          <div className="max-w-3xl space-y-3">
+            <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl">
               What You Receive
-            </h3>
-            <p className="mt-3 text-sm md:text-base font-medium text-[#A1A1AA] leading-relaxed wide:text-lg">
-              Your final deliverables depend on the approved project scope, organized into a clean and structured digital repository:
+            </h2>
+            <p className="text-base leading-relaxed text-zinc-200">
+              Your exact deliverables depend on the project scope and are confirmed before production begins.
             </p>
           </div>
 
-          <div className="grid border border-white/[0.08] bg-frame-border gap-px sm:grid-cols-2 lg:grid-cols-4">
-            {categorizedDeliverables.map((cat, cIdx) => (
-              <div key={cIdx} className="bg-[#09090B] p-7 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-black uppercase tracking-[0.22em] text-[#A855F7]">
-                    Category 0{cIdx + 1}
-                  </span>
-                  <h4 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
-                    {cat.category}
-                  </h4>
-                  <ul className="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs font-medium text-zinc-200">
-                    {cat.items.map((item, iIdx) => (
-                      <li key={iIdx} className="flex items-start gap-2">
-                        <span className="text-[#A855F7] font-bold">✓</span>
-                        <span className="leading-snug">{item}</span>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {deliverableGroups.map((group) => {
+              const Icon = group.icon
+              return (
+                <article
+                  key={group.num}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono text-xs tabular-nums text-zinc-500">
+                      {group.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-heading text-lg font-medium tracking-tight text-white">
+                    {group.title}
+                  </h3>
+                  <ul className="mt-4 space-y-2.5 border-t border-white/[0.06] pt-4">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-white/[0.08] bg-[#121214] p-6 md:p-8">
-            <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] max-w-2xl">
-              Raw 4K footage, editing project files, audio stems, and commercial talent releases can also be included when requested during project scoping.
-            </p>
-            <PosterButton href="/contact" className="shrink-0 text-xs sm:text-sm">
-              Plan a Multi-Asset Video Production &rarr;
-            </PosterButton>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>

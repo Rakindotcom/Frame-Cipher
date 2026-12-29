@@ -1,138 +1,122 @@
-import { SectionIntro } from '../../../Kinetic'
-
-function CheckIcon({ className = "h-4 w-4 shrink-0 text-[#A855F7] mt-0.5" }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={className}>
-      <path d="m4.5 10 3.5 3.5 7.5-7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import {
+  Globe,
+  Share2,
+  Megaphone,
+  Presentation,
+  Package,
+  Mail,
+  Check,
+} from 'lucide-react'
 
 const applications = [
   {
-    category: 'Website & Digital Products',
-    badge: 'Digital Presence',
-    desc: 'Ensuring your online user experience reflects the brand’s visual and typographic authority.',
+    icon: Globe,
+    title: 'Website & Digital Products',
     items: [
-      'Website visual direction & color balance',
-      'Heading & body typography hierarchy',
-      'UI component styling & button treatments',
-      'Hero banners, landing pages & graphic accents',
-      'Consistent call-to-action styling & layout grids'
-    ]
+      'Website visual direction, typography & color usage',
+      'Image treatment, interface graphics & digital layouts',
+      'Calls to action & supporting visual elements',
+    ],
   },
   {
-    category: 'Social Media & Content',
-    badge: 'Audience Engagement',
-    desc: 'Establishing scroll-stopping visual continuity across fast-moving feed environments.',
+    icon: Share2,
+    title: 'Social Media & Content',
     items: [
-      'Feed post layouts & carousel slide sequences',
-      'Vertical Story & Reels cover templates',
-      'Social profile avatars, banners & watermarks',
-      'Content series visual themes & color rules',
-      'Promotional creative frameworks'
-    ]
+      'Social posts, Stories & Reels covers',
+      'Campaign graphics, profile assets & content templates',
+      'Consistent promotional creatives',
+    ],
   },
   {
-    category: 'Advertising & Marketing',
-    badge: 'Paid Campaigns',
-    desc: 'Maintaining visual cohesion across diverse digital ad networks and display placements.',
+    icon: Megaphone,
+    title: 'Advertising & Marketing',
     items: [
-      'Google Display & Meta campaign key visuals',
-      'High-converting landing page graphic assets',
-      'Email newsletter layouts & header banners',
-      'Promotional campaign graphic toolkits',
-      'Multi-format banner adaptation guidelines'
-    ]
+      'Digital advertisements & campaign creatives',
+      'Promotional graphics & landing-page visuals',
+      'Email marketing & sales materials',
+    ],
   },
   {
-    category: 'Presentations & Sales Materials',
-    badge: 'Commercial Clout',
-    desc: 'Elevating enterprise proposals, pitch decks, and internal reports into polished assets.',
+    icon: Presentation,
+    title: 'Presentations & Sales Materials',
     items: [
-      'Investor & startup pitch deck master slides',
-      'Corporate company profile publication grids',
-      'B2B sales presentation & proposal decks',
-      'Annual corporate report layouts & charts',
-      'Internal executive training & keynote decks'
-    ]
+      'Pitch decks & company profiles',
+      'Sales presentations, proposals & reports',
+      'Internal presentations',
+    ],
   },
   {
-    category: 'Packaging & Commercial Print',
-    badge: 'Physical Artifacts',
-    desc: 'Engineering physical packaging, labels, and stationery to precise press specifications.',
+    icon: Package,
+    title: 'Packaging & Print',
     items: [
-      'Retail box packaging & product carton dielines',
-      'Bottle, jar, pouch, and container label systems',
-      'Corporate stationery (business cards, letterheads)',
-      'Multi-page product catalogues & brochures',
-      'Event backdrops, roll-up banners & facility signage'
-    ]
+      'Product packaging, labels, brochures & catalogues',
+      'Business cards, letterheads & signage',
+      'Printed promotional materials',
+    ],
   },
   {
-    category: 'Internal & Customer Communication',
-    badge: 'Operational Alignment',
-    desc: 'Ensuring day-to-day employee and customer correspondence speaks with one unified voice.',
+    icon: Mail,
+    title: 'Internal & Customer Communication',
     items: [
-      'Employee handbooks & culture documents',
-      'Internal team training guides & SOP manuals',
-      'Transactional customer emails & system notices',
-      'Service agreement & invoice document styling',
-      'Official company memos & announcements'
-    ]
-  }
+      'Internal documents & training materials',
+      'Customer notices & email communication',
+      'Service documents & corporate communications',
+    ],
+  },
 ]
 
 export default function RealWorldApplications() {
   return (
-    <section className="border-b border-white/[0.08] bg-[#121214] px-4 py-16 md:px-8 md:py-24">
+    <section
+      id="applications"
+      className="scroll-mt-24 border-b border-white/[0.08] bg-[#09090B] px-4 py-20 sm:px-6 md:px-8 md:py-28"
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="Practical Deployment"
-          title="Branding Designed for Real-World Applications"
-        >
-          A brand system needs to thrive outside the brand guidebook. We engineer the identity to perform seamlessly across the 6 major touchpoint environments where customers and stakeholders actually interact with your business.
-        </SectionIntro>
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            Branding Designed for Real-World Applications
+          </h2>
+          <p className="mt-4 text-base font-normal leading-relaxed text-zinc-200 md:text-lg">
+            A brand system needs to survive outside the brand presentation. The objective is simple: the brand should remain recognizable even when the format changes.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {applications.map((app, idx) => (
-            <div
-              key={idx}
-              className="border border-white/[0.08] bg-[#09090B] p-6 md:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                  <span className="font-mono text-xs font-black text-[#A855F7]">
-                    ENV 0{idx + 1}
-                  </span>
-                  <span className="rounded bg-[#121214] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
-                    {app.badge}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {applications.map((app, idx) => {
+            const Icon = app.icon
+            return (
+              <article
+                key={app.title}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon
+                    className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs tabular-nums text-zinc-500">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl font-bold tracking-tight text-[#FAFAFA]">
-                  {app.category}
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-white">
+                  {app.title}
                 </h3>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-[#A1A1AA]">
-                  {app.desc}
-                </p>
-                <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4">
-                  {app.items.map((item, iIdx) => (
-                    <li key={iIdx} className="flex items-start gap-2 text-xs font-medium text-zinc-200">
-                      <CheckIcon />
-                      <span>{item}</span>
+                <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                  {app.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* BOTTOM SUMMARY CALLOUT */}
-        <div className="mt-8 border border-white/[0.08] bg-[#09090B] p-6 text-center md:p-8">
-          <p className="text-xs sm:text-sm font-medium text-[#FAFAFA] leading-relaxed max-w-4xl mx-auto">
-            The core objective is uncompromising consistency: your brand should remain instantly recognizable, unmistakably distinct, and commercially credible, regardless of whether a customer encounters you on a smartphone screen, a retail store shelf, or a formal legal proposal.
-          </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
