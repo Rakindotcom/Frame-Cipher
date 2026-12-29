@@ -30,14 +30,17 @@ export default function PaidAdsProofGallery({ variant = 'section' }) {
 
   const content = (
     <div className="min-w-0">
-      <div className="flex min-w-0 flex-col gap-5 border-b border-white/[0.08] pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex min-w-0 flex-col gap-5 border-b border-white/[0.08] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 max-w-2xl">
-          <h3 className="font-heading text-2xl font-medium tracking-tight text-white sm:text-3xl md:text-4xl">
-            Live Campaign Snapshots (2026)
-          </h3>
-          <p className="mt-2.5 font-sans text-sm leading-relaxed text-zinc-400 md:text-base">
-            Direct Meta Ads Manager performance screenshots covering website-purchase scaling,
-            A/B split tests, and Messenger campaigns. Click any snapshot to inspect full size.
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-xs text-purple-600 tabular-nums">/07</span>
+            <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white">
+              Ads Manager Snapshots
+            </h3>
+          </div>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-zinc-400 md:text-base">
+            Direct Meta Ads Manager performance screenshots from 2026 covering website-purchase
+            scaling, A/B split tests, and Messenger campaigns.
           </p>
         </div>
 
@@ -75,11 +78,11 @@ export default function PaidAdsProofGallery({ variant = 'section' }) {
         </div>
       </div>
 
-      <div className="mt-8 grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
           <article
             key={item.id}
-            className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-colors duration-200 hover:border-purple-600/40 hover:bg-[#16161A]"
+            className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition-colors duration-200 hover:border-purple-600/40 hover:bg-[#151518] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent hover:before:via-purple-600/50 before:to-transparent"
           >
             <button
               type="button"
@@ -98,7 +101,7 @@ export default function PaidAdsProofGallery({ variant = 'section' }) {
               </span>
             </button>
 
-            <div className="flex min-w-0 flex-1 flex-col p-5">
+            <div className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
               <div className="flex min-w-0 items-center justify-between gap-2 font-sans text-xs text-zinc-400">
                 <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-zinc-300">
                   <BarChart3 className="h-3.5 w-3.5 shrink-0 text-purple-600" />
@@ -113,26 +116,29 @@ export default function PaidAdsProofGallery({ variant = 'section' }) {
                 {item.caption}
               </p>
 
-              <dl className="mt-auto grid min-w-0 grid-cols-3 gap-2 border-t border-white/[0.08] pt-4">
-                <div className="min-w-0">
-                  <dt className="font-sans text-[11px] text-zinc-500">Results</dt>
-                  <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-white">
-                    {item.metric}
-                  </dd>
-                </div>
-                <div className="min-w-0">
-                  <dt className="font-sans text-[11px] text-zinc-500">Cost</dt>
-                  <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-purple-400">
-                    {item.cost}
-                  </dd>
-                </div>
-                <div className="min-w-0">
-                  <dt className="font-sans text-[11px] text-zinc-500">Spend</dt>
-                  <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-zinc-200">
-                    {item.spend}
-                  </dd>
-                </div>
-              </dl>
+              {/* Metric tray matching GrowthPortfolioSection MetricPair */}
+              <div className="mt-auto pt-5">
+                <dl className="grid min-w-0 grid-cols-3 gap-2 rounded-xl border border-white/[0.08] bg-[#18181B] p-3">
+                  <div className="min-w-0 border-l-2 border-purple-600 pl-2 py-0.5">
+                    <dt className="font-sans text-[10px] text-zinc-400">Results</dt>
+                    <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-white">
+                      {item.metric}
+                    </dd>
+                  </div>
+                  <div className="min-w-0 border-l-2 border-purple-600/60 pl-2 py-0.5">
+                    <dt className="font-sans text-[10px] text-zinc-400">Cost</dt>
+                    <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-white">
+                      {item.cost}
+                    </dd>
+                  </div>
+                  <div className="min-w-0 border-l-2 border-white/20 pl-2 py-0.5">
+                    <dt className="font-sans text-[10px] text-zinc-400">Spend</dt>
+                    <dd className="mt-0.5 truncate font-heading text-xs font-semibold tabular-nums text-zinc-200">
+                      {item.spend}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </article>
         ))}
