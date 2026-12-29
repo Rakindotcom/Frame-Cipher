@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
 import PosterButton from '../home/PosterButton'
 import { RouteGlobe } from '../ui/route-globe'
 import { countriesServed } from '../../data/siteMetrics'
@@ -53,13 +54,28 @@ export default function AboutHero() {
         </div>
 
         <div className="mx-auto w-full max-w-7xl">
+          {/* Mandatory Single-Line SEO Breadcrumb (Directive #23) */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap py-1 font-sans text-xs text-zinc-400 scrollbar-none"
+          >
+            <Link
+              href="/"
+              className="shrink-0 transition-colors duration-200 hover:text-white"
+            >
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" aria-hidden="true" />
+            <span className="shrink-0 font-medium text-purple-600">About</span>
+          </nav>
+
           {/* Symmetrical Two-Column Hero Grid (Modality A) */}
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
             {/* Left Column: Two-Tone H1 + Narrative + CTAs */}
             <div>
               {/* Main H1 Headline: Crisp Pure White with Signature Deep Purple */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-tight leading-[1.04]">
-                <span className="block text-highlighted">A Multinational Tech &amp; Growth Powerhouse</span>
+              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-tight leading-[1.04]">
+                <span className="block text-white">A Multinational Tech &amp; Growth Powerhouse</span>
                 <span className="block text-purple-600">Born in Bangladesh.</span>
               </h1>
 
@@ -102,7 +118,7 @@ export default function AboutHero() {
         <div className="kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]" aria-hidden="true">
           {duplicatedItems.map((item, index) => (
             <div key={`${item}-${index}`} className="flex shrink-0 items-center gap-8 px-6">
-              <span className="font-heading text-2xl sm:text-4xl md:text-5xl font-medium leading-none tracking-tight text-white">
+              <span className="font-heading text-xl sm:text-3xl md:text-4xl font-medium leading-none tracking-tight text-white">
                 {item}
               </span>
               <span className="h-2 w-2 shrink-0 rounded-full bg-purple-600" />

@@ -35,7 +35,7 @@ export default function AboutVision() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 space-y-4 max-w-4xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
             Born in Dhaka. Built for the World.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
@@ -52,15 +52,15 @@ export default function AboutVision() {
             return (
               <div
                 key={metric.label}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-all duration-300 hover:border-white/[0.18] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 space-y-4 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                    <Icon className="h-6 w-6 text-purple-600" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                     <span className="font-mono text-xs text-zinc-500 tabular-nums">0{idx + 1}</span>
                   </div>
 
-                  <p className="font-heading text-4xl sm:text-5xl font-semibold leading-none tracking-tight text-highlighted tabular-nums">
+                  <p className="font-heading text-4xl sm:text-5xl font-semibold leading-none tracking-tight text-white tabular-nums">
                     <AnimatedCounter
                       value={metric.value}
                       suffix={metric.suffix}
@@ -70,12 +70,12 @@ export default function AboutVision() {
                       replay={true}
                     />
                   </p>
-                  <p className="mt-2 font-mono text-xs uppercase tracking-wider text-zinc-200 font-medium">
+                  <p className="mt-2 font-sans text-sm font-medium text-zinc-200">
                     {metric.label}
                   </p>
                 </div>
 
-                <p className="text-sm text-zinc-300 leading-relaxed font-normal pt-2 border-t border-white/[0.06]">
+                <p className="font-sans text-sm text-zinc-400 leading-relaxed font-normal pt-3 border-t border-white/[0.06]">
                   {metric.sub}
                 </p>
               </div>
@@ -88,19 +88,19 @@ export default function AboutVision() {
           {pillarManifestos.map((pillar, idx) => (
             <article
               key={pillar.title}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-9 space-y-6 transition-all duration-300 hover:border-white/[0.18] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-9 space-y-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <span className="font-mono text-xs text-zinc-400 tabular-nums font-medium tracking-wider">
+                  <span className="font-sans text-xs font-semibold text-zinc-400">
                     {pillar.tag}
                   </span>
                   <span className="font-mono text-xs text-zinc-500 tabular-nums">0{idx + 1}</span>
                 </div>
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold leading-tight text-highlighted tracking-tight">
+                <h3 className="font-heading text-xl sm:text-2xl font-medium leading-tight text-white tracking-tight">
                   {pillar.title}
                 </h3>
-                <div className="text-base font-normal leading-relaxed text-zinc-200">
+                <div className="font-sans text-base font-normal leading-relaxed text-zinc-300">
                   {renderContextualParagraph(pillar.text, { maxLinks: 3, theme: 'frame' })}
                 </div>
               </div>

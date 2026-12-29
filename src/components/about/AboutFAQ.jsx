@@ -21,7 +21,7 @@ const aboutFaqs = [
   {
     question: 'How does Frame Cipher protect client intellectual property, code security, and confidentiality?',
     answer:
-      'From day one, clients retain 100% ownership of all intellectual property, including GitHub repositories, custom codebases, design Figma files, raw 4K video assets, and advertising platform data. We sign enforceable international Non-Disclosure Agreements (NDAs) and IP assignment contracts. We enforce strict role-based access control, encrypted key management, and zero vendor lock-in.',
+      'From day one, clients retain 100% ownership of all intellectual property, including GitHub repositories, custom codebases, Figma design files, raw 4K video assets, and advertising platform data. We sign enforceable international Non-Disclosure Agreements (NDAs) and IP assignment contracts. We enforce strict role-based access control, encrypted key management, and zero vendor lock-in.',
   },
   {
     question: 'Why should global brands partner with Frame Cipher over traditional IT outsourcing firms?',
@@ -41,7 +41,7 @@ const aboutFaqs = [
   {
     question: 'Where is Frame Cipher physically located and how can we schedule an executive consultation?',
     answer:
-      'Frame Cipher is headquartered at Ecb Chattar, Matikata, Khan Polli Mosque, Dhaka-1206, Bangladesh. We welcome prospective enterprise partners and founders to visit our physical studio and engineering campus in Dhaka. For international and remote clients, we provide executive video consultations via Google Meet, Zoom, or direct phone at +880 1768-146650 or email at teamframecipher@gmail.com.',
+      'Frame Cipher is headquartered at ECB Chattar, Matikata, Khan Polli Mosque, Dhaka-1206, Bangladesh. We welcome prospective enterprise partners and founders to visit our physical studio and engineering campus in Dhaka. For international and remote clients, we provide executive video consultations via Google Meet, Zoom, or direct phone at +880 1768-146650 or email at teamframecipher@gmail.com.',
   },
 ]
 

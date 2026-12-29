@@ -31,34 +31,32 @@ export default function AboutClients() {
         {/* Section Header */}
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
               Trusted by Brands Across {countriesServed}+ Countries.
             </h2>
           </div>
           <div className="max-w-md space-y-3">
-            <p className="text-base font-normal leading-relaxed text-zinc-200">
+            <p className="font-sans text-base font-normal leading-relaxed text-zinc-200">
               From category-defining Bangladeshi startups to multinational enterprises in the US, UK, and UAE, we engineer digital systems that scale revenue and market equity.
             </p>
-            <div className="flex flex-wrap gap-2 text-xs font-mono uppercase text-zinc-400">
-              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-white font-medium">{brandsServed}+ Brands</span>
-              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-zinc-300 font-medium">{countriesServed}+ Countries</span>
-              <span className="rounded-full border border-white/[0.08] bg-[#18181B] px-3 py-1 text-white font-medium">Zero Outsourcing</span>
-            </div>
+            <p className="font-sans text-xs font-medium text-zinc-400 tabular-nums">
+              {brandsServed}+ Brands &bull; {countriesServed}+ Countries &bull; Zero Outsourcing
+            </p>
           </div>
         </div>
 
-        {/* Dynamic Infinite Marquee Track - Clean floating logos with zero background boxes */}
-        <div className="relative -mx-4 overflow-hidden border-y border-white/[0.08] bg-[#121214] py-6 md:-mx-8 md:py-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        {/* Auto-scrolling logo marquee on crisp white surface so dark & light logos stay legible */}
+        <div className="overflow-hidden rounded-2xl bg-white py-6 sm:rounded-3xl md:py-8">
           <div className="kinetic-marquee-track kinetic-marquee-track-slow hover:[animation-play-state:paused]" aria-hidden="true">
             {marqueeList.map((client, index) => (
               <div
                 key={`${client.name}-${index}`}
-                className="group mx-4 flex h-16 w-32 shrink-0 items-center justify-center sm:mx-6 sm:h-20 sm:w-40 md:mx-8 md:h-22 md:w-44"
+                className="group mx-4 flex h-16 w-32 shrink-0 items-center justify-center sm:mx-6 sm:h-20 sm:w-44 md:mx-8 md:h-24 md:w-52"
               >
                 <img
                   src={client.logo}
-                  alt={client.name}
-                  className="max-h-9 sm:max-h-11 md:max-h-12 w-auto max-w-[85%] object-contain opacity-100 transition-all duration-300 group-hover:scale-110"
+                  alt={`${client.name} — Frame Cipher client logo`}
+                  className="max-h-10 sm:max-h-12 md:max-h-14 w-auto max-w-[85%] object-contain opacity-100 transition-transform duration-200 group-hover:scale-110"
                   loading="lazy"
                 />
               </div>

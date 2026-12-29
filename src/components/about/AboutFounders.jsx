@@ -7,7 +7,7 @@ export default function AboutFounders() {
       <div className="mx-auto max-w-7xl">
         {/* Section Intro */}
         <div className="mb-14 max-w-4xl space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
             The operators building the multinational machine.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
@@ -17,10 +17,10 @@ export default function AboutFounders() {
 
         {/* Founders Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {founders.map((founder, index) => (
+          {founders.map((founder) => (
             <article
               key={founder.name}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-all duration-300 hover:border-purple-600/40 hover:bg-[#151518] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] transition-colors duration-200 hover:border-purple-600/40 hover:bg-[#151518] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100"
             >
               <div>
                 {/* Pure Image Frame (Unobstructed Portrait) */}
@@ -40,8 +40,8 @@ export default function AboutFounders() {
 
                 {/* Content */}
                 <div className="p-6 sm:p-7 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-medium">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 font-sans text-xs font-medium leading-snug text-zinc-400">
                       {founder.role}
                     </p>
                     {founder.portfolio && (
@@ -49,20 +49,20 @@ export default function AboutFounders() {
                         href={founder.portfolio}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#18181B] px-3 py-1 text-xs font-medium text-white transition-all duration-200 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white"
+                        className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#18181B] px-3.5 py-1 font-sans text-xs font-medium text-white transition-colors duration-200 hover:border-purple-600/50 hover:bg-purple-600/10"
                       >
                         <span>Portfolio</span>
                         <span aria-hidden="true">&rarr;</span>
                       </a>
                     )}
                   </div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-semibold leading-tight text-highlighted">
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium leading-tight text-white">
                     {founder.name}
                   </h3>
-                  <p className="font-mono text-xs text-zinc-400 font-medium">
+                  <p className="font-sans text-xs font-medium text-purple-600">
                     {founder.focus}
                   </p>
-                  <p className="text-sm sm:text-base font-normal leading-relaxed text-zinc-200 pt-1">
+                  <p className="font-sans text-sm sm:text-base font-normal leading-relaxed text-zinc-300 pt-1">
                     {founder.bio}
                   </p>
                 </div>
@@ -71,7 +71,7 @@ export default function AboutFounders() {
               {/* Footer / Social links */}
               <div className="border-t border-white/[0.08] bg-[#18181B]/50 px-6 py-3.5 sm:px-7">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <span className="font-sans text-xs font-medium text-zinc-500">
                     Connect
                   </span>
                   <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export default function AboutFounders() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${founder.name} on ${social.platform}`}
-                        className="flex h-9 w-9 sm:h-8 sm:w-8 min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 transition-colors hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 touch-manipulation"
+                        className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-white/[0.08] bg-[#18181B] text-zinc-400 transition-colors duration-200 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 touch-manipulation"
                       >
                         {social.icon}
                         <span className="sr-only">{founder.name} on {social.platform}</span>

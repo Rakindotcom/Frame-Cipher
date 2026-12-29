@@ -45,7 +45,7 @@ export default function AboutPrinciples() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 space-y-4 max-w-4xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
             No Soft Middle. Zero Mystery Handoffs.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
@@ -60,24 +60,24 @@ export default function AboutPrinciples() {
             return (
               <article
                 key={item.number}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-white/[0.18] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
               >
                 <div>
                   {/* Top Row: Pure Icon + Clean Sequence Number */}
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
-                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" />
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                     <span className="font-mono text-xs text-zinc-500 tabular-nums">
                       {item.number}
                     </span>
                   </div>
 
                   {/* Clean Solid White Title */}
-                  <h3 className="mt-5 font-heading text-lg sm:text-xl font-semibold leading-snug text-highlighted tracking-tight">
+                  <h3 className="mt-5 font-heading text-lg sm:text-xl font-medium leading-snug text-white tracking-tight">
                     {item.title}
                   </h3>
 
                   {/* Body description */}
-                  <p className="mt-3 text-sm sm:text-base font-normal leading-relaxed text-zinc-300 group-hover:text-white transition-colors">
+                  <p className="mt-3 font-sans text-sm sm:text-base font-normal leading-relaxed text-zinc-300 group-hover:text-white transition-colors duration-200">
                     {item.desc}
                   </p>
                 </div>

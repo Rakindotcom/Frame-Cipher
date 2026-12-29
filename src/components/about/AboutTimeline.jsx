@@ -70,7 +70,7 @@ export default function AboutTimeline() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 space-y-4 max-w-4xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
             The Journey from Dhaka to Global Impact.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
@@ -83,41 +83,41 @@ export default function AboutTimeline() {
           {milestones.map((item, idx) => (
             <div
               key={item.year}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-all duration-300 hover:border-purple-600/40 hover:bg-[#151518] md:p-9 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 transition-colors duration-200 hover:border-purple-600/40 hover:bg-[#151518] md:p-9 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100"
             >
               <div className="grid gap-8 lg:grid-cols-[0.22fr_0.48fr_0.3fr] lg:items-start">
                 {/* Year & Phase */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-medium block">
+                  <span className="font-sans text-xs font-semibold text-zinc-400 block">
                     {item.phase}
                   </span>
-                  <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-semibold leading-none tracking-tight text-highlighted tabular-nums block">
+                  <span className="font-heading text-3xl sm:text-4xl font-semibold leading-none tracking-tight text-white tabular-nums block">
                     {item.year}
                   </span>
                   <p className="font-mono text-xs text-zinc-500 tabular-nums">
-                    Timeline Phase 0{idx + 1}
+                    0{idx + 1}
                   </p>
                 </div>
 
                 {/* Title & Narrative */}
                 <div className="space-y-3">
-                  <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-highlighted">
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                     {item.title}
                   </h3>
-                  <p className="text-base font-normal leading-relaxed text-zinc-200">
+                  <p className="font-sans text-base font-normal leading-relaxed text-zinc-300">
                     {item.narrative}
                   </p>
                 </div>
 
                 {/* Key Achievements */}
                 <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-5 space-y-3">
-                  <p className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold">
+                  <p className="font-sans text-xs font-semibold text-zinc-400">
                     Key Milestones:
                   </p>
-                  <ul className="space-y-2.5 text-sm text-zinc-200 font-normal">
+                  <ul className="space-y-2.5 font-sans text-sm text-zinc-200 font-normal">
                     {item.achievements.map((ach) => (
-                      <li key={ach} className="flex items-start gap-2">
-                        <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <li key={ach} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span>{ach}</span>
                       </li>
                     ))}

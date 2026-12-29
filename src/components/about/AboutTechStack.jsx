@@ -41,7 +41,7 @@ export default function AboutTechStack() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 space-y-4 max-w-4xl">
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-highlighted">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight text-white">
             Code Meets Math. Media Meets Architecture.
           </h2>
           <p className="text-base font-normal leading-relaxed text-zinc-300 md:text-lg">
@@ -56,26 +56,26 @@ export default function AboutTechStack() {
             return (
               <article
                 key={layer.category}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-9 flex flex-col justify-between space-y-6 transition-all duration-300 hover:border-white/[0.18] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-8 sm:p-9 flex flex-col justify-between space-y-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/50 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
               >
                 <div className="space-y-4">
-                  {/* Top Row: Pure Icon + Clean Sequence Number (No clutter text next to icon) */}
+                  {/* Top Row: Pure Icon + Clean Sequence Number */}
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-300 group-hover:scale-110" />
-                    <span className="font-mono text-xs text-zinc-500 tabular-nums font-semibold">
+                    <Icon className="h-7 w-7 text-purple-600 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
                       0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-highlighted">
+                  <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-tight text-white">
                     {layer.category}
                   </h3>
 
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181B] p-3.5 font-mono text-xs text-zinc-200 font-medium leading-relaxed">
+                  <p className="border-y border-white/[0.06] py-3 font-sans text-xs font-medium leading-relaxed text-zinc-200">
                     {layer.stack}
-                  </div>
+                  </p>
 
-                  <p className="text-base font-normal leading-relaxed text-zinc-300 group-hover:text-white transition-colors">
+                  <p className="font-sans text-base font-normal leading-relaxed text-zinc-300 group-hover:text-white transition-colors duration-200">
                     {layer.description}
                   </p>
                 </div>
@@ -83,10 +83,10 @@ export default function AboutTechStack() {
                 <div className="pt-4 border-t border-white/[0.08]">
                   <Link
                     href="/services/website-design-development"
-                    className="inline-flex min-h-[44px] h-[44px] w-full items-center justify-between rounded-xl border border-white/[0.12] bg-[#18181B] px-5 text-xs font-medium text-white transition-all duration-200 hover:border-purple-600/50 hover:bg-purple-600/10 hover:text-white group"
+                    className="group/btn inline-flex min-h-[44px] h-[44px] w-full items-center justify-between rounded-full border border-white/[0.14] bg-white/[0.03] px-5 font-sans text-xs font-medium text-white transition-colors duration-200 hover:border-purple-600/50 hover:bg-purple-600/10"
                   >
                     <span>Explore Engineering Services</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-purple-600 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-purple-600 transition-transform duration-200 group-hover/btn:translate-x-1" aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -101,22 +101,21 @@ export default function AboutTechStack() {
             return (
               <div
                 key={stat.label}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 space-y-3 transition-all duration-300 hover:border-white/[0.18] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121214] p-7 space-y-3 transition-colors duration-200 hover:border-white/[0.16] hover:bg-[#18181B] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-purple-600/40 before:to-transparent before:opacity-0 hover:before:opacity-100 shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col justify-between"
               >
                 <div>
-                  {/* Clean Top: Icon on left, sequence on right */}
                   <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-3">
-                    <Icon className="h-5 w-5 text-purple-600" />
+                    <Icon className="h-6 w-6 text-purple-600" strokeWidth={1.75} />
                     <span className="font-mono text-xs text-zinc-500 tabular-nums">0{idx + 1}</span>
                   </div>
-                  <p className="font-heading text-3xl sm:text-4xl font-semibold leading-none tracking-tight text-highlighted tabular-nums">
+                  <p className="font-heading text-3xl sm:text-4xl font-semibold leading-none tracking-tight text-white tabular-nums">
                     {stat.metric}
                   </p>
-                  <p className="mt-2 font-mono text-xs uppercase tracking-wider text-zinc-200 font-medium">
+                  <p className="mt-2 font-sans text-sm font-medium text-zinc-200">
                     {stat.label}
                   </p>
                 </div>
-                <p className="text-sm text-zinc-300 leading-relaxed font-normal pt-2 border-t border-white/[0.06]">
+                <p className="font-sans text-sm text-zinc-400 leading-relaxed font-normal pt-3 border-t border-white/[0.06]">
                   {stat.desc}
                 </p>
               </div>
