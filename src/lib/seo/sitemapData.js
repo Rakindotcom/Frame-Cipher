@@ -1,6 +1,7 @@
 import { siteUrl, services } from "../../data/agency";
 import { getAllServicePages } from "../../data/servicePages";
 import { growthCaseStudies } from "../../data/growthWork";
+import { getStrategyPlanSlugs } from "../../data/strategyPlans";
 import { CANONICAL_BLOG_POSTS } from "../blog/canonicalPosts";
 import { BLOG_CATEGORIES, blogCategorySlug, isLegacyDemoPost } from "../blog/getBlogPosts";
 import { CANONICAL_AUTHORS } from "../authors/canonicalAuthors";
@@ -114,7 +115,12 @@ export function servicePageEntries() {
     lastModified: contentUpdatedAt(`/case-studies/${study.slug}`),
   }));
 
-  return [...docServiceRoutes, ...legacyServiceRoutes, ...caseStudyRoutes];
+  const campaignPlanRoutes = getStrategyPlanSlugs().map((slug) => ({
+    path: `/campaign-plans/${slug}`,
+    lastModified: contentUpdatedAt(`/campaign-plans/${slug}`),
+  }));
+
+  return [...docServiceRoutes, ...legacyServiceRoutes, ...caseStudyRoutes, ...campaignPlanRoutes];
 }
 
 async function withTimeout(promise, ms, label) {

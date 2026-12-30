@@ -16,7 +16,11 @@ export const legacyRedirects = [
   { source: '/services/facebook-ads', destination: '/services/paid-advertising/meta-ads', permanent: true },
   { source: '/services/meta-ads', destination: '/services/paid-advertising/meta-ads', permanent: true },
   { source: '/services/facebook-ads-agency-bangladesh', destination: '/services/paid-advertising/meta-ads', permanent: true },
+  { source: '/services/facebook-ads-bangladesh', destination: '/services/paid-advertising/meta-ads', permanent: true },
   { source: '/services/meta-ads-bangladesh', destination: '/services/paid-advertising/meta-ads', permanent: true },
+  // 301 Permanent Redirects for Removed Legacy Demo Blog Posts
+  { source: '/blog/kinetic-ui-ux-design-systems-motion', destination: '/services/website-design-development/ui-ux-design', permanent: true },
+  { source: '/blog/webflow-enterprise-design-systems-playbook', destination: '/services/website-design-development/webflow', permanent: true },
   { source: '/services/paid-ads', destination: '/services/paid-advertising', permanent: true },
   { source: '/services/ppc', destination: '/services/paid-advertising/google-ads', permanent: true },
   { source: '/services/search-engine-optimization', destination: '/services/seo', permanent: true },

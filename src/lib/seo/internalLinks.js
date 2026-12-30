@@ -67,10 +67,6 @@ export const GEO_CONTEXT_LINKS = {
     href: '/services/website-design-development/landing-pages',
     anchor: 'landing page design for the Bangladesh market',
   },
-  'paid-advertising/meta-ads': {
-    href: '/services/facebook-ads-bangladesh',
-    anchor: 'Facebook Ads management for Bangladesh brands',
-  },
 }
 
 export const ADS_CALCULATOR_MAP = {
